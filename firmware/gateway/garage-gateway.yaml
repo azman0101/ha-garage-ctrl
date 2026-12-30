@@ -1,0 +1,65 @@
+# Carte definitive : ajoute la mesure de batterie et la detection USB.
+packages:
+  common: !include common.yaml
+
+substitutions:
+  rf_at_boot: "false"  # emission permise apres la premiere mesure de batterie
+
+binary_sensor:
+  - platform: gpio
+    id: usb
+    name: USB branché
+    device_class: plug
+    entity_category: diagnostic
+    pin: GPIO3
+    use_interrupt: false
+    trigger_on_initial_state: true
+    on_state:
+      # Sans VBUS, la resistance de rappel USB realimenterait VBUS par la protection ESD.
+      - lambda: usb_serial_jtag_ll_phy_enable_pad(x);
+      - script.execute: measure
+
+output:
+  - platform: gpio
+    id: vbat_en
+    pin: GPIO0
+
+sensor:
+  - platform: adc
+    id: vbat
+    name: Tension batterie
+    device_class: voltage
+    entity_category: diagnostic
+    pin: GPIO1
+    attenuation: 12db
+    samples: 8
+    update_interval: never
+    accuracy_decimals: 2
+    filters:
+      - multiply: 2.0
+    on_value:
+      - lambda: |-
+          id(rf_allowed) = id(usb).state || x >= 3.4f;
+          if (!id(rf_allowed) && x > 2.5f) {
+            ESP_LOGE("vbat", "%.2f V : veille profonde, nouvel essai dans 1 h", x);
+            esp_sleep_enable_timer_wakeup(3600ULL * 1000000);
+            esp_deep_sleep_start();
+          }
+
+script:
+  - id: measure
+    mode: restart
+    then:
+      - output.turn_on: vbat_en
+      - lambda: esp_rom_delay_us(60000);  # attente active : la veille legere couperait VBAT_EN
+      - component.update: vbat
+      - output.turn_off: vbat_en
+
+interval:
+  - interval: 1h
+    then:
+      - script.execute: measure
+
+esphome:
+  includes:
+    - board.h
