@@ -27,14 +27,14 @@ MCP73831 (196 mA) ─ LiPo 1S ─ MCP1700 3V3 ─ ESP32-H2-WROOM-02C ─ Thread 
 
 La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans [`fab/BOM.csv`](../fab/BOM.csv).
 
-- **LCSC** : codes et stocks contrôlés fin décembre 2026 pour la plupart des lignes. Panier : importer `BOM.csv`.
+- **LCSC** : toutes les lignes en stock au 30 décembre 2026. Quantités faibles : U5 (67), C13 (639). Panier : importer `BOM.csv`.
 - **Mouser / DigiKey** : rechercher la colonne `MPN`.
 - **AliExpress** : acceptable pour connecteurs, boutons, LED. À éviter pour U1, U2, U3 et U5 (contrefaçons).
 
 | Pièce | Point d'attention |
 |---|---|
 | **U1 ESP32-H2-WROOM-02C-H4S** | **À acheter avant de commander les cartes.** Fin décembre 2026 : aucun stock chez JLCPCB (C9900337017 n'accepte que des pièces fournies par le client). Pistes non vérifiées : Bürklin (réservé aux professionnels), AliExpress (contrôler la variante exacte). Ne pas prendre `-H2S` (2 Mo, trop juste pour Matter) ni les anciens `-H2`/`-H4`, arrêtés |
-| U5 MICRF113YM6-TR | LCSC C481380 (stock faible, 67 pièces) ou DigiKey |
+| U5 MICRF113YM6-TR | LCSC C481380 (67 pièces au 30 décembre 2026), sinon Microchip Direct ou DigiKey. SYN115 en SOT-23-6 : aucun stock chez JLCPCB |
 | Batterie | LiPo 1S 3,7 V **avec circuit de protection**, 500 mAh ou plus, JST-PH 2 mm. **Polarité à vérifier au multimètre** : elle n'est pas normalisée. Pas de LiFePO4 (le chargeur monte à 4,2 V) |
 | Batterie < 400 mAh | Remplacer R3 par 10 kΩ (charge à 100 mA) |
 
