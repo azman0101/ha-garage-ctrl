@@ -12855,7 +12855,7 @@
 			)
 		)
 	)
-	(gr_text "R17: PCB   R18: FIL"
+	(gr_text "R17: PCB   R18: WIRE"
 		(at 53 1.6 0)
 		(layer "F.SilkS")
 		(uuid "f073c652-4b2c-424b-9c10-c0eb0d17ab43")
@@ -12866,7 +12866,7 @@
 			)
 		)
 	)
-	(gr_text "FIL 17.3cm / GND"
+	(gr_text "WIRE 17.3cm/GND"
 		(at 53.86 20.3 0)
 		(layer "F.SilkS")
 		(uuid "05a4e16e-702c-4bf5-8bc4-59e92d7ac358")
@@ -12888,7 +12888,7 @@
 			)
 		)
 	)
-	(gr_text "COUPER ICI : +1 MHz/mm"
+	(gr_text "CUT HERE: +1 MHz/mm"
 		(at 5.3 37.5 90)
 		(layer "F.SilkS")
 		(uuid "4918e6a8-d79f-411a-895a-88a0f63cac32")
@@ -12954,7 +12954,7 @@
 			)
 		)
 	)
-	(gr_text "LiPo AVEC PCM UNIQUEMENT - VERIFIER POLARITE + / -"
+	(gr_text "PROTECTED LiPo (PCM) ONLY - CHECK POLARITY + / -"
 		(at 66 29 0)
 		(layer "B.SilkS")
 		(uuid "6f71e570-dbed-47e0-bb3e-b56aeacaa0b3")
@@ -12966,7 +12966,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "AUCUN CUIVRE SOUS LES ANTENNES"
+	(gr_text "NO COPPER UNDER ANTENNAS"
 		(at 18 25 90)
 		(layer "B.SilkS")
 		(uuid "e4cfe409-3003-438a-ad12-c87e7d19dcbd")
@@ -12978,8 +12978,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "Passerelle CAME 433.92 MHz / Thread - rev B"
-		(at 66 25 0)
+	(gr_text "CAME 433.92 MHz / Thread gateway - rev B"
+		(at 63 25 0)
 		(layer "B.SilkS")
 		(uuid "2fce2980-b952-40da-a390-4ef9dd68e000")
 		(effects
