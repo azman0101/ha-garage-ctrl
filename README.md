@@ -11,4 +11,58 @@ Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Fi
 3. [ ] Module ESP32-H2 [trouvé et acheté](hardware/docs/A-architecture-bom.md#approvisionnement)
 4. [ ] Cartes [commandées](hardware/docs/D-simulation-verification-fabrication.md#commande)
 5. [ ] Firmware validé sur la carte : consommation, batterie, USB
-6. [ ] Antenne [accordée](hardware/docs/C-routage-rf-antenne.md) et portée mesurée
+6. [ ] Boîtier [conçu](hardware/docs/G-boitier.md) et imprimé
+7. [ ] Antenne [accordée](hardware/docs/C-routage-rf-antenne.md) dans son boîtier, et portée mesurée
+
+## Reste à acheter ou à concevoir
+
+Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fournit et soude 49 pièces. Il reste à souder U1 et J2, puis à ajouter la batterie et le boîtier.
+
+### Composants
+
+| | Pièce | Quantité | Remarque |
+|---|---|---|---|
+| ☐ | **U1 : ESP32-H2-WROOM-02C-H4S** | 1 par carte, + 1 de réserve | **Bloquant : à avoir en main avant de commander les cartes.** [Disponibilité et variantes](hardware/docs/A-architecture-bom.md#approvisionnement) |
+| ☐ | **J2 : JST S2B-PH-K-S** (LCSC C173752) | 1 par carte | Connecteur de batterie coudé, pas de 2 mm |
+| ☐ | Fil de cuivre rigide 0,8 à 1 mm, 17,3 cm | 1 | Seulement si l'antenne imprimée ne suffit pas ; R17 est alors déplacée en R18 |
+| ☐ | Condensateurs et selfs de réglage, 0805 | 1 lot | Seulement avec un VNA : [valeurs](hardware/docs/C-routage-rf-antenne.md#réglage) |
+
+### Batterie et alimentation
+
+| | Pièce | À respecter |
+|---|---|---|
+| ☐ | **LiPo 1S 3,7 V, 500 mAh ou plus** (1000 mAh : 6 à 9 mois, estimation) | **Circuit de protection intégré**, fiche JST-PH 2 mm. Pas de LiFePO4 |
+| ☐ | Chargeur USB 5 V et câble USB-C **avec données** | Le câble sert aussi à charger le firmware |
+
+**Vérifier la polarité au multimètre avant de brancher** : elle n'est pas normalisée. Sur la carte, le + est la broche 1 de J2, marquée « + ».
+
+### Outillage
+
+| | Outil | Usage |
+|---|---|---|
+| ☐ | Fer à souder réglable, panne fine | Bords de U1, J2 |
+| ☐ | Étain, flux, tresse à dessouder | Idem |
+| ☐ | Air chaud et pâte à souder | Pastille centrale de U1 ; sinon, la chauffer au fer par les 3 trous au dos |
+| ☐ | Multimètre | Courts-circuits, polarité, 3,3 V |
+| ☐ | Alimentation réglable, limitée à 50 mA | Première mise sous tension |
+| ☐ | Loupe, pince fine, protection antistatique | Contrôle des soudures |
+| ☐ | Cutter de précision et NanoVNA | Facultatif : accord de l'antenne |
+
+Pas besoin de pochoir : le fabricant s'en charge.
+
+### Boîtier à imprimer en 3D
+
+☐ **À concevoir : aucun modèle n'existe encore.** [Cahier des charges](hardware/docs/G-boitier.md) : dimensions, trous, ouvertures et zones à laisser libres pour les antennes.
+
+| | Pièce | Remarque |
+|---|---|---|
+| ☐ | Filament PETG ou ASA | **Sans carbone ni charge métallique**, qui bloqueraient la radio |
+| ☐ | 4 vis M2.5 en nylon | Pas de métal près des antennes |
+
+### Pour l'essai avant commande
+
+| | Matériel | Remarque |
+|---|---|---|
+| ☐ | ESP32-H2-DevKitM-1 et FS1000A 433,92 MHz | [Montage d'essai](firmware/gateway/README.md) |
+| ☐ | Fil droit de 17,3 cm et fils de liaison | Antenne du FS1000A |
+| ☐ | Routeur de bordure Thread | Par exemple SLZB-MR4U ou Connect ZBT-2 |
