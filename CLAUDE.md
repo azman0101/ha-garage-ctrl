@@ -9,6 +9,7 @@
 ## Décisions prises
 
 - **Commande par radio uniquement** : pas de relais ni de contact filaire.
+- **Home Assistant uniquement** : firmware ESPHome sur Thread, pas Matter.
 - La documentation donne la solution retenue et sa raison, pas l'historique des débats.
 - Documentation en français.
 
@@ -19,6 +20,7 @@
 - Ne pas mélanger les CPL : celui de JLCPCB a des rotations corrigées pour sa bibliothèque, celui de Seeed garde celles de KiCad.
 - Seeed : référence fabricant (MPN) dans la BOM. JLCPCB : référence LCSC.
 - U1 et J2 sont soudés à la main, donc absents des BOM et CPL.
+- Deux ZIP de Gerbers, qui ne diffèrent que par la pâte : `-gerbers.zip` (carte nue) et `-gerbers-assemblage.zip` (assemblage partiel, sans pâte sur U1 ni R18).
 - Archive complète : `/archive-fabrication` ou `hardware/scripts/archive_fab.sh`.
 
 ## Modifier la carte

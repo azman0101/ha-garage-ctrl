@@ -1,0 +1,162 @@
+# Partie commune a la carte et au montage d'essai. Ne pas compiler seule.
+substitutions:
+  rf_at_boot: "true"
+
+esphome:
+  name: garage-gateway
+  friendly_name: Garage
+  includes:
+    - ../came-test/came.h
+    - came_tx.h
+  on_boot:
+    - priority: 700  # avant Thread et l'ADC : bootloader_random utilise le materiel analogique
+      then:
+        - lambda: |-
+            came_radio_off(GPIO_NUM_10, GPIO_NUM_11);
+            uint32_t *door[2] = {&id(door1), &id(door2)};
+            bool changed = false;
+            for (int d = 0; d < 2; d++) {
+              if (*door[d]) continue;
+              bootloader_random_enable();
+              uint32_t c;
+              do c = (esp_random() & 0xFFFFF0) | 0x4;
+              while (c < 0x100000 || came_pack(c, 24) == *door[1 - d]);
+              bootloader_random_disable();
+              *door[d] = came_pack(c, 24);
+              changed = true;
+            }
+            if (changed) {
+              door1->update();
+              door2->update();
+              global_preferences->sync();
+              ESP_LOGW("came", "Nouveau code cree : apprentissage necessaire");
+            }
+
+esp32:
+  variant: esp32h2
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+    advanced:
+      include_builtin_idf_components: [esp_driver_rmt]
+
+logger:
+
+network:
+  enable_ipv6: true
+
+openthread:
+  device_type: MTD
+  tlv: !secret thread_tlv
+  poll_period: 1s
+  output_power: 9dBm  # 60 mA au lieu de 108 mA a 18 dBm
+
+power_management:
+  - platform: esp32_power_management
+    enable_light_sleep: true
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+api:
+  encryption:
+    key: !secret api_key
+  reboot_timeout: 1h
+  actions:
+    # Reprendre un code du test radio : 6 chiffres hexa = 24 bits, 3 = 12 bits.
+    - action: set_code
+      variables:
+        door: int
+        code: string
+      then:
+        - lambda: |-
+            std::string h = code;
+            bool ok = (door == 1 || door == 2) && (h.length() == 3 || h.length() == 6);
+            for (char c : h) ok = ok && isxdigit((unsigned char) c);
+            uint32_t v = ok ? came_pack(strtoul(h.c_str(), nullptr, 16), h.length() * 4) : 0;
+            if (!ok || v == (door == 1 ? id(door2) : id(door1))) {
+              ESP_LOGE("came", "Code refuse, rien n'est modifie");
+              return;
+            }
+            if (door == 1) id(door1) = v; else id(door2) = v;
+            door1->update();
+            door2->update();
+            ESP_LOGI("came", "Porte %d : sauvegarde %s", (int) door, global_preferences->sync() ? "ok" : "EN ECHEC");
+    - action: show_codes
+      then:
+        - lambda: |-
+            for (uint32_t v : {id(door1), id(door2)})
+              ESP_LOGI("came", "Code %0*X (%u bits)", (int) (v >> 24) / 4, (unsigned) (v & 0xFFFFFF), (unsigned) (v >> 24));
+
+globals:
+  - {id: door1, type: uint32_t, restore_value: true, initial_value: "0"}
+  - {id: door2, type: uint32_t, restore_value: true, initial_value: "0"}
+  - {id: rf_allowed, type: bool, initial_value: "${rf_at_boot}"}
+
+output:
+  - platform: gpio
+    id: led
+    pin: GPIO12
+
+script:
+  - id: pulse
+    mode: single
+    parameters:
+      door: int
+    then:
+      - if:
+          condition:
+            lambda: return id(rf_allowed);
+          then:
+            - output.turn_on: led
+            - lambda: |-
+                bool ok = came_transmit(door == 1 ? id(door1) : id(door2), GPIO_NUM_10, GPIO_NUM_11);
+                ESP_LOGI("came", "Porte %d : %s", (int) door, ok ? "emis" : "ECHEC");
+            - output.turn_off: led
+          else:
+            - logger.log: {level: ERROR, tag: came, format: "Emission refusee : batterie faible ou non mesuree"}
+
+button:
+  - platform: template
+    name: Porte 1
+    icon: mdi:garage
+    on_press:
+      - script.execute: {id: pulse, door: 1}
+  - platform: template
+    name: Porte 2
+    icon: mdi:garage
+    on_press:
+      - script.execute: {id: pulse, door: 2}
+
+switch:
+  # La mise a jour sans fil ne marche pas entre deux reveils : radio active pendant 15 min.
+  - platform: template
+    name: Mode mise à jour
+    entity_category: config
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - openthread.set_poll_period: 0s
+      - delay: 15min
+      - switch.turn_off: update_mode
+    on_turn_off:
+      - openthread.set_poll_period: 1s
+    id: update_mode
+
+binary_sensor:
+  # 1 appui = porte 1, 2 appuis = porte 2. Tout autre rythme est ignore.
+  - platform: gpio
+    id: boot_button
+    internal: true
+    pin: {number: GPIO9, inverted: true, mode: {input: true, pullup: true}, ignore_strapping_warning: true}
+    use_interrupt: false
+    filters:
+      - delayed_on_off: 30ms
+    on_multi_click:
+      - timing: [ON for 50ms to 1s, OFF for at least 1s]
+        then:
+          - script.execute: {id: pulse, door: 1}
+      - timing: [ON for 50ms to 1s, OFF for 50ms to 900ms, ON for 50ms to 1s, OFF for at least 1s]
+        then:
+          - script.execute: {id: pulse, door: 2}

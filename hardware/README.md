@@ -1,8 +1,8 @@
-# Passerelle garage : Matter/Thread → CAME 433,92 MHz
+# Passerelle garage : Thread → CAME 433,92 MHz
 
 Projet KiCad (format 8, vérifié avec 9.0.9), 100 × 50 mm, 2 couches, soudable à la main.
 
-**État : prototype jamais fabriqué ni mesuré.** ERC et DRC sans erreur, simulations faites, antenne à accorder, firmware à écrire.
+**État : prototype jamais fabriqué ni mesuré.** ERC et DRC sans erreur, simulations faites, antenne à accorder, firmware [compilé mais non essayé](../firmware/gateway/README.md).
 
 Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 
@@ -15,8 +15,9 @@ Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 | [C – Routage et antenne](docs/C-routage-rf-antenne.md) | 50 Ω, dimensions, réglage, portée |
 | [D – Vérification et fabrication](docs/D-simulation-verification-fabrication.md) | Simulations, DRC, commande, assemblage |
 | [E – Firmware](docs/E-firmware-home-assistant.md) | Trames CAME, deux portes, Home Assistant |
+| [F – Mesures sur prototype](docs/F-mesures-prototype.md) | Alimentation et charge |
 
-À envoyer au fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage en option : BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
+À envoyer au fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage en option : `garage-gateway-gerbers-assemblage.zip`, BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
 
 **Tout en une archive :** `./scripts/archive_fab.sh` (ou `/archive-fabrication` dans Claude Code) crée `fab/garage-gateway-fabrication.zip`, après contrôle ERC/DRC et vérification BOM/CPL. Demande KiCad 9.
 

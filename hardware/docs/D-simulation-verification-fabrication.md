@@ -5,19 +5,21 @@
 ```bash
 cd hardware/sim
 for f in rf_match rf_match_load ldo_transient vbat_sense; do ngspice -b $f.cir; done
+python3 check_ldo.py   # rail 3,3 V aux pires cas
 cd ../antenna && python3 validate_dipole.py && python3 sweep.py   # géométrie gravée (geometry.py)
 ```
 
 | Simulation | Critère | Résultat |
 |---|---|---|
 | Rail 3,3 V, pic radio 123 mA | > 3,0 V | **3,264 V** |
+| Rail 3,3 V, batterie à 3,4 V, radio au maximum du module (156 mA) | > 3,0 V | **3,135 V** (3,272 V à 9 dBm, réglage du firmware) |
 | Rail 3,3 V, mise sous tension RF | > 3,0 V | **3,249 V** |
 | Réseau RF à 868 MHz | atténuation / 434 MHz | **27 dB** (17 dB sans le Pi) |
 | Réseau RF à 1,30 GHz | atténuation / 434 MHz | **76 dB** (55 dB sans le Pi) |
 | Pont batterie | établi en 60 ms | 2,091 V pour 2,10 V |
 
 Limites :
-- Le modèle du MCP1700 est **comportemental**, construit d'après sa fiche technique.
+- Le modèle du MCP1700 est **comportemental**, construit d'après sa fiche technique. Espressif recommande une alimentation capable de 350 mA ; U3 en garantit 250, pour 156 mA consommés au plus. À confirmer [sur prototype](F-mesures-prototype.md).
 - L'émetteur est une source de courant idéale : les chiffres sont l'atténuation **du réseau**, pas le niveau d'harmonique rayonné.
 - Les parasites (ESL 0,8 nH, Q ≈ 55) sont des valeurs typiques. Le pic du réseau tombe à 534 MHz : prévoyez 1,8 / 2,2 / 2,7 pF pour régler C13.
 
@@ -46,9 +48,18 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 2. **Générer les fichiers de perçage** : Excellon, millimètres, format décimal, trous métallisés et non métallisés séparés.
 3. Zipper le tout. `F.Paste` (`.gtp`) sert au pochoir.
 
+Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pâte :
+
+| ZIP | Usage | Pâte |
+|---|---|---|
+| `garage-gateway-gerbers.zip` | Carte nue et pochoir, montage à la main | Toutes les pastilles CMS |
+| `garage-gateway-gerbers-assemblage.zip` | **Assemblage partiel** par le fabricant | Sans U1 ni R18, qu'il ne pose pas |
+
+Une carte déjà commandée nue n'est pas concernée. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
+
 ## Commande
 
-Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers.
+Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#export) pour choisir le ZIP).
 
 | Option | Choix |
 |---|---|
@@ -69,7 +80,7 @@ Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers.
 
 ### Option : assemblage partiel par JLCPCB
 
-`fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
+Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 
 ### Option : assemblage partiel par Seeed Fusion
 
@@ -77,7 +88,7 @@ Mêmes 49 pièces, mêmes exclusions. Fichiers à envoyer :
 
 | Champ Seeed | Fichier |
 |---|---|
-| Gerbers | `fab/jlcpcb/garage-gateway-gerbers.zip` (communs aux deux fabricants) |
+| Gerbers | `fab/jlcpcb/garage-gateway-gerbers-assemblage.zip` (communs aux deux fabricants) |
 | BOM | `fab/seeed/garage-gateway-BOM-Seeed.csv` ([modèle Seeed](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders), référence fabricant) |
 | CPL / Pick-and-Place | `fab/seeed/garage-gateway-CPL-Seeed.csv` (positions et rotations KiCad, en mm) |
 | Plan d'assemblage | `docs/implantation.pdf` |
@@ -86,10 +97,11 @@ Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa 
 
 ## Assemblage et première mise sous tension
 
-1. Pâte au pochoir (Sn63Pb37 ou SAC305), pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
+1. Pâte au pochoir (Sn63Pb37 ou SAC305), en masquant R18 qui reste vide. Pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
 2. U1 : aligner, fixer deux coins au fer, souder les demi-trous. Pastille centrale : pâte + air chaud, ou chauffe par les 3 trous au dos.
 3. Y1, SW1, SW2, puis J2 au fer. **R18, J3 et J4 restent vides.**
 4. **Sans batterie** : pas de court-circuit entre VBUS, VBAT, 3V3 et GND.
-5. Alimentation de labo sur J2 à 3,7 V, limite 50 mA : 3,3 V sur C4.
-6. USB : l'ESP32-H2 apparaît comme « USB JTAG/serial ». Sinon, maintenir BOOT, appuyer sur RESET, relâcher BOOT.
-7. Enfin la batterie, polarité vérifiée. LED de charge allumée, 4,20 V en fin de charge.
+5. **USB débranché**, alimentation de labo sur J2 à 3,7 V, limite 50 mA : 3,3 V sur C4. Avec l'USB, le chargeur injecterait son courant dans l'alimentation de labo.
+6. Retirer l'alimentation de labo. Batterie, polarité vérifiée.
+7. USB : LED de charge allumée, l'ESP32-H2 apparaît comme « USB JTAG/serial ». Sinon, maintenir BOOT, appuyer sur RESET, relâcher BOOT. 4,20 V en fin de charge.
+8. [Mesures sur prototype](F-mesures-prototype.md).
