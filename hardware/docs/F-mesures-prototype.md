@@ -28,3 +28,59 @@ Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revo
 | Même essai avec le fil de 17,3 cm (R18, sans R17) | S11, portée | Comparaison avec l'antenne imprimée |
 | Puissance et harmoniques à 868 MHz et 1,30 GHz | Niveau, pour chaque antenne | Conforme au cadre de la doc C ; demande un analyseur de spectre |
 | Chaque porte, zone de mouvement libre et surveillée | Distance, réussites sur 20 essais, anciennes télécommandes | 20/20 depuis l'emplacement prévu |
+
+## Essai de bout en bout avec le SLZB-MR4U et la bladeRF x40
+
+**Objectif avant commande du PCB** — Depuis Home Assistant, vérifier que les boutons « Porte 1 » et « Porte 2 » déclenchent chacun la bonne séquence radio à l’emplacement prévu. La réception par la bladeRF confirme une émission. Seul un essai supervisé sur chaque moteur confirme le mouvement.
+
+```text
+Home Assistant (API ESPHome) → réseau local IPv6 → routeur de bordure Thread
+    → ESP32-H2-DevKitM-1 → GPIO10 → FS1000A → 433,92 MHz → récepteur CAME
+                                                  └──→ bladeRF x40 (RX) → PC
+```
+
+### 1. Valider Thread sans émetteur
+
+- Sur le [SMLIGHT SLZB-MR4U](https://smlight.tech/products/slzb-mr4u), relever le rôle des deux radios et la version de SLZB-OS. Conserver le coordinateur Zigbee existant. Si le CC2674P10 gère Zigbee et que l’EFR32MG26 est libre, ce dernier peut servir à Thread. Vérifier où tourne le service de routeur de bordure (OTBR) avant toute reconfiguration.
+- Dans [Home Assistant → Thread](https://www.home-assistant.io/integrations/thread/), identifier le réseau utilisé par le routeur de bordure. Vérifier IPv6 et la découverte mDNS. Utiliser le jeu de paramètres actif de ce réseau pour `thread_tlv`. L’intégration ESPHome utilise sa propre clé API.
+- Laisser le FS1000A débranché. Suivre le [guide du montage H2](../../firmware/gateway/README.md) avec `devkit-h2.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Un ordre peut arriver en retard après une coupure. Terminer ces essais avant de raccorder l’émetteur.
+
+### 2. Observer la trame du prototype
+
+Hors tension, relier VCC au 5 V, GND à la masse et DATA à GPIO10 du H2. Utiliser le FS1000A 433,92 MHz avec un fil droit de 17,3 cm sur ANT. Effectuer les essais de banc avant apprentissage avec deux codes d’essai distincts, inconnus des moteurs.
+
+Brancher la **Nuand bladeRF 1.0 x40** (FPGA 40 kLE) au PC par USB et une antenne 433 MHz à son entrée RX. Utiliser uniquement la réception par voie aérienne. **Ne jamais relier directement la sortie de l’émetteur à RX.** Commencer à quelques mètres, au gain manuel minimal. Éloigner le récepteur si le signal sature.
+
+| Réglage initial | Valeur |
+|---|---|
+| Logiciels | libbladeRF et bladeRF-cli pour l’acquisition, GNU Radio ou Python pour l’analyse |
+| Centre RX | 434,170 MHz, porteuse attendue à −250 kHz du centre pour éviter la composante continue |
+| Débit et bande passante | 2 Méch/s complexes et 1,5 MHz, relever les valeurs réellement appliquées |
+| Capture | SC16 Q11, 3 s soit 6 millions d’échantillons complexes à 2 Méch/s |
+| Gain | Manuel, identique pour les comparaisons, sans écrêtage |
+
+1. Enregistrer le bruit ambiant puis lancer une capture avant chaque commande. Prolonger la fenêtre si la latence Thread coupe le début ou la fin de la séquence.
+2. Appuyer une seule fois sur « Porte 1 ». Observer le spectre puis l’enveloppe OOK du signal filtré autour de la porteuse. Refaire avec « Porte 2 ». Vérifier localement que le motif correspond à la porte demandée.
+3. Vérifier les durées ci-dessous sur les trames intérieures. Le silence initial se confond avec le repos. Mesurer la période entre deux fronts de départ successifs. À 2 Méch/s, 320 µs correspondent à 640 échantillons.
+4. Compter une séquence de 20 répétitions par commande selon [came_tx.h](../../firmware/gateway/came_tx.h). Relever toute seconde séquence inattendue. Distinguer une capture tronquée d’une émission incomplète.
+
+| Format | Synchronisation basse | Période de trame | Durée de 20 trames |
+|---|---:|---:|---:|
+| 24 bits par défaut | 24,32 ms | 47,68 ms | 953,6 ms |
+| 12 bits si configuré | 15,04 ms | 26,88 ms | 537,6 ms |
+
+Conserver localement les captures IQ, les codes, les journaux sensibles et les secrets Thread/ESPHome. Partager uniquement des résultats agrégés.
+
+### 3. Comparer les antennes et valider sur site
+
+- Sur le PCB définitif, comparer le MICRF113 avec l’antenne imprimée intacte (R17 seule) puis avec le fil de 17,3 cm (R18 seule). Garder fixes l’alimentation, le réglage de puissance, le boîtier, la distance, le gain RX et la polarisation. Changer une seule variable à la fois. Une comparaison FS1000A contre MICRF113 change aussi l’émetteur.
+- Pour chaque orientation, comparer la médiane des niveaux en dBFS pendant les impulsions hautes sur plusieurs séquences. Relever le bruit hors émission. Refaire la mesure à plusieurs positions pour repérer les effets des réflexions.
+- La x40 seule ne mesure ni le S11 ni l’impédance. Sans VNA, conserver le brin intact et noter « S11 non mesuré ». Une variation du niveau reçu ne donne pas le sens de la découpe.
+- Examiner séparément 867,84 et 1 301,76 MHz en réaccordant la réception. Vérifier le bruit et les effets de saturation. Sans étalonnage de la chaîne et de l’antenne à chaque fréquence, ces observations ne permettent de conclure ni sur la puissance absolue ni sur la conformité.
+- Après les essais de banc, suivre les [consignes d’apprentissage et de sécurité](../../firmware/came-test/README.md#essai-sur-la-zl56). Surveiller la zone, tester une porte à la fois et vérifier la position avant chaque nouvelle commande. Respecter les temps de repos du moteur. Consigner séparément réception radio et mouvement.
+
+### Fiche de relevé à dupliquer par configuration
+
+| Date et version firmware | Émetteur et antenne | Porte, distance et orientation | Gain RX | Porteuse et période | Répétitions | Niveau médian et bruit (dBFS) | Mouvements réussis / essais |
+|---|---|---|---|---|---|---|---|
+| À renseigner | — | — | — | — | — | — | — |
