@@ -1,0 +1,41 @@
+* Chute de tension du MCP1700 (modele comportemental) : pics radio Thread (123 mA) puis emission 433 (12,5 mA OOK)
+* Vbat = LiPo 3.6 V, 0.25 ohm (cellule + PCM + connecteur)
+.param vbat=3.6   ; refaire avec 3.4 : seuil de coupure firmware
+Vb b 0 {vbat}
+Rb b in 0.25
+Cin in 0 4.7u
+* boucle LDO : gm limite, Rds dropout 0.178V/0.25A = 0.71 ohm (max 1.4), courant max 550 mA
+Vref ref 0 3.3
+Gea 0 g ref out 1m
+Rg g 0 1meg
+Cg g 0 0.8n
+Dg1 g gmax dcl
+Vgmax gmax 0 1
+Dg2 0 g dcl
+.model dcl d(n=0.05 is=1e-12)
+Bp in out I = min(max(v(g),0)*0.55, max(v(in)-v(out),0)/0.71)
+C4 out c4 8u
+R4 c4 0 5m
+R5t out vm 0.05
+C5 vm c5 8u
+R5 c5 0 5m
+C6 vm 0 100n
+* charge : 15 mA CPU + 108 mA TX 802.15.4 @18 dBm pendant 4 ms
+Icpu vm 0 pwl(0 0 100u 15m)
+Itx vm 0 pulse(0 108m 5m 5u 5u 4m 20m)
+* RF : Q3 (60 mohm) connecte 100 nF (C9) a t=12 ms, puis OOK 320 us
+S1 vm vr sw 0 swon
+Vsw sw 0 pulse(0 1 12m 1u 1u 7m 1)
+.model swon sw(vt=0.5 vh=0.1 ron=0.06 roff=100meg)
+Cr vr cr 0.1u
+Rcr cr 0 10m
+Iook vr 0 pulse(0 12.5m 14m 2u 2u 320u 960u)
+.tran 1u 19m uic
+.ic v(out)=3.3 v(vm)=3.3 v(in)=3.6 v(b)=3.6 v(g)=0.02 v(c4)=0
+.control
+run
+meas tran vmin_tx min v(vm) from=5m to=9m
+meas tran vmin_rf min v(vm) from=11.9m to=13m
+meas tran vook min v(vm) from=14m to=19m
+.endc
+.end

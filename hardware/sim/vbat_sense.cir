@@ -1,0 +1,21 @@
+* Pont VBAT commute : etablissement ADC et courants
+Vb b 0 4.2
+Ven en 0 pulse(0 3.3 5m 1u 1u 80m 1)
+M1 sw g b b pm W=1 L=1u
+M2 g en 0 0 nm W=1m L=1u
+.model pm pmos(vto=-0.9 kp=20u)
+.model nm nmos(vto=1.2 kp=200u)
+R5 b g 1meg
+R6 en 0 1meg
+R7 sw adc 220k
+R8 adc 0 220k
+C7 adc 0 100n
+.tran 20u 160m
+.control
+run
+meas tran vadc_60ms find v(adc) at=65m
+meas tran vadc_fin find v(adc) at=84m
+meas tran ion find i(vb) at=84m
+meas tran ioff find i(vb) at=4m
+.endc
+.end

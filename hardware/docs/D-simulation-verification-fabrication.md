@@ -1,0 +1,95 @@
+# D – Simulation, vérification et fabrication
+
+## Simulations
+
+```bash
+cd hardware/sim
+for f in rf_match rf_match_load ldo_transient vbat_sense; do ngspice -b $f.cir; done
+cd ../antenna && python3 validate_dipole.py && python3 sweep.py   # géométrie gravée (geometry.py)
+```
+
+| Simulation | Critère | Résultat |
+|---|---|---|
+| Rail 3,3 V, pic radio 123 mA | > 3,0 V | **3,264 V** |
+| Rail 3,3 V, mise sous tension RF | > 3,0 V | **3,249 V** |
+| Réseau RF à 868 MHz | atténuation / 434 MHz | **27 dB** (17 dB sans le Pi) |
+| Réseau RF à 1,30 GHz | atténuation / 434 MHz | **76 dB** (55 dB sans le Pi) |
+| Pont batterie | établi en 60 ms | 2,091 V pour 2,10 V |
+
+Limites :
+- Le modèle du MCP1700 est **comportemental**, construit d'après sa fiche technique.
+- L'émetteur est une source de courant idéale : les chiffres sont l'atténuation **du réseau**, pas le niveau d'harmonique rayonné.
+- Les parasites (ESL 0,8 nH, Q ≈ 55) sont des valeurs typiques. Le pic du réseau tombe à 534 MHz : prévoyez 1,8 / 2,2 / 2,7 pF pour régler C13.
+
+## État de l'ERC et du DRC
+
+| Contrôle | Erreurs | Avertissements restants |
+|---|---|---|
+| ERC | 0 | 1 : symbole BSS138 différent de la bibliothèque (sans effet) |
+| DRC + parité schéma | 0, aucune liaison manquante | 2 : sérigraphie du connecteur USB au bord (voulu) |
+
+Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (0,6 / 0,3 utilisé), cuivre-bord 0,3 mm, trou-trou 0,25 mm. Règles RF dans `garage-gateway.kicad_dru`.
+
+## Liste de contrôle avant commande
+
+- [ ] ERC et DRC relancés après toute modification (touche `B` pour remplir les zones avant)
+- [ ] Zones d'antenne vides de cuivre sur les deux faces
+- [ ] Empreinte imprimée à l'échelle 1:1 et **pièces réelles posées dessus**, surtout U1, J1, Y1 et J2
+- [ ] Module U1 en stock, polarité de la batterie vérifiée
+- [ ] Gerbers relus dans GerbView ou l'aperçu JLCPCB : contour, trous, masque
+
+## Export
+
+`./scripts/export_fab.sh` bloque sur toute erreur ERC/DRC puis produit `fab/jlcpcb/garage-gateway-gerbers.zip`. À la main dans KiCad :
+
+1. **Fichier → Fabrication → Gerbers** : F.Cu, B.Cu, F.Mask, B.Mask, F.Paste, F.Silkscreen, B.Silkscreen, Edge.Cuts. Cocher « Soustraire le masque de la sérigraphie », décocher X2.
+2. **Générer les fichiers de perçage** : Excellon, millimètres, format décimal, trous métallisés et non métallisés séparés.
+3. Zipper le tout. `F.Paste` (`.gtp`) sert au pochoir.
+
+## Commande
+
+Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers.
+
+| Option | Choix |
+|---|---|
+| Couches / matière / épaisseur | 2 / FR-4 / 1,6 mm |
+| Quantité | 5 |
+| Finition | **ENIG** si possible (pastilles plates, plus facile à la main), sinon HASL sans plomb |
+| Cuivre | 1 oz |
+| Piste / isolement mini | 6/6 mil (0,15 mm) |
+| Perçage mini | 0,3 mm |
+| Impédance contrôlée | Non |
+| Demi-trous (castellated) | Non : ils sont sur le module, pas sur la carte |
+| Vias borgnes ou bouchés, bords métallisés | Non |
+| Vias | Recouverts (tented) |
+| Pochoir | Acier inox, **face avant seule**, 0,12 mm, sans cadre |
+| Assemblage | Non, ou partiel (voir plus bas) |
+
+**Livraison en France** : l'envoi part de Chine. Choisir de préférence une livraison **DDP**, où taxes et frais sont réglés à la commande. Sinon s'ajoutent la TVA (20 %), 3 € par code douanier, 2 € par ligne de déclaration et l'avance de frais du transporteur (15 € ou plus chez DHL et FedEx).
+
+### Option : assemblage partiel par JLCPCB
+
+`fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
+
+### Option : assemblage partiel par Seeed Fusion
+
+Mêmes 49 pièces, mêmes exclusions. Fichiers à envoyer :
+
+| Champ Seeed | Fichier |
+|---|---|
+| Gerbers | `fab/jlcpcb/garage-gateway-gerbers.zip` (communs aux deux fabricants) |
+| BOM | `fab/seeed/garage-gateway-BOM-Seeed.csv` ([modèle Seeed](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders), référence fabricant) |
+| CPL / Pick-and-Place | `fab/seeed/garage-gateway-CPL-Seeed.csv` (positions et rotations KiCad, en mm) |
+| Plan d'assemblage | `docs/implantation.pdf` |
+
+Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa bibliothèque.
+
+## Assemblage et première mise sous tension
+
+1. Pâte au pochoir (Sn63Pb37 ou SAC305), pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
+2. U1 : aligner, fixer deux coins au fer, souder les demi-trous. Pastille centrale : pâte + air chaud, ou chauffe par les 3 trous au dos.
+3. Y1, SW1, SW2, puis J2 au fer. **R18, J3 et J4 restent vides.**
+4. **Sans batterie** : pas de court-circuit entre VBUS, VBAT, 3V3 et GND.
+5. Alimentation de labo sur J2 à 3,7 V, limite 50 mA : 3,3 V sur C4.
+6. USB : l'ESP32-H2 apparaît comme « USB JTAG/serial ». Sinon, maintenir BOOT, appuyer sur RESET, relâcher BOOT.
+7. Enfin la batterie, polarité vérifiée. LED de charge allumée, 4,20 V en fin de charge.

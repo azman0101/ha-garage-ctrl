@@ -1,0 +1,8 @@
+__pycache__/
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+.pio/
+
+hardware/fab/garage-gateway-fabrication.zip
