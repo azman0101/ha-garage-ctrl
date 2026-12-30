@@ -34,6 +34,9 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with: {python-version: "3.13"}
+      - name: Libérer le disque (la chaîne H2 occupe plus de 10 Go)
+        if: matrix.cible == 'esp32h2'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc && df -h /
       - run: pip install -q platformio==6.2.0
       - run: pio run -d firmware/came-test -e ${{ matrix.cible }}
 
