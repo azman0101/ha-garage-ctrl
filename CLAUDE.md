@@ -9,6 +9,7 @@
 ## Décisions prises
 
 - **Commande par radio uniquement** : pas de relais ni de contact filaire.
+- **Home Assistant uniquement** : firmware ESPHome sur Thread, pas Matter.
 - La documentation donne la solution retenue et sa raison, pas l'historique des débats.
 - Documentation en français.
 
