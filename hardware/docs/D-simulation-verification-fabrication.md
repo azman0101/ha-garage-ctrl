@@ -4,7 +4,7 @@
 
 ```bash
 cd hardware/sim
-for f in rf_match rf_match_load ldo_transient vbat_sense; do ngspice -b $f.cir; done
+python3 check_sims.py  # les quatre modèles ngspice
 python3 check_ldo.py   # rail 3,3 V aux pires cas
 python3 pi_antenne.py  # antenne vue à travers le filtre en Pi
 cd ../antenna && python3 validate_dipole.py && python3 sweep.py   # géométrie gravée (geometry.py)
@@ -40,6 +40,19 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 - [ ] Empreinte imprimée à l'échelle 1:1 et **pièces réelles posées dessus**, surtout U1, J1, Y1 et J2
 - [ ] Module U1 en stock, polarité de la batterie vérifiée
 - [ ] Gerbers relus dans GerbView ou l'aperçu JLCPCB : contour, trous, masque
+
+## Contrôles automatiques
+
+[`.github/workflows/controles.yml`](../../.github/workflows/controles.yml) les relance sur chaque PR et sur `main`, sans rien publier :
+
+| Tâche | Échoue si | En local |
+|---|---|---|
+| Trames CAME | une durée émise ou l'ordre d'alimentation change | `python3 firmware/came-test/test/check.py` et `firmware/gateway/test/check.py` |
+| Compilation | une des 4 cibles du test radio ou des 2 configurations ESPHome ne compile plus | `pio run -e esp32h2`, `esphome compile devkit-h2.yaml` |
+| Simulations | une mesure manque ou sort de sa plage | `python3 hardware/sim/check_sims.py` |
+| Fabrication | ERC/DRC en erreur, avertissement nouveau, ou fichier publié différent de la carte | `./hardware/scripts/archive_fab.sh && /usr/bin/python3 hardware/scripts/check_fab.py` |
+
+Restent manuels : stock de U1, polarité de J2, empreintes imprimées à l'échelle 1:1.
 
 ## Export
 
