@@ -21,9 +21,18 @@ ESP32-H2-DevKitM-1 et module FS1000A **433,92 MHz** :
 | DATA (ou ATAD) | GPIO10 |
 | ANT | fil droit de 17,3 cm |
 
+Vidéo : [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) (DroneBot Workshop, EN, 30 min) : câblage du FS1000A et antenne. Elle utilise un Arduino : garder les broches ci-dessus.
+
 ## Installer
 
 Il faut un routeur de bordure Thread dans Home Assistant.
+
+**Vidéos**
+
+- [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0) (Glooob Domo, FR, 8 min) : modèle proche du SLZB-MR4U
+- [SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU&t=102s) (Tinker Tut, EN, 9 min) : routeur de bordure OpenThread
+
+Ignorer les parties Matter. **Ne pas changer le firmware de la radio qui gère déjà Zigbee.** Côté ESPHome : [documentation OpenThread](https://esphome.io/components/openthread/).
 
 ```bash
 pip install esphome==2026.12.3

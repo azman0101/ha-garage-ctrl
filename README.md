@@ -14,6 +14,16 @@ Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Fi
 6. [ ] Boîtier [conçu](hardware/docs/G-boitier.md) et imprimé
 7. [ ] Antenne [accordée](hardware/docs/C-routage-rf-antenne.md) dans son boîtier, et portée mesurée
 
+## Vidéos à regarder avant de souder
+
+1. [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE) (Tom's Basement, FR, 10 min)
+2. [How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310) (SparkFun, EN, 11 min) : les bords de U1
+3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44) (Kaamos Tech, EN, 19 min) : le dessous de U1
+4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w) (nanofix, EN, 21 min) : retirer un pont
+5. [Safe Circuit Board Power-Up](https://www.youtube.com/watch?v=M1B4t4Ukrwk) (Altium Academy, EN, 10 min) : première mise sous tension
+
+Les autres sont dans les pages concernées : [assemblage](hardware/docs/D-simulation-verification-fabrication.md#vidéos-par-étape), [montage d'essai et Thread](firmware/gateway/README.md), [mesures](hardware/docs/F-mesures-prototype.md), [antenne](hardware/docs/C-routage-rf-antenne.md#réglage), [boîtier](hardware/docs/G-boitier.md#vidéos).
+
 ## Reste à acheter ou à concevoir
 
 Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fournit et soude 49 pièces. Il reste à souder U1 et J2, puis à ajouter la batterie et le boîtier.
