@@ -21,13 +21,25 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 - Matter : deux points de terminaison On/Off à retour automatique, donc **deux entités** dans Home Assistant (« Garage 1 », « Garage 2 »).
 - Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau.
 
-### Apprentissage dans le récepteur (carte AF43S)
+### Télécommande CAME TTS44FKS (806TS-0240)
 
-1. Maintenir **CH1** sur la carte de l'automatisme jusqu'au clignotement de la LED.
-2. Appuyer sur BOOT (1 fois pour la porte 1) : la LED reste fixe, c'est mémorisé.
-3. Recommencer sur l'autre automatisme avec 2 appuis.
+433,92 MHz, code fixe, sait copier les codes TOP, TAM et TWIN. Ses récepteurs annoncés (AF43S, RE432M, 806RV) lisent les codes fixes TOP/TAM que la carte émet.
 
-La procédure varie selon le modèle : suivez la notice de votre automatisme.
+- Le **format exact de son code d'usine n'est pas publié** (un distributeur CAME parle de « nouveau code fixe », peut-être ni 12 ni 24 bits). Ne pas prévoir de le recopier sans l'avoir mesuré (RTL-SDR ou Flipper).
+- Ce format n'a pas d'importance si la carte est apprise comme une **nouvelle** télécommande.
+
+### Apprentissage dans le récepteur
+
+La procédure dépend de la carte moteur : suivre **sa** notice. (Le maintien de CH1/CH2 jusqu'au clignotement vaut pour la carte AF43SR, à code tournant, qui n'est pas compatible.)
+
+**Avant de mémoriser, vérifier si le récepteur accepte plusieurs codes par canal :**
+
+| Récepteur | Méthode |
+|---|---|
+| Multi-utilisateur (RE432M : 50 codes, cartes récentes) | Mémoriser la carte en plus des télécommandes existantes |
+| Mono-code (cartes anciennes avec AF43S simple) | Un nouvel apprentissage peut **remplacer** le code en place. Donner le même code à tous : mémoriser la carte, puis faire copier ce code par la TTS44FKS (auto-apprentissage) |
+
+AF43S sur carte ancienne : cavalier retiré = 24 bits, en place = 12 bits.
 
 ## Côté Home Assistant
 

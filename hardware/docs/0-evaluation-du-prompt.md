@@ -27,5 +27,5 @@
 
 - **Deux portes** : deux codes indépendants en mémoire non volatile, exposés comme deux entités dans Home Assistant.
 - La carte **émet seulement**. Elle ne copie pas une télécommande : elle s'apprend dans le récepteur comme une télécommande neuve, ou l'on saisit un code 12 bits existant.
-- **Code fixe CAME 12/24 bits uniquement** (familles TOP, TAM). Les récepteurs TWIN et ATOMO (clé ou code tournant) ne sont **pas** pris en charge. **Vérifiez le modèle de votre récepteur avant de commander.**
+- **Code fixe CAME 12/24 bits uniquement** (familles TOP, TAM). Les récepteurs TWIN et ATOMO (clé ou code tournant) ne sont **pas** pris en charge. La télécommande TTS44FKS du projet est à code fixe ; **reste à vérifier la carte radio du récepteur** (voir le document E).
 - Un code fixe peut être capté et rejoué. C'est une faiblesse du système CAME d'origine, pas de cette carte.
