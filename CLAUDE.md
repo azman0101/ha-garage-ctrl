@@ -5,3 +5,18 @@
 - Le nom d'une branche doit être univoque : il décrit le contenu, sans qu'il faille ouvrir la PR pour comprendre.
 - Exemple : `feat/passerelle-thread-came-433`.
 - Pas de nom généré automatiquement (exemple à éviter : `claude/inspiring-bell-64w3km`). Si la session en impose un, le signaler et proposer un nom descriptif avant le premier push.
+
+## Décisions prises
+
+- **Commande par radio uniquement** : pas de relais ni de contact filaire.
+- La documentation donne la solution retenue et sa raison, pas l'historique des débats.
+- Documentation en français, **sérigraphie de la carte en anglais**.
+
+## Modifier la carte
+
+- `hardware/scripts/gen_pcb.py` réécrit toute la carte. Pour une retouche limitée (texte), modifier `garage-gateway.kicad_pcb` **et** le script de la même façon.
+- `B2-table-connexions.md`, `fab/BOM.csv`, les BOM/CPL et les empreintes de `lib/` sont générés : modifier le script, pas le fichier.
+- Exporter avec `hardware/scripts/export_fab.sh`, et vérifier son code de retour : si l'ERC ou le DRC échoue, il s'arrête et laisse **l'ancien ZIP** en place.
+- Résultat attendu : 0 erreur, et 3 avertissements connus (ERC : symbole BSS138 ; DRC : sérigraphie de J1 au bord, deux fois).
+- Après une modification, comparer les anciens et nouveaux Gerbers calque par calque et dire si le fichier déjà envoyé au fabricant doit être remplacé.
+- Ne pas présenter comme testé ce qui n'est que simulé ou compilé.

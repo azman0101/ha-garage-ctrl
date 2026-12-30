@@ -33,7 +33,7 @@ La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans 
 
 | Pièce | Point d'attention |
 |---|---|
-| **U1 ESP32-H2-WROOM-02C-H4S** | **Stock non vérifié : à confirmer avant de commander les cartes.** Ne pas prendre `-H2S` (2 Mo, trop juste pour Matter) ni les anciens `-H2`/`-H4`, arrêtés |
+| **U1 ESP32-H2-WROOM-02C-H4S** | **À acheter avant de commander les cartes.** Fin décembre 2026 : aucun stock chez JLCPCB (C9900337017 n'accepte que des pièces fournies par le client). Pistes non vérifiées : Bürklin (réservé aux professionnels), AliExpress (contrôler la variante exacte). Ne pas prendre `-H2S` (2 Mo, trop juste pour Matter) ni les anciens `-H2`/`-H4`, arrêtés |
 | U5 MICRF113YM6-TR | LCSC C481380 (stock faible, 67 pièces) ou DigiKey |
 | Batterie | LiPo 1S 3,7 V **avec circuit de protection**, 500 mAh ou plus, JST-PH 2 mm. **Polarité à vérifier au multimètre** : elle n'est pas normalisée. Pas de LiFePO4 (le chargeur monte à 4,2 V) |
 | Batterie < 400 mAh | Remplacer R3 par 10 kΩ (charge à 100 mA) |

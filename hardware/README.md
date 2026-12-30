@@ -25,6 +25,10 @@ Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 ```bash
 sudo apt install kicad ngspice && pip install numpy numba scipy pillow
 python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py
-python3 scripts/gen_docs.py && python3 scripts/gen_pcb.py   # python fourni avec KiCad
+python3 scripts/gen_docs.py && python3 scripts/gen_pcb.py   # ~2 min
 ./scripts/export_fab.sh
 ```
+
+- `gen_pcb.py` et `gen_assemblage.py` demandent le Python qui possède le module `pcbnew` (sous Linux : `/usr/bin/python3`), avec les paquets `pip` ci-dessus.
+- Bibliothèques KiCad ailleurs que dans `/usr/share/kicad` : définir `KICAD9_SYMBOL_DIR` et `KICAD9_FOOTPRINT_DIR`.
+- `ESSAIS=10` limite le nombre de tentatives de routage (14 par défaut).

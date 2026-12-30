@@ -46,7 +46,9 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 2. **Générer les fichiers de perçage** : Excellon, millimètres, format décimal, trous métallisés et non métallisés séparés.
 3. Zipper le tout. `F.Paste` (`.gtp`) sert au pochoir.
 
-## Commande : JLCPCB
+## Commande
+
+Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers.
 
 | Option | Choix |
 |---|---|
@@ -54,10 +56,14 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 | Quantité | 5 |
 | Finition | **ENIG** si possible (pastilles plates, plus facile à la main), sinon HASL sans plomb |
 | Cuivre | 1 oz |
+| Piste / isolement mini | 6/6 mil (0,15 mm) |
+| Perçage mini | 0,3 mm |
 | Impédance contrôlée | Non |
+| Demi-trous (castellated) | Non : ils sont sur le module, pas sur la carte |
+| Vias borgnes ou bouchés, bords métallisés | Non |
 | Vias | Recouverts (tented) |
 | Pochoir | Acier inox, **face avant seule**, 0,12 mm, sans cadre |
-| Assemblage | Non |
+| Assemblage | Non, ou partiel (voir plus bas) |
 
 **Livraison en France** : l'envoi part de Chine. Choisir de préférence une livraison **DDP**, où taxes et frais sont réglés à la commande. Sinon s'ajoutent la TVA (20 %), 3 € par code douanier, 2 € par ligne de déclaration et l'avance de frais du transporteur (15 € ou plus chez DHL et FedEx).
 

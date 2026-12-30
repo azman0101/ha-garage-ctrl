@@ -29,7 +29,7 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 
 ### Installation de référence
 
-Moteurs CAME avec carte radio **AF43S** ; porte 1 : V900E (2008), carte **ZL56** ([notice 119ET97](https://www.habitat-automatisme.com/productfiles/file/file/pdfpath/aHR0cHM6Ly9kaWZmYW0ubHVuZGltYXRpbi5iaXovLy8vZmljaGllcnMvZ2VkLzJhNjZmYTU0MGEyMGZhODVmY2JhNTMyZDUzNjJjMGNkLnBkZg.pdf), pages 18 et 19).
+Les deux portes ont une carte radio CAME **AF43S** ; porte 1 : V900E (2008), carte **ZL56** ([notice 119ET97](https://www.habitat-automatisme.com/productfiles/file/file/pdfpath/aHR0cHM6Ly9kaWZmYW0ubHVuZGltYXRpbi5iaXovLy8vZmljaGllcnMvZ2VkLzJhNjZmYTU0MGEyMGZhODVmY2JhNTMyZDUzNjJjMGNkLnBkZg.pdf), pages 18 et 19).
 
 - La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute aux télécommandes.
 - AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet en 24 bits.
@@ -38,5 +38,6 @@ Moteurs CAME avec carte radio **AF43S** ; porte 1 : V900E (2008), carte **ZL56**
 ## Côté Home Assistant
 
 - Intégration **Matter** et un **routeur de bordure Thread** (Home Assistant Connect ZBT-1/ZBT-2, ou équivalent).
+- La passerelle doit capter Thread **là où elle est posée**, à ~15 m au plus des portes : pas forcément dans le garage.
 - L'ordre est une **impulsion** : la carte ne connaît pas l'état de la porte. Pour l'afficher et éviter une ouverture involontaire, ajoutez un capteur d'ouverture par porte.
 - Ne déclenchez pas d'ouverture par une automatisation sans confirmation.

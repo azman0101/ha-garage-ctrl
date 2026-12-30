@@ -6,7 +6,7 @@ import argparse, csv, os, re
 import circuit as K
 U=K.uid
 HERE=os.path.dirname(os.path.abspath(__file__)); HW=os.path.dirname(HERE); NAME='garage-gateway'
-ap=argparse.ArgumentParser(); ap.add_argument('--symbols',default=os.environ.get('KICAD_SYMBOL_DIR','/usr/share/kicad/symbols')); A=ap.parse_args()
+ap=argparse.ArgumentParser(); ap.add_argument('--symbols',default=os.environ.get('KICAD9_SYMBOL_DIR','/usr/share/kicad/symbols')); A=ap.parse_args()
 ROOT=U('root'); q=lambda s:'"'+str(s).replace('\\','\\\\').replace('"','\\"')+'"'
 EFF='(effects (font (size 1.27 1.27)))'; HID='(effects (font (size 1.27 1.27)) (hide yes))'
 # ---------- librairie locale ----------
