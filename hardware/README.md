@@ -13,10 +13,10 @@ Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 | [A – Architecture](docs/A-architecture-bom.md) | Composants, énergie |
 | [B – Schéma](docs/B-schema.md) | Broches, valeurs, [table complète](docs/B2-table-connexions.md), [PDF](docs/schema.pdf) |
 | [C – Routage et antenne](docs/C-routage-rf-antenne.md) | 50 Ω, dimensions, réglage, portée |
-| [D – Vérification et fabrication](docs/D-simulation-verification-fabrication.md) | Simulations, DRC, commande JLCPCB, assemblage |
+| [D – Vérification et fabrication](docs/D-simulation-verification-fabrication.md) | Simulations, DRC, commande, assemblage |
 | [E – Firmware](docs/E-firmware-home-assistant.md) | Trames CAME, deux portes, Home Assistant |
 
-À envoyer à JLCPCB : `fab/jlcpcb/garage-gateway-gerbers.zip`. À commander : `fab/BOM.csv`.
+À envoyer au fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage en option : BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
 
 ## Tout régénérer
 

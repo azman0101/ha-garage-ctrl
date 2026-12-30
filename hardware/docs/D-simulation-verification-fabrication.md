@@ -65,6 +65,19 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 
 `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 
+### Option : assemblage partiel par Seeed Fusion
+
+Mêmes 49 pièces, mêmes exclusions. Fichiers à envoyer :
+
+| Champ Seeed | Fichier |
+|---|---|
+| Gerbers | `fab/jlcpcb/garage-gateway-gerbers.zip` (communs aux deux fabricants) |
+| BOM | `fab/seeed/garage-gateway-BOM-Seeed.csv` ([modèle Seeed](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders), référence fabricant) |
+| CPL / Pick-and-Place | `fab/seeed/garage-gateway-CPL-Seeed.csv` (positions et rotations KiCad, en mm) |
+| Plan d'assemblage | `docs/implantation.pdf` |
+
+Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa bibliothèque.
+
 ## Assemblage et première mise sous tension
 
 1. Pâte au pochoir (Sn63Pb37 ou SAC305), pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ERC + DRC bloquants, puis dossier de fabrication JLCPCB complet dans fab/jlcpcb/
+# ERC + DRC bloquants, puis dossier de fabrication dans fab/jlcpcb/ (Gerbers, BOM, CPL) et fab/seeed/ (BOM, CPL)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export KICAD9_SYMBOL_DIR=${KICAD9_SYMBOL_DIR:-/usr/share/kicad/symbols} KICAD9_FOOTPRINT_DIR=${KICAD9_FOOTPRINT_DIR:-/usr/share/kicad/footprints}
@@ -10,7 +10,7 @@ kicad-cli pcb drc $N.kicad_pcb --severity-error --schematic-parity --exit-code-v
 kicad-cli pcb export gerbers $N.kicad_pcb -o "$T/" --layers F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts --subtract-soldermask --no-x2
 kicad-cli pcb export drill $N.kicad_pcb -o "$T/" --format excellon --excellon-units mm --excellon-zeros-format decimal --excellon-separate-th --generate-map --map-format gerberx2
 rm -f "$O/$N-gerbers.zip"; (cd "$T" && python3 -m zipfile -c out.zip $(ls *.g* *.drl | grep -v drl_map | grep -v gbrjob)) ; cp "$T/out.zip" "$O/$N-gerbers.zip"
-PYTHONPATH=scripts ${KIPY:-/usr/bin/python3} scripts/gen_jlc.py
+PYTHONPATH=scripts ${KIPY:-/usr/bin/python3} scripts/gen_assemblage.py
 kicad-cli sch export pdf $N.kicad_sch -o docs/schema.pdf
 kicad-cli sch export netlist $N.kicad_sch -o fab/$N.net
 kicad-cli pcb export pdf $N.kicad_pcb -o docs/implantation.pdf --layers F.Fab,F.Mask,F.Silkscreen,Edge.Cuts --mode-single --black-and-white
