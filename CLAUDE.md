@@ -10,7 +10,16 @@
 
 - **Commande par radio uniquement** : pas de relais ni de contact filaire.
 - La documentation donne la solution retenue et sa raison, pas l'historique des débats.
-- Documentation en français, **sérigraphie de la carte en anglais**.
+- Documentation en français.
+
+## Fichiers de fabrication
+
+- **Sérigraphie de la carte toujours en anglais.**
+- Toujours fournir la BOM et le CPL aux **deux formats, Seeed Fusion et JLCPCB**. Les Gerbers sont communs.
+- Ne pas mélanger les CPL : celui de JLCPCB a des rotations corrigées pour sa bibliothèque, celui de Seeed garde celles de KiCad.
+- Seeed : référence fabricant (MPN) dans la BOM. JLCPCB : référence LCSC.
+- U1 et J2 sont soudés à la main, donc absents des BOM et CPL.
+- Archive complète : `/archive-fabrication` ou `hardware/scripts/archive_fab.sh`.
 
 ## Modifier la carte
 
