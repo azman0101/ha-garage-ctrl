@@ -6,3 +6,6 @@ fp-info-cache
 .pio/
 
 hardware/fab/garage-gateway-fabrication.zip
+
+.esphome/
+secrets.yaml

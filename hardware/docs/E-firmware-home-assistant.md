@@ -1,6 +1,6 @@
 # E – Contrat firmware, CAME et Home Assistant
 
-> Le firmware **n'est pas inclus**. Cette page fixe ce qu'il doit faire. Sans lui, la carte n'ouvre rien.
+> Firmware ESPHome : [`firmware/gateway/`](../../firmware/gateway/README.md). Cette page fixe ce qu'il doit faire. **Compilé, jamais essayé sur une carte.**
 
 ## Limites
 
@@ -24,7 +24,7 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 
 - Mémoire non volatile : `door1` et `door2` = {code, 12 ou 24 bits, durée d'impulsion}.
 - Au premier démarrage, un code aléatoire **différent** pour chaque porte.
-- Matter : deux points de terminaison On/Off à retour automatique, donc **deux entités** dans Home Assistant (« Garage 1 », « Garage 2 »).
+- ESPHome : **deux boutons** dans Home Assistant (« Porte 1 », « Porte 2 »), sans état, donc rien à rejouer après un redémarrage.
 - Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau.
 
 ### Installation de référence
@@ -33,12 +33,12 @@ Les deux portes ont une carte radio CAME **AF43S** ; porte 1 : V900E (2008), car
 
 - La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute aux télécommandes.
 - AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet en 24 bits.
-- Ordre d'émission : IO11 à l'état bas (alimente U5), attendre 2 ms, puis moduler IO10. Avant de couper U5, remettre IO10 à l'état bas : la fiche du MICRF113 interdit un signal ASK sans alimentation.
+- Ordre d'émission : IO11 à l'état bas (alimente U5), attendre 5 ms, puis moduler IO10. Avant de couper U5, remettre IO10 à l'état bas : la fiche du MICRF113 interdit un signal ASK sans alimentation.
 - Apprentissage : même procédure que le [test radio](../../firmware/came-test/README.md#essai-sur-la-zl56).
 
 ## Côté Home Assistant
 
-- Intégration **Matter** et un **routeur de bordure Thread** (Home Assistant Connect ZBT-1/ZBT-2, ou équivalent).
+- Intégration **ESPHome** et un **routeur de bordure Thread** (Home Assistant Connect ZBT-1/ZBT-2, ou équivalent).
 - La passerelle doit capter Thread **là où elle est posée**, à ~15 m au plus des portes : pas forcément dans le garage.
 - L'ordre est une **impulsion** : la carte ne connaît pas l'état de la porte. Pour l'afficher et éviter une ouverture involontaire, ajoutez un capteur d'ouverture par porte.
 - Ne déclenchez pas d'ouverture par une automatisation sans confirmation.

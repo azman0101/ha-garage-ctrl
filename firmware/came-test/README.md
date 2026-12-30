@@ -2,7 +2,7 @@
 
 Vérifie que le moteur accepte notre code **avant** de commander la carte. Un ESP32 et un émetteur 433,92 MHz OOK suffisent.
 
-**État :** compile pour ESP32, S3 et C3. Les trames sont relues correctement par `rtl_433` sur PC. Pas encore essayé avec un vrai moteur.
+**État :** compile pour ESP32, S3, C3 et H2. Les trames sont relues correctement par `rtl_433` sur PC. Pas encore essayé avec un vrai moteur.
 
 ## Matériel
 
@@ -18,7 +18,7 @@ Prendre un module marqué **433,92 MHz** (souvent « 433 »), pas 315 ni 868.
 ## Charger le programme
 
 - **Arduino IDE :** ouvrir `came-test.ino`, choisir la carte, téléverser, moniteur série à 115200 bauds, fin de ligne « Nouvelle ligne ».
-- **PlatformIO :** `pio run -e esp32 -t upload && pio device monitor` (ou `esp32s3`, `esp32c3`).
+- **PlatformIO :** `pio run -e esp32 -t upload && pio device monitor` (ou `esp32s3`, `esp32c3`, `esp32h2`).
 
 | Commande | Effet |
 |---|---|
