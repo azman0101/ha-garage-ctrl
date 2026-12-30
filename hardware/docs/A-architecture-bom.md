@@ -33,7 +33,7 @@ La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans 
 
 | Pièce | Point d'attention |
 |---|---|
-| **U1 ESP32-H2-WROOM-02C-H4S** | **À acheter avant de commander les cartes.** Fin décembre 2026 : aucun stock chez JLCPCB (C9900337017 n'accepte que des pièces fournies par le client). Pistes non vérifiées : Bürklin (réservé aux professionnels), AliExpress (contrôler la variante exacte). Ne pas prendre `-H2S` (2 Mo, trop juste pour Matter) ni les anciens `-H2`/`-H4`, arrêtés |
+| **U1 ESP32-H2-WROOM-02C-H4S** | **À acheter avant de commander les cartes.** Fin décembre 2026 : aucun stock chez JLCPCB (C9900337017 n'accepte que des pièces fournies par le client). Pistes non vérifiées : Bürklin (réservé aux professionnels), AliExpress (contrôler la variante exacte). Ne pas prendre `-H2S` (2 Mo, trop juste pour les mises à jour sans fil) ni les anciens `-H2`/`-H4`, arrêtés |
 | U5 MICRF113YM6-TR | LCSC C481380 (67 pièces au 30 décembre 2026), sinon Microchip Direct ou DigiKey. SYN115 en SOT-23-6 : aucun stock chez JLCPCB |
 | Batterie | LiPo 1S 3,7 V **avec circuit de protection**, 500 mAh ou plus, JST-PH 2 mm. **Polarité à vérifier au multimètre** : elle n'est pas normalisée. Pas de LiFePO4 (le chargeur monte à 4,2 V) |
 | Batterie < 400 mAh | Remplacer R3 par 10 kΩ (charge à 100 mA) |
@@ -48,4 +48,19 @@ La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans 
 | Émetteur, pont de mesure | ≈ 0 (coupés) |
 | **Total** | **~150–210 µA**, soit 6 à 9 mois sur 1000 mAh |
 
-La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. Intervalle de réveil de 1 s : ~1 s de latence ; 3 s multiplient l'autonomie par 1,6 à 2. Près d'une prise, laisser l'USB branché.
+La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. Intervalle de réveil de 1 s : ~1 s de latence ; 3 s multiplient l'autonomie par 1,6 à 2.
+
+## Charge et USB
+
+U2 charge la batterie et alimente la carte par le même point (VBAT). Il arrête la charge quand son courant total tombe entre 11 et 18 mA (7,5 % de 196 mA). La consommation de la carte doit donc rester nettement plus basse.
+
+| Mode | Courant de la carte | Fin de charge |
+|---|---|---|
+| Firmware en veille légère | ~0,2 mA | Oui |
+| Radio en écoute continue (« Mode mise à jour ») | ~26 mA | **Non**, tant que le mode dure |
+| USB relié à un ordinateur (veille légère impossible) | non mesuré | Incertaine |
+
+- **Près d'une prise, l'USB peut rester branché sur un chargeur**, pas sur un ordinateur. À confirmer par la mesure.
+- **Toujours une batterie** : sur USB seul, le démarrage n'est pas garanti.
+- **Échauffement de U2** : 0,25 W à 3,7 V, soit 35 à 60 °C au-dessus de l'ambiante selon le cuivre. Il réduit seul son courant s'il chauffe trop. Ne pas charger une carte enfermée en plein soleil.
+- **Pas de sortie système séparée** : elle éviterait ce partage, mais demanderait un autre chargeur et une nouvelle carte, sans utilité tant que la carte dort. À revoir si les mesures montrent que la charge ne s'arrête pas.

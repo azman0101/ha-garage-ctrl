@@ -31,7 +31,7 @@ Origine en haut à gauche de la carte, en mm. Piste de 1 mm, face avant seulemen
 | Liaisons entre brins | pas de 5 mm (4 mm de vide) | alternées bas / haut |
 | **Longueur développée** | | **366 mm** |
 
-Impédance calculée (FDTD, εr 4,4) selon la longueur du dernier brin :
+Impédance de l'**antenne seule**, sans le filtre en Pi, calculée (FDTD, εr 4,4) selon la longueur du dernier brin :
 
 | Dernier brin | Fréquence d'accord | Z à 433,92 MHz | Perte de désadaptation |
 |---|---|---|---|
@@ -39,15 +39,25 @@ Impédance calculée (FDTD, εr 4,4) selon la longueur du dernier brin :
 | 44 mm | 430 MHz | 20 + 1 j Ω | 0,9 dB |
 | 40 mm | 432 MHz | 36,5 + 0,5 j Ω | 0,1 dB |
 
+Ce que verra le VNA **côté antenne de R17**, donc filtre en Pi compris (C15, L3, C16) : calcul `sim/pi_antenne.py`, à partir des impédances ci-dessus.
+
+| Dernier brin | Z attendue | S11 | Perte de désadaptation |
+|---|---|---|---|
+| **48 mm (gravé)** | 106 + 94 j Ω | −4,4 dB | 1,9 dB |
+| 44 mm | 67 + 35 j Ω | −9,9 dB | 0,5 dB |
+| 40 mm | 51 + 5 j Ω | −26 dB | ~0 dB |
+
 Le brin est **volontairement gravé trop long** : le solveur trouve une fréquence 1,5 à 3 % trop basse sur un dipôle de référence, et l'on peut couper une piste mais pas l'allonger. Repères de coupe tous les 2 mm (≈ +1 MHz/mm).
 
 ### Réglage
 
-1. Retirer R17, souder un coax court entre la pastille antenne de R17 et la masse. NanoVNA étalonné au bout du coax.
-2. Couper le brin 1 mm à la fois jusqu'au minimum de S11 à 433,92 MHz, **carte dans son boîtier**.
+1. Carte hors tension. Retirer R17, souder un coax court entre la pastille antenne de R17 et la masse. NanoVNA étalonné au bout du coax.
+2. Repérer la fréquence du minimum de S11. Couper le brin **seulement si elle est trop basse**, 1 mm à la fois, jusqu'au minimum de S11 à 433,92 MHz, **carte dans son boîtier**.
 3. Si besoin, retoucher C16, L3, C15. Objectif : S11 < −10 dB.
 
-**Sans VNA**, tel quel, la perte attendue va de 0 à ~3 dB, ce que la marge de portée absorbe. Variante la plus simple et la plus robuste : **fil de cuivre droit de 17,3 cm** dans J3, R18 = 0 Ω, R17 retirée.
+À prévoir en 0805 : condensateurs C0G 1,8 / 2,2 / 2,7 / 3,9 / 6,8 / 8,2 / 10 / 12 pF (C13, C15, C16) ; selfs 6,8 / 10 / 18 / 22 nH (L3). Garder une carte intacte comme témoin.
+
+**Sans VNA**, tel quel, la perte attendue va de 0 à ~2 dB, ce que la marge de portée absorbe. Variante la plus simple et la plus robuste : **fil de cuivre droit de 17,3 cm** dans J3, R18 = 0 Ω, R17 retirée. Ce fil contourne L3, C15 et C16 : les harmoniques sont moins filtrées, à mesurer à part.
 
 ## Portée à 15 m (estimation)
 
