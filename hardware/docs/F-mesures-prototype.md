@@ -64,10 +64,14 @@ Brancher la **Nuand bladeRF 1.0 x40** (FPGA 40 kLE) au PC par USB et une antenne
 3. Vérifier les durées ci-dessous sur les trames intérieures. Le silence initial se confond avec le repos. Mesurer la période entre deux fronts de départ successifs. À 2 Méch/s, 320 µs correspondent à 640 échantillons.
 4. Compter une séquence de 20 répétitions par commande selon [came_tx.h](../../firmware/gateway/came_tx.h). Relever toute seconde séquence inattendue. Distinguer une capture tronquée d’une émission incomplète.
 
-| Format | Synchronisation basse | Période de trame | Durée de 20 trames |
-|---|---:|---:|---:|
-| 24 bits par défaut | 24,32 ms | 47,68 ms | 953,6 ms |
-| 12 bits si configuré | 15,04 ms | 26,88 ms | 537,6 ms |
+| Format | Synchronisation basse | Période de trame | Durée de 20 trames | **Durée visible à la réception** |
+|---|---:|---:|---:|---:|
+| 24 bits par défaut | 24,32 ms | 47,68 ms | 953,6 ms | **929,3 ms** |
+| 12 bits si configuré | 15,04 ms | 26,88 ms | 537,6 ms | **522,6 ms** |
+
+La durée visible va du premier front montant au dernier front descendant : la première synchronisation, basse, ne se distingue pas du repos. L'écart avec la durée totale n'est donc pas une émission tronquée.
+
+**Lire le code** — Flipper Zero : Sub-GHz → *Read*, 433,92 MHz, AM650. Il doit afficher CAME, 24 bits et le code donné par `show_codes` pour la porte demandée. La bladeRF sert aux durées, aux répétitions et aux niveaux.
 
 Conserver localement les captures IQ, les codes, les journaux sensibles et les secrets Thread/ESPHome. Partager uniquement des résultats agrégés.
 
