@@ -33,6 +33,7 @@ Les deux portes ont une carte radio CAME **AF43S** ; porte 1 : V900E (2008), car
 
 - La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute aux télécommandes.
 - AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet en 24 bits.
+- Ordre d'émission : IO11 à l'état bas (alimente U5), attendre 2 ms, puis moduler IO10. Avant de couper U5, remettre IO10 à l'état bas : la fiche du MICRF113 interdit un signal ASK sans alimentation.
 - Apprentissage : même procédure que le [test radio](../../firmware/came-test/README.md#essai-sur-la-zl56).
 
 ## Côté Home Assistant
