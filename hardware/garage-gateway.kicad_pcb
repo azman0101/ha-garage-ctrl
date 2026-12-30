@@ -4011,9 +4011,7 @@
 		(attr exclude_from_pos_files)
 		(net_tie_pad_groups "1, 2")
 		(fp_poly
-			(pts
-				(xy 2 1) (xy 3 1) (xy 3 49) (xy 2 49)
-			)
+			(pts (xy 2 1) (xy 8 1) (xy 8 48) (xy 12 48) (xy 12 1) (xy 18 1) (xy 18 48) (xy 22 48) (xy 22 1) (xy 28 1) (xy 28 48) (xy 32 48) (xy 32 1) (xy 38 1) (xy 38 2) (xy 33 2) (xy 33 10) (xy 37 10) (xy 37 11) (xy 33 11) (xy 33 49) (xy 27 49) (xy 27 2) (xy 23 2) (xy 23 49) (xy 17 49) (xy 17 2) (xy 13 2) (xy 13 49) (xy 7 49) (xy 7 2) (xy 3 2) (xy 3 49) (xy 2 49))
 			(stroke
 				(width 0)
 				(type solid)
@@ -4022,174 +4020,20 @@
 			(layer "F.Cu")
 			(uuid "f7691aa5-7e74-44b5-a5c9-b5f2746bad3c")
 		)
-		(fp_poly
-			(pts
-				(xy 2 1) (xy 8 1) (xy 8 2) (xy 2 2)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "656c951a-2280-48cf-a8f9-5b6d12f3379f")
-		)
-		(fp_poly
-			(pts
-				(xy 7 1) (xy 8 1) (xy 8 49) (xy 7 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "cecea962-0f05-4f51-8b4e-5328d2ed1420")
-		)
-		(fp_poly
-			(pts
-				(xy 7 48) (xy 13 48) (xy 13 49) (xy 7 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "edbfdf91-f202-4872-ad89-eaca77ca7ff1")
-		)
-		(fp_poly
-			(pts
-				(xy 12 1) (xy 13 1) (xy 13 49) (xy 12 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "32049796-049b-4188-b572-3e16723fcdcb")
-		)
-		(fp_poly
-			(pts
-				(xy 12 1) (xy 18 1) (xy 18 2) (xy 12 2)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "44f66943-7f9f-4566-bf9d-8ed72f06e9bf")
-		)
-		(fp_poly
-			(pts
-				(xy 17 1) (xy 18 1) (xy 18 49) (xy 17 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "9d41f268-47df-45c1-8d8b-3092dcf985ff")
-		)
-		(fp_poly
-			(pts
-				(xy 17 48) (xy 23 48) (xy 23 49) (xy 17 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "a2d7a79d-3e8c-4596-88cf-5feec8287960")
-		)
-		(fp_poly
-			(pts
-				(xy 22 1) (xy 23 1) (xy 23 49) (xy 22 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "b4aaac24-388b-43d7-a99d-9c8fc86618eb")
-		)
-		(fp_poly
-			(pts
-				(xy 22 1) (xy 28 1) (xy 28 2) (xy 22 2)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "b82f66b4-3d19-4f2c-be27-761cc5b22d25")
-		)
-		(fp_poly
-			(pts
-				(xy 27 1) (xy 28 1) (xy 28 49) (xy 27 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "39229292-9478-4a33-be07-73e52527fb0e")
-		)
-		(fp_poly
-			(pts
-				(xy 27 48) (xy 33 48) (xy 33 49) (xy 27 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "7a2ad793-40e5-4879-a3e9-486e6a01ddf2")
-		)
-		(fp_poly
-			(pts
-				(xy 32 1) (xy 33 1) (xy 33 49) (xy 32 49)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "f4497939-dc7c-4d9c-9c4f-6cd7aee32e37")
-		)
-		(fp_poly
-			(pts
-				(xy 32 1) (xy 38 1) (xy 38 2) (xy 32 2)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "d20d20f0-b04a-40d1-8789-19606264a2a9")
-		)
-		(fp_poly
-			(pts
-				(xy 32 10) (xy 37 10) (xy 37 11) (xy 32 11)
-			)
-			(stroke
-				(width 0)
-				(type solid)
-			)
-			(fill yes)
-			(layer "F.Cu")
-			(uuid "1cd7a223-2f4c-4c17-b35b-49425acdb50f")
-		)
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		(fp_line
 			(start 0.5 0.5)
 			(end 38 0.5)

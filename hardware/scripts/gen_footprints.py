@@ -31,8 +31,7 @@ s=s.rstrip('\n')+'\n (net_tie_pad_groups "1, 2")\n'
 y=G.FINAL['yf']; ys=G.FINAL['ys']
 s+=f' (pad "1" smd rect (at {G.GX-.8:g} {y+.5:g}) (size 0.6 1) (layers "F.Cu" "F.Mask"))\n'
 s+=f' (pad "2" smd rect (at {G.GX+.6:g} {ys+.5:g}) (size 1.6 1) (layers "F.Cu"))\n'
-def poly(a,b,c,d): return f' (fp_poly (pts (xy {a:g} {b:g}) (xy {c:g} {b:g}) (xy {c:g} {d:g}) (xy {a:g} {d:g})) (stroke (width 0) (type solid)) (fill solid) (layer "F.Cu"))\n'
-for q in r: s+=poly(*q)
+s+=' (fp_poly (pts '+' '.join(f'(xy {x:g} {y:g})' for x,y in G.outline(r))+') (stroke (width 0) (type solid)) (fill solid) (layer "F.Cu"))\n'
 s+=box('F.CrtYd',.05,.5,.5,G.GX,49.5)
 open(D+'ANT_IFA_Meander_433MHz.kicad_mod','w').write(s+')')
 # --- pastille fil + masse (coax de mesure)
