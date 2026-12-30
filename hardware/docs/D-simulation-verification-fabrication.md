@@ -6,6 +6,7 @@
 cd hardware/sim
 for f in rf_match rf_match_load ldo_transient vbat_sense; do ngspice -b $f.cir; done
 python3 check_ldo.py   # rail 3,3 V aux pires cas
+python3 pi_antenne.py  # antenne vue à travers le filtre en Pi
 cd ../antenna && python3 validate_dipole.py && python3 sweep.py   # géométrie gravée (geometry.py)
 ```
 

@@ -31,7 +31,7 @@
 
 ## Règles imposées au firmware
 
-1. Émission : `RF_PWR_N=0`, attendre 5 ms, trames sur `RF_ASK`, `RF_ASK=0`, puis `RF_PWR_N=1`. **Ne jamais mettre RF_ASK à 1 émetteur non alimenté.**
+1. Émission : `RF_PWR_N=0`, attendre 5 ms (la fiche du MICRF113 donne ~0,3 ms pour le quartz, 0,5 ms de blocage de sortie et moins de 1,25 ms avant le signal), trames sur `RF_ASK`, `RF_ASK=0`, puis `RF_PWR_N=1`. **Ne jamais mettre RF_ASK à 1 émetteur non alimenté.**
 2. Désactiver la résistance de rappel USB quand `VBUS_DET=0`, sinon la carte réalimente VBUS par la protection ESD.
 3. Refuser d'émettre et passer en deep sleep sous 3,4 V.
 4. Sans batterie, le démarrage sur USB seul n'est pas garanti : l'alimentation passe par le chargeur, limité à 196 mA. Voir [Charge et USB](A-architecture-bom.md#charge-et-usb).
