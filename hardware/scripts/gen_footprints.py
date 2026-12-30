@@ -40,3 +40,7 @@ s=head('WirePad_1x02_GND','Fil quart d onde 0.8-1 mm + masse pour coax','through
 s+=' (pad "1" thru_hole circle (at 0 0) (size 2.4 2.4) (drill 1.2) (layers "*.Cu" "*.Mask"))\n (pad "2" thru_hole circle (at 3.2 0) (size 2.4 2.4) (drill 1.2) (layers "*.Cu" "*.Mask"))\n'
 s+=box('F.CrtYd',.05,-1.5,-1.5,4.7,1.5); open(D+'WirePad_1x02_GND.kicad_mod','w').write(s+')')
 print('antenne : developpe',L,'mm')
+# --- quartz compact 49SB-SMD (7,0 x 4,1 mm) : bornes de 1,2 a 3,8 mm du centre ; pastilles prolongees vers l'exterieur
+s=head('Crystal_49SB-SMD_7.0x4.1mm_HandSolder','Quartz 49SB-SMD 7.0x4.1 mm (Huiyuan HY13560M49SBSMDOB1R30)','smd',-3.2,3.2)
+s+=P(1,-3.2,0,4,1.4)+P(2,3.2,0,4,1.4)+box('F.Fab',.1,-3.5,-2.05,3.5,2.05)+box('F.CrtYd',.05,-5.45,-2.3,5.45,2.3)+ln('F.SilkS',.12,-3.5,-2.2,3.5,-2.2)+ln('F.SilkS',.12,-3.5,2.2,3.5,2.2)
+open(D+'Crystal_49SB-SMD_7.0x4.1mm_HandSolder.kicad_mod','w').write(s+')')

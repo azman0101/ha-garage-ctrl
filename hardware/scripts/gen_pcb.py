@@ -19,7 +19,7 @@ for ref,series in(('C16',0),('L3',1),('C15',0),('R17',1),('C14',0),('L2',1),('C1
 XU=round(x+prev+2.5+.9,2); XC=POS['C14'][0]; print('XU',XU)
 POS.update(AE1=(0,0,0),U1=(90,23.6,270),R18=(XC,YL+2.9,270),J3=(XC,YL+7.4,0),
  U5=(XU,YL+.95,0),L1=(XU-2.35,YL-3.7,270),R16=(XU-.2,3.4,180),C10=(XU-2.0,YL+5.4,270),C9=(XU-4.6,YL+5.4,270),Q3=(XU-4.2,21.6,180),R14=(XU-.2,21.6,90),
- Y1=(72.0,13.4,270),C11=(68.1,6.2,90),C12=(68.0,21.0,270),R15=(86.6,10.8,90),
+ Y1=(71.6,12.8,270),C11=(68.1,7.0,90),C12=(68.1,18.4,270),R15=(86.6,10.8,90),
  C6=(92.0,10.8,90),C5=(89.3,10.8,90),R11=(84.0,10.8,90),R12=(81.4,10.8,90),SW1=(87.5,4.4,0),SW2=(79.2,4.4,0),
  R13=(77.2,26.6,90),D2=(73.8,26.6,270),R19=(77.4,33.4,90),
  J1=(83.05,46.3,0),U4=(83.05,37.1,90),R1=(76.4,45.5,90),R2=(89.8,45.5,90),R9=(87.4,38.3,90),R10=(90.0,38.3,90),
@@ -191,7 +191,7 @@ for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.8+.1,1.6,.8),('+',57.3,42.6,1.4),('
 _xt=G.GX-G.FINAL['u1']-(G.FINAL['rows']-1)*G.FINAL['pitch']
 for k in range(1,7): line(p.F_SilkS,.15,_xt+.3,49-2*k,_xt+1.3,49-2*k)
 txt('COUPER ICI : +1 MHz/mm',_xt+2.3,37.5,.8,90)
-txt('Passerelle CAME 433.92 MHz / Thread - rev A',66,25,1.2,0,p.B_SilkS); txt('LiPo AVEC PCM UNIQUEMENT - VERIFIER POLARITE + / -',66,29,1,0,p.B_SilkS); txt('AUCUN CUIVRE SOUS LES ANTENNES',18,25,1,90,p.B_SilkS)
+txt('Passerelle CAME 433.92 MHz / Thread - rev B',66,25,1.2,0,p.B_SilkS); txt('LiPo AVEC PCM UNIQUEMENT - VERIFIER POLARITE + / -',66,29,1,0,p.B_SilkS); txt('AUCUN CUIVRE SOUS LES ANTENNES',18,25,1,90,p.B_SilkS)
 for f in b.GetFootprints(): f.Reference().SetTextSize(V(.8,.8)); f.Reference().SetTextThickness(MM(.12))
 import silk; silk.place(b,p)
 p.SaveBoard(OUT,b); b2=p.LoadBoard(OUT); p.ZONE_FILLER(b2).Fill(b2.Zones()); p.SaveBoard(OUT,b2)

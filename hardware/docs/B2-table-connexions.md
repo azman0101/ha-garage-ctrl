@@ -73,7 +73,7 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 | C10 | 100pF | 1→VDD_RF, 2→GND | Decouplage RF |
 | U5 | MICRF113YM6-TR | 1→PA_OUT, 2→GND, 3→VDD_RF, 4→XOUT, 5→XIN, 6→RF_ASK | Emetteur OOK 433,92 MHz +10 dBm (compatible SYN115/F115) |
 | R15 | 100k | 1→RF_ASK, 2→GND | Pull-down ASK |
-| Y1 | 13.56MHz | 1→XIN, 2→XOUT | Quartz HC-49S-SMD 13,56 MHz = 433,92/32, CL 20 pF |
+| Y1 | 13.56MHz | 1→XIN, 2→XOUT | Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF |
 | C11 | 33pF | 1→XIN, 2→GND | Charge quartz (CL 20 pF) |
 | C12 | 33pF | 1→XOUT, 2→GND | Charge quartz (CL 20 pF) |
 | R16 | 0R | 1→VDD_RF, 2→VPA | Reglage puissance (0R=+10 ; 100R=+8,6 ; 1k=-3 dBm) |

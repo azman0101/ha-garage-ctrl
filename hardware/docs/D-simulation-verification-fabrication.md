@@ -61,7 +61,20 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 
 **Pourquoi JLCPCB plutôt que PCBWay :** environ 2 $ contre 5 $ les 5 cartes (prix relevés chez des tiers), TVA collectée à la commande (IOSS) et composants LCSC du même groupe. PCBWay ferait aussi bien l'affaire techniquement : les mêmes fichiers conviennent.
 
-**Coût vers la France** (règles en vigueur fin 2026) : TVA 20 %, droit forfaitaire de **3 € par catégorie d'article** depuis le 1er juillet 2026, frais de traitement de **2 € par ligne de déclaration** depuis le 1er novembre 2026. L'IOSS ne couvre que la TVA. Cartes, pochoir et composants peuvent compter comme catégories distinctes : choisissez une livraison « droits acquittés » (DDP) si elle est proposée, sinon le transporteur vous les demandera.
+**Coût vers la France** (FAQ JLCPCB du 22 décembre 2026, particulier, moins de 150 €) : l'envoi part de Chine, il est donc taxé à l'import.
+
+| Poste | Montant |
+|---|---|
+| TVA | 20 % |
+| Droit temporaire | 3 € par code douanier |
+| Frais de traitement UE | 2 € par ligne de déclaration |
+| Avance de frais du transporteur | au minimum 16,67 € (DHL), 15 € (FedEx), 8,85 à 18,45 € (UPS) |
+
+L'IOSS ne couvre que la TVA. En **DDP**, JLCPCB encaisse tout à la commande : rien à payer à la livraison.
+
+### Option : assemblage partiel par JLCPCB
+
+`fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 
 ## Assemblage et première mise sous tension
 

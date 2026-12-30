@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "ha_garage_gen") (generator_version "8.0") (uuid "df672c0f-9cad-5d04-ba99-75c55c95213a") (paper "A3")
-(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "A") (comment 1 "Genere par scripts/gen_schematic.py"))
+(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "B") (comment 1 "Genere par scripts/gen_schematic.py"))
 (lib_symbols (symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 		(pin_names
 			(offset 1.016)
@@ -4381,7 +4381,7 @@
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR042") (unit 1)))))
 (symbol (lib_id "Device:Crystal") (at 275.59 186.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7cb9ee56-89b2-5656-9ae4-ed29015127fd")
  (property "Reference" "Y1" (at 275.59 177.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "13.56MHz" (at 275.59 180.34 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Crystal:Crystal_SMD_HC49-SD_HandSoldering" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "HY13560M49SBSMDOB1R30" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C5265806" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Quartz HC-49S-SMD 13,56 MHz = 433,92/32, CL 20 pF" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "22b30d8c-56a7-534d-9b62-ec14824c346a")) (pin "2" (uuid "e7fc562e-6a6c-59b1-9eea-20c6380d8cbf"))
+ (property "Footprint" "garage:Crystal_49SB-SMD_7.0x4.1mm_HandSolder" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "HY13560M49SBSMDOB1R30" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C5265806" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "22b30d8c-56a7-534d-9b62-ec14824c346a")) (pin "2" (uuid "e7fc562e-6a6c-59b1-9eea-20c6380d8cbf"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "Y1") (unit 1)))))
 (wire (pts (xy 271.78 186.69) (xy 269.24 186.69)) (stroke (width 0) (type default)) (uuid "5af8e8e6-aa96-583d-8998-9c5d4ca55093"))
 (label "XIN" (at 269.24 186.69 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0f6cdb8a-7296-5ece-8adb-93079640ae9b"))

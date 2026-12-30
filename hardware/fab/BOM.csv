@@ -25,7 +25,7 @@ D2,1,STATUT rouge,NCD0805R1,C84256,LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_Ha
 J4,1,UART / 32k,PZ254V-11-06P,C492405,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,UART de secours + IO13/IO14,NON
 C10,1,100pF,CL21C101JBANNNC,C1790,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Decouplage RF,oui
 U5,1,MICRF113YM6-TR,MICRF113YM6-TR,C481380,Package_TO_SOT_SMD:SOT-23-6_Handsoldering,"Emetteur OOK 433,92 MHz +10 dBm (compatible SYN115/F115)",oui
-Y1,1,13.56MHz,HY13560M49SBSMDOB1R30,C5265806,Crystal:Crystal_SMD_HC49-SD_HandSoldering,"Quartz HC-49S-SMD 13,56 MHz = 433,92/32, CL 20 pF",oui
+Y1,1,13.56MHz,HY13560M49SBSMDOB1R30,C5265806,garage:Crystal_49SB-SMD_7.0x4.1mm_HandSolder,"Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF",oui
 C11 C12,2,33pF,CC0805JRNPO9BN330,C107115,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Charge quartz (CL 20 pF),oui
 R16 R17,2,0R,0805W8F0000T5E,C17477,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,"Reglage puissance (0R=+10 ; 100R=+8,6 ; 1k=-3 dBm) ; Selection antenne PCB (monte par defaut)",oui
 L1,1,470nH,LQW2BASR47J00L,C337959,Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder,Self de choc du PA,oui
