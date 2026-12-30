@@ -16,7 +16,7 @@ Carte 100 × 50 mm, 2 couches, FR4 1,6 mm, cuivre 35 µm.
 - Les deux antennes sont aux bords opposés, à plus de 55 mm.
 - Zones sans cuivre sur les **deux** faces : x < 36,6 mm (433 MHz) et x > 93,45 mm (2,4 GHz).
 - Aucune piste ne passe sur la face arrière sous la chaîne RF, du condensateur C16 à C13. Une règle DRC impose 1 mm entre ligne 50 Ω et autres signaux.
-- Vis **nylon** à droite (2,4 GHz). Boîtier plastique, batterie jamais sous une antenne.
+- Vis **nylon** à droite (2,4 GHz). Boîtier plastique, batterie jamais sous une antenne. Détails : [boîtier](G-boitier.md).
 
 ## Dimensions exactes de l'antenne imprimée
 
