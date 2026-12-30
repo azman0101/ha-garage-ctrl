@@ -37,7 +37,7 @@ Moteur CAME V900E (2008), carte **ZL56**, carte radio **AF43S** sans cavalier. S
 
 **Ne jamais mettre les dip 1 et 2 sur ON en appuyant sur ENC/RADIO : cela efface toutes les télécommandes.** Le dip 1 seul modifie les butées de la porte.
 
-Porte 2 : moteur et carte radio à identifier. Une AF43SR (code tournant) serait incompatible.
+Porte 2 : même carte radio AF43S (24 bits si elle est aussi sans cavalier).
 
 ### Alternative sans radio
 
