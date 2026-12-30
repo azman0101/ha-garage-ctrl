@@ -5,7 +5,7 @@ JLCPCB : reference LCSC, rotations corrigees (voir JLC dans circuit.py).
 Seeed  : reference fabricant, position et rotation KiCad telles quelles, comme l'export .pos demande par Seeed."""
 import os,csv,math,pcbnew as p,circuit as K
 HW=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-b=p.LoadBoard(HW+'/garage-gateway.kicad_pcb'); L=[c for c in K.P if c['lcsc'] and not c['dnp'] and c['ref'] not in K.MANUEL]
+b=p.LoadBoard(HW+'/garage-gateway.kicad_pcb'); L=K.MONTEES
 g={}
 for c in L: g.setdefault(c['lcsc'],[]).append(c)
 refs=lambda v: ','.join(c['ref'] for c in v)
