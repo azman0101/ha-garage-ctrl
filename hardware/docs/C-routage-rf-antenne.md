@@ -1,0 +1,64 @@
+# C – Empilage, routage, RF et antenne
+
+Carte 100 × 50 mm, 2 couches, FR4 1,6 mm, cuivre 35 µm.
+
+| Élément | Valeur |
+|---|---|
+| Signaux / alimentation | 0,25 mm / 0,5 mm (localement réduit entre pastilles) |
+| USB et CC | 0,2 mm (connecteur au pas de 0,5 mm) |
+| Vias | 0,6 / 0,3 mm, aucun dans une pastille CMS |
+| **Ligne 50 Ω** | **coplanaire avec masse, piste 1,4 mm, écart 0,25 mm → 50,7 Ω** (εr 4,4). Une microruban simple demanderait 2,9 mm |
+| Vias de masse | tous les 1,6 mm le long de la ligne RF, 2,5 mm en bordure, 5 mm ailleurs |
+| Pastilles | empreintes « HandSolder », module allongé de 0,7 mm vers l'extérieur |
+
+## Isolation 2,4 GHz / 433 MHz
+
+- Les deux antennes sont aux bords opposés, à plus de 55 mm.
+- Zones sans cuivre sur les **deux** faces : x < 36,6 mm (433 MHz) et x > 93,45 mm (2,4 GHz).
+- Aucune piste ne passe sur la face arrière sous la chaîne RF, du condensateur C16 à C13. Une règle DRC impose 1 mm entre ligne 50 Ω et autres signaux.
+- Vis **nylon** à droite (2,4 GHz). Boîtier plastique, batterie jamais sous une antenne.
+
+## Dimensions exactes de l'antenne imprimée
+
+Origine en haut à gauche de la carte, en mm. Piste de 1 mm, face avant seulement.
+
+| Élément | x | y |
+|---|---|---|
+| Bord du plan de masse | 38 | 0,5 → 49,5 |
+| Patte de court-circuit | 32 → 38 | 1 → 2 |
+| Patte d'alimentation | 32 → 37 | 10 → 11 |
+| 7 brins verticaux (bord gauche) | 32, 27, 22, 17, 12, 7, 2 | 1 → 49 |
+| Liaisons entre brins | pas de 5 mm (4 mm de vide) | alternées bas / haut |
+| **Longueur développée** | | **366 mm** |
+
+Impédance calculée (FDTD, εr 4,4) selon la longueur du dernier brin :
+
+| Dernier brin | Fréquence d'accord | Z à 433,92 MHz | Perte de désadaptation |
+|---|---|---|---|
+| **48 mm (gravé)** | 426 MHz | 9,5 + 7 j Ω | 2,8 dB |
+| 44 mm | 430 MHz | 20 + 1 j Ω | 0,9 dB |
+| 40 mm | 432 MHz | 36,5 + 0,5 j Ω | 0,1 dB |
+
+Le brin est **volontairement gravé trop long** : le solveur trouve une fréquence 1,5 à 3 % trop basse sur un dipôle de référence, et l'on peut couper une piste mais pas l'allonger. Repères de coupe tous les 2 mm (≈ +1 MHz/mm).
+
+### Réglage
+
+1. Retirer R17, souder un coax court entre la pastille antenne de R17 et la masse. NanoVNA étalonné au bout du coax.
+2. Couper le brin 1 mm à la fois jusqu'au minimum de S11 à 433,92 MHz, **carte dans son boîtier**.
+3. Si besoin, retoucher C16, L3, C15. Objectif : S11 < −10 dB.
+
+**Sans VNA**, tel quel, la perte attendue va de 0 à ~3 dB, ce que la marge de portée absorbe. Variante la plus simple et la plus robuste : **fil de cuivre droit de 17,3 cm** dans J3, R18 = 0 Ω, R17 retirée.
+
+## Portée à 15 m (estimation)
+
+| Terme | Valeur |
+|---|---|
+| Puissance | +10 dBm |
+| Antenne (gain + désaccord) | −5 à −10 dB |
+| Propagation à 15 m, espace libre | −48,7 dB |
+| Murs, porte métallique | −20 dB |
+| Reçu | −64 à −69 dBm |
+| Sensibilité d'un récepteur courant | ~ −100 dBm |
+| **Marge** | **~30 dB** |
+
+Cadre européen : 433,05–434,79 MHz, 10 mW PAR, rapport cyclique < 10 %. Utilisez R16 pour réduire la puissance (100 Ω : +8,6 dBm ; 1 kΩ : −3 dBm).

@@ -1,0 +1,9 @@
+(version 1)
+# Isolation 433 MHz : aucune piste numerique/alim a moins de 1 mm de la ligne 50 ohm
+(rule "RF isolation"
+  (constraint clearance (min 1.0mm))
+  (condition "A.NetClass == 'RF50' && B.NetClass != 'RF50' && B.NetName != 'GND' && A.Type == 'Track' && B.Type == 'Track' && B.NetName != '/MATCH' && B.NetName != '/PA_OUT'"))
+# Pas de via sur une ligne 50 ohm (discontinuite d'impedance)
+(rule "RF sans via"
+  (constraint disallow via)
+  (condition "A.NetClass == 'RF50'"))
