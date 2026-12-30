@@ -16,6 +16,13 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 | Batterie seule, USB débranché | VBUS résiduel, état de « USB branché » | Proche de 0 V, « débranché » |
 | USB seul, sans batterie | Démarrage, ondulation de VBAT | Non garanti |
 
+**Vidéos**
+
+- [How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc) (Andreas Spiess, EN, 18 min) : pourquoi un multimètre ne suffit pas toujours
+- [Nordic PPK2 First Look](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) (Nerdy Exile, EN, 10 min) : mesure d'un ESP32-C6 en veille et en émission
+- [What the heck is triggering?](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight, EN, 6 min) : déclenchement de l'oscilloscope
+- [Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, 3 min) : capturer une chute de tension
+
 Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revoir U3 ou le chemin d'alimentation avant toute autre fabrication.
 
 ## Radio 433,92 MHz
@@ -72,6 +79,13 @@ Brancher la **Nuand bladeRF 1.0 x40** (FPGA 40 kLE) au PC par USB et une antenne
 La durée visible va du premier front montant au dernier front descendant : la première synchronisation, basse, ne se distingue pas du repos. L'écart avec la durée totale n'est donc pas une émission tronquée.
 
 **Lire le code** — Flipper Zero : Sub-GHz → *Read*, 433,92 MHz, AM650. Il doit afficher CAME, 24 bits et le code donné par `show_codes` pour la porte demandée. La bladeRF sert aux durées, aux répétitions et aux niveaux.
+
+**Vidéos**
+
+- [Flipper zero explication complète du module SubGhz](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, 36 min) : modes Read et Read RAW
+- [Flipper Zero - Sub GHz - Frequency Analyzer](https://www.youtube.com/watch?v=AMFvhXeDP38) (Low Orbit Flux, EN, 2 min)
+- [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY) (hubmartin, EN, 12 min) : capture et décodage OOK, avec un autre récepteur que la bladeRF
+- [Universal Radio Hacker - A beginners guide](https://www.youtube.com/watch?v=MTzFFOBYyZA) (Darwinius Maximus, EN, 16 min) : analyse d'une capture existante
 
 Conserver localement les captures IQ, les codes, les journaux sensibles et les secrets Thread/ESPHome. Partager uniquement des résultats agrégés.
 

@@ -59,6 +59,13 @@ Le brin est **volontairement gravé trop long** : le solveur trouve une fréquen
 
 **Sans VNA**, tel quel, la perte attendue va de 0 à ~2 dB, ce que la marge de portée absorbe. Variante la plus simple et la plus robuste : **fil de cuivre droit de 17,3 cm** dans J3, R18 = 0 Ω, R17 retirée. Ce fil contourne L3, C15 et C16 : les harmoniques sont moins filtrées, à mesurer à part.
 
+**Vidéos**
+
+- [Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I) (S. P., FR, 4 min)
+- [NanoVNA - Overview and antenna measurements with S11](https://www.youtube.com/watch?v=hLPNOp0RXD8) (MegawattKS, EN, 10 min)
+- [Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA](https://www.youtube.com/watch?v=rbXq0ZwjETo) (HB9BLA Wireless, EN, 11 min) : même démarche, à 868–915 MHz
+- [PCB Antenna - How To Design, Measure And Tune](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=3767s) (Robert Feranec, EN, 1 h 36) : coax soudé et réseau d'accord, à 2,4 GHz
+
 ## Portée à 15 m (estimation)
 
 | Terme | Valeur |
