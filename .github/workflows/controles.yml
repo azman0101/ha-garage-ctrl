@@ -1,0 +1,99 @@
+name: Contrôles
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trames:
+    name: Trames CAME
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends rtl-433=23.11-1build1
+      - run: python3 firmware/came-test/test/check.py
+      - run: python3 firmware/gateway/test/check.py
+
+  test-radio:
+    name: Test radio ${{ matrix.cible }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        cible: [esp32, esp32s3, esp32c3, esp32h2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - name: Libérer le disque (la chaîne H2 occupe plus de 10 Go)
+        if: matrix.cible == 'esp32h2'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc && df -h /
+      - run: pip install -q platformio==6.2.0
+      - run: pio run -d firmware/came-test -e ${{ matrix.cible }}
+
+  passerelle:
+    name: Passerelle ${{ matrix.config }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [devkit-h2, garage-gateway]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q esphome==2026.12.3
+      - name: Secrets factices
+        working-directory: firmware/gateway
+        run: |
+          {
+            echo 'thread_tlv: "0e080000000000010000000300001035060004001fffe00208e227ac6a7f24052f0708fdb753eb517cb4d3051062b2442a928d9ea3b947a1618fc4085a030f4f70656e5468726561642d393837330102987304105330d857354330133c05e1fd7ae81a910c0402a0f7f8"'
+            echo "api_key: \"$(openssl rand -base64 32)\""
+            echo "ota_password: \"$(openssl rand -hex 16)\""
+          } > secrets.yaml
+      - run: esphome compile ${{ matrix.config }}.yaml
+        working-directory: firmware/gateway
+
+  simulations:
+    name: Simulations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ngspice=42+ds-3build1
+      - run: python3 hardware/sim/check_sims.py
+      - run: python3 hardware/sim/check_ldo.py
+      - run: python3 hardware/sim/pi_antenne.py
+
+  fabrication:
+    name: Fabrication
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container:
+      image: kicad/kicad:9.0.9@sha256:e638b79b0321f29395a5b783e94bb9f3c73303e8da15da27b8f5cb4b67a37729
+      options: --user root
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Déclarer les bibliothèques KiCad
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/9.0/"
+      - run: ./hardware/scripts/archive_fab.sh
+      - run: /usr/bin/python3 hardware/scripts/check_fab.py
+      - name: Rapports en cas d'échec
+        if: failure()
+        run: cat hardware/fab/erc.rpt hardware/fab/drc.rpt
