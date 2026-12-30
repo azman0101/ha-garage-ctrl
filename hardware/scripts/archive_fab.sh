@@ -9,13 +9,15 @@ LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
 python3 - "$A" <<'PY'
 import csv,hashlib,io,subprocess,sys,zipfile
 N='garage-gateway'; G=f'fab/jlcpcb/{N}-gerbers.zip'
-F={f'{N}-gerbers.zip':G,f'seeed/{N}-assembly-drawing.pdf':'docs/implantation.pdf'}
+GA=f'fab/jlcpcb/{N}-gerbers-assemblage.zip'
+F={f'{N}-gerbers.zip':G,f'{N}-gerbers-assemblage.zip':GA,f'seeed/{N}-assembly-drawing.pdf':'docs/implantation.pdf'}
 for d,n in (('seeed','Seeed'),('jlcpcb','JLCPCB')):
     for t in ('BOM','CPL'): F[f'{d}/{N}-{t}-{n}.csv']=f'fab/{d}/{N}-{t}-{n}.csv'
 def ok(c,m):
     if not c: sys.exit('ECHEC : '+m)
 calques={f'{N}-{x}' for x in ('F_Cu.gtl','B_Cu.gbl','F_Mask.gts','B_Mask.gbs','F_Paste.gtp','F_Silkscreen.gto','B_Silkscreen.gbo','Edge_Cuts.gm1','PTH.drl','NPTH.drl')}
 z=zipfile.ZipFile(G); ok(z.testzip() is None and set(z.namelist())==calques,'contenu du ZIP des Gerbers inattendu')
+za=zipfile.ZipFile(GA); ok(za.testzip() is None and set(za.namelist())==calques and [n for n in calques if z.read(n)!=za.read(n)]==[f'{N}-F_Paste.gtp'],'les deux ZIP de Gerbers doivent differer par le seul calque de pate')
 refs=[]
 for d,n in (('seeed','Seeed'),('jlcpcb','JLCPCB')):
     L=lambda t: list(csv.DictReader(open(f'fab/{d}/{N}-{t}-{n}.csv')))
@@ -30,7 +32,9 @@ m=f'''Archive de fabrication garage-gateway
 Version git : {v}
 {len(refs[0])} pieces a assembler. A souder a la main : U1 et J2.
 
-Decompresser cette archive, puis envoyer {N}-gerbers.zip tel quel.
+Decompresser cette archive, puis envoyer un seul ZIP de Gerbers, tel quel :
+- carte nue et pochoir, montage a la main : {N}-gerbers.zip
+- assemblage partiel par le fabricant : {N}-gerbers-assemblage.zip (sans pate sur U1 ni R18)
 BOM et CPL : dossier seeed/ ou jlcpcb/, sans melanger les deux.
 
 SHA-256

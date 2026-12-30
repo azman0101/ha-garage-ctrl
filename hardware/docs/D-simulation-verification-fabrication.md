@@ -46,9 +46,18 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 2. **Générer les fichiers de perçage** : Excellon, millimètres, format décimal, trous métallisés et non métallisés séparés.
 3. Zipper le tout. `F.Paste` (`.gtp`) sert au pochoir.
 
+Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pâte :
+
+| ZIP | Usage | Pâte |
+|---|---|---|
+| `garage-gateway-gerbers.zip` | Carte nue et pochoir, montage à la main | Toutes les pastilles CMS |
+| `garage-gateway-gerbers-assemblage.zip` | **Assemblage partiel** par le fabricant | Sans U1 ni R18, qu'il ne pose pas |
+
+Une carte déjà commandée nue n'est pas concernée. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
+
 ## Commande
 
-Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers.
+Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#export) pour choisir le ZIP).
 
 | Option | Choix |
 |---|---|
@@ -69,7 +78,7 @@ Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers.
 
 ### Option : assemblage partiel par JLCPCB
 
-`fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
+Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 
 ### Option : assemblage partiel par Seeed Fusion
 
@@ -77,7 +86,7 @@ Mêmes 49 pièces, mêmes exclusions. Fichiers à envoyer :
 
 | Champ Seeed | Fichier |
 |---|---|
-| Gerbers | `fab/jlcpcb/garage-gateway-gerbers.zip` (communs aux deux fabricants) |
+| Gerbers | `fab/jlcpcb/garage-gateway-gerbers-assemblage.zip` (communs aux deux fabricants) |
 | BOM | `fab/seeed/garage-gateway-BOM-Seeed.csv` ([modèle Seeed](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders), référence fabricant) |
 | CPL / Pick-and-Place | `fab/seeed/garage-gateway-CPL-Seeed.csv` (positions et rotations KiCad, en mm) |
 | Plan d'assemblage | `docs/implantation.pdf` |
@@ -86,7 +95,7 @@ Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa 
 
 ## Assemblage et première mise sous tension
 
-1. Pâte au pochoir (Sn63Pb37 ou SAC305), pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
+1. Pâte au pochoir (Sn63Pb37 ou SAC305), en masquant R18 qui reste vide. Pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
 2. U1 : aligner, fixer deux coins au fer, souder les demi-trous. Pastille centrale : pâte + air chaud, ou chauffe par les 3 trous au dos.
 3. Y1, SW1, SW2, puis J2 au fer. **R18, J3 et J4 restent vides.**
 4. **Sans batterie** : pas de court-circuit entre VBUS, VBAT, 3V3 et GND.
