@@ -85,6 +85,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false}
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Déclarer les bibliothèques KiCad
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/9.0/"
       - run: ./hardware/scripts/archive_fab.sh
       - run: /usr/bin/python3 hardware/scripts/check_fab.py
       - name: Rapports en cas d'échec

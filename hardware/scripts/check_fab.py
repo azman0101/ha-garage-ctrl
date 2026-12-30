@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Compare les fichiers de fabrication regeneres (dossier de travail) a ceux du dernier commit, sans tenir compte des dates.
+"""Compare les fichiers de fabrication regeneres (dossier de travail) a ceux du dernier commit, sans tenir compte des dates ni du nom de version de KiCad.
 Controle aussi les avertissements connus de l'ERC et du DRC. Lancer apres export_fab.sh."""
 import io,json,os,re,subprocess as sp,sys,tempfile,zipfile
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); E=[]; N='garage-gateway'
 avant=lambda f: sp.run(['git','show',f'HEAD:./{f}'],capture_output=True,check=True).stdout
-dates=re.compile(rb'^(%TF\.CreationDate|G04 #@! TF\.CreationDate|G04 Created by|; DRILL file|; #@! TF\.CreationDate).*$',re.M)
+dates=re.compile(rb'^(?=.*(CreationDate|GenerationSoftware|Created by|DRILL file)).*$',re.M)   # date et nom de version de KiCad
 for f in [f'fab/{d}/{N}-{t}-{n}.csv' for d,n in (('jlcpcb','JLCPCB'),('seeed','Seeed')) for t in ('BOM','CPL')]+['fab/BOM.csv']:
     if open(f,'rb').read()!=avant(f): E.append(f'{f} differe du depot')
 for f in (f'fab/jlcpcb/{N}-gerbers.zip',f'fab/jlcpcb/{N}-gerbers-assemblage.zip'):
