@@ -21,25 +21,27 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 - Matter : deux points de terminaison On/Off à retour automatique, donc **deux entités** dans Home Assistant (« Garage 1 », « Garage 2 »).
 - Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau.
 
-### Télécommande CAME TTS44FKS (806TS-0240)
+### Installation de référence : porte 1
 
-433,92 MHz, code fixe, sait copier les codes TOP, TAM et TWIN. Ses récepteurs annoncés (AF43S, RE432M, 806RV) lisent les codes fixes TOP/TAM que la carte émet.
+Moteur CAME V900E (2008), carte **ZL56**, carte radio **AF43S** sans cavalier. Source : [notice 119ET97](https://www.habitat-automatisme.com/productfiles/file/file/pdfpath/aHR0cHM6Ly9kaWZmYW0ubHVuZGltYXRpbi5iaXovLy8vZmljaGllcnMvZ2VkLzJhNjZmYTU0MGEyMGZhODVmY2JhNTMyZDUzNjJjMGNkLnBkZg.pdf), pages 12, 18 et 19.
 
-- Le **format exact de son code d'usine n'est pas publié** (un distributeur CAME parle de « nouveau code fixe », peut-être ni 12 ni 24 bits). Ne pas prévoir de le recopier sans l'avoir mesuré (RTL-SDR ou Flipper).
-- Ce format n'a pas d'importance si la carte est apprise comme une **nouvelle** télécommande.
+- La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute sans remplacer les télécommandes.
+- AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet donc en 24 bits.
+- La télécommande TTS44FKS a été copiée depuis l'ancienne (à confirmer) : elle émettrait alors l'ancien code TOP/TAM, pas son code d'usine.
 
-### Apprentissage dans le récepteur
+### Apprentissage sur la ZL56
 
-La procédure dépend de la carte moteur : suivre **sa** notice. (Le maintien de CH1/CH2 jusqu'au clignotement vaut pour la carte AF43SR, à code tournant, qui n'est pas compatible.)
+1. Maintenir **ENC/RADIO** : la LED clignote.
+2. En le maintenant, faire émettre la passerelle (BOOT, 1 appui pour la porte 1).
+3. LED fixe : mémorisé en commande séquentielle (ouvre-stop-ferme-stop).
 
-**Avant de mémoriser, vérifier si le récepteur accepte plusieurs codes par canal :**
+**Ne jamais mettre les dip 1 et 2 sur ON en appuyant sur ENC/RADIO : cela efface toutes les télécommandes.** Le dip 1 seul modifie les butées de la porte.
 
-| Récepteur | Méthode |
-|---|---|
-| Multi-utilisateur (RE432M : 50 codes, cartes récentes) | Mémoriser la carte en plus des télécommandes existantes |
-| Mono-code (cartes anciennes avec AF43S simple) | Un nouvel apprentissage peut **remplacer** le code en place. Donner le même code à tous : mémoriser la carte, puis faire copier ce code par la TTS44FKS (auto-apprentissage) |
+Porte 2 : moteur et carte radio à identifier. Une AF43SR (code tournant) serait incompatible.
 
-AF43S sur carte ancienne : cavalier retiré = 24 bits, en place = 12 bits.
+### Alternative sans radio
+
+Un contact sec d'environ 0,5 s entre les bornes **2 et 7** équivaut à la télécommande. Les bornes 10-11 fournissent du **24 V alternatif** (continu seulement sur batterie de secours) : ne pas y brancher un module prévu pour 24 V continu.
 
 ## Côté Home Assistant
 
