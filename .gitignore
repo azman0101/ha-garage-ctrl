@@ -4,3 +4,5 @@ __pycache__/
 fp-info-cache
 ~*.lck
 .pio/
+
+hardware/fab/garage-gateway-fabrication.zip

@@ -18,6 +18,8 @@ Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 
 À envoyer au fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage en option : BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
 
+**Tout en une archive :** `./scripts/archive_fab.sh` (ou `/archive-fabrication` dans Claude Code) crée `fab/garage-gateway-fabrication.zip`, après contrôle ERC/DRC et vérification BOM/CPL. Demande KiCad 9.
+
 ## Tout régénérer
 
 `scripts/circuit.py` est la source unique des composants, des connexions et de la BOM. **`gen_pcb.py` écrase la carte** : ne pas le relancer après des retouches manuelles.
