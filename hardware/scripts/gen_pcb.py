@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Genere la carte (placement, lignes RF, routage, plans, serigraphie) a partir de circuit.py.
 Necessite le python de KiCad 9 (module pcbnew) + numpy numba scipy pillow."""
-import sys,os,json,math,uuid
+import sys,os,json,math
 import pcbnew as p, numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__)); HW=os.path.dirname(HERE); sys.path[:0]=[HERE,HW+'/antenna']
 import circuit as K, geometry as G, router as R
 FPD=os.environ.get('KICAD9_FOOTPRINT_DIR','/usr/share/kicad/footprints'); OUT=HW+'/garage-gateway.kicad_pcb'
 MM=p.FromMM; V=lambda x,y:p.VECTOR2I(MM(float(x)),MM(float(y))); W,H=G.BOARD[2:]; GX=G.GX; XK=93.4
-U=lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL,'ha-garage/'+s))
+U=K.uid
 YL=G.FINAL['yf']+.5
 def crt(n):
     lib,f=n.split(':'); bb=p.FootprintLoad(f'{FPD}/{lib}.pretty',f).GetCourtyard(p.F_CrtYd).BBox(); return p.ToMM(bb.GetWidth())/2,p.ToMM(bb.GetHeight())/2
@@ -58,14 +58,19 @@ def polys(sh,layer):
         c=s.Outline(i); o.append([(p.ToMM(c.CPoint(k).x),p.ToMM(c.CPoint(k).y)) for k in range(c.PointCount())])
     return o
 nm=lambda n:n.lstrip('/')
+pad_polys=lambda q,l: polys(lambda s,L:q.TransformShapeToPolygon(s,L,0,MM(.01),p.ERROR_OUTSIDE),l)
 def addpads():
     for f in b.GetFootprints():
         for q in f.Pads():
             tht=q.HasHole() and q.IsOnLayer(p.F_Cu) and q.IsOnLayer(p.B_Cu)
             for li,l in(((-1,p.F_Cu),) if tht else ((0,p.F_Cu),(1,p.B_Cu))):
                 if q.IsOnLayer(l) or q.GetAttribute()==p.PAD_ATTRIB_NPTH:
-                    for o in polys(lambda s,L:q.TransformShapeToPolygon(s,L,0,MM(.01),p.ERROR_OUTSIDE),l): g.items.append((li,nm(q.GetNetname()) or '~'+f.GetReference()+q.GetNumber(),o,False))
+                    for o in pad_polys(q,l): g.items.append((li,nm(q.GetNetname()) or '~'+f.GetReference()+q.GetNumber(),o,False))
 circ=lambda x,y,r:[(x+r*math.cos(a*math.pi/12),y+r*math.sin(a*math.pi/12)) for a in range(24)]
+def capsule(x1,y1,x2,y2,w):
+    """contour d'une piste a bouts ronds"""
+    a=math.atan2(y2-y1,x2-x1); h=w/2
+    return [(x1+h*math.cos(a+math.pi/2+k*math.pi/6),y1+h*math.sin(a+math.pi/2+k*math.pi/6)) for k in range(7)]+[(x2+h*math.cos(a-math.pi/2+k*math.pi/6),y2+h*math.sin(a-math.pi/2+k*math.pi/6)) for k in range(7)]
 holes=[(42,4.2),(55.4,36.4),(97,3.4),(97,46.6)]
 for i,(x,y) in enumerate(holes):
     f=p.FootprintLoad(FPD+'/MountingHole.pretty','MountingHole_2.7mm_M2.5'); f.SetReference(f'H{i+1}'); f.Reference().SetVisible(False); f.Value().SetVisible(False); f.SetPosition(V(x,y)); f.SetAttributes(f.GetAttributes()|p.FP_BOARD_ONLY|p.FP_EXCLUDE_FROM_BOM|p.FP_EXCLUDE_FROM_POS_FILES); b.Add(f)
@@ -73,8 +78,7 @@ addpads()
 def seg(net,l,w,x1,y1,x2,y2):
     if (x1,y1)==(x2,y2): return
     t=p.PCB_TRACK(b); t.SetStart(V(x1,y1)); t.SetEnd(V(x2,y2)); t.SetWidth(MM(w)); t.SetLayer((p.F_Cu,p.B_Cu)[l]); t.SetNet(nets[net]); b.Add(t)
-    a=math.atan2(y2-y1,x2-x1); h=w/2; c=[(x1+h*math.cos(a+math.pi/2+k*math.pi/6),y1+h*math.sin(a+math.pi/2+k*math.pi/6)) for k in range(7)]+[(x2+h*math.cos(a-math.pi/2+k*math.pi/6),y2+h*math.sin(a-math.pi/2+k*math.pi/6)) for k in range(7)]
-    g.items.append((l,net,c,False))
+    g.items.append((l,net,capsule(x1,y1,x2,y2,w),False))
 def via(net,x,y,d=.6,dr=.3):
     v=p.PCB_VIA(b); v.SetPosition(V(x,y)); v.SetWidth(MM(d)); v.SetDrill(MM(dr)); v.SetNet(nets[net]); v.SetLayerPair(p.F_Cu,p.B_Cu); b.Add(v); g.items.append((-1,net,circ(x,y,d/2),False))
 def pad(ref,num): 
@@ -82,7 +86,7 @@ def pad(ref,num):
 # ---------- lignes RF tracees a la main (CPWG W=1.4 G=0.25) ----------
 RW=1.4
 for net,a,z in(('ANT_FEED',GX-.8,pad('L3','2')[0]),('PI_IN',pad('L3','1')[0],pad('R17','2')[0]),('RF50',pad('R17','1')[0],pad('L2','2')[0])): seg(net,0,RW if net!='ANT_FEED' else 1.0,a,YL,z,YL)
-for r in('C16','C15','C14'): x,y=pad(r,'1'); seg(K_net:=[c for c in K.P if c['ref']==r][0]['pins']['1'],0,1.2,x,YL,x,y)
+for r in('C16','C15','C14'): x,y=pad(r,'1'); seg([c for c in K.P if c['ref']==r][0]['pins']['1'],0,1.2,x,YL,x,y)
 x,y=pad('R18','1'); seg('RF50',0,1.2,x,YL,x,y)
 seg('MATCH',0,1.0,pad('L2','1')[0],YL,pad('C13','2')[0],YL); seg('PA_OUT',0,.6,pad('C13','1')[0],YL,pad('U5','1')[0],YL)
 x,y=pad('L1','2'); seg('PA_OUT',0,.6,x,YL,x,y); x,y=pad('R18','2'); x2,y2=pad('J3','1'); seg('ANT_WIRE',0,1.2,x,y,x2,y2)
@@ -97,12 +101,12 @@ def masks(net,sel):
     return m
 # ---------- vias de masse au pied de chaque pastille GND CMS ----------
 def gnd_vias():
-    miss=[]
+    miss=[]; d0,d1=g.dist(0,'GND'),g.dist(1,'GND')   # autres nets : inchanges pendant la boucle
     for f in b.GetFootprints():
         for q in f.Pads():
             if nm(q.GetNetname())!='GND' or (f.GetReference()=='J1' and q.GetNumber()[0]=='B') or q.HasHole() or f.GetReference() in('AE1','U4') or (f.GetReference()=='U1' and q.GetNumber()=='29'): continue
-            px,py=p.ToMM(q.GetPosition().x),p.ToMM(q.GetPosition().y); d0,d1=g.dist(0,'GND'),g.dist(1,'GND')
-            own=g.raster(polys(lambda s,L:q.TransformShapeToPolygon(s,L,0,MM(.01),p.ERROR_OUTSIDE),p.F_Cu)); do=R.edt(~own)*s_
+            px,py=p.ToMM(q.GetPosition().x),p.ToMM(q.GetPosition().y)
+            own=g.raster(pad_polys(q,p.F_Cu)); do=R.edt(~own)*s_
             hol=R.edt(~g.raster([o for l,n,o,h in g.items if l==-1]))*s_ if any(i[0]==-1 for i in g.items) else np.full(do.shape,9.)
             ok=(d0>=.55)&(d1>=.55)&(do>=.4)&(do<=2.2)&(hol>=.45); ok[:, :int((GX+1)/s_)]=0; ok[:,int((XK-.6)/s_):]=0; ok[:16]=0; ok[-16:]=0
             allp=R.edt(~g.raster([o for l,n,o,h in g.items if l==0 and n=='GND']))*s_; ok&=(allp>=.36)
@@ -121,9 +125,9 @@ WID={'VBUS':.5,'VBAT':.5,'+3V3':.5,'VDD_RF':.5,'VPA':.5}
 SKIP={'GND','ANT_FEED','PI_IN','RF50','MATCH','PA_OUT','ANT_WIRE'}
 PRI=['XIN','XOUT','USB_DP','USB_DM','VPA','VDD_RF','CC1','CC2','VBUS','VBAT','CHG_PROG','CHG_LED','CHG_STAT','+3V3']
 order=PRI+[n for n in K.nets() if n not in PRI and n not in SKIP]
-base=list(g.items); btracks=None
+base=list(g.items)
 # aucun via dans (ou au ras d') une pastille CMS : l'etain y serait aspire
-NOV=R.edt(~g.raster([o for f in b.GetFootprints() for q in f.Pads() if not q.HasHole() and q.IsOnLayer(p.F_Cu) for o in polys(lambda s,L:q.TransformShapeToPolygon(s,L,0,MM(.01),p.ERROR_OUTSIDE),p.F_Cu)]))*s_<.36
+NOV=R.edt(~g.raster([o for f in b.GetFootprints() for q in f.Pads() if not q.HasHole() and q.IsOnLayer(p.F_Cu) for o in pad_polys(q,p.F_Cu)]))*s_<.36
 def try_all(order):
     g.items=list(base); res=[]
     for net in order:
@@ -140,9 +144,8 @@ def try_all(order):
             for (l,i,j),(m,a,c) in zip(pts,pts[1:]):
                 if l!=m: T.append(('v',net,i*s_,j*s_)); g.items.append((-1,net,circ(i*s_,j*s_,.3),False)); cur.append(g.items[-1])
                 else:
-                    x1,y1,x2,y2=i*s_,j*s_,a*s_,c*s_; T.append(('s',net,l,ww,x1,y1,x2,y2)); h=ww/2; an=math.atan2(y2-y1,x2-x1)
-                    q=[(x1+h*math.cos(an+math.pi/2+k*math.pi/6),y1+h*math.sin(an+math.pi/2+k*math.pi/6)) for k in range(7)]+[(x2+h*math.cos(an-math.pi/2+k*math.pi/6),y2+h*math.sin(an-math.pi/2+k*math.pi/6)) for k in range(7)]
-                    g.items.append((l,net,q,False)); cur.append(g.items[-1])
+                    x1,y1,x2,y2=i*s_,j*s_,a*s_,c*s_; T.append(('s',net,l,ww,x1,y1,x2,y2))
+                    g.items.append((l,net,capsule(x1,y1,x2,y2,ww),False)); cur.append(g.items[-1])
             res+=T
             m=masks(net,cur); nr=[]
             for z in rest:
@@ -168,7 +171,9 @@ D0,D1=g.dist(0,'GND'),g.dist(1,'GND'); n=0
 import itertools
 cand=[(GX+1.0,y) for y in np.arange(3.5,H-1,2.5)]+[(XK-.9,y) for y in np.arange(1.5,H-1,2.5)]+[(x,y) for y in(YL-1.7,YL+1.7,YL+3.2) for x in np.arange(GX+1.4,62,1.6)]+[(x,y) for y in(1.2,H-1.2) for x in np.arange(GX+3,XK-1,4)]+list(itertools.product(np.arange(GX+4,XK-2,5),np.arange(4,H-2,5)))
 gm=lambda: (R.edt(~g.raster([o for l,nn,o,h in g.items if l==-1]))*s_, R.edt(~g.raster([o for l,nn,o,h in g.items if l==0 and nn=='GND' and len(o)!=14]))*s_)
-for x,y in cand: DH,DP=gm() if n%1==0 else (DH,DP); n+=stitch(float(x),float(y),.25)
+DH,DP=gm()
+for x,y in cand:
+    if stitch(float(x),float(y),.25): n+=1; DH,DP=gm()
 print('vias de couture',n)
 # ---------- plans + zones d'exclusion ----------
 def zone(l,net,pts,rule=False,name=''):
@@ -187,7 +192,7 @@ def txt(s,x,y,sz=1,a=0,l=p.F_SilkS,j=None):
     t=p.PCB_TEXT(b); t.SetText(s); t.SetPosition(V(x,y)); t.SetTextSize(V(sz,sz)); t.SetTextThickness(MM(max(.12,sz*.15))); t.SetTextAngleDegrees(a); t.SetLayer(l)
     if l==p.B_SilkS: t.SetMirrored(True)
     b.Add(t)
-for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.8+.1,1.6,.8),('+',57.3,42.6,1.4),('-',65.9,42.6,1.4),('LiPo 1S',61.6,39.9),('USB-C',83,46.5,1),('R17: PCB   R18: FIL',53,1.6,.8),('FIL 17.3cm / GND',XC+1.4,YL+9.8,.8),('3V3 GND TX RX 13 14',48.5,43.9,.8)): txt(*a)
+for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.9,1.6,.8),('+',57.3,42.6,1.4),('-',65.9,42.6,1.4),('LiPo 1S',61.6,39.9),('USB-C',83,46.5,1),('R17: PCB   R18: FIL',53,1.6,.8),('FIL 17.3cm / GND',XC+1.4,YL+9.8,.8),('3V3 GND TX RX 13 14',48.5,43.9,.8)): txt(*a)
 _xt=G.GX-G.FINAL['u1']-(G.FINAL['rows']-1)*G.FINAL['pitch']
 for k in range(1,7): line(p.F_SilkS,.15,_xt+.3,49-2*k,_xt+1.3,49-2*k)
 txt('COUPER ICI : +1 MHz/mm',_xt+2.3,37.5,.8,90)

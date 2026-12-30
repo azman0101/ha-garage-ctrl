@@ -33,7 +33,7 @@ Les codes restent en mémoire. **Notez-les** : la carte définitive pourra les r
 
 La porte peut bouger : personne ni véhicule dessous. Le 230 V est présent sous le capot : ne toucher que le bouton ENC/RADIO, ou se faire aider.
 
-1. Vérifier que les télécommandes actuelles fonctionnent. Dip 1 et 2 sur **OFF**, ne pas y toucher.
+1. Vérifier que les télécommandes actuelles fonctionnent. Dip 1 et 2 sur **OFF**. **Ne jamais les mettre sur ON avec ENC/RADIO : cela efface toutes les télécommandes** ; le dip 1 seul modifie les butées de la porte.
 2. Maintenir **ENC/RADIO** : la LED clignote.
 3. Sans relâcher, appuyer une fois sur BOOT (ou envoyer `1`). LED fixe = mémorisé. Relâcher.
 4. Appuyer de nouveau sur BOOT : la porte doit démarrer.

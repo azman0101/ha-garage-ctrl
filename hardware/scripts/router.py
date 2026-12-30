@@ -1,7 +1,6 @@
 """Petit autorouteur 2 couches (Dijkstra sur grille 0,05 mm) pour les nets non RF."""
 import numpy as np, heapq
 from numba import njit
-from numba.typed import List
 from scipy.ndimage import distance_transform_edt as edt
 from PIL import Image, ImageDraw
 S=0.05
@@ -43,7 +42,7 @@ def dijkstra(ok0,ok1,okv,src,dst,cv,cb):
         if okv[j,i]:
             m=1-l; n=d+cv
             if n<D[m,j,i]: D[m,j,i]=n; P[m,j,i]=k; heapq.heappush(h,(n,(m*ny+j)*nx+i))
-    return [-1][:0] if False else [np.int64(-1)]
+    return [np.int64(-1)]
 def simplify(pts):
     o=[pts[0]]
     for a,b,c in zip(pts,pts[1:],pts[2:]):

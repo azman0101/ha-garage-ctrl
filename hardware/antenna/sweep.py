@@ -13,5 +13,4 @@ def report(k,f,Z,i,L):
     z=Z[abs(f-433.92e6).argmin()]; b=np.where(m)[0][G[m].argmin()]
     print(k,'L=%d mm'%L,'Z(433.92)=%.1f%+.1fj'%(z.real,z.imag),'X=0 @',c[:4],'min|S11| %.2f @ %.0f'%(G[b],f[b]/1e6),'resid %.1e'%i['resid'],flush=True)
 if __name__=='__main__':
-    for a in sys.argv[1:]:
-        k=eval('dict(%s)'%a); report(k,*run(**k))
+    for k in [eval('dict(%s)'%a) for a in sys.argv[1:]] or [FINAL]: report(k,*run(**k))

@@ -2,6 +2,12 @@
 
 > Le firmware **n'est pas inclus**. Cette page fixe ce qu'il doit faire. Sans lui, la carte n'ouvre rien.
 
+## Limites
+
+- La carte **émet seulement** : elle ne copie pas une télécommande, elle s'apprend dans le récepteur comme une nouvelle.
+- **Code fixe CAME 12/24 bits uniquement** (TOP, TAM). Codes à clé ou tournants (TWIN Key-Block, ATOMO, AF43SR) non pris en charge.
+- Un code fixe peut être capté et rejoué : c'est une faiblesse du système CAME.
+
 ## Trame CAME (te = 320 µs)
 
 | Élément | Niveau et durée |
@@ -21,27 +27,13 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 - Matter : deux points de terminaison On/Off à retour automatique, donc **deux entités** dans Home Assistant (« Garage 1 », « Garage 2 »).
 - Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau.
 
-### Installation de référence : porte 1
+### Installation de référence
 
-Moteur CAME V900E (2008), carte **ZL56**, carte radio **AF43S** sans cavalier. Source : [notice 119ET97](https://www.habitat-automatisme.com/productfiles/file/file/pdfpath/aHR0cHM6Ly9kaWZmYW0ubHVuZGltYXRpbi5iaXovLy8vZmljaGllcnMvZ2VkLzJhNjZmYTU0MGEyMGZhODVmY2JhNTMyZDUzNjJjMGNkLnBkZg.pdf), pages 12, 18 et 19.
+Moteurs CAME avec carte radio **AF43S** ; porte 1 : V900E (2008), carte **ZL56** ([notice 119ET97](https://www.habitat-automatisme.com/productfiles/file/file/pdfpath/aHR0cHM6Ly9kaWZmYW0ubHVuZGltYXRpbi5iaXovLy8vZmljaGllcnMvZ2VkLzJhNjZmYTU0MGEyMGZhODVmY2JhNTMyZDUzNjJjMGNkLnBkZg.pdf), pages 18 et 19).
 
-- La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute sans remplacer les télécommandes.
-- AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet donc en 24 bits.
-- La télécommande TTS44FKS a été copiée depuis l'ancienne (à confirmer) : elle émettrait alors l'ancien code TOP/TAM, pas son code d'usine.
-
-### Apprentissage sur la ZL56
-
-1. Maintenir **ENC/RADIO** : la LED clignote.
-2. En le maintenant, faire émettre la passerelle (BOOT, 1 appui pour la porte 1).
-3. LED fixe : mémorisé en commande séquentielle (ouvre-stop-ferme-stop).
-
-**Ne jamais mettre les dip 1 et 2 sur ON en appuyant sur ENC/RADIO : cela efface toutes les télécommandes.** Le dip 1 seul modifie les butées de la porte.
-
-Porte 2 : même carte radio AF43S (24 bits si elle est aussi sans cavalier).
-
-### Alternative sans radio
-
-Un contact sec d'environ 0,5 s entre les bornes **2 et 7** équivaut à la télécommande. Les bornes 10-11 fournissent du **24 V alternatif** (continu seulement sur batterie de secours) : ne pas y brancher un module prévu pour 24 V continu.
+- La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute aux télécommandes.
+- AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet en 24 bits.
+- Apprentissage : même procédure que le [test radio](../../firmware/came-test/README.md#essai-sur-la-zl56).
 
 ## Côté Home Assistant
 

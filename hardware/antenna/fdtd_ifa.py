@@ -2,12 +2,9 @@
 """FDTD 3D (Yee, maillage non uniforme, CPML simplifie -> couches a pertes adaptees)
 de l'antenne meandre 433,92 MHz imprimee sur FR4 1,6 mm.
 
-usage: fdtd_ifa.py --rows N --last L [--tns 60]
-Sort l'impedance d'entree Z(f) au point d'alimentation et l'efficacite de rayonnement
-(P port / P dissipee dans FR4 estimee par difference n'est PAS calculee ici).
+Sort l'impedance d'entree Z(f) au point d'alimentation. Lancement : sweep.py.
 Le conducteur est un PEC d'epaisseur nulle : pertes cuivre non modelisees.
 """
-import argparse, json, sys
 import numpy as np
 from numba import njit, prange
 C0=299792458.; E0=8.8541878128e-12; M0=4e-7*np.pi

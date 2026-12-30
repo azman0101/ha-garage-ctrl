@@ -2,11 +2,11 @@
 """Genere garage-gateway.kicad_sch (format KiCad 8, lisible par v8/v9), la librairie
 garage.kicad_sym et la BOM CSV depuis circuit.py.  Python standard uniquement.
 usage : python3 scripts/gen_schematic.py [--symbols /usr/share/kicad/symbols]"""
-import argparse, csv, os, re, uuid
+import argparse, csv, os, re
 import circuit as K
+U=K.uid
 HERE=os.path.dirname(os.path.abspath(__file__)); HW=os.path.dirname(HERE); NAME='garage-gateway'
 ap=argparse.ArgumentParser(); ap.add_argument('--symbols',default=os.environ.get('KICAD_SYMBOL_DIR','/usr/share/kicad/symbols')); A=ap.parse_args()
-U=lambda s: str(uuid.uuid5(uuid.NAMESPACE_URL,'ha-garage/'+s))
 ROOT=U('root'); q=lambda s:'"'+str(s).replace('\\','\\\\').replace('"','\\"')+'"'
 EFF='(effects (font (size 1.27 1.27)))'; HID='(effects (font (size 1.27 1.27)) (hide yes))'
 # ---------- librairie locale ----------
@@ -108,9 +108,9 @@ def place(c,x,y):
             la={(-1,0):180,(1,0):0,(0,1):270,(0,-1):90}[(dx,dy)]
             j='right' if la in(180,270) else 'left'
             out.append(f'(label {q(net)} (at {X2} {Y2} {la}) (effects (font (size 1.27 1.27)) (justify {j} bottom)) (uuid {q(U(c["ref"]+n+"l"))}))')
-        if net not in flags and net in('VBUS','GND','VDD_RF') and (dx and True):
+        if net not in flags and net in('VBUS','GND','VDD_RF') and dx:
             flags.add(net); X3,Y3=round(X2,2),Y2
-            inst('power:PWR_FLAG',f'#FLG{len(flags):02d}','PWR_FLAG',X3,Y3,0 if net!='GND' else 0,'flag'+net,rp=(X3,Y3,X3,round(Y3-3.81,2)),power=True,show=False)
+            inst('power:PWR_FLAG',f'#FLG{len(flags):02d}','PWR_FLAG',X3,Y3,0,'flag'+net,rp=(X3,Y3,X3,round(Y3-3.81,2)),power=True,show=False)
 # ---------- implantation des blocs (A2) ----------
 POS=dict(J1=(45,60),R1=(80,45),R2=(80,60),R9=(80,75),R10=(80,90),U4=(45,112),
  U2=(150,55),C1=(126,85),R3=(157,85),C2=(188,85),R4=(126,102),D1=(157,102),J2=(188,102),

@@ -1,5 +1,7 @@
-"""Source unique du projet : composants, broches -> nets, BOM, placement.
+"""Source unique du projet : composants, broches -> nets, BOM.
+Placement : POS dans gen_pcb.py (carte) et gen_schematic.py (schema).
 Utilise par gen_schematic.py (schema), gen_pcb.py (carte) et la BOM."""
+import uuid
 R='Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'
 C='Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'
 L='Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder'
@@ -87,6 +89,15 @@ C_('C16','5.6pF','ANT_FEED',G,'ANT','CC0805CRNPO9BN5R6','C513555','Pi passe-bas 
 add('AE1','garage:ANT_IFA_433','IFA meandre 433,92','garage:ANT_IFA_Meander_433MHz',{1:'ANT_FEED',2:G},'ANT','(imprimee)','','Antenne imprimee')
 add('J3','Connector:Conn_01x02_Pin','FIL 17,3 cm','garage:WirePad_1x02_GND',{1:'ANT_WIRE',2:G},'ANT','(fil cuivre 0,8-1 mm)','','Antenne filaire quart d onde / coax de mesure',True)
 BLOCKS={'USB':'USB-C, CC, ESD, DETECTION VBUS','CHG':'CHARGE LiPo 1S - 196 mA','LDO':'LDO 3V3','VSENSE':'MESURE BATTERIE (fuite nulle au repos)','MCU':'ESP32-H2-WROOM-02C','RF':'EMETTEUR OOK 433.92 MHz','ANT':'SELECTION ANTENNE + PI'}
+# --- assemblage JLCPCB ---
+MANUEL={'U1','J2'}   # soudes a la main
+# L'orientation zero de JLCPCB differe de celle de KiCad pour certains boitiers : LCSC -> (rotation en degres sens trigo,
+# dx, dy en mm, repere empreinte, y vers le haut). Obtenu en superposant nos pastilles, numero par numero, a celles de la
+# bibliotheque officielle JLCEDA/EasyEDA (https://easyeda.com, https://lceda.cn).
+JLC={'C165948':(0,0,1.575),'C2827654':(270,0,0),'C424093':(270,0,0),'C39051':(180,0,0),'C15127':(180,0,0),'C7420339':(180,0,0),'C481380':(180,0,0)}
+def uid(s):
+    """UUID stable : relie chaque empreinte de la carte a son symbole du schema."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL,'ha-garage/'+s))
 def nets():
     n={}
     for c in P:

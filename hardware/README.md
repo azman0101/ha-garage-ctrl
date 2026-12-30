@@ -4,12 +4,13 @@ Projet KiCad (format 8, vérifié avec 9.0.9), 100 × 50 mm, 2 couches, soudable
 
 **État : prototype jamais fabriqué ni mesuré.** ERC et DRC sans erreur, simulations faites, antenne à accorder, firmware à écrire.
 
+Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
+
 ![Dessus](docs/img/top.png)
 
 | Document | Contenu |
 |---|---|
-| [0 – Évaluation](docs/0-evaluation-du-prompt.md) | Contradictions du prompt, vérification des affirmations de l'autre agent |
-| [A – Architecture](docs/A-architecture-bom.md) | Choix, composants, énergie |
+| [A – Architecture](docs/A-architecture-bom.md) | Composants, énergie |
 | [B – Schéma](docs/B-schema.md) | Broches, valeurs, [table complète](docs/B2-table-connexions.md), [PDF](docs/schema.pdf) |
 | [C – Routage et antenne](docs/C-routage-rf-antenne.md) | 50 Ω, dimensions, réglage, portée |
 | [D – Vérification et fabrication](docs/D-simulation-verification-fabrication.md) | Simulations, DRC, commande JLCPCB, assemblage |
@@ -19,7 +20,7 @@ Projet KiCad (format 8, vérifié avec 9.0.9), 100 × 50 mm, 2 couches, soudable
 
 ## Tout régénérer
 
-`scripts/circuit.py` est la source unique. **`gen_pcb.py` écrase la carte** : ne pas le relancer après des retouches manuelles.
+`scripts/circuit.py` est la source unique des composants, des connexions et de la BOM. **`gen_pcb.py` écrase la carte** : ne pas le relancer après des retouches manuelles.
 
 ```bash
 sudo apt install kicad ngspice && pip install numpy numba scipy pillow

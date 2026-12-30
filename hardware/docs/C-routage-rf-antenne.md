@@ -7,7 +7,7 @@ Carte 100 × 50 mm, 2 couches, FR4 1,6 mm, cuivre 35 µm.
 | Signaux / alimentation | 0,25 mm / 0,5 mm (localement réduit entre pastilles) |
 | USB et CC | 0,2 mm (connecteur au pas de 0,5 mm) |
 | Vias | 0,6 / 0,3 mm, aucun dans une pastille CMS |
-| **Ligne 50 Ω** | **coplanaire avec masse, piste 1,4 mm, écart 0,25 mm → 50,7 Ω** (εr 4,4). Une microruban simple demanderait 2,9 mm |
+| **Ligne 50 Ω** | **coplanaire avec masse, piste 1,4 mm, écart 0,25 mm → 50,7 Ω** (εr 4,4) |
 | Vias de masse | tous les 1,6 mm le long de la ligne RF, 2,5 mm en bordure, 5 mm ailleurs |
 | Pastilles | empreintes « HandSolder », module allongé de 0,7 mm vers l'extérieur |
 
