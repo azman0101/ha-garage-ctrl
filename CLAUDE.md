@@ -1,5 +1,14 @@
 # Règles du dépôt
 
+## Confidentialité du dépôt public
+
+- **Avant de pousser**, vérifier les fichiers inclus, les messages et les identités Git de tous les nouveaux commits. Utiliser un pseudonyme et l’adresse `noreply` fournie par GitHub pour l’auteur et le committer. Si un outil impose une adresse personnelle, garder les changements en local et le signaler.
+- Décrire la compatibilité des équipements sans identifier le domicile ni détailler l’installation du propriétaire. Omettre les coordonnées, numéros de série, adresses réseau personnelles et liens de sessions privées, y compris dans les PR et commentaires.
+- **Garder les secrets en local.** Ne publier ni `secrets.yaml`, ni paramètres Thread réels (`thread_tlv`), ni clés API ESPHome, mots de passe OTA, jetons ou cookies. Utiliser des exemples fictifs ou des valeurs temporaires générées en CI.
+- **Les codes fixes CAME peuvent être rejoués.** Garder privés les codes appris, les sorties de `show_codes` et les captures radio brutes (IQ ou RAW). Pour les essais publiés, utiliser des trames synthétiques et des mesures agrégées.
+- Avant de joindre un fichier ou de publier un artefact CI, contrôler aussi les journaux, captures d’écran, chemins locaux, métadonnées des images et PDF, et le contenu des ZIP.
+- **En cas d’exposition**, prévenir le propriétaire en privé sans recopier la valeur. Indiquer l’emplacement concerné et recommander la révocation ou le remplacement du secret. Supprimer un fichier laisse les anciennes versions accessibles. Demander un accord explicite avant toute réécriture de l’historique.
+
 ## Noms de branche
 
 - Le nom d'une branche doit être univoque : il décrit le contenu, sans qu'il faille ouvrir la PR pour comprendre.
