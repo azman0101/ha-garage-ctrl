@@ -1,0 +1,985 @@
+# Source unique des ressources vidéo. Après modification :
+#   python3 scripts/verify_videos.py generate && python3 scripts/verify_videos.py check
+#
+# Inconnu = null. claimed_duration_s : durée annoncée par la recherche initiale, non confirmée.
+# evidence : metadata (titre et chaîne), chapters, transcript, visual_sample (quelques images), full_review (vue en entier).
+# segments.source : author_chapters, auto_chapters (calculés par YouTube), initial_research (non confirmé).
+
+phases:
+  soudure: "Soudure et mise en route"
+  commande: "Commande des cartes"
+  essai: "Montage d'essai et Home Assistant"
+  boitier: "Boîtier"
+  mesures: "Mesures"
+  antenne: "Antenne et radio"
+
+priorities: [S1, S2, S3, S5, S7]
+
+steps:
+  S1:
+    title: "Bases de la soudure au fer"
+    phase: soudure
+    doc: {label: "assemblage", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["V_HkMbssIGE", "6rmErwU5E-k"]
+  S2:
+    title: "Souder les bords de U1"
+    phase: soudure
+    doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["h9_0Os9QEY8", "rGvvwXrv310"]
+    references: [sparkfun_castellated]
+  S3:
+    title: "Souder la pastille centrale de U1"
+    phase: soudure
+    doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["ADrIWwEWF44", "X3Rc1s6EpSI"]
+    warning: "les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai."
+  S4:
+    title: "Souder le connecteur de batterie J2"
+    phase: soudure
+    doc: {label: "assemblage, étape 3", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: partial
+    videos: ["DJH7VLGJ4fs", "vAx89WhpZ3k"]
+    gap: "aucune vidéo trouvée sur un JST-PH coudé ; le geste traversant est le même."
+    queries: ["JST PH S2B-PH-K-S solder through hole", "souder connecteur JST PH coudé circuit imprimé"]
+    references: [sparkfun_th]
+    warning: "souder J2 sans batterie branchée."
+  S5:
+    title: "Inspecter et retirer un pont"
+    phase: soudure
+    doc: {label: "assemblage, étape 3", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["IjOh5ShVX_w", "L_zFn8HLNys"]
+  S6:
+    title: "Chercher un court-circuit"
+    phase: soudure
+    doc: {label: "assemblage, étape 4", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["uUMINoNyQPQ", "EthBylwEhdI"]
+    warning: "carte hors tension, sans batterie ni USB."
+  S7:
+    title: "Première mise sous tension"
+    phase: soudure
+    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["M1B4t4Ukrwk", "IluZezVE9g0"]
+    references: [altium_powerup]
+    warning: "3,7 V et 50 mA sur J2, USB débranché."
+  S8:
+    title: "Batterie LiPo et polarité"
+    phase: soudure
+    doc: {label: "assemblage, étape 6", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    coverage: covered
+    videos: ["hyN3iTemDf4", "Fj0XuYiE7HU"]
+    warning: "mesurer la polarité au multimètre avant de brancher. Cellule avec circuit de protection."
+  C1:
+    title: "Commander l'assemblage chez JLCPCB"
+    phase: commande
+    doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-jlcpcb"}
+    coverage: partial
+    videos: ["v9FglN80EMM", "OnsE6SVHsNc"]
+    gap: "aucune vidéo confirmée de moins de deux ans sur le contrôle des rotations. Celle de 2023 est gardée car ses images montrent l'aperçu de placement ; les écrans actuels sont dans le guide JLCPCB."
+    queries: ["JLCPCB PCBA order 2026 KiCad placement preview rotation", "JLCPCB assembly do not place U1 confirm parts placement"]
+    references: [jlcpcb_bom]
+    warning: "envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos."
+  C2:
+    title: "Commander l'assemblage chez Seeed Fusion"
+    phase: commande
+    doc: {label: "assemblage partiel par Seeed Fusion", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion"}
+    coverage: partial
+    videos: ["V2rnSN_lwjM"]
+    gap: "aucune vidéo ne montre l'envoi des fichiers sur le site de Seeed, les rotations ni les pièces non montées."
+    queries: ["Seeed Fusion PCBA order BOM CPL upload 2026", "Seeed Studio Fusion PCB assembly DNP rotation"]
+    references: [seeed_fusion, seeed_bom]
+    warning: "utiliser le CPL Seeed, jamais celui de JLCPCB."
+  E1:
+    title: "ESPHome sur Thread, sans Matter"
+    phase: essai
+    doc: {label: "installer le firmware", path: "../../firmware/gateway/README.md#installer"}
+    coverage: partial
+    videos: ["6O7aJwVFwW0", "JO584nduPug"]
+    gap: "la seule vidéo trouvée qui configure un H2 ou un C6 est en espagnol ; celle en anglais montre un produit du commerce."
+    queries: ["ESPHome OpenThread ESP32-H2 without Matter tutorial", "ESPHome Thread ESP32-C6 Home Assistant français"]
+    references: [esphome_openthread, botmonster_h2]
+    warning: "installer notre configuration, pas celle des vidéos. Le code TLV est un secret."
+  E2:
+    title: "Routeur de bordure Thread avec SMLIGHT"
+    phase: essai
+    doc: {label: "valider Thread sans émetteur", path: "../../hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur"}
+    coverage: partial
+    videos: ["v0v6ea7o3A0", "6NqeShjuBuU"]
+    gap: "aucune vidéo trouvée sur le SLZB-MR4U même, ni constatée sur son mode intégré « Thread Border Router »."
+    queries: ["SMLIGHT SLZB-MR4U Thread Border Router Home Assistant", "SLZB-OS 3.5 Thread Border Router mode"]
+    references: [smlight_otbr, ha_thread]
+    warning: "ne pas changer le mode de la radio qui gère Zigbee. D'après SMLIGHT, le mode routeur de bordure coupe le pont Wi-Fi et le Zigbee Hub intégré ; l'autre radio continue de fonctionner."
+  E3:
+    title: "Câbler le FS1000A et son antenne"
+    phase: essai
+    doc: {label: "montage d'essai", path: "../../firmware/gateway/README.md#montage-dessai"}
+    coverage: covered
+    videos: ["b5C9SPVlU4U"]
+    references: [dronebot_433]
+    warning: "DATA sur GPIO10 du H2, module 433,92 MHz."
+  E4:
+    title: "Lire le signal au Flipper Zero"
+    phase: essai
+    doc: {label: "observer la trame", path: "../../hardware/docs/F-mesures-prototype.md#2-observer-la-trame-du-prototype"}
+    coverage: covered
+    videos: ["D6_dkgZsyyA", "AMFvhXeDP38"]
+    references: [flipper_read]
+    warning: "uniquement sur son propre matériel, sans publier de code."
+  B1:
+    title: "Concevoir le boîtier"
+    phase: boitier
+    doc: {label: "boîtier", path: "../../hardware/docs/G-boitier.md"}
+    coverage: covered
+    videos: ["A5-FEQfUw44", "7ax-VmkeHrE"]
+  B2:
+    title: "Imprimer en PETG ou ASA"
+    phase: boitier
+    doc: {label: "boîtier", path: "../../hardware/docs/G-boitier.md#usage"}
+    coverage: covered
+    videos: ["TEAD8yKPEkc", "HpgkXJZ2MtI"]
+  M1:
+    title: "Mesurer le courant de veille"
+    phase: mesures
+    doc: {label: "alimentation et charge", path: "../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge"}
+    coverage: covered
+    videos: ["D_GeCXIrokI", "LUB8RWzzLWc"]
+  M2:
+    title: "Oscilloscope : chute de tension et trame"
+    phase: mesures
+    doc: {label: "alimentation et charge", path: "../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge"}
+    coverage: covered
+    videos: ["tSFLTRMYXEA", "j2vch6wAddc"]
+  A1:
+    title: "Étalonner le NanoVNA et mesurer le S11"
+    phase: antenne
+    doc: {label: "réglage de l'antenne", path: "../../hardware/docs/C-routage-rf-antenne.md#réglage"}
+    coverage: covered
+    videos: ["4KMBHha5y0I", "hLPNOp0RXD8"]
+    references: [tutoduino_nanovna]
+  A2:
+    title: "Accorder l'antenne"
+    phase: antenne
+    doc: {label: "réglage de l'antenne", path: "../../hardware/docs/C-routage-rf-antenne.md#réglage"}
+    coverage: covered
+    videos: ["rbXq0ZwjETo", "x1m8G8MAeUQ"]
+    warning: "couper le brin est irréversible : garder une carte intacte."
+  A3:
+    title: "Recevoir la trame et comparer les antennes avec la bladeRF x40"
+    phase: antenne
+    doc: {label: "observer la trame", path: "../../hardware/docs/F-mesures-prototype.md#2-observer-la-trame-du-prototype"}
+    coverage: partial
+    videos: ["6Dtp06-uI38", "sbqMqb6FVMY", "aodZfsLw3Ho"]
+    gap: "aucune vidéo trouvée sur la réception OOK à 433 MHz avec une bladeRF, la mesure des durées ou la comparaison d'antennes avec ce récepteur. La fiche F décrit ces mesures et leurs limites."
+    queries: ["bladeRF x40 433 MHz OOK receive GNU Radio", "bladeRF rtl_433 SoapySDR capture 433.92 MHz"]
+    references: [nuand_x40, gerboise_ook]
+    warning: "réception par antenne seulement. Ne jamais relier l'émetteur à l'entrée RX."
+
+references:
+  sparkfun_castellated: {title: "SparkFun : souder des demi-trous", url: "https://learn.sparkfun.com/tutorials/how-to-solder-castellated-mounting-holes/all", status: verified, checked_on: 2026-12-31}
+  sparkfun_th: {title: "SparkFun : souder du traversant", url: "https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering/all", status: verified, checked_on: 2026-12-31}
+  altium_powerup: {title: "Altium : première mise sous tension (article de la vidéo)", url: "https://resources.altium.com/p/expert-tips-safely-powering-your-new-pcb-first-time", status: verified, checked_on: 2026-12-31}
+  jlcpcb_bom: {title: "JLCPCB : BOM et placement depuis KiCad (novembre 2026)", url: "https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad", status: verified, checked_on: 2026-12-31}
+  seeed_fusion: {title: "Seeed Fusion : guide du service", url: "https://wiki.seeedstudio.com/Service_for_Fusion_PCB/", status: verified, checked_on: 2026-12-31}
+  # La page répond, mais son contenu demande JavaScript : non lu.
+  seeed_bom: {title: "Seeed Fusion : préparer la BOM", url: "https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders", status: unverified, checked_on: 2026-12-31}
+  esphome_openthread: {title: "ESPHome : OpenThread", url: "https://esphome.io/components/openthread/", status: verified, checked_on: 2026-12-31}
+  botmonster_h2: {title: "Appareil Thread avec ESPHome et ESP32-H2 (article)", url: "https://botmonster.com/smart-home/esphome-thread-esp32-h2-device/", status: verified, checked_on: 2026-12-31}
+  smlight_otbr: {title: "SMLIGHT : Thread Border Router", url: "https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router", status: verified, checked_on: 2026-12-31}
+  ha_thread: {title: "Home Assistant : Thread", url: "https://www.home-assistant.io/integrations/thread/", status: verified, checked_on: 2026-12-31}
+  dronebot_433: {title: "DroneBot Workshop : modules 433 MHz (article)", url: "https://dronebotworkshop.com/433mhz-rf-modules-arduino/", status: verified, checked_on: 2026-12-31}
+  flipper_read: {title: "Flipper Zero : lire un signal", url: "https://docs.flipper.net/sub-ghz/read", status: verified, checked_on: 2026-12-31}
+  tutoduino_nanovna: {title: "Tutoduino : NanoVNA (article)", url: "https://tutoduino.fr/menu-sdr/nanovna/", status: verified, checked_on: 2026-12-31}
+  nuand_x40: {title: "Nuand : bladeRF x40", url: "https://www.nuand.com/product/bladerf-x40/", status: verified, checked_on: 2026-12-31}
+  gerboise_ook: {title: "Analyser un signal OOK 433 MHz avec une bladeRF xA4 et rtl_433 (article)", url: "https://gerboise.fr/blog/analyzing-433-mhz-signals-with-bladerf/", status: verified, checked_on: 2026-12-31}
+
+# Sections générées dans les documents, entre les balises <!-- videos:NOM:debut --> et <!-- videos:NOM:fin -->.
+blocks:
+  avant-de-souder:
+    file: README.md
+    style: priorities
+    rows:
+      - {step: S1, label: "les bases"}
+      - {step: S2, label: "les bords de U1"}
+      - {step: S3, label: "le dessous de U1"}
+      - {step: S5, label: "retirer un pont"}
+      - {step: S7, label: "première mise sous tension"}
+  montage:
+    file: firmware/gateway/README.md
+    style: list
+    rows: [{step: E3}]
+  thread:
+    file: firmware/gateway/README.md
+    style: list
+    rows: [{step: E2}, {step: E1}]
+  antenne:
+    file: hardware/docs/C-routage-rf-antenne.md
+    style: list
+    rows: [{step: A1}, {step: A2}]
+  jlcpcb:
+    file: hardware/docs/D-simulation-verification-fabrication.md
+    style: list
+    rows: [{step: C1}]
+  seeed:
+    file: hardware/docs/D-simulation-verification-fabrication.md
+    style: list
+    rows: [{step: C2}]
+  assemblage:
+    file: hardware/docs/D-simulation-verification-fabrication.md
+    style: table
+    rows:
+      - {step: S1, label: "Avant de commencer"}
+      - {step: S2, label: "2 – bords de U1"}
+      - {step: S3, label: "2 – pastille centrale de U1"}
+      - {step: S4, label: "3 – J2"}
+      - {step: S5, label: "3 – retirer un pont"}
+      - {step: S6, label: "4 – courts-circuits"}
+      - {step: S7, label: "5 – mise sous tension"}
+      - {step: S8, label: "6 – batterie"}
+  alimentation:
+    file: hardware/docs/F-mesures-prototype.md
+    style: list
+    rows: [{step: M1}, {step: M2}]
+  radio:
+    file: hardware/docs/F-mesures-prototype.md
+    style: list
+    rows: [{step: E4}, {step: A3}]
+  boitier:
+    file: hardware/docs/G-boitier.md
+    style: list
+    rows: [{step: B1}, {step: B2}]
+
+videos:
+  "V_HkMbssIGE":
+    title: "Comment souder (pour l'électronique) quand on débute ? TUTO"
+    short_title: "Comment souder (pour l'électronique) quand on débute ?"
+    channel: "Tom's Basement"
+    language: fr
+    published: 2024-11-30
+    duration_s: null
+    claimed_duration_s: 572
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : fer à la main près d'une petite carte, station réglée à 300."
+    summary: "Matériel, erreurs de débutant, étamage, soudure de fils et de barrettes, nettoyage."
+    limits: "Fils et barrettes traversantes ; pas de composant de surface."
+    segments:
+      - {start: 47, end: 484, source: author_chapters, label: "matériel, erreurs, étamage, soudure et nettoyage"}
+  "6rmErwU5E-k":
+    title: "Soldering Crash Course: Basic Techniques, Tips and Advice!"
+    channel: "wermy"
+    language: en
+    published: 2020-07-18
+    duration_s: 971
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur, câble avec petit connecteur."
+    summary: "Principes, erreurs courantes, traversant, fils, soudure sur pastilles et carte sur carte."
+    limits: "Peu de composants de surface ; tresse et module radio non traités dans les chapitres."
+    segments:
+      - {start: 46, end: 256, source: auto_chapters, label: "erreurs courantes"}
+      - {start: 376, end: 556, source: auto_chapters, label: "fils et composants traversants"}
+  "rGvvwXrv310":
+    title: "SparkFun: How to Solder Castellated Vias"
+    channel: "SparkFun Electronics"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 632
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : module à demi-trous tenu à la pince au-dessus de sa carte."
+    note: "les bords de U1"
+    summary: "Soudure à la main de demi-trous ; le tutoriel écrit de SparkFun décrit la même méthode avec fer fin, flux et tresse."
+    limits: "Autre module que l'ESP32-H2 ; pastille centrale non traitée dans le tutoriel écrit."
+  "h9_0Os9QEY8":
+    title: "Detailed soldering and inspection of Espressif ESP32-WROOM"
+    channel: "Refik Hadzialic"
+    language: en
+    published: null
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : fer sur les demi-trous d'un module ESP32, stylo de flux, inspection à la loupe."
+    note: "ESP32-WROOM au fer, puis contrôle à la loupe"
+    summary: "Soudure au fer des bords d'un module ESP32-WROOM, avec flux, puis inspection des joints à la loupe."
+    limits: "Module ESP32-WROOM d'origine, plus grand que le WROOM-02C ; soudure de la pastille centrale non constatée."
+  "ADrIWwEWF44":
+    title: "Different Techniques of Soldering IC Thermal Pads"
+    channel: "Kaamos Tech"
+    language: en
+    published: 2019-04-13
+    duration_s: null
+    claimed_duration_s: 1153
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : cartes nues avec pastille centrale, carte tenue dans un étau."
+    note: "le dessous de U1"
+    summary: "Pastille thermique : fer par le dos à travers un trou métallisé, puis air chaud."
+    limits: "Circuits intégrés plus petits que U1. Chauffer U1 par ses 3 trous reste plus long : ne pas insister sur un module qui bouge."
+    segments:
+      - {start: 137, end: 346, source: auto_chapters, label: "par les trous, au dos"}
+      - {start: 523, end: 890, source: auto_chapters, label: "air chaud"}
+  "X3Rc1s6EpSI":
+    title: "How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) | Digi-Key Electronics"
+    channel: "DigiKey"
+    language: en
+    published: 2021-08-16
+    duration_s: null
+    claimed_duration_s: 809
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : étamage des pastilles d'un QFN au fer, présentateur."
+    note: "air chaud"
+    summary: "Pré-étamage des pastilles, flux, préchauffage et refusion à l'air chaud d'un boîtier à pastille centrale."
+    limits: "Boîtier QFN, pas un module. L'auteur règle 300 °C et 50 à 60 % de débit sur sa station : à ajuster sur une carte d'essai."
+    segments:
+      - {start: 232, end: 371, source: auto_chapters, label: "étamage des pastilles et flux"}
+      - {start: 464, end: 637, source: auto_chapters, label: "pose, chauffe et refroidissement"}
+  "DJH7VLGJ4fs":
+    title: "How to Solder Through-Hole Components - Another Teaching Moment | DigiKey Electronics"
+    channel: "DigiKey"
+    language: en
+    published: 2020-03-31
+    duration_s: null
+    claimed_duration_s: 227
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : station, éponge, barrette tenue dans une plaque d'essai."
+    summary: "Préparation, position de la panne, bonne soudure, correction d'une soudure froide ou d'un pont."
+    limits: "Composants génériques, pas de JST-PH : ne pas s'attarder sur les broches de J2, son boîtier est en plastique."
+    segments:
+      - {start: 62, end: 176, source: auto_chapters, label: "souder un composant et juger la soudure"}
+  "vAx89WhpZ3k":
+    title: "SDG #066 Solder Through-hole Components - Soldering Techniques #02"
+    channel: "SDG Electronics"
+    language: en
+    published: 2019-03-22
+    duration_s: null
+    claimed_duration_s: 290
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : gros plan d'un joint en fusion, présentateur."
+    note: "retrait de ponts compris"
+    summary: "Traversant : geste de base, défauts, retrait de ponts."
+    limits: "Composants génériques, pas de JST-PH."
+    segments:
+      - {start: 14, end: 84, source: auto_chapters, label: "geste de base et défauts"}
+      - {start: 138, end: 184, source: auto_chapters, label: "retirer un pont"}
+  "L_zFn8HLNys":
+    title: "Désoudage de composants électroniques #7"
+    channel: "Olivier Becker"
+    language: fr
+    published: 2018-10-01
+    duration_s: null
+    claimed_duration_s: 584
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : pompe à dessouder, fer sur des pistes de carte traversante."
+    note: "pompe et tresse"
+    summary: "Dessoudage à la pompe puis à la tresse."
+    limits: "Traversant seulement ; les joints fins de U1 demandent une tresse étroite et du flux."
+  "IjOh5ShVX_w":
+    title: "Life Changing Tips for Wicking Solder"
+    channel: "nanofix"
+    language: en
+    published: 2025-05-31
+    duration_s: null
+    claimed_duration_s: 1272
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : carte sur tapis, rouleau de tresse."
+    note: "retirer un pont"
+    summary: "Préparer la tresse, rôle du flux, étamage de la panne, température, démonstration."
+    limits: "Méthodes de réparateur, avec matériel haut de gamme. L'ajout d'étain au plomb est inutile pour un simple pont."
+    segments:
+      - {start: 688, end: 906, source: auto_chapters, label: "flux et étamage de la panne"}
+      - {start: 1015, end: 1175, source: auto_chapters, label: "démonstration"}
+  "uUMINoNyQPQ":
+    title: "Board Bring-Up Checklist: Power On a New PCB Without Frying It"
+    channel: "LA New Product Development Team"
+    language: en
+    published: 2026-10-17
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : pointes de multimètre sur une carte hors tension, avec la légende « Check rails unpowered »."
+    note: "la liste de contrôle, en 90 secondes"
+    summary: "Avant toute alimentation : inspection, mesure de chaque ligne vers la masse, puis alimentation à courant limité, un bloc à la fois."
+    limits: "Résumé très court d'un bureau d'études, qui présente ses services à la fin ; les gestes ne sont pas détaillés."
+    segments:
+      - {start: 33, end: 58, source: author_chapters, label: "les sept étapes"}
+  "EthBylwEhdI":
+    title: "Comment savoir si un circuit intégré est MORT (sans datasheet !)"
+    channel: "TronicsHack"
+    language: fr
+    published: 2026-09-27
+    duration_s: null
+    claimed_duration_s: 786
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : multimètre et présentateur."
+    note: "réglage du multimètre"
+    summary: "Réglage du multimètre, différence entre le bip d'un court-circuit et celui d'une faible résistance, contrôle masse/alimentation."
+    limits: "Teste des circuits intégrés isolés (555, 74LS00). Sur la carte, des condensateurs déchargés peuvent faire biper brièvement."
+    segments:
+      - {start: 278, end: 447, source: author_chapters, label: "multimètre et recherche de court-circuit"}
+  "M1B4t4Ukrwk":
+    title: "Safe Circuit Board Power-Up: Troubleshoot like a Pro"
+    channel: "Altium Academy"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 578
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : présentateur au banc, alimentations, multimètre et caméra thermique."
+    note: "première mise sous tension"
+    summary: "Première mise sous tension d'une carte neuve. L'article d'Altium qui intègre la vidéo décrit : résistance de chaque ligne vers la masse, alimentation limitée en courant, puis tensions."
+    limits: "Caméra thermique facultative. Notre limite de 50 mA et l'ordre des étapes priment."
+  "IluZezVE9g0":
+    title: "Cyrob : Utilisation basique des alimentations de labo"
+    channel: "Philippe Demerliac"
+    language: fr
+    published: null
+    duration_s: null
+    claimed_duration_s: 646
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : réglages en façade d'une alimentation double."
+    summary: "Utilisation de base d'une alimentation de laboratoire, d'après le titre."
+    limits: "Présentation de l'instrument, pas d'une carte neuve."
+  "hyN3iTemDf4":
+    title: "Reversing the Polarity on LiPo Battery JST Connectors"
+    channel: "PTSolns"
+    language: en
+    published: 2025-10-21
+    duration_s: null
+    claimed_duration_s: 367
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : batterie et fiche JST, extraction d'un contact à la pointe."
+    note: "si la fiche est inversée"
+    summary: "La polarité des fiches JST-PH 2 mm varie selon les vendeurs ; comment inverser les contacts proprement."
+    limits: "Ne remplace pas la mesure au multimètre. Sortir un seul contact à la fois : deux contacts nus qui se touchent mettent la batterie en court-circuit."
+    segments:
+      - {start: 76, end: 345, source: author_chapters, label: "méthode et exemple"}
+  "Fj0XuYiE7HU":
+    title: "DIY LiPo Charge/Protect/5V Boost Circuit"
+    channel: "GreatScott!"
+    language: en
+    published: 2017-09-10
+    duration_s: null
+    claimed_duration_s: 691
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : petit circuit imprimé de charge, vu de près."
+    note: "rôle des circuits de charge et de protection"
+    summary: "Conception d'un petit circuit de charge et de protection pour une cellule LiPo."
+    limits: "Autre circuit, avec sortie 5 V. **Ne pas le reproduire** : notre carte a son chargeur et la batterie doit avoir sa propre protection. Vidéo parrainée."
+    segments:
+      - {start: 166, end: 270, source: auto_chapters, label: "partie charge et protection"}
+  "OnsE6SVHsNc":
+    title: "Save Money on PCB Assembly: KiCad Tips for JLC PCB"
+    channel: "Playduino"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 825
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "le parcours de commande"
+    summary: "Préparation KiCad et commande d'assemblage chez JLCPCB, d'après le titre et la recherche initiale."
+    limits: "Sélection de pièces par une extension KiCad, inutile ici : nos fichiers sont prêts."
+    segments:
+      - {start: 63, end: 783, source: initial_research, label: "export et commande"}
+  "v9FglN80EMM":
+    title: "Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly"
+    short_title: "KiCAD export to JLCPCB PCB manufacturing and SMT assembly"
+    channel: "Neumi"
+    language: en
+    published: 2023-03-14
+    duration_s: 948
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : carte dans KiCad, puis aperçu de placement JLCPCB avec LED et repères."
+    note: "la vérification du placement"
+    summary: "Export KiCad, puis commande et vérification de l'assemblage dans l'aperçu JLCPCB."
+    limits: "De 2023 : menus et écrans ont changé. Sauter la création des fichiers, au début. Vidéo parrainée."
+    segments:
+      - {start: 516, end: 787, source: auto_chapters, label: "commande et contrôle du placement"}
+  "V2rnSN_lwjM":
+    title: "PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)"
+    channel: "Simon Gelo"
+    language: en
+    published: 2026-04-17
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "le rôle de chaque fichier"
+    summary: "Rôle des Gerbers, des perçages, du fichier de placement et de la BOM, sur un exemple KiCad."
+    limits: "Ne montre pas le site de Seeed, ni les rotations et pièces non montées d'après ses chapitres."
+    segments:
+      - {start: 28, end: 271, source: author_chapters, label: "les fichiers et un exemple"}
+  "6O7aJwVFwW0":
+    title: "Usar Thread en ESPHome con ESP32-C6 o H2"
+    channel: "La Choza Digital"
+    language: es
+    published: 2025-08-31
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "configurer OpenThread, en espagnol"
+    summary: "Configuration d'OpenThread dans ESPHome sur ESP32-C6 ou H2, avec un chapitre « Thread n'implique pas Matter »."
+    limits: "En espagnol (activer les sous-titres traduits). Sa conclusion sur une consommation élevée ne vaut pas pour nos réglages : notre firmware est un appareil MTD qui dort entre deux interrogations."
+    segments:
+      - {start: 77, end: 320, source: author_chapters, label: "Thread sans Matter, matériel et configuration"}
+  "JO584nduPug":
+    title: "How to Add a Thread Relay to Home Assistant (100% Local Control)"
+    channel: "Gevako"
+    language: en
+    published: 2026-04-16
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : relais Gevako, puis écran d'ajout dans Home Assistant."
+    note: "récupérer le code TLV et ajouter l'appareil"
+    summary: "Ajout d'un relais ESPHome sur Thread : récupération du code TLV dans Home Assistant, puis ajout de l'appareil."
+    limits: "Produit d'un fabricant, configuré par son outil web : ne garder que la partie Home Assistant. Chez nous, le code TLV va dans `secrets.yaml`."
+  "v0v6ea7o3A0":
+    title: "Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U"
+    channel: "Glooob Domo"
+    language: fr
+    published: 2026-08-02
+    duration_s: null
+    claimed_duration_s: 482
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : dongle à deux antennes tenu en main."
+    note: "modèle proche du SLZB-MR4U"
+    summary: "Installation en réseau d'un SMLIGHT à deux radios, avec Zigbee sur une puce et Thread sur l'autre."
+    limits: "SLZB-MR5U, pas MR4U. L'article de l'auteur utilise le mode « Thread to remote OTBR » ; SMLIGHT décrit un mode plus simple, intégré à l'appareil. Ignorer la fin sur Matter."
+    segments:
+      - {start: 139, end: 229, source: author_chapters, label: "installation par le réseau"}
+  "6NqeShjuBuU":
+    title: "Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant"
+    channel: "Tinker Tut"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 535
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : carton-titre SMLIGHT, puis cartons « Matter commissioning »."
+    note: "routeur de bordure OpenThread"
+    summary: "Activation de Thread sur un SMLIGHT et routeur de bordure dans Home Assistant, d'après la recherche initiale."
+    limits: "SLZB-MRW10, pas MR4U. Les images de la seconde moitié traitent de l'ajout Matter, à ignorer."
+    segments:
+      - {start: 102, end: 336, source: initial_research, label: "Thread et routeur de bordure"}
+  "b5C9SPVlU4U":
+    title: "Using Inexpensive 433 MHz RF Modules with Arduino"
+    channel: "DroneBot Workshop"
+    language: en
+    published: 2018-02-17
+    duration_s: null
+    claimed_duration_s: 1790
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : montage émetteur sur plaque d'essai."
+    note: "câblage du FS1000A et antenne"
+    summary: "Modules 433 MHz bon marché, longueur d'antenne et modulation d'amplitude."
+    limits: "Arduino et bibliothèque générique : garder nos broches et notre firmware."
+    segments:
+      - {start: 235, end: 658, source: author_chapters, label: "modules, antenne et modulation"}
+  "D6_dkgZsyyA":
+    title: "[FR] Flipper zero explication complète du module SubGhz !"
+    channel: "Kanjian"
+    language: fr
+    published: 2023-10-11
+    duration_s: null
+    claimed_duration_s: 2147
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : écran du Flipper Zero réglé sur 433,92 MHz, AM650."
+    note: "mode Read"
+    summary: "Tour complet du menu Sub-GHz : analyseur de fréquence, Read et Read RAW."
+    limits: "À n'utiliser que sur son propre matériel. Ne pas publier de capture : le code est une clé."
+    segments:
+      - {start: 986, end: 1640, source: author_chapters, label: "lire un signal connu (Read)"}
+      - {start: 319, end: 715, source: author_chapters, label: "analyseur de fréquence"}
+  "AMFvhXeDP38":
+    title: "Flipper Zero - Sub GHz - Frequency Analyzer"
+    channel: "Low Orbit Flux"
+    language: en
+    published: 2025-03-23
+    duration_s: null
+    claimed_duration_s: 120
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : écran « Frequency Analyzer » du Flipper Zero."
+    summary: "Analyseur de fréquence du Flipper Zero, pour vérifier la fréquence d'émission."
+    limits: "Vidéo verticale, sans description ; ne montre pas le mode Read d'après les images."
+  "A5-FEQfUw44":
+    title: "Simple Electronic Enclosure in FreeCAD"
+    channel: "CAD CAM Lessons"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 781
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : volume creusé puis fond et couvercle dans FreeCAD."
+    note: "fond et couvercle"
+    summary: "Boîtier en deux parties dans FreeCAD."
+    limits: "Boîtier générique : appliquer nos cotes et zones sans métal. Découpe USB-C et plots non constatés."
+  "7ax-VmkeHrE":
+    title: "3D Model Perfect PCB Project Boxes in Minutes! | Fusion360 Tutorial"
+    short_title: "3D Model Perfect PCB Project Boxes in Minutes!"
+    channel: "Garage Tinkering"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 1809
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "Fusion, à partir du modèle 3D de la carte"
+    summary: "Boîtier dessiné autour d'une carte importée dans Fusion, d'après le titre et la recherche initiale."
+    limits: "Fusion demande un compte. Nos jeux et nos zones radio priment."
+    segments:
+      - {start: 43, end: 1682, source: initial_research, label: "import de la carte et boîtier"}
+  "TEAD8yKPEkc":
+    title: "3d Printing PETG For Beginners! Great For Functional Parts"
+    channel: "ModBot"
+    language: en
+    published: 2022-01-29
+    duration_s: null
+    claimed_duration_s: 996
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "PETG"
+    summary: "Propriétés du PETG, matériel et réglages du trancheur."
+    limits: "Pas de réglage des jeux d'assemblage d'après ses chapitres."
+    segments:
+      - {start: 668, end: null, source: auto_chapters, label: "réglages du trancheur"}
+  "HpgkXJZ2MtI":
+    title: "POURQUOI ET COMMENT imprimer de l'ASA ? #filament 3D"
+    short_title: "Pourquoi et comment imprimer de l'ASA ?"
+    channel: "Polyfab3D"
+    language: fr
+    published: 2024-09-20
+    duration_s: 1593
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "ASA"
+    summary: "Caractéristiques de l'ASA et réglages d'impression."
+    limits: "L'ASA demande un caisson et une bonne aération. Chaîne d'un vendeur de filament."
+    segments:
+      - {start: 560, end: 1200, source: author_chapters, label: "réglages de l'ASA"}
+  "LUB8RWzzLWc":
+    title: "#386 How to measure low Currents for ESP/Arduino? Power Profiler, Otii, µCurrent Gold, Joulescope"
+    short_title: "#386 How to measure low Currents for ESP/Arduino?"
+    channel: "Andreas Spiess"
+    language: en
+    published: 2021-06-13
+    duration_s: null
+    claimed_duration_s: 1055
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : comparaison µCurrent et CurrentRanger, appareils de mesure."
+    note: "limites du multimètre, puis PPK2"
+    summary: "Pourquoi un multimètre ne suffit pas toujours, et comparaison d'outils de mesure."
+    limits: "Cartes ESP32 d'origine. Le chapitre sur l'émulation de batterie remplace la batterie : ne jamais brancher les deux."
+    segments:
+      - {start: 219, end: 331, source: auto_chapters, label: "limites du multimètre et veille"}
+      - {start: 405, end: 623, source: auto_chapters, label: "Power Profiler Kit II"}
+  "D_GeCXIrokI":
+    title: "Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?"
+    channel: "Nerdy Exile"
+    language: en
+    published: 2026-10-31
+    duration_s: null
+    claimed_duration_s: 599
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : courant de veille affiché, module XIAO ESP32-C6."
+    note: "ESP32-C6 en veille et en émission"
+    summary: "Mesure d'un ESP32-C6 au PPK2 en mode source, USB débranché, puis estimation d'autonomie."
+    limits: "Wi-Fi et ESP-NOW, pas Thread. **PPK2 à la place de la batterie, jamais en plus**, USB débranché."
+    segments:
+      - {start: 279, end: 577, source: author_chapters, label: "sécurité, câblage et mesures"}
+  "j2vch6wAddc":
+    title: "Lesson 4: Triggering Part 1 - What the heck is triggering?"
+    short_title: "Lesson 4: Triggering Part 1"
+    channel: "Keysight Hands-On"
+    language: en
+    published: 2021-11-04
+    duration_s: null
+    claimed_duration_s: 364
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur devant deux oscilloscopes."
+    note: "déclenchement de l'oscilloscope"
+    summary: "Principe du déclenchement d'un oscilloscope, d'après le titre."
+    limits: "Général ; pas de chute de tension ni de trame radio."
+  "tSFLTRMYXEA":
+    title: "Using Rigol Oscilloscope Trigger to detect voltage drop"
+    channel: "Louie Earle"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 191
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : réglages en façade d'un oscilloscope Rigol."
+    note: "capturer une chute de tension"
+    summary: "Réglage du déclenchement d'un Rigol pour attraper une chute de tension."
+    limits: "Menus propres à Rigol. Pour nous : seuil à 3,0 V sur C5, masse de sonde courte."
+  "4KMBHha5y0I":
+    title: "Calibration du NanoVNA pour une mesure S11"
+    channel: "S. P."
+    language: fr
+    published: 2025-01-19
+    duration_s: null
+    claimed_duration_s: 234
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : éléments d'étalonnage vissés sur le NanoVNA."
+    summary: "Étalonnage ouvert, court-circuit, charge du NanoVNA pour mesurer le S11."
+    limits: "Étalonnage à la prise de l'appareil ; chez nous, il se fait **au bout du coax soudé**."
+  "hLPNOp0RXD8":
+    title: "NanoVNA - Overview and antenna measurements with S11"
+    channel: "MegawattKS"
+    language: en
+    published: 2020-08-03
+    duration_s: 587
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : courbe S11 sur l'écran du NanoVNA."
+    note: "lire une courbe S11"
+    summary: "Lecture du S11 d'une antenne et réglage de la plage de fréquence."
+    limits: "Antenne HF verticale, pas 433 MHz."
+    segments:
+      - {start: 168, end: 365, source: auto_chapters, label: "mesurer une antenne"}
+  "rbXq0ZwjETo":
+    title: "019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA"
+    channel: "HB9BLA Wireless"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 648
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : antenne imprimée reliée par coax à un NanoVNA."
+    note: "même démarche, sur une antenne imprimée"
+    summary: "Accord d'une antenne imprimée au NanoVNA, d'après le titre."
+    limits: "Autre forme d'antenne et autre fréquence. Chez nous on ne coupe que si la fréquence est trop basse, 1 mm à la fois."
+  "x1m8G8MAeUQ":
+    title: "PCB Antenna - How To Design, Measure And Tune"
+    channel: "Robert Feranec"
+    language: en
+    published: 2023-08-31
+    duration_s: null
+    claimed_duration_s: 5732
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentation, puis routage d'antenne dans un logiciel de CAO."
+    note: "coax et réseau d'accord"
+    summary: "Étalonnage du câble, mesure de l'antenne, choix d'un composant d'accord et ajustement de la longueur."
+    limits: "À 2,4 GHz, avec du matériel de laboratoire : valeurs non transposables à 433 MHz."
+    segments:
+      - {start: 4184, end: 5272, source: author_chapters, label: "câble, mesure, accord et longueur"}
+  "6Dtp06-uI38":
+    title: "BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18"
+    channel: "Crazy Danish Hacker"
+    language: en
+    published: 2016-08-20
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : bureau Kali Linux."
+    note: "premiers essais de bladeRF-cli"
+    summary: "Installation d'une bladeRF, chargement du FPGA et usage de base de bladeRF-cli."
+    limits: "De 2016, sous Kali : commandes d'installation périmées, suivre Nuand. Modèle exact non précisé ; ni 433 MHz ni OOK dans les chapitres."
+    segments:
+      - {start: 300, end: 466, source: auto_chapters, label: "bladeRF-cli et chargement du FPGA"}
+  "sbqMqb6FVMY":
+    title: "Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs"
+    channel: "hubmartin"
+    language: en
+    published: 2019-01-18
+    duration_s: null
+    claimed_duration_s: 725
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : impulsions OOK et bits dans Universal Radio Hacker."
+    note: "signal 433 MHz de prises télécommandées"
+    summary: "Capture et décodage d'une télécommande 433 MHz dans Universal Radio Hacker."
+    limits: "Autre récepteur que la bladeRF, d'après la recherche initiale. **S'arrêter à 8:06** : la suite programme un émetteur. Ne pas réémettre une trame de porte."
+    segments:
+      - {start: 204, end: 486, source: auto_chapters, label: "réception, démodulation et analyse"}
+  "aodZfsLw3Ho":
+    title: "low-cost 433MHz antenna shootout (eight of 'em)"
+    channel: "Marcel Post"
+    language: en
+    published: null
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : essai sur un terrain, antennes filaires sur un petit module radio."
+    note: "comparer huit antennes 433 MHz"
+    summary: "Essai en extérieur de huit antennes 433 MHz bon marché, d'après le titre."
+    limits: "Module émetteur différent et pas de bladeRF : reprendre l'idée, une seule variable à la fois, pas ses résultats."
+  "OCP7BdmnL2I":
+    title: "How to solder the castellated/edge-plated ESP32 module on a PCB"
+    channel: "Elektor TV"
+    language: en
+    published: 2017-06-20
+    duration_s: null
+    claimed_duration_s: 124
+    status: replaced
+    replaced_by: "h9_0Os9QEY8"
+    reason: "Annoncée comme une soudure au fer ; les images montrent de la pâte à la seringue et un passage au four, impossible avec U1 à poser sur une carte déjà assemblée."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : pâte à la seringue, tiroir de four, module posé."
+    summary: "Pose d'un module ESP32 à demi-trous avec pâte et four."
+    limits: "Méthode au four."
+  "o7OqvwqNCbo":
+    title: "FASTEST Way to Detect Shorts on Motherboards | laptop motherboard short circuit repair 2"
+    channel: "Electronics Repair Basics_ERB"
+    language: en
+    published: 2025-06-02
+    duration_s: null
+    claimed_duration_s: 563
+    status: replaced
+    replaced_by: "uUMINoNyQPQ"
+    reason: "Cartes mères de PC portables, trop éloignées d'une carte neuve à deux couches."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : multimètre sur carte mère, bandeaux d'abonnement."
+    summary: "Recherche de court-circuit sur carte mère."
+    limits: "Autre type de carte, contenu très promotionnel."
+  "MTzFFOBYyZA":
+    title: "Universal Radio Hacker - A beginners guide to decoding SDR digital signals"
+    channel: "Darwinius Maximus"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 945
+    status: replaced
+    replaced_by: "sbqMqb6FVMY"
+    reason: "Part d'une capture déjà enregistrée, et l'image centrale montre une sinusoïde, pas de l'OOK ; la remplaçante montre un vrai signal 433 MHz."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : fenêtre d'analyse de signal d'Universal Radio Hacker."
+    summary: "Analyse d'un signal enregistré dans Universal Radio Hacker."
+    limits: "Pas de réception."
+  "D5mZ0V0KqEE":
+    title: "Seeed Studio Fusion PCB Assembly (PCBA) Service"
+    channel: "Seeed Studio"
+    language: en
+    published: 2018-08-09
+    duration_s: 214
+    status: rejected
+    reason: "Présentation commerciale de 2018 : ni envoi des fichiers, ni BOM, ni placement."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : cartes et bobines de composants dans l'atelier."
+    summary: "Visite du service d'assemblage de Seeed."
+    limits: "Aucune étape de commande."

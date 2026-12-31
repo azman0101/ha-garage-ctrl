@@ -21,18 +21,36 @@ ESP32-H2-DevKitM-1 et module FS1000A **433,92 MHz** :
 | DATA (ou ATAD) | GPIO10 |
 | ANT | fil droit de 17,3 cm |
 
-Vidéo : [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) (DroneBot Workshop, EN, 30 min) : câblage du FS1000A et antenne. Elle utilise un Arduino : garder les broches ci-dessus.
+<!-- videos:montage:debut (généré, modifier docs/training/videos.yaml) -->
+
+**Vidéos**
+
+- [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) (DroneBot Workshop, EN, ~30 min) : câblage du FS1000A et antenne
+
+<!-- videos:montage:fin -->
+
+La vidéo utilise un Arduino : garder les broches ci-dessus.
 
 ## Installer
 
 Il faut un routeur de bordure Thread dans Home Assistant.
 
+<!-- videos:thread:debut (généré, modifier docs/training/videos.yaml) -->
+
 **Vidéos**
 
-- [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0) (Glooob Domo, FR, 8 min) : modèle proche du SLZB-MR4U
-- [SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU&t=102s) (Tinker Tut, EN, 9 min) : routeur de bordure OpenThread
+- [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0&t=139s) (Glooob Domo, FR, ~8 min) : modèle proche du SLZB-MR4U
+- [Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU&t=102s) (Tinker Tut, EN, ~9 min) : routeur de bordure OpenThread
+- À lire : [SMLIGHT : Thread Border Router](https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router), [Home Assistant : Thread](https://www.home-assistant.io/integrations/thread/)
+- [Usar Thread en ESPHome con ESP32-C6 o H2](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=77s) (La Choza Digital, ES, durée inconnue) : configurer OpenThread, en espagnol
+- [How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug) (Gevako, EN, durée inconnue) : récupérer le code TLV et ajouter l'appareil
+- À lire : [ESPHome : OpenThread](https://esphome.io/components/openthread/), [Appareil Thread avec ESPHome et ESP32-H2 (article)](https://botmonster.com/smart-home/esphome-thread-esp32-h2-device/)
 
-Ignorer les parties Matter. **Ne pas changer le firmware de la radio qui gère déjà Zigbee.** Côté ESPHome : [documentation OpenThread](https://esphome.io/components/openthread/).
+<!-- videos:thread:fin -->
+
+Ignorer les parties Matter. **Ne pas changer le mode ni le firmware de la radio qui gère déjà Zigbee.**
+
+Sur un SMLIGHT de la série U (dont le SLZB-MR4U), avec SLZB-OS 3.5.0 ou plus : choisir le mode « Thread Border Router » sur la radio libre, attendre « Running », puis ajouter l'intégration OpenThread Border Router avec l'adresse affichée ([notice SMLIGHT](https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router)). Ce mode coupe le pont Wi-Fi et le Zigbee Hub intégré ; l'autre radio continue de fonctionner. L'interface REST n'a pas de mot de passe : limiter les ordinateurs autorisés.
 
 ```bash
 pip install esphome==2026.12.3

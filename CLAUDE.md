@@ -32,3 +32,8 @@
 - Résultat attendu : 0 erreur, et 3 avertissements connus (ERC : symbole BSS138 ; DRC : sérigraphie de J1 au bord, deux fois).
 - Après une modification, comparer les anciens et nouveaux Gerbers calque par calque et dire si le fichier déjà envoyé au fabricant doit être remplacé.
 - Ne pas présenter comme testé ce qui n'est que simulé ou compilé.
+
+## Vidéos
+
+- Source unique : `docs/training/videos.yaml`. Les sections entre balises `videos:` et `GUIDE_VIDEO.md` sont générés par `scripts/verify_videos.py`.
+- Ne pas indiquer un niveau de preuve non obtenu. Inconnu = `null`.
