@@ -1,0 +1,193 @@
+"""Insère l'atelier illustré avant le carton final du film monté par timelapse.py."""
+import json
+import subprocess as sp
+import tempfile
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+MEDIA = Path(__file__).resolve().parents[1] / 'media'
+FPS = 24
+INK = '#092727'
+GOLD = '#ffcb62'
+MINT = '#95e3c9'
+WHITE = '#f6faf8'
+# Étape du niveau 6, secondes, vue Blender, titre, geste, contrôle, repère sur la vue (350 × 230).
+PLANS = [
+    (1, 8, 'recue', 'Préparer le poste',
+     'Débranche la batterie et l’USB. Immobilise la carte et inspecte les deux faces à la loupe.',
+     'Lunettes, extraction des fumées et support de fer. Entraîne-toi sur une carte de rebut.', None),
+    (2, 8, 'u1_aligner', 'Aligner U1',
+     'Dépose un peu de flux. Pose le module avec son antenne vers le bord droit de la carte.',
+     'Regarde de dessus. Sur les trois côtés, centre chaque demi-trou sur sa pastille.', (175, 115, 33)),
+    (3, 8, 'u1_coins', 'Fixer deux coins',
+     'Tiens le module avec une pince. Soude un premier coin, puis le coin opposé.',
+     'Vérifie les trois rangées avant de continuer. Si le module a bougé, reprends le point.', (121, 119, 26)),
+    (4, 12, None, 'Le geste au ralenti',
+     'Pose la panne du fer contre le contact et la pastille de cuivre en même temps.',
+     'La durée du schéma est illustrative. Évite de maintenir le fer sur la carte.', None),
+    (4, 7, 'u1_bords', 'Souder les bords',
+     'Répète le geste contact par contact. Alterne les côtés pour laisser refroidir le module.',
+     'L’étain relie le demi-trou à sa pastille sans toucher la pastille voisine.', (160, 125, 25)),
+    (4, 8, 'u1_pont', 'Repérer un pont',
+     'Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et de la tresse à dessouder.',
+     'Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés.', (179, 126, 28)),
+    (5, 9, 'u1_dos', 'La masse sous U1',
+     'Retourne la carte. Les trois trous métallisés donnent accès à la pastille centrale du module.',
+     'Chauffe et apporte un peu d’étain par le dos. Un trou rempli ne prouve pas que le joint caché est bon.', (176, 118, 26)),
+    (6, 7, 'j2_poser', 'Orienter J2',
+     'Insère les deux pattes par le dessus. L’ouverture de la prise doit regarder le bord de la carte.',
+     'Plaque le connecteur contre le circuit. La batterie reste débranchée.', (165, 150, 26)),
+    (6, 8, 'j2_dos', 'Souder J2 au dos',
+     'Chauffe la première patte avec son anneau de cuivre. Apporte un peu d’étain et laisse refroidir.',
+     'Contrôle la position de J2 avant de souder la seconde patte. Les deux joints doivent rester séparés.', (177, 108, 38)),
+    (7, 9, 'courts', 'Avant le courant',
+     'Hors tension, teste la continuité entre chaque rail et la masse, puis entre les rails.',
+     'Sur C4, vérifie le 3,3 V et la masse. Si le bip persiste, cherche la cause avant de brancher.', (162, 134, 30)),
+    (8, 9, 'labo', 'Essai sur établi',
+     'Sans USB ni batterie, règle la source sur 3,7 V, limite à 50 mA. Vérifie la polarité avant de l’allumer.',
+     'Vise 3,3 V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage.', None),
+    (9, 9, 'batterie', 'Vérifier la polarité',
+     'Retire la source de laboratoire. Mesure la tension de la LiPo protégée sans court-circuiter sa fiche.',
+     'Compare le + mesuré au + de J2 avant de brancher. La couleur des fils ne garantit pas la polarité.', (188, 155, 28)),
+]
+GESTES = [
+    PLANS[3][4],
+    'Présente le fil d’étain à la jonction chaude. L’étain doit mouiller les deux surfaces.',
+    'Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint.',
+    'Éloigne le fer et laisse le joint refroidir sans bouger le module.',
+]
+
+
+@lru_cache(None)
+def police(taille, graisse=500):
+    f = ImageFont.truetype(str(MEDIA / 'lexend.woff2'), taille)
+    f.set_variation_by_axes([graisse])
+    return f
+
+
+def bloc(d, x, y, largeur, texte, taille, couleur, graisse=500):
+    f = police(taille, graisse)
+    ligne = ''
+    for mot in texte.split():
+        suite = (ligne + ' ' + mot).strip()
+        if d.textlength(suite, font=f) > largeur:
+            d.text((x, y), ligne, couleur, f, 'lt')
+            ligne = mot
+            y += taille + 9
+        else:
+            ligne = suite
+    d.text((x, y), ligne, couleur, f, 'lt')
+    return y + taille
+
+
+def coupe(d, t):
+    """Coupe de principe du contact latéral. La panne touche le cuivre et la métallisation."""
+    def rampe(a, b):
+        u = max(0, min(1, (t-a)/(b-a)))
+        return u*u*(3-2*u)
+
+    d.rounded_rectangle((36, 118, 804, 620), 14, '#143c3c')
+    d.rectangle((76, 456, 764, 536), '#2c775c')
+    d.rectangle((161, 433, 605, 456), '#e6a14e')
+    d.rectangle((96, 235, 332, 432), '#3d555e')
+    d.rectangle((332, 235, 355, 432), '#e6a14e')
+    d.text((130, 270), 'Module U1', WHITE, police(26))
+    d.text((130, 318), 'Contact', GOLD, police(24))
+    d.line((243, 335, 342, 335), GOLD, 3)
+    d.text((390, 472), 'Pastille de cuivre', WHITE, police(24))
+    d.text((97, 550), 'Coupe de principe · au ralenti', MINT, police(23))
+    r = 1-rampe(.4, 1.8)+rampe(9, 10.1)
+    x, y = 357+int(145*r), 432-int(131*r)
+    d.polygon([(x,y),(x+18,y-65),(x+68,y-108),(x+116,y-62),(x+59,y-18)], '#acbec3')
+    d.line((x+87,y-85,x+195,y-181), '#748e98', 67)
+    d.text((x+102,y-229), 'Fer', WHITE, police(25))
+    u = rampe(4, 5.9)
+    if u:
+        d.polygon([(356,433),(356,433-int(74*u)),(356+int(14*u),433-int(35*u)),
+                   (356+int(39*u),433-int(13*u)),(356+int(105*u),433)], '#dcedef')
+    x = 396+int(217*(1-rampe(3,4.2)+rampe(6,7)))
+    d.line((x,419-int((x-396)*.23),747,338), '#e1e9ed', 12)
+    d.text((625,367),'Fil d’étain',WHITE,police(24))
+
+
+def plan(i, t, photo):
+    etape, duree, vue, titre, geste, controle, cible = PLANS[i]
+    im = Image.new('RGB', (1280,720), INK)
+    d = ImageDraw.Draw(im)
+    d.text((36, 34), 'ATELIER  /  '+str(etape)+' SUR 9', GOLD, police(25,650))
+    d.text((1244, 34), 'IMAGE DE SYNTHÈSE' if vue else 'SCHÉMA ANIMÉ', MINT, police(23), 'ra')
+    d.line((36, 90, 1244, 90), '#42605b', 2)
+    if vue:
+        im.paste(photo, (36,118))
+        if cible:
+            x, y, rayon = cible
+            x, y = 36+x*768/350, 118+y*504/230
+            r = rayon*768/350
+            for couleur, ep in [(INK, 8), (GOLD, 4)]:
+                d.arc((x-r,y-r,x+r,y+r), -90, -90+int(360*min(1,t/.75)), couleur, ep)
+    else:
+        coupe(d, t)
+        geste = GESTES[int(t//3)]
+    y = bloc(d,838,126,415,titre,35,GOLD,650)
+    y = bloc(d,838,y+32,407,geste,28,WHITE)
+    y = bloc(d,838,y+34,407,controle,24,MINT)
+    assert y < 650, (titre,y)
+    d.text((36,655), 'Soudure et contrôles   /   Niveau 6', WHITE, police(23))
+    for j in range(len(PLANS)):
+        x = 633+j*51
+        d.rectangle((x,669,x+41,675), '#42605b')
+        if j<=i:
+            d.rectangle((x,669,x+41*(1 if j<i else t/duree),675), GOLD)
+    return im
+
+
+def monter(film):
+    meta = film.with_suffix('.json')
+    infos = json.loads(meta.read_text())
+    if 'atelier' in infos:
+        raise ValueError('Utiliser le film court produit par timelapse.py')
+    fin, nom = infos['reperes'].pop()
+    assert nom == 'Fin'
+    debut = round(fin*FPS)/FPS
+    duree = sum(p[1] for p in PLANS)
+    infos['atelier'] = []
+    with tempfile.TemporaryDirectory(dir=film.parent) as temp:
+        sortie = Path(temp)/'film.mp4'
+        son = bool(infos.get('phrases'))
+        filtres = [f'[0:v]trim=end_frame={round(fin*FPS)},setpts=PTS-STARTPTS[a]',
+                   f'[0:v]trim=start_frame={round(fin*FPS)},setpts=PTS-STARTPTS[b]',
+                   '[1:v]fps=24,format=yuv420p[mid]',
+                   '[a][mid][b]concat=n=3:v=1:a=0[v]']
+        if son:
+            filtres += [f'[0:a]atrim=end={debut},asetpts=PTS-STARTPTS,apad=pad_dur={duree}[c]',
+                        f'[0:a]atrim=start={debut},asetpts=PTS-STARTPTS[d]',
+                        '[c][d]concat=n=2:v=0:a=1[audio]']
+        cmd = ['ffmpeg','-loglevel','error','-i',str(film),'-f','rawvideo','-s','1280x720',
+               '-pix_fmt','rgb24','-r','12','-i','-','-filter_complex',';'.join(filtres),'-map','[v]']
+        if son:
+            cmd += ['-map','[audio]','-c:a','aac','-b:a','128k']
+        cmd += ['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',
+                '-movflags','+faststart','-map_metadata','-1',str(sortie)]
+        with sp.Popen(cmd, stdin=sp.PIPE) as ff:
+            t = debut
+            for i,(etape,sec,vue,titre,geste,controle,_) in enumerate(PLANS):
+                photo = Image.open(MEDIA/(vue+'.webp')).convert('RGB').resize((768,504), Image.Resampling.LANCZOS) if vue else None
+                infos['atelier'].append([round(t,3),etape,titre,geste if vue else ' '.join(GESTES),controle])
+                for k in range(sec*12):
+                    ff.stdin.write(plan(i,k/12,photo).tobytes())
+                t += sec
+        if ff.returncode:
+            raise RuntimeError('Échec du montage')
+        for phrase in infos.get('phrases',[]):
+            if phrase[0]>=fin:
+                phrase[0]=round(phrase[0]+duree,2)
+        infos['reperes'].append([round(t,3),nom])
+        infos['duree']=round(infos['duree']+duree,1)
+        sortie.replace(film)
+        meta.write_text(json.dumps(infos,ensure_ascii=False,indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    monter(MEDIA/'timelapse.mp4')

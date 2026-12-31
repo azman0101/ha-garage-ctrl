@@ -1,1 +1,189 @@
-{"duree": 64.8, "reperes": [[0, "Titre"], [4.8, "Reconstitution : pièces"], [20.2, "Reconstitution : pistes"], [29.4, "Vrai historique"], [44.8, "Le reste du projet"], [50.5, "Assemblage à venir"], [60.4, "Fin"]], "phrases": [[0, "Voici comment une carte électronique prend forme, du premier fichier à la commande."], [4.81, "Ceci est une reconstitution."], [6.72, "On pose d'abord l'émetteur, puis l'antenne et son filtre."], [10.68, "Voici le cerveau : un ESP32-H2."], [12.79, "Viennent ensuite le régulateur, la charge de la batterie, la prise USB-C, et la mesure de batterie."], [20.21, "Les pistes relient les pièces."], [22.02, "Les vias, de petits trous, passent d'une face à l'autre."], [25.34, "Enfin, la masse remplit les vides, sauf autour des antennes."], [29.43, "Voici maintenant les vrais états du projet."], [32.08, "En révision B, le quartz, dessiné trop grand, est corrigé."], [35.76, "Puis les scripts sont simplifiés, et les textes passent en anglais, des deux côtés."], [40.95, "Enfin, une fausse alerte de court-circuit disparaît."], [44.75, "Autour de la carte, il y a aussi un programme, des contrôles automatiques et de la documentation."], [50.49, "La suite est une image de synthèse, car aucune carte n'est encore fabriquée."], [55.11, "Tu souderas deux pièces à la main : le module U1, et la prise de batterie, J2."], [60.44, "À toi de jouer."], [61.22, "Commence par un montage d'essai : rien n'est encore mesuré."]]}
+{
+  "duree": 166.8,
+  "reperes": [
+    [
+      0,
+      "Titre"
+    ],
+    [
+      4.8,
+      "Reconstitution : pièces"
+    ],
+    [
+      20.2,
+      "Reconstitution : pistes"
+    ],
+    [
+      29.4,
+      "Vrai historique"
+    ],
+    [
+      44.8,
+      "Le reste du projet"
+    ],
+    [
+      50.5,
+      "Assemblage à venir"
+    ],
+    [
+      162.417,
+      "Fin"
+    ]
+  ],
+  "phrases": [
+    [
+      0,
+      "Voici comment une carte électronique prend forme, du premier fichier à la commande."
+    ],
+    [
+      4.81,
+      "Ceci est une reconstitution."
+    ],
+    [
+      6.72,
+      "On pose d'abord l'émetteur, puis l'antenne et son filtre."
+    ],
+    [
+      10.68,
+      "Voici le cerveau : un ESP32-H2."
+    ],
+    [
+      12.79,
+      "Viennent ensuite le régulateur, la charge de la batterie, la prise USB-C, et la mesure de batterie."
+    ],
+    [
+      20.21,
+      "Les pistes relient les pièces."
+    ],
+    [
+      22.02,
+      "Les vias, de petits trous, passent d'une face à l'autre."
+    ],
+    [
+      25.34,
+      "Enfin, la masse remplit les vides, sauf autour des antennes."
+    ],
+    [
+      29.43,
+      "Voici maintenant les vrais états du projet."
+    ],
+    [
+      32.08,
+      "En révision B, le quartz, dessiné trop grand, est corrigé."
+    ],
+    [
+      35.76,
+      "Puis les scripts sont simplifiés, et les textes passent en anglais, des deux côtés."
+    ],
+    [
+      40.95,
+      "Enfin, une fausse alerte de court-circuit disparaît."
+    ],
+    [
+      44.75,
+      "Autour de la carte, il y a aussi un programme, des contrôles automatiques et de la documentation."
+    ],
+    [
+      50.49,
+      "La suite est une image de synthèse, car aucune carte n'est encore fabriquée."
+    ],
+    [
+      55.11,
+      "Tu souderas deux pièces à la main : le module U1, et la prise de batterie, J2."
+    ],
+    [
+      162.44,
+      "À toi de jouer."
+    ],
+    [
+      163.22,
+      "Commence par un montage d'essai : rien n'est encore mesuré."
+    ]
+  ],
+  "atelier": [
+    [
+      60.417,
+      1,
+      "Préparer le poste",
+      "Débranche la batterie et l’USB. Immobilise la carte et inspecte les deux faces à la loupe.",
+      "Lunettes, extraction des fumées et support de fer. Entraîne-toi sur une carte de rebut."
+    ],
+    [
+      68.417,
+      2,
+      "Aligner U1",
+      "Dépose un peu de flux. Pose le module avec son antenne vers le bord droit de la carte.",
+      "Regarde de dessus. Sur les trois côtés, centre chaque demi-trou sur sa pastille."
+    ],
+    [
+      76.417,
+      3,
+      "Fixer deux coins",
+      "Tiens le module avec une pince. Soude un premier coin, puis le coin opposé.",
+      "Vérifie les trois rangées avant de continuer. Si le module a bougé, reprends le point."
+    ],
+    [
+      84.417,
+      4,
+      "Le geste au ralenti",
+      "Pose la panne du fer contre le contact et la pastille de cuivre en même temps. Présente le fil d’étain à la jonction chaude. L’étain doit mouiller les deux surfaces. Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint. Éloigne le fer et laisse le joint refroidir sans bouger le module.",
+      "La durée du schéma est illustrative. Évite de maintenir le fer sur la carte."
+    ],
+    [
+      96.417,
+      4,
+      "Souder les bords",
+      "Répète le geste contact par contact. Alterne les côtés pour laisser refroidir le module.",
+      "L’étain relie le demi-trou à sa pastille sans toucher la pastille voisine."
+    ],
+    [
+      103.417,
+      4,
+      "Repérer un pont",
+      "Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et de la tresse à dessouder.",
+      "Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés."
+    ],
+    [
+      111.417,
+      5,
+      "La masse sous U1",
+      "Retourne la carte. Les trois trous métallisés donnent accès à la pastille centrale du module.",
+      "Chauffe et apporte un peu d’étain par le dos. Un trou rempli ne prouve pas que le joint caché est bon."
+    ],
+    [
+      120.417,
+      6,
+      "Orienter J2",
+      "Insère les deux pattes par le dessus. L’ouverture de la prise doit regarder le bord de la carte.",
+      "Plaque le connecteur contre le circuit. La batterie reste débranchée."
+    ],
+    [
+      127.417,
+      6,
+      "Souder J2 au dos",
+      "Chauffe la première patte avec son anneau de cuivre. Apporte un peu d’étain et laisse refroidir.",
+      "Contrôle la position de J2 avant de souder la seconde patte. Les deux joints doivent rester séparés."
+    ],
+    [
+      135.417,
+      7,
+      "Avant le courant",
+      "Hors tension, teste la continuité entre chaque rail et la masse, puis entre les rails.",
+      "Sur C4, vérifie le 3,3 V et la masse. Si le bip persiste, cherche la cause avant de brancher."
+    ],
+    [
+      144.417,
+      8,
+      "Essai sur établi",
+      "Sans USB ni batterie, règle la source sur 3,7 V, limite à 50 mA. Vérifie la polarité avant de l’allumer.",
+      "Vise 3,3 V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage."
+    ],
+    [
+      153.417,
+      9,
+      "Vérifier la polarité",
+      "Retire la source de laboratoire. Mesure la tension de la LiPo protégée sans court-circuiter sa fiche.",
+      "Compare le + mesuré au + de J2 avant de brancher. La couleur des fils ne garantit pas la polarité."
+    ]
+  ]
+}

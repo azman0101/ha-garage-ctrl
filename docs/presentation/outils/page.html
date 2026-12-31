@@ -75,6 +75,17 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 .st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--trait)}.st td,.st th[scope=row]{display:block;border:0;padding:3px 0}.st td[data-l]::before{content:attr(data-l) " : ";font-weight:600}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}.fixe{scroll-behavior:auto}
 @media print{nav,.b,.rang{display:none}}
+#reperes .atelier{flex-basis:100%;margin:12px 0 2px;color:white;font-weight:600}
+#reperes button[aria-current],#gestes button[aria-current]{background:var(--or);color:var(--encre)}
+#gestes{margin-top:22px}
+#gestes article{border-top:1px solid var(--trait);padding-block:14px}
+#gestes button{cursor:pointer;background:var(--vert);color:white;border:0;border-radius:7px;min-height:44px;font:500 16px Lexend,sans-serif;padding:9px 14px;margin-bottom:8px}
+#gestes small{font-size:14px}
+.film-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px auto}
+#consigne{color:white;padding:18px 10px 0}
+#consigne h3{color:var(--or)}
+.pause-atelier{display:flex;align-items:center;gap:12px;min-height:48px;color:white;cursor:pointer;margin-top:8px}
+.pause-atelier input{width:22px;height:22px;flex:none}
 </style>
 </head>
 <body>
@@ -138,9 +149,13 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <form class="quiz" data-q="2"></form></section>
 
 <section class="bande" id="n3" data-n="3"><p class="niv">Niveau 3 : la carte prend forme</p><h2>D'un rectangle vide à une carte prête à commander</h2>
-<p class="intro">Le film dure @@DUREE@@ secondes, @@SON@@. L'étiquette en haut à gauche dit toujours ce que tu regardes : une reconstitution, le vrai historique, ou une image de synthèse.</p>
-<div class="tl"><video id="film" controls preload="metadata" playsinline poster="media/timelapse.webp" width="1280" height="720" src="media/timelapse.mp4" aria-describedby="resume"></video><div class="rang" id="reperes">@@REPERES@@</div></div>@@TRANSCRIPTION@@
-<div class="duo" style="margin-top:34px"><div><h3>Ce qui est vrai, ce qui est rejoué</h3><p id="resume">L'historique garde cinq enregistrements de la carte. Entre deux, les étapes ne sont pas conservées. La pose des pièces et le tracé des pistes sont donc rejoués depuis la carte finale, dans un ordre choisi pour la vidéo. Les cinq états datés, eux, sont les vrais.</p><p>La carte finale compte {{666 segments|con|PCB}} de piste. Un [[via]] fait passer un signal d'une face à l'autre : il y en a {{224|con|PCB|224 vias}}. Le reste du cuivre est relié à la [[masse]].</p></div>
+<p class="intro">Du dessin à la soudure en @@DUREE@@. Après la présentation, suis les gestes à l’écran, sans son. @@SON@@</p>
+<div class="film-actions"><button type="button" class="b" id="atelier">Voir directement l’atelier</button><a class="b clair" href="#n6">Ouvrir la fiche de montage</a></div>
+<div class="tl"><video id="film" controls preload="metadata" playsinline poster="media/timelapse.webp" width="1280" height="720" src="media/timelapse.mp4" aria-describedby="resume"></video>
+<div id="consigne" hidden><h3></h3><p></p></div>
+<label class="pause-atelier"><input id="pause-atelier" type="checkbox"> Mettre en pause à chaque nouveau geste de l’atelier</label>
+<div class="rang" id="reperes">@@REPERES@@</div></div>@@TRANSCRIPTION@@
+<div class="duo" style="margin-top:34px"><div><h3>Ce qui est vrai, ce qui est rejoué</h3><p id="resume">L'historique garde cinq enregistrements de la carte. Entre deux, les étapes ne sont pas conservées. La pose des pièces et le tracé des pistes sont donc rejoués depuis la carte finale, dans un ordre choisi pour la vidéo. Les cinq états datés, eux, sont les vrais.</p><p>Les vues en trois dimensions sont rendues dans Blender à partir du dessin KiCad. Le film combine ces vues et des schémas avec Python et FFmpeg. Les gestes sont illustrés sur un prototype virtuel.</p><p>La carte finale compte {{666 segments|con|PCB}} de piste. Un [[via]] fait passer un signal d'une face à l'autre : il y en a {{224|con|PCB|224 vias}}. Le reste du cuivre est relié à la [[masse]].</p></div>
 <div><h3>Les cinq états enregistrés</h3><table class="st"><thead><tr><th>30 décembre 2026</th><th>Ce qui change</th></tr></thead><tbody>
 <tr><td>{{git:c3dbd83}}</td><td>Révision A : tout est placé et relié.</td></tr><tr><td>{{git:ebeda90}}</td><td>Révision B : l'emplacement du quartz Y1 était trop grand.</td></tr><tr><td>{{git:5f8bc0f}}</td><td>Scripts plus courts, même dessin.</td></tr><tr><td>{{git:aa0a1aa}}</td><td>Textes en anglais, même cuivre.</td></tr><tr><td>{{git:c30471a}}</td><td>Fausse alerte de [[court-circuit]] supprimée, même dessin.</td></tr></tbody></table></div></div>
 <h3 style="margin-top:36px">Ce que l'ordinateur a déjà vérifié</h3>
@@ -279,10 +294,50 @@ const ZO=[['Antenne',17,25,'L\'antenne des portes',`Un ruban de cuivre de {{366 
 $('#carte').insertAdjacentHTML('beforeend',ZO.map((z,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${z[0]} : ${z[3].replace(/"/g,'')}" style="left:${(z[1]+4)/108*100}%;top:${(z[2]+2)/54*100}%">${z[0]}</button>`).join(''));
 const zone=i=>{$$('#carte button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#fiche').innerHTML=`<h3>${ZO[i][3]}</h3><p>${ZO[i][4]}</p>`};$('#carte').onclick=e=>{const b=e.target.closest('button');if(b)zone(+b.dataset.i)};zone(5);
 /* film */
-const tx=[...document.querySelectorAll('#transcription button')];if(tx.length){const f=$('#film'),pi=f.addTextTrack('captions','Français','fr');pi.mode='hidden';
- tx.forEach((b,i)=>{pi.addCue(new VTTCue(+b.dataset.t,i+1<tx.length?+tx[i+1].dataset.t:9999,b.textContent));b.onclick=()=>{f.currentTime=+b.dataset.t+.02;f.play().catch(()=>{})}});
- f.ontimeupdate=()=>{let k=-1;tx.forEach((b,i)=>{if(f.currentTime>=+b.dataset.t)k=i});tx.forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}}
-$('#reperes').onclick=e=>{const b=e.target.closest('button');if(b){const f=$('#film');f.currentTime=+b.dataset.t+.05;f.play().catch(()=>{})}};
+const film=$('#film'),chapitres=$$('#reperes button'),gestes=$$('#gestes button'),phrases=$$('#transcription button');
+const debutAtelier=gestes.length?+gestes[0].dataset.t:Infinity,finAtelier=+chapitres.at(-1).dataset.t;
+let precedent=null;
+function lire(t){
+ precedent=null;
+ film.currentTime=t+.02;
+ film.scrollIntoView({block:'center'});
+ film.play().catch(()=>{});
+}
+$('#atelier').onclick=()=>lire(debutAtelier);
+if(location.hash==='#atelier' && gestes.length){
+ film.currentTime=debutAtelier+.1;
+ film.scrollIntoView({block:'center'});
+}
+$('#atelier').hidden=!gestes.length;
+for(const b of [...chapitres,...gestes,...phrases]) b.onclick=()=>lire(+b.dataset.t);
+if(phrases.length && typeof VTTCue!=='undefined'){
+ const piste=film.addTextTrack('captions','Français','fr');
+ piste.mode='hidden';
+ phrases.forEach((b,i)=>{
+  const t=+b.dataset.t, suivant=phrases[i+1]?+phrases[i+1].dataset.t:9999;
+  piste.addCue(new VTTCue(t,t<debutAtelier?Math.min(debutAtelier,suivant):suivant,b.textContent));
+ });
+}
+function surligner(liste,t){
+ const actif=liste.filter(b=>+b.dataset.t<=t).at(-1);
+ liste.forEach(b=>b===actif?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+}
+film.addEventListener('seeking',()=>{precedent=null});
+film.ontimeupdate=()=>{
+ const t=film.currentTime,atelier=t>=debutAtelier&&t<finAtelier;
+ const actif=atelier?gestes.filter(b=>+b.dataset.t<=t).at(-1):null;
+ if(actif!==precedent){
+  if(precedent && actif && $('#pause-atelier').checked && !film.seeking) film.pause();
+  precedent=actif;
+  $('#consigne').hidden=!actif;
+  if(actif){
+   $('#consigne h3').textContent=actif.firstChild.textContent;
+   $('#consigne p').textContent=actif.nextElementSibling.textContent;
+  }
+ }
+ surligner(chapitres,t);surligner(gestes,atelier?t:-1);surligner(phrases,atelier?-1:t);
+};
+
 /* cases a cocher et verdict */
 const BES={t1:'le montage d\'essai',t2:'Thread sans émetteur',t3:'le message au Flipper',t4:'les durées à la bladeRF',t5a:'la porte 1',t5b:'la porte 2',u1:'le module U1 en main',ech:'la carte imprimée à l\'échelle'};
 const verdict=()=>{const m=Object.keys(BES).filter(k=>!mem.coche[k]),v=$('#verdict');v.classList.toggle('go',!m.length);v.innerHTML=m.length?`<h3>Je ne commande pas</h3><p>Il manque : ${m.map(k=>BES[k]).join(', ')}.</p><p style="margin:0">C'est une bonne nouvelle : tu l'apprends avant de payer.</p>`:`<h3>Je commande</h3><p style="margin:0">Tous les essais sont cochés. Passe au niveau 5, et vérifie le stock de U5 le jour même.</p>`};
