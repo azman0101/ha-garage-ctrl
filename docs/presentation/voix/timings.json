@@ -1,0 +1,112 @@
+[
+ {
+  "scene": "titre",
+  "duree": 4.81,
+  "phrases": [
+   [
+    0,
+    "Voici comment une carte électronique prend forme, du premier fichier à la commande."
+   ]
+  ]
+ },
+ {
+  "scene": "pieces",
+  "duree": 15.4,
+  "phrases": [
+   [
+    0,
+    "Ceci est une reconstitution."
+   ],
+   [
+    1.91,
+    "On pose d'abord l'émetteur, puis l'antenne et son filtre."
+   ],
+   [
+    5.87,
+    "Voici le cerveau : un ESP32-H2."
+   ],
+   [
+    7.98,
+    "Viennent ensuite le régulateur, la charge de la batterie, la prise USB-C, et la mesure de batterie."
+   ]
+  ]
+ },
+ {
+  "scene": "pistes",
+  "duree": 9.22,
+  "phrases": [
+   [
+    0,
+    "Les pistes relient les pièces."
+   ],
+   [
+    1.81,
+    "Les vias, de petits trous, passent d'une face à l'autre."
+   ],
+   [
+    5.13,
+    "Enfin, la masse remplit les vides, sauf autour des antennes."
+   ]
+  ]
+ },
+ {
+  "scene": "historique",
+  "duree": 15.32,
+  "phrases": [
+   [
+    0,
+    "Voici maintenant les vrais états du projet."
+   ],
+   [
+    2.65,
+    "En révision B, le quartz, dessiné trop grand, est corrigé."
+   ],
+   [
+    6.33,
+    "Puis les scripts sont simplifiés, et les textes passent en anglais, des deux côtés."
+   ],
+   [
+    11.52,
+    "Enfin, une fausse alerte de court-circuit disparaît."
+   ]
+  ]
+ },
+ {
+  "scene": "reste",
+  "duree": 5.74,
+  "phrases": [
+   [
+    0,
+    "Autour de la carte, il y a aussi un programme, des contrôles automatiques et de la documentation."
+   ]
+  ]
+ },
+ {
+  "scene": "assemblage",
+  "duree": 9.95,
+  "phrases": [
+   [
+    0,
+    "La suite est une image de synthèse, car aucune carte n'est encore fabriquée."
+   ],
+   [
+    4.62,
+    "Tu souderas deux pièces à la main : le module U1, et la prise de batterie, J2."
+   ]
+  ]
+ },
+ {
+  "scene": "fin",
+  "duree": 4.31,
+  "phrases": [
+   [
+    0,
+    "À toi de jouer."
+   ],
+   [
+    0.78,
+    "Commence par un montage d'essai : rien n'est encore mesuré."
+   ]
+  ]
+ }
+]

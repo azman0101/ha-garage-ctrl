@@ -1,0 +1,12 @@
+[
+{"nom":"montage-essai","titre":"le montage d'essai","moment":"Niveau 4, avant le premier essai","cadrage":"Vu de dessus, les deux modules entiers, fils et broches lisibles","lumiere":"Lampe douce de côté, sans flash"},
+{"nom":"carte-recue","titre":"la carte à sa réception","moment":"Avant toute soudure, dessus puis dessous","cadrage":"Vu de dessus, carte droite, une règle à côté","lumiere":"Lumière du jour, légèrement de biais pour éviter les reflets"},
+{"nom":"u1-pose","titre":"U1 posé sur ses pastilles","moment":"Avant de souder les coins","cadrage":"Gros plan sur deux côtés, repère de broche 1 visible","lumiere":"Lampe rasante : les pastilles brillent"},
+{"nom":"u1-coins","titre":"les deux coins fixés","moment":"Juste après, fer rangé","cadrage":"Les deux coins soudés dans la même image","lumiere":"Lampe rasante"},
+{"nom":"u1-bords","titre":"les bords de U1 soudés","moment":"Après nettoyage du flux","cadrage":"Macro, une photo par côté, à la loupe si possible","lumiere":"Lampe rasante, fond uni"},
+{"nom":"u1-dos","titre":"les 3 trous au dos de U1","moment":"Après la pastille centrale","cadrage":"Dos de la carte, macro sur les 3 trous","lumiere":"Lampe de face, douce"},
+{"nom":"j2-dos","titre":"les deux soudures de J2","moment":"Après la soudure","cadrage":"Dos de la carte, de trois quarts pour voir le cône d'étain","lumiere":"Lampe rasante"},
+{"nom":"courts-circuits","titre":"le contrôle au multimètre","moment":"Carte sans batterie ni USB","cadrage":"Les pointes sur la carte et l'écran de l'appareil, ensemble","lumiere":"Lumière ambiante, pas de reflet sur l'écran"},
+{"nom":"premiere-tension","titre":"la première mise sous tension","moment":"Alimentation allumée, limite réglée","cadrage":"Écran de l'alimentation et carte dans la même image","lumiere":"Lumière ambiante, pas de flash"},
+{"nom":"batterie","titre":"la polarité de la batterie","moment":"Fiche débranchée, pendant la mesure","cadrage":"Fiche, pointes du multimètre et signe + de la carte","lumiere":"Lumière du jour"}
+]
