@@ -126,7 +126,7 @@
       84.417,
       4,
       "Le geste au ralenti",
-      "Pose la panne du fer contre le contact et la pastille de cuivre en même temps. Présente le fil d’étain à la jonction chaude. L’étain doit mouiller les deux surfaces. Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint. Éloigne le fer et laisse le joint refroidir sans bouger le module.",
+      "Pose la panne, la pointe du fer, contre le contact et la pastille de cuivre en même temps. Présente le fil d’étain à la jonction chaude. L’étain doit mouiller les deux surfaces. Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint. Éloigne le fer et laisse le joint refroidir sans bouger le module.",
       "La durée du schéma est illustrative. Évite de maintenir le fer sur la carte."
     ],
     [
@@ -140,7 +140,7 @@
       103.417,
       4,
       "Repérer un pont",
-      "Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et de la tresse à dessouder.",
+      "Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et une tresse à dessouder, un ruban de cuivre qui aspire l’étain chaud.",
       "Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés."
     ],
     [
@@ -168,15 +168,15 @@
       135.417,
       7,
       "Avant le courant",
-      "Hors tension, teste la continuité entre chaque rail et la masse, puis entre les rails.",
-      "Sur C4, vérifie le 3,3 V et la masse. Si le bip persiste, cherche la cause avant de brancher."
+      "Hors tension, multimètre en mode continuité. Teste chaque alimentation (USB, batterie, 3,3 V) contre la masse, puis chacune contre les autres.",
+      "Sur C4 : une pointe sur la ligne 3,3 V, l’autre sur la masse. Un bip bref est normal. S’il dure, cherche le court-circuit avant de brancher."
     ],
     [
       144.417,
       8,
       "Essai sur établi",
-      "Sans USB ni batterie, règle la source sur 3,7 V, limite à 50 mA. Vérifie la polarité avant de l’allumer.",
-      "Vise 3,3 V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage."
+      "Sans USB ni batterie, règle la source sur 3,7 V, limite à 50 mA. Relie son fil rouge au + de J2, puis allume.",
+      "Vise 3,3 V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage."
     ],
     [
       153.417,

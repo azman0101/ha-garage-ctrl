@@ -75,6 +75,11 @@ gl=re.sub(r'\{\{([^{}:]+\|[^{}]*)\}\}',chiffre,gl)
 ph=''.join(f'<tr><td data-l="Photo"><b>{x["titre"]}</b><br><code>{x["nom"]}.jpg</code></td><td data-l="Moment">{x["moment"]}</td><td data-l="Cadrage">{x["cadrage"]}</td><td data-l="Éclairage">{x["lumiere"]}</td></tr>' for x in PHOTOS)
 tl=json.load(open(P+'/media/timelapse.json')); TX=tl.get('phrases') or []
 atelier=tl.get('atelier',[])
+for t,etape,titre,geste,controle in atelier:   # chiffres du film : memes sources que ceux de la page
+    for v in re.findall(r'\d+(?:,\d+)?\s(?:mA|V)\b',geste+' '+controle):
+        a='assemblage-et-première-mise-sous-tension'
+        if re.search(r'(?<![\w,.])'+re.escape(norm(v))+r'(?!\w)',norm(section('D',a))) is None: E.append(f'atelier, « {titre} » : « {v} » absent de D#{a}')
+        CITES.append((v,'atelier du film','D#'+a))
 def chrono(t):
     return f'{int(t)//60}:{int(t)%60:02d}'
 def bouton(t,nom):

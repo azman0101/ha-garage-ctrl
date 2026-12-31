@@ -326,10 +326,10 @@ film.addEventListener('seeking',()=>{precedent=null});
 film.ontimeupdate=()=>{
  const t=film.currentTime,atelier=t>=debutAtelier&&t<finAtelier;
  const actif=atelier?gestes.filter(b=>+b.dataset.t<=t).at(-1):null;
+ $('#consigne').hidden=!actif;
  if(actif!==precedent){
   if(precedent && actif && $('#pause-atelier').checked && !film.seeking) film.pause();
   precedent=actif;
-  $('#consigne').hidden=!actif;
   if(actif){
    $('#consigne h3').textContent=actif.firstChild.textContent;
    $('#consigne p').textContent=actif.nextElementSibling.textContent;

@@ -25,13 +25,13 @@ PLANS = [
      'Tiens le module avec une pince. Soude un premier coin, puis le coin opposé.',
      'Vérifie les trois rangées avant de continuer. Si le module a bougé, reprends le point.', (121, 119, 26)),
     (4, 12, None, 'Le geste au ralenti',
-     'Pose la panne du fer contre le contact et la pastille de cuivre en même temps.',
+     'Pose la panne, la pointe du fer, contre le contact et la pastille de cuivre en même temps.',
      'La durée du schéma est illustrative. Évite de maintenir le fer sur la carte.', None),
     (4, 7, 'u1_bords', 'Souder les bords',
      'Répète le geste contact par contact. Alterne les côtés pour laisser refroidir le module.',
      'L’étain relie le demi-trou à sa pastille sans toucher la pastille voisine.', (160, 125, 25)),
     (4, 8, 'u1_pont', 'Repérer un pont',
-     'Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et de la tresse à dessouder.',
+     'Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et une tresse à dessouder, un ruban de cuivre qui aspire l’étain chaud.',
      'Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés.', (179, 126, 28)),
     (5, 9, 'u1_dos', 'La masse sous U1',
      'Retourne la carte. Les trois trous métallisés donnent accès à la pastille centrale du module.',
@@ -43,14 +43,14 @@ PLANS = [
      'Chauffe la première patte avec son anneau de cuivre. Apporte un peu d’étain et laisse refroidir.',
      'Contrôle la position de J2 avant de souder la seconde patte. Les deux joints doivent rester séparés.', (177, 108, 38)),
     (7, 9, 'courts', 'Avant le courant',
-     'Hors tension, teste la continuité entre chaque rail et la masse, puis entre les rails.',
-     'Sur C4, vérifie le 3,3 V et la masse. Si le bip persiste, cherche la cause avant de brancher.', (162, 134, 30)),
+     'Hors tension, multimètre en mode continuité. Teste chaque alimentation (USB, batterie, 3,3\xa0V) contre la masse, puis chacune contre les autres.',
+     'Sur C4 : une pointe sur la ligne 3,3\xa0V, l’autre sur la masse. Un bip bref est normal. S’il dure, cherche le court-circuit avant de brancher.', (162, 134, 30)),
     (8, 9, 'labo', 'Essai sur établi',
-     'Sans USB ni batterie, règle la source sur 3,7 V, limite à 50 mA. Vérifie la polarité avant de l’allumer.',
-     'Vise 3,3 V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage.', None),
+     'Sans USB ni batterie, règle la source sur 3,7\xa0V, limite à 50\xa0mA. Relie son fil rouge au + de J2, puis allume.',
+     'Vise 3,3\xa0V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage.', None),
     (9, 9, 'batterie', 'Vérifier la polarité',
      'Retire la source de laboratoire. Mesure la tension de la LiPo protégée sans court-circuiter sa fiche.',
-     'Compare le + mesuré au + de J2 avant de brancher. La couleur des fils ne garantit pas la polarité.', (188, 155, 28)),
+     'Compare le + mesuré au + de J2 avant de brancher. La couleur des fils ne garantit pas la polarité.', (178, 82, 42)),
 ]
 GESTES = [
     PLANS[3][4],
@@ -70,7 +70,7 @@ def police(taille, graisse=500):
 def bloc(d, x, y, largeur, texte, taille, couleur, graisse=500):
     f = police(taille, graisse)
     ligne = ''
-    for mot in texte.split():
+    for mot in texte.split(' '):
         suite = (ligne + ' ' + mot).strip()
         if d.textlength(suite, font=f) > largeur:
             d.text((x, y), ligne, couleur, f, 'lt')
@@ -99,7 +99,7 @@ def coupe(d, t):
     d.text((390, 472), 'Pastille de cuivre', WHITE, police(24))
     d.text((97, 550), 'Coupe de principe · au ralenti', MINT, police(23))
     r = 1-rampe(.4, 1.8)+rampe(9, 10.1)
-    x, y = 357+int(145*r), 432-int(131*r)
+    x, y = 357+int(145*r), 432-int(75*r)   # reste dans le cadre du schéma
     d.polygon([(x,y),(x+18,y-65),(x+68,y-108),(x+116,y-62),(x+59,y-18)], '#acbec3')
     d.line((x+87,y-85,x+195,y-181), '#748e98', 67)
     d.text((x+102,y-229), 'Fer', WHITE, police(25))
