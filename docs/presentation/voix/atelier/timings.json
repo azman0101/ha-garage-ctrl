@@ -1,0 +1,210 @@
+[
+ {
+  "scene": "recue",
+  "duree": 7.96,
+  "phrases": [
+   [
+    0,
+    "Place à l'atelier."
+   ],
+   [
+    1.09,
+    "Débranche la batterie et l'USB, puis inspecte la carte à la loupe."
+   ],
+   [
+    5.0,
+    "Mets des lunettes, et aspire les fumées."
+   ]
+  ]
+ },
+ {
+  "scene": "u1_aligner",
+  "duree": 8.43,
+  "phrases": [
+   [
+    0,
+    "Mets un peu de flux, puis pose le module U1, l'antenne vers le bord droit de la carte."
+   ],
+   [
+    4.81,
+    "Chaque demi-trou doit tomber au milieu de sa pastille."
+   ]
+  ]
+ },
+ {
+  "scene": "u1_coins",
+  "duree": 8.54,
+  "phrases": [
+   [
+    0,
+    "Tiens le module avec une pince."
+   ],
+   [
+    1.95,
+    "Soude un coin, puis le coin opposé."
+   ],
+   [
+    4.22,
+    "S'il a bougé, refonds un seul point et remets-le en place."
+   ]
+  ]
+ },
+ {
+  "scene": "geste",
+  "duree": 13.92,
+  "phrases": [
+   [
+    0,
+    "Pose la pointe du fer contre le contact et la pastille, en même temps."
+   ],
+   [
+    4.93,
+    "Approche le fil d'étain : il fond et mouille les deux."
+   ],
+   [
+    8.74,
+    "Retire d'abord le fil."
+   ],
+   [
+    10.27,
+    "Puis éloigne le fer, et ne bouge plus rien."
+   ]
+  ]
+ },
+ {
+  "scene": "u1_bords",
+  "duree": 7.91,
+  "phrases": [
+   [
+    0,
+    "Continue contact par contact, en changeant de côté pour laisser refroidir le module."
+   ],
+   [
+    4.56,
+    "L'étain ne doit jamais toucher la pastille voisine."
+   ]
+  ]
+ },
+ {
+  "scene": "u1_pont",
+  "duree": 9.74,
+  "phrases": [
+   [
+    0,
+    "Ici, un pont relie deux contacts."
+   ],
+   [
+    2.43,
+    "Pose du flux et une tresse à dessouder, chauffe, puis retire la tresse et le fer ensemble."
+   ]
+  ]
+ },
+ {
+  "scene": "u1_dos",
+  "duree": 10.65,
+  "phrases": [
+   [
+    0,
+    "Retourne la carte."
+   ],
+   [
+    1.05,
+    "Chauffe par les trois trous, et fais couler un peu d'étain vers la pastille centrale."
+   ],
+   [
+    6.04,
+    "Attention : un trou rempli ne prouve pas que le joint caché est bon."
+   ]
+  ]
+ },
+ {
+  "scene": "j2_poser",
+  "duree": 6.53,
+  "phrases": [
+   [
+    0,
+    "Place J2, la prise de batterie, par le dessus."
+   ],
+   [
+    3.1,
+    "Son ouverture regarde le bord de la carte."
+   ]
+  ]
+ },
+ {
+  "scene": "j2_dos",
+  "duree": 6.63,
+  "phrases": [
+   [
+    0,
+    "Retourne la carte, et soude une première patte."
+   ],
+   [
+    2.78,
+    "Vérifie que J2 est bien à plat, puis soude la seconde."
+   ]
+  ]
+ },
+ {
+  "scene": "courts",
+  "duree": 7.93,
+  "phrases": [
+   [
+    0,
+    "Avant le courant, cherche les courts-circuits au multimètre, en mode continuité."
+   ],
+   [
+    4.55,
+    "Un bip bref est normal."
+   ],
+   [
+    5.83,
+    "S'il dure, ne branche rien."
+   ]
+  ]
+ },
+ {
+  "scene": "labo",
+  "duree": 16.51,
+  "phrases": [
+   [
+    0,
+    "Pour le premier essai, ni USB, ni batterie."
+   ],
+   [
+    3.39,
+    "Règle l'alimentation sur 3,7 volts, et limite-la à 50 milliampères."
+   ],
+   [
+    8.9,
+    "Le fil rouge va sur le pôle positif."
+   ],
+   [
+    11.81,
+    "Tu dois lire 3,3 volts sur C4."
+   ],
+   [
+    14.18,
+    "Si ça chauffe, coupe."
+   ]
+  ]
+ },
+ {
+  "scene": "batterie",
+  "duree": 10.5,
+  "phrases": [
+   [
+    0,
+    "Dernière étape : la polarité."
+   ],
+   [
+    1.94,
+    "Mesure la fiche de la batterie, et compare son pôle positif à celui de J2 avant de brancher."
+   ],
+   [
+    7.65,
+    "Ne te fie pas à la couleur des fils."
+   ]
+  ]
+ }
+]

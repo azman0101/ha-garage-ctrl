@@ -1,5 +1,5 @@
 {
-  "duree": 166.8,
+  "duree": 187.9,
   "reperes": [
     [
       0,
@@ -26,7 +26,7 @@
       "Assemblage à venir"
     ],
     [
-      162.417,
+      183.5,
       "Fin"
     ]
   ],
@@ -92,11 +92,147 @@
       "Tu souderas deux pièces à la main : le module U1, et la prise de batterie, J2."
     ],
     [
-      162.44,
+      60.92,
+      "Place à l'atelier."
+    ],
+    [
+      62.01,
+      "Débranche la batterie et l'USB, puis inspecte la carte à la loupe."
+    ],
+    [
+      65.92,
+      "Mets des lunettes, et aspire les fumées."
+    ],
+    [
+      69.42,
+      "Mets un peu de flux, puis pose le module U1, l'antenne vers le bord droit de la carte."
+    ],
+    [
+      74.23,
+      "Chaque demi-trou doit tomber au milieu de sa pastille."
+    ],
+    [
+      78.42,
+      "Tiens le module avec une pince."
+    ],
+    [
+      80.37,
+      "Soude un coin, puis le coin opposé."
+    ],
+    [
+      82.64,
+      "S'il a bougé, refonds un seul point et remets-le en place."
+    ],
+    [
+      87.5,
+      "Pose la pointe du fer contre le contact et la pastille, en même temps."
+    ],
+    [
+      92.43,
+      "Approche le fil d'étain : il fond et mouille les deux."
+    ],
+    [
+      96.24,
+      "Retire d'abord le fil."
+    ],
+    [
+      97.77,
+      "Puis éloigne le fer, et ne bouge plus rien."
+    ],
+    [
+      102.0,
+      "Continue contact par contact, en changeant de côté pour laisser refroidir le module."
+    ],
+    [
+      106.56,
+      "L'étain ne doit jamais toucher la pastille voisine."
+    ],
+    [
+      110.42,
+      "Ici, un pont relie deux contacts."
+    ],
+    [
+      112.85,
+      "Pose du flux et une tresse à dessouder, chauffe, puis retire la tresse et le fer ensemble."
+    ],
+    [
+      120.67,
+      "Retourne la carte."
+    ],
+    [
+      121.72,
+      "Chauffe par les trois trous, et fais couler un peu d'étain vers la pastille centrale."
+    ],
+    [
+      126.71,
+      "Attention : un trou rempli ne prouve pas que le joint caché est bon."
+    ],
+    [
+      131.83,
+      "Place J2, la prise de batterie, par le dessus."
+    ],
+    [
+      134.93,
+      "Son ouverture regarde le bord de la carte."
+    ],
+    [
+      138.92,
+      "Retourne la carte, et soude une première patte."
+    ],
+    [
+      141.7,
+      "Vérifie que J2 est bien à plat, puis soude la seconde."
+    ],
+    [
+      146.92,
+      "Avant le courant, cherche les courts-circuits au multimètre, en mode continuité."
+    ],
+    [
+      151.47,
+      "Un bip bref est normal."
+    ],
+    [
+      152.75,
+      "S'il dure, ne branche rien."
+    ],
+    [
+      155.92,
+      "Pour le premier essai, ni USB, ni batterie."
+    ],
+    [
+      159.31,
+      "Règle l'alimentation sur 3,7 volts, et limite-la à 50 milliampères."
+    ],
+    [
+      164.82,
+      "Le fil rouge va sur le pôle positif."
+    ],
+    [
+      167.73,
+      "Tu dois lire 3,3 volts sur C4."
+    ],
+    [
+      170.1,
+      "Si ça chauffe, coupe."
+    ],
+    [
+      173.0,
+      "Dernière étape : la polarité."
+    ],
+    [
+      174.94,
+      "Mesure la fiche de la batterie, et compare son pôle positif à celui de J2 avant de brancher."
+    ],
+    [
+      180.65,
+      "Ne te fie pas à la couleur des fils."
+    ],
+    [
+      183.52,
       "À toi de jouer."
     ],
     [
-      163.22,
+      184.3,
       "Commence par un montage d'essai : rien n'est encore mesuré."
     ]
   ],
@@ -109,77 +245,77 @@
       "Lunettes, extraction des fumées et support de fer. Entraîne-toi sur une carte de rebut."
     ],
     [
-      68.417,
+      68.917,
       2,
       "Aligner U1",
       "Dépose un peu de flux. Pose le module avec son antenne vers le bord droit de la carte.",
       "Regarde de dessus. Sur les trois côtés, centre chaque demi-trou sur sa pastille."
     ],
     [
-      76.417,
+      77.917,
       3,
       "Fixer deux coins",
       "Tiens le module avec une pince. Soude un premier coin, puis le coin opposé.",
       "Vérifie les trois rangées avant de continuer. Si le module a bougé, reprends le point."
     ],
     [
-      84.417,
+      87.0,
       4,
       "Le geste au ralenti",
       "Pose la panne, la pointe du fer, contre le contact et la pastille de cuivre en même temps. Présente le fil d’étain à la jonction chaude. L’étain doit mouiller les deux surfaces. Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint. Éloigne le fer et laisse le joint refroidir sans bouger le module.",
       "La durée du schéma est illustrative. Évite de maintenir le fer sur la carte."
     ],
     [
-      96.417,
+      101.5,
       4,
       "Souder les bords",
       "Répète le geste contact par contact. Alterne les côtés pour laisser refroidir le module.",
       "L’étain relie le demi-trou à sa pastille sans toucher la pastille voisine."
     ],
     [
-      103.417,
+      109.917,
       4,
       "Repérer un pont",
       "Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et une tresse à dessouder, un ruban de cuivre qui aspire l’étain chaud.",
       "Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés."
     ],
     [
-      111.417,
+      120.167,
       5,
       "La masse sous U1",
       "Retourne la carte. Les trois trous métallisés donnent accès à la pastille centrale du module.",
       "Chauffe et apporte un peu d’étain par le dos. Un trou rempli ne prouve pas que le joint caché est bon."
     ],
     [
-      120.417,
+      131.333,
       6,
       "Orienter J2",
       "Insère les deux pattes par le dessus. L’ouverture de la prise doit regarder le bord de la carte.",
       "Plaque le connecteur contre le circuit. La batterie reste débranchée."
     ],
     [
-      127.417,
+      138.417,
       6,
       "Souder J2 au dos",
       "Chauffe la première patte avec son anneau de cuivre. Apporte un peu d’étain et laisse refroidir.",
       "Contrôle la position de J2 avant de souder la seconde patte. Les deux joints doivent rester séparés."
     ],
     [
-      135.417,
+      146.417,
       7,
       "Avant le courant",
       "Hors tension, multimètre en mode continuité. Teste chaque alimentation (USB, batterie, 3,3 V) contre la masse, puis chacune contre les autres.",
       "Sur C4 : une pointe sur la ligne 3,3 V, l’autre sur la masse. Un bip bref est normal. S’il dure, cherche le court-circuit avant de brancher."
     ],
     [
-      144.417,
+      155.417,
       8,
       "Essai sur établi",
       "Sans USB ni batterie, règle la source sur 3,7 V, limite à 50 mA. Relie son fil rouge au + de J2, puis allume.",
       "Vise 3,3 V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage."
     ],
     [
-      153.417,
+      172.5,
       9,
       "Vérifier la polarité",
       "Retire la source de laboratoire. Mesure la tension de la LiPo protégée sans court-circuiter sa fiche.",

@@ -149,7 +149,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <form class="quiz" data-q="2"></form></section>
 
 <section class="bande" id="n3" data-n="3"><p class="niv">Niveau 3 : la carte prend forme</p><h2>D'un rectangle vide à une carte prête à commander</h2>
-<p class="intro">Du dessin à la soudure en @@DUREE@@. Après la présentation, suis les gestes à l’écran, sans son. @@SON@@</p>
+<p class="intro">Du dessin à la soudure en @@DUREE@@. Après la présentation, suis les gestes de l’atelier. @@SON@@</p>
 <div class="film-actions"><button type="button" class="b" id="atelier">Voir directement l’atelier</button><a class="b clair" href="#n6">Ouvrir la fiche de montage</a></div>
 <div class="tl"><video id="film" controls preload="metadata" playsinline poster="media/timelapse.webp" width="1280" height="720" src="media/timelapse.mp4" aria-describedby="resume"></video>
 <div id="consigne" hidden><h3></h3><p></p></div>
@@ -313,9 +313,11 @@ for(const b of [...chapitres,...gestes,...phrases]) b.onclick=()=>lire(+b.datase
 if(phrases.length && typeof VTTCue!=='undefined'){
  const piste=film.addTextTrack('captions','Français','fr');
  piste.mode='hidden';
+ const bornes=[...gestes.map(b=>+b.dataset.t),finAtelier];   // un sous-titre s’arrête au changement de geste et à la conclusion
  phrases.forEach((b,i)=>{
   const t=+b.dataset.t, suivant=phrases[i+1]?+phrases[i+1].dataset.t:9999;
-  piste.addCue(new VTTCue(t,t<debutAtelier?Math.min(debutAtelier,suivant):suivant,b.textContent));
+  const fin=bornes.find(x=>x>t+.1)??9999;
+  piste.addCue(new VTTCue(t,Math.min(fin,suivant),b.textContent));
  });
 }
 function surligner(liste,t){
@@ -335,7 +337,7 @@ film.ontimeupdate=()=>{
    $('#consigne p').textContent=actif.nextElementSibling.textContent;
   }
  }
- surligner(chapitres,t);surligner(gestes,atelier?t:-1);surligner(phrases,atelier?-1:t);
+ surligner(chapitres,t);surligner(gestes,atelier?t:-1);surligner(phrases,actif&&!phrases.some(b=>+b.dataset.t>=+actif.dataset.t&&+b.dataset.t<=t)?-1:t);   // rien tant que la phrase du geste n’a pas commencé
 };
 
 /* cases a cocher et verdict */

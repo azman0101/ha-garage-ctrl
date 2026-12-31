@@ -3,6 +3,7 @@
   GEMINI_API_KEY=… voix.py                   toutes les scenes, puis l'assemblage
   GEMINI_API_KEY=… voix.py historique --no-cache   refait une scene
   voix.py --essai sortie.wav                 lit la phrase d'essai, pleine de jargon
+  voix.py --dossier voix/atelier             la meme chose pour l'atelier de soudure
   voix.py --lister                           textes, tailles et durees estimees, sans reseau
 Dans une session Claude dont la cle est un secret reseau, GEMINI_API_KEY prend une valeur quelconque : le proxy la remplace.
 La cle n'est jamais affichee ni enregistree. Demande ffmpeg (archives FLAC)."""
@@ -103,12 +104,13 @@ def assembler(d,prises):
         fmt=f; pcm+=p+bytes(2*round(SILENCE*f[2])); n=len(p)/2/f[2]
         T.append({'scene':nom,'duree':round(n+SILENCE,3),'phrases':phrases(t,n)})
     open(os.path.join(d,'voiceover.wav'),'wb').write(ecrire_wav(pcm,fmt[2])); json.dump(T,open(os.path.join(d,'timings.json'),'w'),ensure_ascii=False,indent=1); return T
-def principal(a,d=DOSSIER,demande=demander):
+def principal(a,d=None,demande=demander):
+    d=d or getattr(a,'dossier',None) or DOSSIER; g=os.path.join(d,'pronunciation.json'); g=g if os.path.exists(g) else os.path.join(DOSSIER,'pronunciation.json')   # graphies communes par defaut
     cle=os.environ.get('GEMINI_API_KEY','')
     if a.essai:
         if not cle: raise Erreur('GEMINI_API_KEY est absente')
         w=demande(ESSAI,MODELE,cle); open(a.essai,'wb').write(w); print(f'{a.essai} : {len(lire_wav(w)[1])/2/TAUX:.1f} s, attendu environ {len(ESSAI.encode())/DEBIT:.0f} s'); return
-    S=scenes(open(os.path.join(d,'script.md')).read()); R=json.load(open(os.path.join(d,'pronunciation.json')))
+    S=scenes(open(os.path.join(d,'script.md')).read()); R=json.load(open(g))
     if a.scene and a.scene not in [n for n,_,_ in S]: raise Erreur('scene inconnue : '+a.scene)
     if a.lister:
         for n,t,_ in S: print(f'{n:12} {len(t.encode()):4} octets  ~{len(t.encode())/DEBIT+SILENCE:4.1f} s  {t}')
@@ -123,6 +125,6 @@ def principal(a,d=DOSSIER,demande=demander):
         o=len(t.encode()); s=r['duree']-SILENCE; print(f"{n:12} {s:5.1f} s  {o:4} octets  {'neuf ' if neuf else 'cache'}  {'SUSPECT : trop long' if s>1.5*o/DEBIT+1 else 'SUSPECT : trop court' if s<.5*o/DEBIT else 'duree normale'}  a ecouter : {ecoute}")
     print(f"total {sum(r['duree'] for r in T):.1f} s, {modele}. La prononciation reste a valider a l'oreille.")
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('scene',nargs='?'); p.add_argument('--no-cache',action='store_true'); p.add_argument('--brouillon',action='store_true',help='autorise les modeles de secours'); p.add_argument('--lister',action='store_true'); p.add_argument('--essai',metavar='WAV')
+    p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('scene',nargs='?'); p.add_argument('--no-cache',action='store_true'); p.add_argument('--brouillon',action='store_true',help='autorise les modeles de secours'); p.add_argument('--lister',action='store_true'); p.add_argument('--essai',metavar='WAV'); p.add_argument('--dossier',help='dossier du script (par defaut : voix)')
     try: principal(p.parse_args())
     except Erreur as e: sys.exit(f'voix.py : {e}')
