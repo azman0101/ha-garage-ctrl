@@ -83,9 +83,9 @@ for cle,t,s in NOMS:
 reste=[r for r in D['pads'] if r not in vus]; faits+=reste; NP=len(D['pistes']); NV=len(D['vias'])
 repere('Reconstitution : pistes')
 D['pistes'].sort(key=lambda p:(p[6]=='GND',p[6]))
-for i in range(0,120): pose(carte(int(NP*(i+1)/120),0,0,faits),B,ENTRE,'Les pistes relient les pièces',f'{int(NP*(i+1)/120)} segments sur {NP}. En orange : dessus. En bleu : dessous.')
-for i in range(36): pose(carte(NP,int(NV*(i+1)/36),0,faits),B,ENTRE,'Les vias traversent la carte',f'{int(NV*(i+1)/36)} petits trous métallisés sur {NV}.')
-for i in range(48): pose(carte(NP,NV,(i+1)/48,faits),B,ENTRE,'La masse remplit les vides','Sauf autour des deux antennes : le cuivre y bloquerait les ondes.')
+for i in range(48): pose(carte(int(NP*(i+1)/48),0,0,faits),B,ENTRE,'Les pistes relient les pièces',f'{int(NP*(i+1)/48)} segments sur {NP}. En orange : dessus. En bleu : dessous.')
+for i in range(78): pose(carte(NP,int(NV*(i+1)/78),0,faits),B,ENTRE,'Les vias traversent la carte',f'{int(NV*(i+1)/78)} petits trous métallisés sur {NV}.')
+for i in range(78): pose(carte(NP,NV,(i+1)/78,faits),B,ENTRE,'La masse remplit les vides','Sauf autour des deux antennes : le cuivre y bloquerait les ondes.')
 pose(carte(NP,NV,1,faits),B,ENTRE,'La masse remplit les vides','Sauf autour des deux antennes : le cuivre y bloquerait les ondes.',.8)
 
 # ---- 3. vrai historique

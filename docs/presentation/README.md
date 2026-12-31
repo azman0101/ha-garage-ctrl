@@ -24,7 +24,7 @@ La construction échoue si un chiffre cité ne figure plus dans sa source, si un
 
 ## Voix off
 
-La voix n'est pas encore générée : le film est muet. `outils/voix.py` la produit avec Gemini TTS, une requête par scène.
+`outils/voix.py` la produit avec Gemini TTS, une requête par scène. Les prises sont gardées en FLAC dans `voix/` : sans changement du texte, rien n'est redemandé. La prononciation se valide à l'oreille.
 
 ```bash
 export GEMINI_API_KEY=…                          # clé AI Studio, jamais dans le dépôt
@@ -34,6 +34,6 @@ outils/voix.py historique --no-cache             # refait une seule scène
 python3 outils/test_voix.py                      # tests, sans réseau
 ```
 
-Le film s'adapte à la durée de chaque scène. La page ajoute alors les sous-titres et une transcription cliquable. Dans une session Claude, enregistrer la clé en secret réseau (hôte `generativelanguage.googleapis.com`, en-tête `x-goog-api-key`) et donner une valeur quelconque à `GEMINI_API_KEY`.
+Le film s'adapte à la durée de chaque scène. La page ajoute alors les sous-titres et une transcription cliquable. Dans une session Claude, enregistrer la clé en secret réseau (hôte `generativelanguage.googleapis.com`, type **Bearer**, en-tête `x-goog-api-key`, préfixe vide) et donner une valeur quelconque à `GEMINI_API_KEY`.
 
 Un mot mal prononcé se corrige dans `voix/pronunciation.json`, après écoute seulement.
