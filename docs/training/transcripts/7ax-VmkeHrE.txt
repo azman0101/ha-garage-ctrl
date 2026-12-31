@@ -1,0 +1,165 @@
+[0:00] so you finished creating your custom PCB and now it needs some way of living wherever it's going to live and a lot of time you're going to want to have a
+[0:10] project box like this for it to live in and this is one that I have quickly 3D modeled and 3D printed 4 a specific PCB
+[0:20] that I've just finished designing and you can knock these up really quickly and it's pretty simple to do and I'm going to show you how to take a finished
+[0:30] PCB design that I've created in kead and then use Fusion 360 to make a custom perfectly sized Project Box for it with a couple of considerations that you need
+[0:40] to think about when making these things so let's have a look at the PCV first this is what I've created what it does doesn't really matter at this point but
+[0:52] it's an automotive PCB and you're going to see this in a bit more detail in one of my future videos and if we take a look at at the 3D view it looks like
+[1:04] this so it's just got a few components and a space where an ESP 32 is going to plunk itself down on the top of this board and I want to create a box for
+[1:15] this to live in and I've already made the holes in the corners where it can attach and you know secure itself in the box and we're going to need to consider where wires come in and out now if you
+[1:27] have a PCB that's like just to hand and let's say this thing here which is just like um a voltage step down modulator you might have to get a ruler out
+[1:37] measure it and figure out where all the points are but when you've got a key CAD model like this the easiest thing you can do is just export a step file and a
+[1:47] step file is a 3D model file so if we take that and we go onto my desktop call it esp32 large that's fine export that
+[1:58] step file and then that is you can't see it because it's off screen but that is now on my desktop so if we get rid of this and bring in Fusion
+[2:09] 360 obviously you have lots of options for uh 3D CAD programs that you can use I've used Fusion 360 for a long time very familiar with it and it's my go-to
+[2:20] for use anyway Let's uh import our model so we're going to just uh file open and then find on our
+[2:31] desktop that step file and when we open that we'll have a 3D model of our board ready to go and this works as a great
+[2:42] blueprint for modeling offl because it makes things really easy it's already completely 100% scale so if we take our measure tool at the top here and go from side to side should be 92 millim and as
+[2:53] you can see 92 mm so I'm going to use this as a template in order to create our custom Project Box and I'll show you a few considerations that you need to think about when creating them in
+[3:03] general and also when creating them for automotive use because there's a couple of like things here and there that you need to consider but what we want to do is start on probably the back face of this
+[3:14] because it's nice and flat what we want is a box with a lid that we can drop the unit into and then we can attach the unit into the base so it doesn't rattle
+[3:25] around and it doesn't hit any of the sides it needs to have enough padding around the outside Edge for potentially wires because these holes along both sides are the basic pinouts and we might
+[3:35] need to run a few wires down the side we also need to make sure that any impact top bottom and sides isn't going to hit the PCB itself we also need to think about anything that maybe gets a little
+[3:46] bit hot so potentially this Buck converter just stays away from being right up against the sides so kick things off on the back and if we click
+[3:56] on the back face here and then go to sketch will be able to access like all of the details of the back face because
+[4:08] they're included in a sketch because we're sketching onto that plane it's going to make life a lot easier there's a few ways we can make a box I'm like to use offset so this offset sketch
+[4:19] generation and if we click on the outside edge we can then create an offset of a certain width that goes all the way around now you might think oh I only
+[4:31] need to give it 1 mm just to give it a little bit of padding space but there are other couple of considerations that we're going to need down the line when it involves the lid plus the rooting of
+[4:42] wires it means it's generally better to go a little bit bigger and give it a little bit of breathing space um so I'm just going to give it a 5 mm Gap all the
+[4:53] way around the outside edge then I'll click offset again and do another one which is seven mm which leaves me with this 2 mm outside edge
+[5:04] which is going to be my outer wall so while I've got this Outer Edge selected I can click on E for extrude and that will give me the option up or
+[5:14] down to create like walls we need to make sure that it goes up high enough to at least go over the top of the highest components and if you click on a wall or
+[5:25] a face it'll basically uh extend up to that point so if I clicked on there it would go okay well that 6 C 6 mm there is nine generally speaking if you're
+[5:37] going to be 3D printing this you're probably going to want to keep it in relatively whole numbers really I I do slices um of .2 mm so I know that if I
+[5:49] give my sizes especially with the height when I'm thinking about how it's going to slice if I do everything in 0.2s it's not going to have any problems like splitting the layers so it's 9.5 minimum
+[6:01] plus I've got to consider there's going to be an ESP on top of this so I'm going to give it 14 just to give it a little bit of space on the top then I can go to
+[6:11] one side down here and go to two sides then we can bring the bottom down and then the Bottom's going to have to cover those pins that fall out the bottom
+[6:22] there and that gets covered at 1 and a half so let's go down to three so minus three so nice hold numbers so -4 - 3
+[6:33] okay and there is our outside walls so then we want to put a bottom on this thing and one of the easiest ways is just to click that outside edge again
+[6:44] extrude it by the thickness that we want the bottom to be which is going to be 2 mm and then do that as a new body so when we're on the extrude options change
+[6:54] that to new body and then take one of these edges to that one the Inside Edge again extrude and select the opposite
+[7:04] Edge which will fill in that bottom bit but because these two pieces are also touching and we're in the join operation it'll merge everything together like
+[7:15] that so yeah if you didn't want the side and the bottom to merge at that point if I just undo that you click on this side and you extrude it out to that side
+[7:28] this is going to merge everything cuz they touching but if you basically in that bodies here if you hid that top body and then did it then brought the body back you'd still have them as two
+[7:38] separate pieces which you could then later combine with this combine tool bum bum and it would do the same thing but otherwise it's going to do it in one go
+[7:48] so there's our kind of like outside of the box now I've got these four mounting holes which are the places where I want to put screws through to hold it onto
+[8:00] the board so I need to make like four little towers that will hold this up to stop it hitting the bottom of the board so let's name this as
+[8:11] base and then hide it and again I'm going to start on the bottom layer here create the sketch and I want to create like a tower
+[8:24] that's on each one of these four corner points and it's dead easy to do you can do it one or two ways you could either just click on here and create an offset
+[8:34] by whatever amount that you want say 2 mm just to give it a slightly wider pillar or we could just take the circle in the inside of the circle and set the circle to say 6 millim which is probably
+[8:45] going to be about the same I'm just going to do the six because I think it's a little bit quicker six six six and six so we've got
+[8:57] four little tag Powers here what I'm going to do is just take all of those parts so the inside and the
+[9:07] outside and bear in mind at the moment we're drawing this on the bottom plane here so this is when we press e to extrude and bring it down these are
+[9:18] basically going up to the bottom of the board so that's where it's going to sit on so if I show the base you notice when you start to extrude it shows it full but when you
+[9:29] get it to a point where it's interacting with the base it turns red it's because it thinks you automatically want to cut out which you can see over here we don't
+[9:39] we want to join so if we join that um and then click okay when I hide the base this base
+[9:49] here we'll see we've got these now four little towers and they're all part of that same base model but obviously it doesn't just sit
+[10:00] on top we want to screw it into place now Fusion 360 does allow you to create threads um for screws but generally speaking for something like this you're
+[10:10] not going to need to do it I use quite fine 2.5 mm diameter screws um and these holes if we look and click on one of
+[10:22] those you'll see the edge diameter down the bottom is 3 mm so it fits through there nicely but it needs some to grab on the bottom and one of the things with
+[10:32] 3D printing is you can just basically make the hole ever so slightly smaller than the screw and it'll kind of self-tap into that hole which will be
+[10:42] more than more than sufficient for this so we'll go onto basically This Plane again I've press C there to create a
+[10:53] circle and I'm going to create a 2.2 mm Circle because I want it to be a little bit smaller than my 2.5 mm wide
+[11:05] screw I'm just going to do that on all four corners again two one two and I'm holding shift and
+[11:17] just clicking the inside edges to select them all and then press e to extrude again but this time we're going to pull it
+[11:27] downwards so that if we clicked on the bottom it' be 3 mm um and yeah that's probably that's probably fine because
+[11:37] it's going to be 3 mm plus the thickness of the board itself which is 1.6 so that be 4.6 mm um maybe want to go a little bit more
+[11:47] so minus 4 that'll be fine we've got this 2 mm base so there's still an extra millimeter Gap at the bottom all good so
+[11:57] there's our four Cor Corners now if you really wanted if you did have um a certain thread that you wanted to use and you wanted to model that in you
+[12:08] could totally do that by going to create thread here then click on the inside choose the thread that you want so if I was going to be doing a 2.5 mm screw
+[12:20] pick a 2.5 is probably going to be an M designation because in Europe everything is M designation that we buy and then you actually click in modeled here and
+[12:31] you'll see if we zoom in it will model in that thread and that we've actually print in but because of the way this is 3D printed there will be layers there
+[12:42] anyway so it will naturally like grab onto those layers you need to make sure that it's not too big of a difference because it will just split the 3D print but using a 2.2 mm hole for a 2.5 mm
+[12:55] screw is going to be fine so that's the base of our box roughly done let's add a lid on it and
+[13:05] again it's pretty easy we'll just take this outside edge again extrude it um and we'll extrude it by 2 mm as we did
+[13:15] last time not 23 two and do a new body so this new body here is going to be our
+[13:26] lid and then similarly let's like a I showed you earlier get the base hidden so that when we extrude this to here to fill it in it doesn't join up to the
+[13:37] base then we'll hide the lid show the base we want to just make a way of it not rattling around so if I start a sketch on this
+[13:49] top piece again and I use the offset like we did before and click on the Inside Edge I can make an offset that comes just
+[13:59] inside so let's say 0.4 mm which will give me this plane here and then if I bring that
+[14:09] down minus one maybe just 1 millimet would be fine it'll give us this little lip that just drops inside the box then
+[14:19] I can take the lid if I hi hide the base and combine the lid with the like lower part of the lid and just join we
+[14:29] don't need to keep the components or keep the tools or anything we end up with this whole piece of the lid and as you can see if I click M and then click on the lid you see how it move and that
+[14:42] just kind of like slots in and you can imagine that little lip just stops IT rattling around but it needs to be secured and you could just do it like this and then
+[14:52] wrap it up with some tape or a strap or something I don't know but what we want to do is secure it down properly with some screws cuz this is going to be an automotive application so we want to
+[15:03] make sure it is done properly just hide the lid and one of the reasons that we gave ourselves all that extra space around the outside edge was because of this lid so if I'm going to show the Bas
+[15:16] going click on the bottom so the inside bottom of the Bas and then press C which is going to start a new sketch again put me in circle mode choose the corner and
+[15:26] then see how big of a diameter it can go to without it touching or being too close to the corner of the PCB somewhere
+[15:36] around 12 looks about right we do that in all four corners 12 12 12 and
+[15:48] 12 then I can take those four inner Corner segments and extrude them up to the
+[15:58] point where they hit the bottom of that inner lip there so it's going to be 16 mm and I just
+[16:08] need to make sure I hide the lid otherwise it's going to join the lid and these pillars up and show the base and that'll make these part of that
+[16:19] base there we go so the base now has these four corner Parts on it then I'm going to need to put some holes in these and matching holes in the lid lid where the screws can go through
+[16:32] so let's hide the lid and I want to make sure they're like evenly distributed in these four corners and you can't really there's like there's no midpoints or anything to do that so if we start a
+[16:43] sketch based on this top Edge again so I'm going to start a sketch there use the offset of the inner Edge and then just decide where I want the
+[16:54] center of that uh Circle to be so maybe 2.4 might be too far in might be too far out but we can adjust it afterwards it's
+[17:05] the one of the advantages of using Fusion so if I press C put or press Circle here we can create our screw holes again and we're going to use the
+[17:15] exact same screws so 2.2 for a 2.5 mm screw so C 2.2 and see
+[17:27] 2.2 so what I said about the adjustments is if you thought okay actually this isn't in the center it happens that it is and it looks good we could take that 2.4 mm from the edge here and change
+[17:38] that to say two and everything would shift outwards or inwards uh you know 2.8 would bring it in and all four of them would adjust together just makes life a little bit easier but 2.4 happen
+[17:50] to be bangon so now I can get rid of that box so double click on it press delete and let's just take these
+[18:00] four three and four so we'll extrude downwards again so e to extrude pull down and you'll see it
+[18:11] goes red which means it starts cutting we'll go in 8 mm which will be fine and then do two sides and pull the top all the way up show the
+[18:23] lid and oh and there we go holes cut in the lid one of the small extra little bits I
+[18:35] want to do though is make sure that the screws that I use can recess so they're not protruding from this lid it's a small benefit but I just I just like it
+[18:45] aesthetically so I'm going to draw on this top plane press C and make it say 4 millim so 4 mm circles around here
+[18:58] four four four four select those circles again in fact you could just select the outside ring here so one
+[19:09] two three and four e to extrude minus the depth that I want it so 1.5
+[19:19] mm 1.5 actually 1.4 because I want to be in units of uh 0.2 so 1.4
+[19:29] that gives us a nice little recess which should be great so with that made that's the majority of your box that's a good like base point so we've got this lid
+[19:39] click M you see it's going to come up and so it'll just attach and then screw down and this unit will all be screwed down too but we've got to consider where
+[19:49] the wires are going to come in and out and that's going to vary project to project so now I can save this use this as a baseboard to do any design design
+[19:59] that I want when I'm using this board and I'm going to be using this board for a lot of projects that we've got coming up going forwards but on a Case by case basis I need to consider what wires are going to come out what one's going to
+[20:10] win where it's going to be positioned in the car Etc this first version is actually going to be going in the boot of my car under where the spare wheel is for now um and control the underglow of
+[20:22] my car so I know that because of the design of my board which I just pull back up here we've got the wires that come in and out for the power here we've
+[20:32] got the 12 Vol volt that goes out here which is H what runs off to my lights plus I need a data port for the 5vt data
+[20:42] control signal for my lights um so that'll be because this is on this side I'm going to pull one of these and just run it out with it so one of these will
+[20:52] be the output pin doesn't really matter which one at this point so I'm going to be running power cables in here and power cables out here I could bundle them all together but I'm actually going
+[21:03] to be using two different terminal Clips at the end like a two and a three so I'll just run the wires out separately so we can just do that if we click on
+[21:14] this inner wall and press C it'll show us that wall but we can't see it because we're on the outside of box if we use this tool appear here to
+[21:25] spin around and click on the edge it'll give us a 45 degree par parametric for you um so if I make sure I'm in circle I
+[21:36] can then kind of just get it in the middle of these two so this is where our input's going to be for these two wires and you see a little Auto snap to the
+[21:46] middle so let's go there and make this whole 6 mm I think that's probably big enough and then we'll do the same over here we'll do another one so see in the
+[21:58] middle of there oh it's not snapping anymore then we'll just create a center line and then do another one on that
+[22:09] line so another six so we got these two spots where the wires are going to be going out just grab those e to extrude
+[22:19] Bam and there so that's where our wires are going to be coming in and out of this box obviously in different circumstances sometimes you're going to want wires to come in one side and out the other sometimes it's not going to
+[22:30] matter it's all going to be deterministic based on where it's going to be mounted in the car one of the last things we need to consider is how is it going to be mounted in the car is it
+[22:41] going to be strapped to something is it going to be using double-sided adhesive is it going to be glued to something there's obviously a lot of options and depending on how it's going to be done
+[22:51] depends on if you need to create um like mounting points for it because you could do it inside the box but generally speaking I think doing it outside is a
+[23:02] little bit easier so we're not going to actually use some on this because this one is just fixes to a metal panel in the boot it doesn't get screwed down it
+[23:12] just gets some double-sided 3M and it gets stuck down in the boot that's absolutely fine but just this example of how we might go about creating a
+[23:23] mounting point if that's what you wanted to do is if we go onto the bottom of the box and create a new sketch we go into the middle so the middle is here so if I
+[23:34] press L will snap to the middle it's just going to make ourselves a couple of like sticky out middle
+[23:44] bits um so my screw that I would Mount this with would be let's say a 3 mm self Tapper so I need to ensure the hole is a
+[23:56] little bit bigger than that cuz it doesn't need to selft tap the 3D print it just needs to selft tap the thing behind it so if we know that the hole is going to be 3.5 mm it needs to be at
+[24:10] least half of that away from the box just to give it space So if we actually just use the diameter as the distance away the middle is we know we've got
+[24:21] space so if I just click here and go along there for 3.5 oh 3.5 then press C and give ourselves
+[24:35] 3.5 we're definitely going to have that clearance here that we need and I'll click on this again see then make it bigger with like enough space and
+[24:45] clearance around it so 10 I think 10 is a good number then I'm going to press L for line go from the middle to the top and
+[24:56] then back so create a few like little lines so from the center to the edge from The Edge and then in which gives us all of these little bits here that we
+[25:07] can grab so we'll take all of those bits and then eat extrude and move it up on the other side so if we give it you
+[25:19] know make it reasonably thick so minus 4 mm and again we might just want to give ourselves a little bit of space for the top bit to like recess
+[25:29] um so we'll click on the top we going press C for Circle in the middle and then again let's make this five and a half no six
+[25:42] six for uh the big head of the screw minus 2 and there we've got the space where our screw will sit so then we can very
+[25:53] quickly do the exact same thing on the other side so if you remember the process we just just pressed L create a line the center was 3.5 away so
+[26:04] 3.5 C for circle make a 3.5 circle like that then make another Circle which was 10 then add the lines
+[26:16] that allow us to like join everything together so line to there line to there uh and this is why you do that line because usually it doesn't know
+[26:26] where the it doesn't know where the bottom Ed is so you're just basically telling it where that bottom Edge is like that grab these parts 1 2 3 4 all
+[26:36] those parts extrude by minus 4 select on that
+[26:46] c center six click on that and then minus E - 2 there we go so then we have two kind
+[26:57] of like m mounting holes on the side that we would can use in order to mount it and if we decided oh they're actually a little bit close to the Box you could
+[27:07] grab the majority of the edges like this if you hold shift and grab all of those then click M you could just move it all
+[27:17] out make it bigger and smaller as you need so we could say okay actually I want it two millimeters further out and there you go that would just do that
+[27:28] which is nice actually yeah let's do that on both sides so click all the hold shift click all the faces M move it out
+[27:38] to general rule is if you're trying to move stuff like that you need to click at least 50% of the faces that you're planning to move and then some it'll move because the other things around it are moving so they have to move um and
+[27:51] yeah that is our finished Project Box so this one fun enough is the exact same as
+[28:01] this one because this is one I've just made and so this is kind of what the bottom comes out like and the top is printing right now so these are just now waiting for the pcbs they are on the way
+[28:13] from PCB way who I'm working with who have sponsored me for the next series of these videos where we're finishing up this kind of whole interactive internal
+[28:24] car thing that isn't really relevant to this video but you'll see it in future ones and then we can actually get everything installed and put in the car
+[28:34] and that is a video that is hopefully going to happen very soon because this is the end of a series on a custom wireless underglow controller that I've been creating and then I have a big
+[28:45] series which is going to be using a bunch of these pcbs and a whole load these different 3D printed project boxes in order to create a brand new center
+[28:55] console uh and replace all the gauges with new modern touchscreen things it's going to be weird and wild it's going to be really cool I'm looking forward to that oh one thing about these abs abs is
+[29:08] my go-to for printing these because it's strong uh it's heat resistant and it doesn't crack super easily like when you've got them with a good infill percentage these are you know decently
+[29:19] strong and uh the big thing is they're not going to melt if you get them hot in the car so don't use pla if you're going to use anything in a car ABS or ASA or
+[29:31] maybe SLA if you've got a fancy SLA printer I use ABS cuz it prints really easily and it does everything that I need it to do if you've got any questions about creating these project
+[29:42] boxes or Fusion in general I know Fusion very very well uh just let me know in the comments and I'll see what I can do to help you out otherwise whatever you
+[29:52] do with the rest of your day folks have a wicked one and I will see you in the next video for all the awesome stuff is coming take it easy peeps byebye

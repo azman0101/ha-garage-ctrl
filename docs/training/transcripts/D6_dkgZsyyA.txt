@@ -1,0 +1,197 @@
+[0:02] bonjour à tous Aujourd'hui je vais vous parler encore du flipper Z0 bien évidemment donc je vous le montre ici juste pour la vidéo je précise juste que j'ai bien mis mon antenne externe C101
+[0:15] d'accord alors pour rappel c'est le même composant si on suit la doc de du fli0 qui est ici dans le flipper avec son antenne interne juste le fait monter
+[0:26] avec une antenne externe pour soit plus efficace alors avant de commencer la vidéo vous avez ici le prochain sujet de la prochaine vidéo du la biblian qui
+[0:36] sera donc le livre cyberataque qui un très bon livre de Jérôme bilois sur la la cybersécurité d'un point de vue un peu plus global il reprend le pourquoi des attaques le commande des attaques ce
+[0:47] qu'on peut faire pour s protéger avec pas mal d'historique d'attaques connu qui ont fait un petit peu de bruit pas forcément dans les grands médias mais qui ont fait un peu de bruit dans le monde de la cybersécurité revenons notre
+[0:59] mouton le but de cette vidéo ça va être de vraiment rentrer dans le détail de fonctionnement du flipper Z0 au niveau de la radiofréquence dans sub GHz d'accord on
+[1:10] me l'a demandé d'être un petit peu plus détaillé sur ce qu'on peut faire et pas faire avec d'accord déjà on va prendre les bases un peu de la radiofréquence ai
+[1:21] déjà le flipper Z0 peut é mettre sur les fréquences qui sont ici donc vous les retrouverez sur docflipper.net je vous mettrai les liens que j'utilise pour les pages Web dans la description de la
+[1:31] vidéo bien évidem donc ici ce qui nous intéresse du moins pour ma part en tant que francophone c'est la fréquence 433 à 43479 et 868 à
+[1:43] 86855 ça ça veut dire que c'est des fréquences où quand vous avez un flipper avec un firmware officiel vous allez avoir le droit d' mettre et je vous
+[1:53] recommande une fois encore de comme si vous faites comme moi c'est que vous avez euh sur votre flipper un firmware extrême de ne pas activer la
+[2:04] transmission en dehors de ces fréquences et mettre en dehors de ces fréquences vous expose à des euh représail j'allais dire c'est pas
+[2:14] vraent des représailes à des poursuites judiciaires c'est plutôt le bon terme donc vous expose à des poursuites judiciaaires d'accord surtout vous risquez de faire des conneries voilà on
+[2:24] on a euh bloqué certaines fréquences on a réservé plutôt certaines fréquences en France en en Europe et dans d'autres pays pour des usages particuliers d'accord donc ne essayez de pas de
+[2:34] sortir de ces zones surtout si vous ne savez pas ce que vous faites d'accord parenthèse est en fait donc ça ce sont toutes les fréquences qu'on va pouvoir exploiter et en et retransmettre
+[2:46] en France ça veut pas dire que vous pouvez pas capter en fait votre flipper il va être capable de capter de 300 alors il le mett un petit peu plus haut euh voilà on va de 387 à 928 on a un
+[2:58] gros range euh de fréquence qui est possible avec le flipper parce que la plus basse que vous allez avoir voilà on est à 300 et on monte à 92350 quelque chose comme ça donc on a
+[3:10] vraiment un range de captation qui est énorme ce qui peut poser des problèmes justement donc exceptionnellement vous n'aurez pas
+[3:20] un autofocus qui devient un peu galère et on n'est pas très visible et je me suis dit je vais essayer de faire de plus en plus ce genre de de vidéo donc j'ai plugué mon flipper Z0
+[3:30] avec le câble j'ai installé l'application Q flipper donc en dernière version ce qui me permet ici de savoir ce qu'il y a sur mon flipper Z0 donc on voit que je suis sur le firmware Xtrème qui date du 1er septembre
+[3:42] 2023 et que tout va bien un peu de chos prês d'accord c'est donc pas le firmware officiel je vais venir un petit peu après sur la différence entre firmware officiel et le firmware Xtrême donc ce
+[3:56] que je vais faire déjà je vous mettre ça en grand on va rentrer dedans le menu change un petit peu sur le sur le fmware extrême on a un menu plus comme ça avec
+[4:06] des des petits blocs on aime on aime pas c'est pas le sujet voilà donc grosso modo on a à peu près les mêmes options d'accord on
+[4:16] a l'option de lecture donc là il vaer chercher un signal pour essayer de le lire d'en trouver un d'accord on a la lecture en binaire ce qu'on peut programmer on a ce qu'on a sauvegardé on peut ajouter manuell voilà et on a un
+[4:30] radioréquence analyseer d'accord vous inquiétez pas je reviens sur tout ça après en détail et après on
+[4:40] a des fréquences des paramétrages un peu compliqués la radio setting c'est le seul que j'ai pas trop creusé donc pour l'instant je ferai pas de détails dessus donc déjà il y en a qui est
+[4:52] intéressant donc on va commencer par le radio setting le radio setting moi j'utilise pour euh deux choses switcher de modul internal à module external donc soit il prend en compte ma mon antenne
+[5:04] externe soit je fais prendre en compte l'antenne interne ni plus ni moins je m'en sers que pour ça après il y a d'autres choses qu'on pourra éventuellement modifier mais il faut je
+[5:14] regarde un peu à quoi ça sert pour l'instant j'ai pas le temps de regarder un qui est très important c'est le frequency Analyzer d'accord j'adore mon ACC non je
+[5:24] déc en fait le but il est en train de de regarder donc si je vais me remettre par exemple sur sur la vue ride vous voyez que dès qu'ici ça bougeotte voilà c'est
+[5:36] veut dire que là vous avez des des signaux qui arrivent sur le flipper zéro voilà ils sont plus ou moins forts mais il y a plein de petits signaux qui arrivent et en effet quand on va se
+[5:47] mettre sur le frequency Analyzer donc là je vais mettre comme ça voilà là vous voyez il y a plein de fréquen donc on a vraiment un un gros
+[5:59] spectre on a monté à 438 j'ai vu rapidement mais il y a rien forcément de fameux alors
+[6:11] premièrement hop donc là jeis aller un peu vite donc si je vais dans un fréquence analyer si par exemple là je vois qu' une fréquence qui m'intéresse
+[6:21] d'accord je peux faire un appui long sur le bouton central ici et quand je vais faire un appui long il va configurer automatiquement le flipper 0 en mode read pour récupérer cette information là
+[6:32] et Ren m'empêche ici de le mettre en read et lu dire en plus je veux que tu me récupères ce qui est en r et je reste sur la fréquence que j'ai défin ça c'est parfait maintenant le frquen analer
+[6:45] voilà il va récupérer toutes les fréquences quand il vas trouver des fréquences avec des beau des bons signaux il va vous les mettre juste ici voilà ici ici ici pu faire tout la que
+[6:55] vous avez et ce d'accord il y a deux choses qui sont importantes dans ce module c'est les t-ins et les T+ en fait vous voyez donc là mon RSSI donc c'est
+[7:05] pas responsable de la sécurité Système d'Information même si j'aime beaucoup cet acronyme parce que c'est mon travail euh c'est la faiblesse du signal que
+[7:16] vous autorisez donc vous avez le 0 à droite et à gauche vous allez avoir le -90 le flipper Z0 dans ses spec il va il prend des signal des signaux plus pardon
+[7:27] de 0 à -90 donc - 90 c'est un signal qui est très faible et là c'est là où je suis placé sur mon détecteur ici je suis à - 90 c'est pour ça que j'en ai plein mais
+[7:39] j'en ai vraiment partout partout partout partout donc ça c'est vraiment une catastrophe donc ce que je vais faire c'est qu'en appuyant sur la flèche de droite ici je vais me décaler vous voyez
+[7:52] que là déjà on a arrêté d'avoir des signaux là on commence en avoir de nouveau donc on récupère que des signaux qui sont de meilleure qualité é là je vais me déplacer je vais chercher encore
+[8:02] d'autres signaux qui sont de meilleure
+[8:12] qualité donc là on a bien nos euh nos qualités de signaux ce qui est important ça va être surtout quand on va vouir analyser vous
+[8:22] voyez donc là typiquement il a choper quelque chose qui était pas mal donc euh si je me mets ici donc là ici il a sélectionné par défaut d'accord ça ser
+[8:32] bien qu'il en chop une deuxième je vais essayer de le stimuler un petit peu comme si je fais
+[8:48] ça alors là j'essaie juste d'ouvrir le portail de la maison voilà donc il les a pas vu mais par contre vous avez vu des signaux qui sont passés très fort alors
+[8:58] je me suis je me suis limité donc du coup on les a pas vu donc voilà l'idée c'est si je fais ça voilà il me remet dessus comme on
+[9:08] avait vu tout à l'heure donc je vais reprendre le frequency Analyzer donc là je suis sur quelque chose de je prends vraiment que des signaux très forts et si je veux par exemple être
+[9:19] sûr de récupérer le signal de ma télécommande que j'ai là alors elle un peu vécu je vous de l'accord donc c'est une ice flow RS2 donc ça Flash
+[9:29] normalement à 433 92 d'accord donc si je veux être sûr de n'avoir que des signaux de qualité ben je fais comme ça voilà donc là vous voyez on a on a un petit
+[9:39] débord on est à 433 donc et ici on va pouvoir avec le haut et le bas normalement voilà juste
+[9:49] le bas visiblement juste le bas on va pouvoir changer de fréquence qu'on veut après si on appuie long sur le bouton central on va pouvoir choisir la fréquence et analyser cette fréquence
+[9:59] fréquence pourquoi je me suis mis au plus haut ici avec le moins de de bruit en fait le meilleur signal parce que là vraiment si je vous montre c'était l'un
+[10:09] à côté de l'autre quoi hop je vais y arriver désolé j'ai pas trop l'habitude ça va venir donc voilà là ils sont vraiment l'un à côté de l'autre donc forcément je sais ce que je vais analyser donc autant mettre le RSSI donc
+[10:20] qui est la la perte en fait pourra chercher sur Wikipédia mais je sais plus exactement ce que ça veut dire je l'avais je l'avais cherché mais je l'ai je l'ai je l'ai oublié c'est pas très
+[10:30] important l'important c'est ce que c'est au final euh donc voilà et ça permet vraiment d'identifier les bons signaux si vous cherchez votre clé de voiture b faites comme ça parce que si vous êtes
+[10:40] vraiment trop bas je va descendre volontairement très très bas en terme de puissence de signal vous voyez ça commence à être le bazar et là on en a partout dans tous les sens donc ça devient complètement inutilisable au
+[10:52] niveau de l'analyse de fréquence alors que là ils s'en moquent il cherchent comme ça voilà les radiofréquences qui sont émises et cetera vous remarquerez qu'il y a un absent dedans en parler
+[11:03] juste après c'est est-ce que c'est un une modulation de signal oui une modulation de signal cherche si
+[11:13] en train de dire une bêtise ou pas AM ou FM il s'en moque un peu en fait il va récupérer l'information et vous allez il va vous la redonner
+[11:23] après donc ça c'est le frequency analyer qui est vraiment un élément très important quand vous savez pas trop quelle est la fréquence de votre télécommande alors des fois il y a des
+[11:33] petites variations faut jouer un petit peu au niveau de la fréquence quand vous faites le Reid mais globalement vous êtes sur un spec de 2 à 3 unités et méhz
+[11:44] voilà 2 à 3 MHz c'est vraiment à la marge d'accord donc ça premier élément ensuite on va partir sur les ajouts manuels
+[11:55] parce que moi je suis sur le firmware extrême sur le sur le F extrême on a quantité d'éléments qu'on peut faire en ajout manuel donc il y en a vraiment
+[12:07] beaucoup typiquement a énormément énormément donc tout ça c'est ce qu'on peut ajouter en
+[12:17] manuel donc on a les camés on a les flots on a on a les Nice on a les nice one et les flow RS d'accord FL RS donc pour rappel
+[12:29] c'est la télécommande que j'ai là donc si je fais ça si vous reprenez la vidéo que j'avais fait qui va apparaître par ici voilà à peu près par là qui était sur l'ajout d'une télécommande enfin de votre flipper Z0 en tant que
+[12:39] télécommande sur un portail légitime don vous avez accès ou auquel vous pouvez avoir accès peu importe vous pouvez l'enregistrer dedans et qu'elle refonctionne moi d'ailleurs c'est ce que
+[12:49] j'ai hein si on revient à la page d'accueil je fais ici là ici c'est mon Nice et j'ai plugué deux boutons le full donc j'appuie en haut j'ouvre mon
+[12:59] portail en entier j'pp sur du bas je le ferme ou je l'ouvre le full je l'ouvre en entier et l'utre je le ferme à moitié donc je vais retourner
+[13:11] ici donc ça c'est le ad manuell qu'on a sur le flipper extrême il faut savoir que si jamais vous restez sur le
+[13:22] modèle officiel vous ne pourrez ajouter que les protocoles qui sont là c'est-à-dire que si vous restez sur le F officiel pour l'instant à date donc
+[13:32] au 11 octobre 2023 vous ne pouvez pas ajouter votre flipper Z0 en tant que télécommande sur un système Nice moderne
+[13:42] voilà tout simplement donc c'est l'une autre une autre des bonnes raison d'y aller parce que ce que je vous ai montré ici là moi je peux pas le faire avec le
+[13:52] firmw officiel donc du coup j'avais enregistré pardon mon flipper Z0 en tant que télécommande en tant que nouvelle télécommande sur mon portail je pouvais plus utiliser quand j'avais régressé pour faire la vidéo sur le le hub je ne
+[14:03] pouvais plus donc c'est vraiment très embêtant donc ça que le un manuis il va changer énormément en fonction de ce que vous avez d'accord bien sûr il vous pr il vous prépare les les fréquences vous
+[14:15] avez du somfi vous avez pas mal de choses et cetera euh que ce soit des codes dynamiques ou statiques donc typiquement le flot RS c'est un code dynamique donc euh vous ça
+[14:26] va être un peu compliqué vous avez le FL 12 bit qui sont des codes statiques d'accord donc on peut les enregistrer et puis de toute façon après il faudra l'éditer parce que alors faut je le retrouve du
+[14:37] coup donc on va le retrouver ici euh on va pouvoir l'mulate et là on va l'mulate on va on va l'envoyer bref pourquoi pas c'est des codes statiques
+[14:48] vont permettre d'Er une télécommande aussi mais c'est pas l'idée en fait euh donc voilà c'est surtout ce point d'inttion que je voulais faire entre an manuelli et en fait les fréquences supporté rellement par le flipper Z0 en
+[15:01] fir officiel ou pas ça veut pas dire que le fir officiel narrive pas à la lire il arrive à la lire il la détect qu' est chiffr donc vous interdira l'ajouter parce une télécommande qui pour lui est
+[15:11] considér comme chiffr CHR avec un rolling code surtout d'accord c'est un code dynamique qui va bouger alors on voit ici ils autorisent des codes dynamiques sur
+[15:22] certaines télécommandes mais sur le Nice ce n'est pas le cas vous pour ajouter des codes statiqu et ce et donc si vous ajoutez cette télécommande ENF votre flier zé en tant que télécommande vous
+[15:32] pourvez le faire qu'avec un f Mo au moins comme le xtrme je pense que le niche et le rom incorpore aussi ça je sais pas pourquoi c'est pas encore rentré dans le F officiel c'est une bonne question bon le saved c'est tous
+[15:43] les signaux que vous avez enregistrer donc on a la sonnette donc si je fais ça je vais l'émuler je vais vous devoir peut-être
+[15:53] l'entendre voilà pas persuadé vous l'z entendu mais globalement ma sonnette elle est un petit peu là-bas est hor champ mais voilà moi je l'ai
+[16:04] entendu donc ça c'est tout ce que vousz saarder alors par défaut si vous faites pas gaffe il vous met la date du jour alors c'est bien quand vous en faites pas beaucoup quand vous commence en
+[16:14] faire beaucoup sur une journée ça commence à un peu franchement le bazar donc essay de bien les nommer et après on va arriver à deux autres modules important qui sont le R et le
+[16:25] ridro le r c'est tout simplement il est en train de scanner alors là le problème c'est quand on a fait de l'analyse de fréquence c'est qu'il garde
+[16:35] généralement ce qu'il avait depuis le frequency Analyzer donc faut bien remettre CELI que vous vous allez utiliser par défaut donc 433 92 un truc qu'on récupère un peu partout c'est les
+[16:45] bips de portail ça va être les clés de voiture et cetera j'ai pas ma clé de voiture avec moi je pourrais pas faire le le test à M c'est pas le but ici on a plusieurs informations donc on a ici le fait qu'on
+[16:56] est sur l' extérieur on a le mode de modul tion on va venir juste après la fréquence que l'on recherche et le nombre de hit qu'on a eu et ici la petite chose qui dit est-ce qu'il reçoit du signal ou
+[17:06] pas donc si on va dans la configuration donc on peut changer la fréquence on l'a vu ici de manière plus ou moins fine en fait il pré il préchange des fréquences
+[17:19] qui sont des fréquences qui sont utilisées donc c'est normal qu'on puisse pas faire 433 91 par exemple ça ça ça ne rimerait à rien on a la modulation je dire juste après on a le hopping donc le
+[17:30] hopping qu'est-ce que c'est le hopping ça va vous permettre de changer de fréquence de manière automatique donc typiquement si je fais ça vous voyez la
+[17:40] fréquence là il s'envoque il est annulé et quand je vais revenir sur le flipper on va changer de fréquence ici manière régulière voilà donc là il change de fréquence cui qui choisit il fait toutes
+[17:51] les fréquences qui sont autorisé Conn donc là va faire toutes les fréquences en essayant de récupérer des des informations c'est c'est ce que je fais quand je mets dans ma voiture paremple pour pour voir s'il y a pas mal de
+[18:01] signaux qui sont captables quand je roule depuis que j'ai mon antenne externe et en effet il y a quand même pas mal de signals depuis qui sont qui sont captables donc pardon je suis
+[18:13] complètement ressorti donc leing ça permet de faire ça ici on a le bin r donc ça peut-être mieux ça correspond en
+[18:23] fait à ce que va faire le module ici donc ici il va lire tout ce qui est en en en gros en fait il il enregistre tous les signaux qu'il reçoit comme un
+[18:34] cochon exit yes donc le re il va nous permettre de récupérer notamment les fichiers euros c'est par exemple des protocoles qui connait pas il va
+[18:45] recevoir par l'instruction de la station météo de mes voisins et il va l'enregistrer en binro sais pas trop ce que c'est en fait tout simplement c'est ça ici on peut euh
+[18:57] ignorer le protocole starl les voitures et le protocole magéant d'accord moi j'ignore pas mais en même temps les clés de voiture en promenant
+[19:07] j'en ai très peu j'arrive à en avoir très très peu et on peut activer le son alors le son je vais vous l'activer je vais vite le désactiver
+[19:17] allez comprendre pourquoi quand on active le son voilà donc je vais arrêter pour le moment désagréable je vais vite le
+[19:27] stopper voilà voilà il résiste juste pour dire qu'il reçoit des des signaux ce qui est entre nous nous sert à rien je je comprend pas admettons surtout qu'on a
+[19:37] le petit le petit curseur qui bouge on le sait on a un truc sympa c'est le blocage de clavier donc là clavier bloquer dire si jamais je veux je veux faire quelque chose en action voilà il
+[19:48] me dit qu'il faut que je presse trois fois le hold 1 3 voilà et là il a débloqué le clavier je peux faire quelque chose si vous laissez dans votre poche par exemple pour pas que les règl change qui sortte qui s'éteignent et
+[19:59] cetera donc c'est super pratique donc le hoping on a vu on change de fréquence manuellement le r on va essayer de lire quelque chose donc tous les signaux qui vont passer donc si on attendait un
+[20:11] petit peu avec le rou on doit voir des choses alors je vais forcer un petit peu le destin je vais alors là c'est pas un r c'est typiquement ma télécommande donc là il a vu qu'il y avait ma télécommande donc si on va dedans on voit que c'est
+[20:22] une télécommande NICE one alors il a un petit peu menti parce que c'est une nice one mais c'estci flow RS enfin c'est c'est très flou euh en fonction des signaux donc on a les choses donc on a
+[20:33] la clé on a le numéro de série et on a le compteur le compteur et le bouton bouton un bouton 2 il a deux boutons sur la télécommande euh si je le save je n'en ferai rien
+[20:44] parce que c'est un rolling code donc ça ne sert strictement à rien et si je le renvoie tout de suite je peux peut-être enenvoyer avec un peu de chance refermer le portail mais ça va pas servir à grand-chose voilà globalement donc on va
+[20:56] voir si arrive à à récupérer d'autres signaux j'aimerais bien vous montrer un signau avec un chose alors ce que je je vous propose c'est que je le laisse un peu de côté et on va parler de la modulation de
+[21:09] signal la modulation de signal on en a deux sur le fliipur zéro on a le am et on a le FM si vous êtes un peu curieux
+[21:19] ça doit déjà vous parler dans votre aut radio de voiture alors je sais que de plus en plus on va utiliser les Apple car les Android auto et cetera pour
+[21:29] Spotify 10h ce que vous voulez enfin bref YouTube music ici en AM ce sont une manière d'envoyer les signaux enfin de moduler le signal
+[21:39] plutôt que de l'envoyer et on a le FM en radio standard c'est de la FM si vous prenez votre radio vous la mettez en AM ma main au feu vous allez capter que d
+[21:50] d'accord par contre en FM vous allez avoir energy Skyrock RTL 2 Europe 2 Europe 1 RTL France Inter j'essaie de faire un peu tout le monde pour pas me
+[22:00] faire flaguer après et donc en fait qu'est-ce que la m et qu'est-ce que le FM alors je vais vous mettre les liens dans la description ici pour que vous puissiez avoir un petit peu mal à la tête comme
+[22:10] au cas où si ça ça vous intéresse le am ils vont moduler l'amplitude du signal voilà donc on va garder par exemple un signal qui est
+[22:22] comme ça comme on a sur le graphe ici donc qui est comme ça on va moduler l'amplitude donc le signal modulant mais on va pas en changer la fréquence
+[22:33] d'accord c'està-dire que vous voyez ici l'écart entre chaque crête est la même ça on va donc moduler l'amplification du signal en FM
+[22:47] on fait complètement l'inverse on va pas moduler l'amplification du signal alors je vais vous mettre un peu plus est-ce que je peux zoomer cette cette chose là
+[22:57] bah voyez ici donc vous voyez un petit peu mieux donc en AM on module l'amplitude du signal et en FM on va moduler la
+[23:07] fréquence c'est-à-dire qu'on va se permettre de rapprocher de de rapprocher un peu la la fréquence du signal d'accord c'est pour ça que la FM elle
+[23:17] est surtout utilisée notamment bah de plus en plus elle permet de faire la transmission audio de qualité d'accord donc vous retrouverez toutes les informations notamment sur la page
+[23:27] ipédia qui vous explique voilà et qu'on a même en plus développé du FSK qui est visiblement quelque chose qui permet sur les modulation déplacement de fréquence
+[23:37] pour les signaux numériques pour les avoir une meilleure qualité on a un biner ça tombe bien je peux disait quand est-ce qu'il va enfin tomber celui-là voilà on a un bu juste
+[23:50] là donc le bin r ici qu'on a on a tout un tas de choses qui restent toujours donc là on a le nombre de bit qu'il a on a la clé qu'il a eu et on a
+[24:00] le te 72 US alors qu'est-ce que le te vaste question donc je suis allé dans la doc de flipper Z0
+[24:11] euh donc flipper Z0 sub syystème ils vont vous expliquer comment ça marche donc il y a le header donc le F capap la version la fréquence ok ils ont des
+[24:21] informations de pret patati patata et les données du fichier donc dans le file data on a le protocole s'il a réussi identifier le protocole c'est un protocole qui connaî le nombre de bit du
+[24:31] protocole la clé et le te le fameux te donc c'est le Preston quantiation interval et donc je remettrai le lien
+[24:41] aussi de la page Wikipédia c'est la quantification du signal qui visiblement va permettre le traitement du signal c'est une information importante et donc
+[24:52] alors il y a marqué US pour uniforme scalaire scalar je pense donc c'est un quantifi quantifierur scalaire uniforme je vous laisserai prendre euh plus
+[25:03] d'informations là-dessus si je reviens sur mon flipper ici ça bouge he généralement un coup 72 un coup 200 enfin voilà mais c'est pas l'information
+[25:14] qui est vitale pour vous en tant que euh quand vous recevez un signal et vousz le renvoyer ça aura certainement une importance quand vous voudrez intercepter un signal le modifier et le
+[25:24] renvoyer voilà donc là on a du bin r parce que ici dans la config on a configuré la lecture des BO à on sinon j'aurais eu tous les autres signaux mais
+[25:34] uniquement des signaux de protocole qui sont connus par le flipper zé là ça me permet éventuellement d'aller chercher des des signaux que je ne connais pas et typiquement quand je me suis promené donc je vais sortir j'ai
+[25:46] récupéré un signal qui était les bêtes voilà emulate donc c'est un bê en 18 bit je ne sais pas du tout ce que c'est j'ai pas fini de l'analyser donc c'est un 433 92
+[25:58] en AM on a des clés vous voyez on a des choses bizarres en dessous euh et C fait via l'antenne externe euh et du
+[26:08] coup je vais voir après je vais regarder dans le fichier ce quiil est exactement dedans donc voilà pour le module de lecture donc en terme de paramètres on a
+[26:20] fait la fréquence donc c'est le plus simple la modulation donc à M 650 que vous aurez la majorité du temps pour ça pour les clés voiturees aussi je crois que j'étais sur de la m et vous aurez
+[26:31] après sinon l'analyseur de fréquence ça va être vraiment votre votre aide pour tout ça leoping c'est vraiment sympa mais attention leoping vous allez avoir tendance par moment à rater les signaux
+[26:42] alors une télécommande comme la mienne qui est un peu difficile et dur d'oreille on va dire pour envoyer ses signaux par moment j'ai tendance à laisser le doigt appuyer sur le bouton ce qui fait que vous avez peu de chance
+[26:52] de me rater sur le hoping par contre une télécommande qui marche nickel où le mec appu une fois et ça va s'ouvrir si vous êtes ening vous avez 5 chances sur 10 de le rater à la
+[27:05] louche parce que il switch trop vite et du coup ça va être compliqué en TR de dire il bouge m c'est normal donc
+[27:15] voilà pour l'analyse de fréquence on va passer sur le ridro donc le ridro en fait il va pas chercher à savoir quel
+[27:27] est protocole qui est joué d'accord ce qu'il va faire c'est que si je lance l'enregistrement là donc là il est en train deenregistrer tout le bruit qu' a partout sur la terre d'accord il prend tous les signaux qui
+[27:38] arrivent et les enregistre d'accord il les enregistre quand on a fait stop il nous propose soit d'effacer la capture de la renvoyer si par je fais ça je vais renvoyer tous les signaux par que j'ai
+[27:49] reçu c'est pas cool parceen fait j'aivoy plein truc je sais pas ce que c'est 433 voilà donc on fait back pour arrêter euh et on peut la sauvegarder donc on va
+[28:00] la sauvegarder il préfixe de Ros avec la date du jour ce qui nous permet de savoir en fait ce qu'on a récupéré un peu comme signal d'accord ici il a récupéré
+[28:10] 6441 samples qui sont juste là donc un gros paquet de merdiers euh donc c'est vraiment embêtant et ici vous voyez qu'on a un RSSI qui une fois encore la
+[28:23] tolérance qu'on a appliqué donc je vais supprimer le l'enregistrement vous voyez elle est vraiment basse donc là on a une sensibilité à - 90 comme l'analyseur de fréquence tout à l'heure
+[28:33] ce qu'il faut faire dans ces cas-là quand on connaî bien la fréquence alors le son c'est la même chose donc vous oubliez on va pouvoir pourquoi pas modifier allez on va se mettre à - 50
+[28:45] 50 on commence à avir un signal qui est de bonne qualité donc là je suis à - 50 et on reprend donc là vous voyez j'enregistre le petit curseur ici bouge
+[28:56] tout doucement il sursaute mais il y a rien qui se passe donc je vais reprendre ma télécommande et je vais renvoyer un signal pour fermer et là vous avez vu donc le signal s'est arrêté donc il m'a
+[29:08] récupéré un petit peu de merdouille quand même sur la fin du signal parce qu'en fait mon signal il a visiblement une une comontante descendante donc je regarde lu mon porta sur bien euh donc
+[29:19] là on a la bonne crête mais vous voyez typiquement si j'étais parti sur un enregistrement beaucoup trop haut en terme de de fréquence et ben j'aurais pu le rater finalement alors est juste à
+[29:30] côté le signal il est pas forcément très génial de la télécommande donc par exemple on va faire ça et on va carrément hop allez soyons fou 40 alors
+[29:41] pourquoi le flipper vous bloque à - 40 je ça va de - 90 à 0 il y a une petite logique à ça parce que 40 donc là je vais REC donc je vais rémettre mon
+[29:53] signal voilà et je vais le relancer tout de suite pour qu'il s'arrête pourquoi - 40 et on vous autorise pas aller à Z0 par exemple bah parce qu'à Z0 vous allez
+[30:04] plus avoir du tout de ça être compliqué de capter des signaux vous voyez là je suis à - 40 le signau de ma télécommande je suis à de doigt de le rater alors quand je le fais
+[30:14] elle est vraiment à deux doigts du flippeer d'accord elle est à moins de 40 cm du flippur avec une antenne externe donc autant dire que la déperdition de signal elle est ultra faible donc si
+[30:26] jamais on m'autoriser à faire ça sera vraiment vous risquez de rater des signaux après si vous êtes vraiment sur je veux détecter le signal juste à côté de ma télécommande vous voyez que même
+[30:36] àin 40 alors je suis dans mon bureau fenêtre fermé et cetera globalement ça marche super bien enfin je suis pas perturbé donc c'était
+[30:47] important ça sur je pense sur le l'enregistrement des Ros de bien régler par moment votre fréquence pour bien cibler la télécommande que vous voulez et pas vous retrouver avec un paquet de bien
+[30:57] pourquoi typiquement si j'enregistre un r que je pense être ma télécommande qu'en même temps sur la même fréquence j'ai un signal qui est passé juste un
+[31:08] petit peu après la sonnette de mon voisin qui reçoit un colis je rejoue le signal je sais pas pour tester l'ouverture de ma voiture ou que sa encore de ma télécommande qui a été en statique par exemple rejoue le truc en r
+[31:20] et qui avait le code de la la fréquence le signal de la sonnette de mon voisin qui est souvent des codes statiques le pauvre à chaque je vais l'essayer il va entendre sonner il va finir par se demander ce qui se passe donc voilà pour
+[31:32] ça que jouz donc là je vais l'arrêter je vais l'effacer n'hésitez pas à jouer sur le niveau voilà de fréquence que vous
+[31:42] accepté en terme de perte voilà j'accède pas plus de - 40 voilà en qualité de signal en dessous AC signau à 80 90 dB ça m'intéresse pas d'accord et vous
+[31:54] retrouvez nos histoires de modulation ici donc si vous voulez vous pouvez rechanger une modulation alors je suis sur le firmware extrême la plage de modulation en binro est beaucoup plus
+[32:04] grande euh quoi que je sais plus sur l' l'oficiel mais je sais qu' ici quand on a un wi normal non c'est bien le Firmo
+[32:14] extrême le firm extrême vous donne un peu plus de plage voilà normalement on est en M270 à M650 238 en FM on a et on a pas la FM 155 on a pas les pager on n
+[32:25] pas la la cha D1 donc ça ça vraiment en fonction de la cible que vous allez avoir ça va vous demander un petit peu de recherche quelle est la modulation qui sont utilisé par les sign que je recherche et de là vous pouvoir les
+[32:38] récupérer h on a fait le readid on a fait le rid r je vérifie juste que j'ai pas raté euh sur ma fiche normalement c tout bon j'avais tout noté euh donc ça
+[32:50] revient lesess bon ça sert pas à grand chose d'en parler les AD Manu je vous avais fait la vidéo je vous a rappelé en début euh de vidéos de celle-ci pour ajouter des commandes manuelles
+[33:00] frequency analyser et radio setting on l'a vu rapidement savoir qu'aussi sur le flipper Z0 on a le weather station qui
+[33:10] fonctionne très bien on a déjà parlé rapidement donc permettre de capter les protocoles de station météo qui sont les protocoles quand vous mettez en bin r par exemple sur le Reid c'est ceux que
+[33:21] vous allez capter en fait d'accord et ceux-l vous allez les capter en binro et c'est là que vous allez euh vous allez les avoir c'est celui qui a popé tout à l'heure c'est allez 90 % de chance
+[33:33] c'était ça une fois encore là aussi vous pouvez le configurer vous pouvez lock le keyboard ça vous fait plaisir vous pouvez faire un hooping si vous voulez et vous pouvez changer la modulation donc sur la même alors voyez la
+[33:43] modulation sur les stations météo elle est un peu différente on retourne sur la modulation qu'on a d'origine du flipper donc voilà faut savoir que une
+[33:53] station météo ça va émettre à peu près toutes les 30 secondes son signal pour dire coucou il fait telle température celle que je récupère des voisins la température m'a l'air plutôt correcte par contre l'humidité c'est complètement
+[34:04] n'importe quoi il y a 10 % tout le temps mais quand il y a canicule il a 10 % cherchez les mais au moins ça permet d'avoir la température extérieur ainsi rap donc voilà pour le flipper zé euh
+[34:16] c'est une vidéo un petit peu longue je regarde ou même très longue je vous remercie de l'avoir suivi jusqu'au bout si vous êtes arrivés jusque là n'hésitez pas à me poser d'autres questions si
+[34:26] vous on avvez sur le flipper zé euh pouce bleu pour dire que ça vous a plu petit commentaire j'essaie d'y répondre rejoignez-nous sur discord on est un peu plus en plus nombreux ça fait plaisir
+[34:37] euh abonnez-vous à la chaîne aussi ça fait ça fait toujours plaisir d'avoir des abonnés en plus j'essae de répondre assez rapidement à vos commentaires euh voilà après il faut que l'imination se
+[34:47] fasse faut que sur le discord on échange entre nous tout simplement euh je vous rappelle la vidéo que j'avais fait pour euh l'antenne exter j'avais fait un
+[34:57] short je crois dessus même une vidéo un peu plus complète sur le test n'hésitez pas à aller la voir euh merci encore toute petitte aparté on est au mois
+[35:08] d'octobre je vous invite à aller voir la vidéo action octobre rose 2023 voilà qui est pour la lutte contre les cancers du sein et sur le cyber mois le cyber mois
+[35:18] il faut savoir qu'en Europe tous les mois d'octobre depuis quelques années ce sont des cyber mois sur la sensibilisation et l'information à la cybersécurité voilà donc c'est fait je vous remercie une fois encore pour cette
+[35:29] longue vidéo si vous avez d'autres compléments à faire n'hésitez pas parce que je sais qu'il y a certains d'entre vous qui sont assez pointus qui ont fait des des apports intéressants donc c'est donc
+[35:40] c'est plutôt cool voilà et ben je vous dis à très bientôt ciao à plus

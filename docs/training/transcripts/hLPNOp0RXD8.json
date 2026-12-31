@@ -1,0 +1,57 @@
+{
+  "id": "hLPNOp0RXD8",
+  "title": "NanoVNA - Overview and antenna measurements with S11",
+  "channel": "MegawattKS",
+  "duration": 587,
+  "upload_date": "20200804",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to NanoVNA-F",
+      "end_time": 64
+    },
+    {
+      "start_time": 64,
+      "title": "Commercial vs hobbyist VNA",
+      "end_time": 118
+    },
+    {
+      "start_time": 118,
+      "title": "Antenna system setup",
+      "end_time": 168
+    },
+    {
+      "start_time": 168,
+      "title": "Testing antenna performance",
+      "end_time": 248
+    },
+    {
+      "start_time": 248,
+      "title": "Analyzing multiple bands",
+      "end_time": 305
+    },
+    {
+      "start_time": 305,
+      "title": "Adjusting sweep frequency",
+      "end_time": 365
+    },
+    {
+      "start_time": 365,
+      "title": "Coax loss measurement",
+      "end_time": 476
+    },
+    {
+      "start_time": 476,
+      "title": "Future video topics",
+      "end_time": 587
+    }
+  ],
+  "description": "An introduction to the amazing NanoVNA instrument. Shows a 140 dollar NanoVNA-F unit (4.3\" screen with V2.3 hardware and 0.1.5 firmware) being used to measure an HF multi-band vertical antenna. The antenna is assessed in terms of S11 rather than SWR and some reasons why S11 is a better measure are offered. Future videos may go into S11 (and S21) in more depth, as well as show how to use the NanoVNA as a synthesized signal generator.",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

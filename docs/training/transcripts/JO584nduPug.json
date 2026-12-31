@@ -9,6 +9,8 @@
   "chapters": null,
   "description": "In this video, I'll show you how to easily add a Thread smart relay to Home Assistant using ESPHome over OpenThread. Say goodbye to WiFi dropouts and cloud dependency, this is 100% local control!\n\n🛠️ Tools & Technical Links:\n• Provision your device here: https://www.gevako.com/thread\n• Flash or update Thread firmware: https://www.gevako.com/esphome/\n\n🛒 Hardware used in this video:\n• Gevako RS5 Thread Smart Relay: https://www.gevako.com/shop/gevako-rs5-thread-smart-relay-home-assistant/\n• Gevako RS6 Thread Smart Relay: https://www.gevako.com/shop/gevako-rs6-thread-smart-relay-home-assistant/\n\n⚙️ What you will learn:\n• Connecting the relay via USB\n• Retrieving the TLV code from Home Assistant\n• Provisioning the relay via the Gevako web tool\n• Adding the Thread device to your Home Assistant\n\nIf you found this tutorial useful, please drop a like and subscribe for more local smart home solutions. Let me know in the comments what you are automating next!\n\n🌐 Website: https://www.gevako.com/\n\n📚 Resources:\nOpenThread logo and documentation: https://openthread.io/\n\n#HomeAssistant #Thread #ESPHome #SmartHome #OpenThread #Relay #SmartRelay #Gevako",
   "fetched_on": "2026-12-31",
-  "transcript": null,
-  "transcript_pending": true
+  "transcript": {
+    "track": "nl-orig",
+    "source": "automatique"
+  }
 }

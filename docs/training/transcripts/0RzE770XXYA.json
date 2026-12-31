@@ -1,0 +1,82 @@
+{
+  "id": "0RzE770XXYA",
+  "title": "Designing a PCB in KiCad for JLCPCB Assembly",
+  "channel": "Signal Drift",
+  "duration": 1901,
+  "upload_date": "20250716",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction and setup",
+      "end_time": 110
+    },
+    {
+      "start_time": 110,
+      "title": "Installing plugins",
+      "end_time": 378
+    },
+    {
+      "start_time": 378,
+      "title": "Importing parts",
+      "end_time": 483
+    },
+    {
+      "start_time": 483,
+      "title": "Configuring libraries",
+      "end_time": 574
+    },
+    {
+      "start_time": 574,
+      "title": "Schematic design",
+      "end_time": 730
+    },
+    {
+      "start_time": 730,
+      "title": "Adding components",
+      "end_time": 903
+    },
+    {
+      "start_time": 903,
+      "title": "PCB layout",
+      "end_time": 1000
+    },
+    {
+      "start_time": 1000,
+      "title": "Routing and design",
+      "end_time": 1188
+    },
+    {
+      "start_time": 1188,
+      "title": "DRC check",
+      "end_time": 1261
+    },
+    {
+      "start_time": 1261,
+      "title": "Plugin fix and prep",
+      "end_time": 1342
+    },
+    {
+      "start_time": 1342,
+      "title": "Generating production files",
+      "end_time": 1441
+    },
+    {
+      "start_time": 1441,
+      "title": "JLCPCB submission",
+      "end_time": 1724
+    },
+    {
+      "start_time": 1724,
+      "title": "Ordering and shipping",
+      "end_time": 1901
+    }
+  ],
+  "description": "Here I put together my experience with building in KiCad for production using JCLPCB. There are several plugins that help ease the process of properly selecting LCSC parts. At the end I talk a bit about the tariff situation and shipping options. Please see the matching github which includes links and detailed instructions.\n\nhttps://github.com/jvanderberg/Kicad-jlcpcb-example",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

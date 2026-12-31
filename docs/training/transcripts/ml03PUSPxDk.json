@@ -1,0 +1,52 @@
+{
+  "id": "ml03PUSPxDk",
+  "title": "Avoid Fatal Production Flaws with JLCPCB and KiCad",
+  "channel": "Signal Drift",
+  "duration": 616,
+  "upload_date": "20251109",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Identifying placement errors",
+      "end_time": 83
+    },
+    {
+      "start_time": 83,
+      "title": "Visualizing faulty assemblies",
+      "end_time": 142
+    },
+    {
+      "start_time": 142,
+      "title": "Manual adjustment limitations",
+      "end_time": 215
+    },
+    {
+      "start_time": 215,
+      "title": "Understanding custom fields",
+      "end_time": 331
+    },
+    {
+      "start_time": 331,
+      "title": "Applying rotation offsets",
+      "end_time": 420
+    },
+    {
+      "start_time": 420,
+      "title": "Updating schematic and board",
+      "end_time": 517
+    },
+    {
+      "start_time": 517,
+      "title": "Verifying the fixed results",
+      "end_time": 616
+    }
+  ],
+  "description": "Frequently when sending production files to JLCPCB from KiCad, components need manually rotation and offsets. This is error prone, and if you miss a single adjustment, it can be a fatal flaw.\n\nThis video shows you how to use the Fabrication Toolkit plugin to 'bake in' adjustments permanently. You do them once for each component and never have to deal with it again.\n\n#diyelectronics #kicad #jlcpcb #printedcircuitboard #pcb",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

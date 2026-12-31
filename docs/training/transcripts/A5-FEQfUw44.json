@@ -1,0 +1,52 @@
+{
+  "id": "A5-FEQfUw44",
+  "title": "Simple Electronic Enclosure in FreeCAD",
+  "channel": "CAD CAM Lessons",
+  "duration": 781,
+  "upload_date": "20240219",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Creating the box base",
+      "end_time": 98
+    },
+    {
+      "start_time": 98,
+      "title": "Adding fastening elements",
+      "end_time": 188
+    },
+    {
+      "start_time": 188,
+      "title": "Completing corner features",
+      "end_time": 303
+    },
+    {
+      "start_time": 303,
+      "title": "Creating the undercut",
+      "end_time": 441
+    },
+    {
+      "start_time": 441,
+      "title": "Modeling the top part",
+      "end_time": 567
+    },
+    {
+      "start_time": 567,
+      "title": "Finalizing box assembly",
+      "end_time": 655
+    },
+    {
+      "start_time": 655,
+      "title": "Adding final holes",
+      "end_time": 781
+    }
+  ],
+  "description": "👉 Want to support the channel?\n☕ Grab my FreeCAD Mini-Course – like buying me a coffee, but you also get a full project you can keep forever.\n🔗https://learn3dcad.com/freecad-course-phone-stand/\n\nIn this video, I will show you how to create a simple electronic enclosure.\nThe main purpose of this video is to show how to create an enclosure that consists of two parts.\n\n\n\n✅ FreeCAD Tutorial for Beginners: https://www.youtube.com/playlist?list=PLUrr_kHPp4vimEl_M7ADh7cwd2B3Jr7mo",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

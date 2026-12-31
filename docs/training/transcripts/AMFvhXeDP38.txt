@@ -1,0 +1,12 @@
+[0:00] Hey guys. So, I just wanted to share this real quick. So, I've been playing around with the frequency analyzer on my Flipper Zero. So, this is for the sub gigahertz um for the sub gigahertz
+[0:11] feature. And um I went in and ran the frequency analyzer. And this will basically show you uh you know any signals it detects. It'll show you what frequency band it's on. So then you can
+[0:22] go ahead and try to interact on that frequency band. So B basically you can just leave this frequency analyzer running and anytime it detects a signal it's going to show you the latest signal
+[0:33] right there on top and then when it detects another signal it'll shift them down and the newest detected signal is going to be the one on top. So it'll only show you three at a time and it doesn't look like I can scroll through
+[0:44] them or or not or anything. So it doesn't save them. But as I come across a new signal it uh you know it it shows that signal right right up there. It shows um you know what what frequency
+[0:54] it's on. So, at first, um, I left the parking lot and the the the reader that reads this, uh, yeah, see, I just got another signal right there. I don't know what it came from. Maybe a car that
+[1:04] drove by me. But, um, I I have this uh thing here, this tag on my windshield that is read by this little uh by this device. So, when I leave the parking
+[1:14] lot, it reads this tag and it then um it opens the gate to the parking lot. So when I left the parking lot, it I saw it send a signal on one frequency and then
+[1:24] another signal on a almost on a slightly different frequency. So I imagine the first signal came from the reader and the second one came from this tag going back to the reader on a slightly
+[1:34] different frequency. Um so that was kind of neat. And as I've been driving along, this thing has been picking up. So I'm parked now. Um I've pulled over, but this thing has been picking up signals
+[1:44] here and there as I've driven along the block, which is kind of neat. I don't know where they're all coming from, but yeah, this is just me starting to play around with this thing, and I I just wanted to share this cuz I thought it was pretty neat. But that's about it.
+[1:55] Uh, thanks for watching. You know, remember to subscribe.

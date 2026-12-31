@@ -1,0 +1,53 @@
+[0:00] This is an ESP32 falling asleep and its current dropping from milliamps to microamps. My multimeter can't show you that. This can.
+[0:10] This is Nordic's power profiler kit two or PPK2 and this is my first proper look at it. By the end of this video, you'll know what it is, how to set it up safely
+[0:21] and how to read a trace like this. I'll measure the current draw of an ESP32 four different ways: awake, on Wi-Fi, in deep sleep and sending one quick
+[0:31] wireless message before going back to sleep. For each one, I'll put what the spec sheet says next to what I actually measured. I'm Nerdy Exile and I'm working towards a gadget that has to run
+[0:41] for months on a battery. So, these numbers really matter to me and stay to the end where I'll turn my own measurements into a real battery life estimate with simple maths right on
+[0:51] screen. So, what is it? It's a little box that measures current very fast and very precisely from big spikes right down to tiny sleep currents
+[1:01] and draws it as a graph on your computer. Why not just use a multimeter? Two reasons. First, an ESP32's current jumps around in bursts lasting
+[1:11] milliseconds and a multimeter updates a few times a second. So, it averages those bursts away. Second, sleep currents are tiny, millionths of an amp
+[1:21] and a cheap USB meter just shows 0.00. The PPK2 sees both.
+[1:36] Here's what's in the box. It connects to your computer over USB.
+[1:48] And on the side are the pins we'll wire to the board. It has two modes and it's worth getting these straight. In source meter mode,
+[1:59] the is the power supply. It powers your board and measures exactly what it draws. In amp meter mode, your board has its own power supply and the PPK2 sits in
+[2:10] the middle, like a very fancy multimeter. Today, I'm using source meter because it's the simplest. One box does everything.
+[2:22] Now, the software and it's free. Go to Nordic's nRF Connect for desktop page. Click the downloads button and grab the Windows 64-bit installer.
+[2:42] Run it and it installs what Nordic call the launcher,
+[2:52] which is a little hub for all their apps. The first time you run it, it'll tell you it wants a program called Segger J-Link.
+[3:02] Let it install the version it recommends. On Windows, that brings a USB driver along with it and without it, the apps are very limited.
+[3:12] Next, in the app list, find power profiler, click install, before you open the app, plug the PPK2
+[3:24] in using the port marked data power and switch it on. Nordic say it has to be connected and powered on before you start the app.
+[3:36] Then open. Then click select device top left and pick your PPK2. The first time it checks
+[3:46] the PPK2's firmware and if it needs an update, it'll offer one. Just say yes if it does. Here's the app. Everything you need is
+[3:56] in this left panel. Mode, source meter or amp meter. We're using source meter. Then the supply voltage, the voltage the PPK2 feed your board,
+[4:08] then enable power output, which actually switches the power on. Below that, data logger for watching over time, which is what I'm using, and
+[4:18] the sampling settings, how many samples per second and how long to record. More samples catch shorter spikes, but make much bigger files. Then start, stop, and save or export
+[4:31] when you're done. The big chart is the live current, and the numbers under it are what we'll use to read off averages. A few safety rules before we power
+[4:42] anything. The PPK2 works between 0.8 and 5 volts. I'm feeding 3.8 volts into the battery pads on the back of the Joule, which is what Seeed Studio used for
+[4:53] their figures. So, the board runs just like it would on a battery, and we measured a whole board, not just the chip. Make sure you unplug the USB cable before attaching
+[5:03] your ESP32 to the PPK2. We connect the battery pad minus to the ground connection,
+[5:14] and the battery pad plus to the V out connection. First up, awake, running a simple blink.
+[5:25] Watch the LED and the trace together. Every time the LED changes, the trace jumps with it. That's the easiest way to know what you're looking at. Now, to get a number, I click and drag over a few
+[5:37] seconds, and the selection box gives me the average. Seeed Studio don't give an awake figure for this board. The closest is modem sleep, about 30 milliamps at 3.8 volts with the processor running and
+[5:49] the radio off. So, I'd expect a blinking LED to come out a bit higher. Measured, 20.25 milliamps. That's our baseline. If you're enjoying this first look, give it
+[5:59] a like and subscribe, because this PPK2 is going to feature in a lot of my upcoming videos. Next is Wi-Fi. Look at those spikes.
+[6:11] Let me zoom right into one.
+[6:21] It's over in a few milliseconds, which is exactly what a multimeter cannot see. Seeed Studio don't publish a Wi-Fi figure for this board.
+[6:32] So, this one's measured only. 27 milliamps on average with peaks up to 100 milliamps. And the one I really wanted to see, deep
+[6:43] sleep. The board's running a simple deep sleep sketch. I'm not going into how that works today because it's getting its own video next. Here's how to read a
+[6:53] trace. Click and drag across the part you care about and the selection box tells you the average. Then hit zoom to selection and it rescales so you can actually see the micro microamps.
+[7:03] Expected from Seeed Studio's wiki, around 15 microamps for the board at 3.8 volts. And Espressif's data sheet says about seven for the chip on its own.
+[7:14] And our measured result, 13.11 microamps. Last one, the board wakes up, sends one quick message to this second ESP32 using
+[7:26] ESP-NOW, and goes straight back to sleep. On the trace, it's just this little burst. Select it.
+[7:44] And the app tells me it lasted 78 milliseconds and averaged 49 milliamps.
+[7:58] Over a whole cycle, sleep included, that's 395 microamps. There's no published figure for this one. The nearest is Espressif's data sheet, which
+[8:09] says the chip can peak around 300 milliamps while it's transmitting. So, short and sharp is what I'd expect. This is exactly the pattern my battery gadget
+[8:20] needs. There'll be a future video going into ESP-NOW in great detail. Here's everything side by side, expected against measured. Seeed Studio's figures
+[8:30] are at 3.8 V supply, and I fed 3.8 V into the battery pads too much. Seeed Studio don't say exactly where they connected theirs, so it may not be quite
+[8:41] the same method. Now, the bonus. Take that ESP-NOW pattern, wake, send, sleep, once every minute, running off a 1,000 mA power battery, the burst is about 49
+[8:52] mA for 78 ms. The rest of the minute, it's asleep at about 13 microamps.
+[9:06] Add those up, and you get the average current, about 77 microamps. Divide the battery by that, take off about 30%for real-world losses,
+[9:18] and you get roughly 380 days, just over a year. That's the number that tells me whether my battery project is realistic. So, that's the PPK2. It shows you what your
+[9:30] board is really doing, from big Wi-Fi spikes right down to microamps in deep sleep, and it lets you check the spec sheet against reality. Coming next, deep sleep properly. How to put an ESP32 to
+[9:42] sleep, wake it on a timer or a button, and keep data between naps, with this PPK2 measuring every step. If you want to see that, subscribe so you don't miss
+[9:53] it, and tell me in the comments what you'd like me to measure. See you in the next one.

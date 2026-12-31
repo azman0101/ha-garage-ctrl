@@ -1,0 +1,16 @@
+{
+  "id": "_cw5LgqeF0E",
+  "title": "Présentation du firmware SMLight SLZB-OS avec le dongle multiprotocole slzb-mr4u double puces zigbee",
+  "channel": "Haade",
+  "duration": 552,
+  "upload_date": "20260312",
+  "language": "fr",
+  "availability": "public",
+  "chapters": null,
+  "description": "afin d'agrémenter un article sur le blog haade, je te présente une brève introduction du firmware basé sur esp32, SLZB-OS par SMLight sur une base de dongle double puce SLZB-MR4U\n\n## Achat SLZB-MR4U Domadoo\nhttps://www.domadoo.fr/fr/produits-de-domotique/8369-smlight-slzb-mr4u-adaptateur-usb-ethernet-poe-zigbee-et-thread-cc2674p10-efr32mg26-.html?domid=39\n\n## Test SLZB-MR4U et SLZB-OS Haade.fr\nhttps://haade.fr/fr/blog/test-dongle-smlight-slzb-mr4u-multiradio-zigbee-et-thread-ca-marche-du-feu-de-dieu\n\n## Manuel SLZB-OS\nhttps://smlight.tech/support/manuals/books/slzb-os",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "fr-orig",
+    "source": "automatique"
+  }
+}

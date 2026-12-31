@@ -1,0 +1,52 @@
+{
+  "id": "b5C9SPVlU4U",
+  "title": "Using Inexpensive 433 MHz RF Modules with Arduino",
+  "channel": "DroneBot Workshop",
+  "duration": 1790,
+  "upload_date": "20180217",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction",
+      "end_time": 116
+    },
+    {
+      "start_time": 116,
+      "title": "Communications Regulations",
+      "end_time": 235
+    },
+    {
+      "start_time": 235,
+      "title": "433 MHz Modules",
+      "end_time": 316
+    },
+    {
+      "start_time": 316,
+      "title": "Antenna Considerations",
+      "end_time": 402
+    },
+    {
+      "start_time": 402,
+      "title": "Amplitude Shift Keying",
+      "end_time": 658
+    },
+    {
+      "start_time": 658,
+      "title": "Demo 1 - Sending & Receiving Data",
+      "end_time": 1177
+    },
+    {
+      "start_time": 1177,
+      "title": "Demo 2 - Remote Temperature & Humidity Sensor",
+      "end_time": 1790
+    }
+  ],
+  "description": "Learn how to build projects with those cheap 433 MHz RF modules. Everything you need to know!\n\nFull article at https://dronebotworkshop.com/433mhz-rf-modules-arduino/\nMore articles and tutorials: https://dronebotworkshop.com\nJoin the conversation on the forum: https://forum.dronebotworkshop.com\nSign up for the newsletter - https://dronebotworkshop.com/subscribe/\n\nThere are a number of options for adding wireless communications to your Arduino projects, each of which has its advantages and disadvantages.\n\nBluetooth is a popular option for controlling an Arduino project with your phone, tablet, or a nearby computer.  WiFi is ideal if you are building an Internet of Things (IoT) device that you want to integrate into your home network. And the popular nRF24L01 modules are ideal for two-way communications between Arduinos.\n\nBut if all you need is a simple one-way wireless link between two Arduinos then there is a simple solution that will cost about the same as a nice cup of coffee.\n\nInexpensive 433 MHz modules can provide low-speed data communications between Arduinos. Aside from being dirt cheap, they are easy to use. They are perfect for getting data from remote sensors or building a simple RF remote control. \n\nIn this video, I’ll explain how these modules work and how you can use them to send data between two Arduinos. We will also build a wireless temperature and humidity sensor using these cheap RF modules and a DHT22 sensor.\n\nHere is what is covered in the video.\n\n00:00 - Introduction\n01:56 - Communications Regulations\n03:55 - 433 MHz Modules\n05:16 - Antenna Considerations\n06:42 - Amplitude Shift Keying\n10:58 - Demo 1 - Sending & Receiving Data\n19:37 - Demo 2 - Remote Temperature & Humidity Sensor\n\nHopefully, this will inspire you to use these modules in your own projects.\n\nFor more information and other great projects and tutorials please visit http://dronebotworkshop.com/.  And remember, all of the code used in the article is available in one easy to swallow ZIP file.\n\nAnd if you enjoyed this video please like it and subscribe to the DroneBot Workshop YouTube channel!",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "aodZfsLw3Ho",
+  "title": "low-cost 433MHz antenna shootout (eight of 'em)",
+  "channel": "Marcel Post",
+  "duration": 691,
+  "upload_date": "20171031",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "end_time": 93,
+      "title": "<Untitled Chapter 1>"
+    },
+    {
+      "start_time": 93,
+      "title": "Sleeve Dipole",
+      "end_time": 121
+    },
+    {
+      "start_time": 121,
+      "title": "A Pcb Dipole",
+      "end_time": 202
+    },
+    {
+      "start_time": 202,
+      "title": "Monopole",
+      "end_time": 292
+    },
+    {
+      "start_time": 292,
+      "title": "Whip Antenna",
+      "end_time": 313
+    },
+    {
+      "start_time": 313,
+      "title": "Ground Station",
+      "end_time": 338
+    },
+    {
+      "start_time": 338,
+      "title": "Helical Antenna",
+      "end_time": 511
+    },
+    {
+      "start_time": 511,
+      "title": "Thin Helical",
+      "end_time": 540
+    },
+    {
+      "start_time": 540,
+      "title": "Fat Helical",
+      "end_time": 590
+    },
+    {
+      "start_time": 590,
+      "title": "Sleeve Dipole",
+      "end_time": 646
+    },
+    {
+      "start_time": 646,
+      "title": "Pcb Dipole Antenna",
+      "end_time": 691
+    }
+  ],
+  "description": "Testing 8 low-cost antenna options for 433MHz (70cm band).\n\nEquipment used:\n\nStandard Moteino ($12.99) at www.lowpowerlab.com\nhttps://lowpowerlab.com/shop/product/99\n(I used these for both the base station as well as the hand-held mobile unit)\n\n\nThe antennas I used (or comparable model): \n(Note: some links may not be valid anymore)\n\nAntenna #1 (centre-loaded quarter wave vertical)\nhttps://www.ebay.com.au/itm/SMA-Male-Crimp-GSM-GPRS-433MHz-Antenna-3dbi-Magnetic-Base/153230416530?epid=738185974&hash=item23ad3e9a92:g:pkoAAOSwe~Bbz~MC:rk:1:pf:0\n\nAntenna #2 (PCB J-Pole)\nhttps://www.ebay.com.au/itm/New-433MHZ-Built-in-Antenna-Module-PCB-Antenna-10cm-Line-Forked-Welding/281524851200?hash=item418c305200:g:T8kAAOSwg3FUgl~5:rk:1:pf:0\n\nAntenna #3 (short helical)\nhttps://www.ebay.com.au/itm/433MHZ-1X-GSM-GPRS-SMA-Male-Plug-Straight-Ham-Radio-Antenna-5cm-Length/192625789735?epid=16007824739&hash=item2cd9644b27:rk:1:pf:0\n\nAntenna #4 (sleeve dipole)\nhttps://www.ebay.com.au/itm/New-433MHZ-High-Gain-Antenna-SMA-Within-Needle-Rubber-Glue-Stick-6DBI-Good/271701808767?hash=item3f42b0967f:rk:1:pf:0\n\nAntenna #5 (PCB Dipole [my design])\nOrder PCB from OSH Park directly: https://oshpark.com/profiles/captcha\nHow they were made: https://lowpowerlab.com/forum/rf-range-antennas-rfm69-library/easy-pcb-dipoles-for-433-868-and-915mhz/\nDiptrace design files: https://lowpowerlab.com/forum/rf-range-antennas-rfm69-library/easy-pcb-dipoles-for-433-868-and-915mhz/msg15116/#msg15116\n\nAntenna #6 (monopole, bit of wire)\nSee this video for tuning the wire: https://www.youtube.com/watch?v=v9JMZyeTkKQ&t=\n\nAntenna #7 (short helical for high power)\nhttps://www.ebay.com.au/itm/M-Male-PL-259-Dual-Band-Antenna-For-CAR-Mobile-Radio-UHF-VHF-400-470-136-174MHZ/311595277046?hash=item488c869af6:g:-04AAOSw2GlXD3pm:rk:1:pf:0\n\nAntenna #7 (whip antenna)\nhttps://www.ebay.com.au/itm/AU-Stock-NAGOYA-NA-771-SMA-Female-Dual-Band-Antenna-Fr-Baofeng-UV5R-UV5RA-Radios/132216291377?hash=item1ec8b48031:rk:1:pf:0\n\n\nOn the base station I used the short helical (same as Antenna #1)\n\n30 dB Attenuators\nhttps://www.ebay.com.au/itm/Golden-Attenuator-SMA-JK-Male-to-Female-RF-Coaxial-Attenuator-10-30db-2W-0-6GHz/222991561612?hash=item33eb55338c:rk:1:pf:0&var\n\n\nEarlier test with similar results; \nhttps://www.marcelpost.com/wiki/index.php/Low-cost_antenna_shootout_70cm",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

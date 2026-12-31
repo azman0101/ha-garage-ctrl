@@ -1,0 +1,87 @@
+{
+  "id": "D_GeCXIrokI",
+  "title": "Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?",
+  "channel": "Nerdy Exile",
+  "duration": 599,
+  "upload_date": "20261031",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "mA to µA",
+      "end_time": 52
+    },
+    {
+      "start_time": 52,
+      "title": "What the PPK2 is (and why a meter can't do this)",
+      "end_time": 92
+    },
+    {
+      "start_time": 92,
+      "title": "Unboxing and the two modes",
+      "end_time": 142
+    },
+    {
+      "start_time": 142,
+      "title": "Downloading and installing nRF Connect for Desktop",
+      "end_time": 191
+    },
+    {
+      "start_time": 191,
+      "title": "Installing the Power Profiler app",
+      "end_time": 200
+    },
+    {
+      "start_time": 200,
+      "title": "Connecting the PPK2",
+      "end_time": 233
+    },
+    {
+      "start_time": 233,
+      "title": "A quick tour of the Power Profiler app",
+      "end_time": 279
+    },
+    {
+      "start_time": 279,
+      "title": "Safety + hookup",
+      "end_time": 322
+    },
+    {
+      "start_time": 322,
+      "title": "Awake: expected vs measured (+ the LED trick)",
+      "end_time": 366
+    },
+    {
+      "start_time": 366,
+      "title": "Wi-Fi: expected vs measured",
+      "end_time": 400
+    },
+    {
+      "start_time": 400,
+      "title": "Deep sleep + reading the trace",
+      "end_time": 438
+    },
+    {
+      "start_time": 438,
+      "title": "ESP-NOW message, then back to sleep",
+      "end_time": 505
+    },
+    {
+      "start_time": 505,
+      "title": "Results + battery-life estimate",
+      "end_time": 577
+    },
+    {
+      "start_time": 577,
+      "title": "Next: Deep Sleep",
+      "end_time": 599
+    }
+  ],
+  "description": "My first proper look at the Nordic Power Profiler Kit II (PPK2): what it is, how to set it up safely, and how to read a trace. I measure a Seeed XIAO ESP32-C6 awake, on Wi-Fi, in deep sleep, and sending one ESP-NOW message before going back to sleep, with expected vs measured for each, plus a battery-life estimate from my own numbers.\n\nHow I measured: PPK2 in Source Meter mode, 3.8 V into the battery pads, USB unplugged. Expected figures are Seeed's published numbers for the board (at a 3.8 V supply) and Espressif's chip-only datasheet figures. Seeed don't publish a Wi-Fi figure for this board, so that one is measured only.\n\n00:00 mA to µA\n00:52 What the PPK2 is (and why a meter can't do this)\n01:32 Unboxing and the two modes\n02:22 Downloading and installing nRF Connect for Desktop\n03:11 Installing the Power Profiler app\n03:20 Connecting the PPK2\n03:53 A quick tour of the Power Profiler app\n04:39 Safety + hookup\n05:22 Awake: expected vs measured (+ the LED trick)\n06:06 Wi-Fi: expected vs measured\n06:40 Deep sleep + reading the trace\n07:18 ESP-NOW message, then back to sleep\n08:25 Results + battery-life estimate\n09:37 Next: Deep Sleep\n\nNew to ESP32 or the Arduino IDE? Start here: https://www.youtube.com/watch?v=Fvt63YJ_y-w\n\n🔔 Subscribe, because Deep Sleep is next, measured with this PPK2: https://www.youtube.com/@NerdyExile?sub_confirmation=1\n\nSoftware: nRF Connect for Desktop → Power Profiler (free, from Nordic): https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-Desktop/Download\n\nExpected figures: Seeed XIAO ESP32-C6 wiki (https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/) and the \n\nESP32-C6 datasheet (https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf).\n\nBoards: Seeed XIAO ESP32-C6 (measured) + any ESP32 as the receiver.\n\n#ESP32 #PPK2 #PowerProfiler #XIAO #LowPower",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

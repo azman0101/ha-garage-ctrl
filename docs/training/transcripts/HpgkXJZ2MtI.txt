@@ -1,0 +1,141 @@
+[0:00] bonjour à tous et bienvenue sur la chaîne de polyfab 3D pour une nouvelle vidéo cette fois-ci consacrée à un filament que j'apprécie particulièrement il est malheureusement encore assez peu
+[0:12] connu et utilisé et à travers cette vidéo et ben je vais vous transmettre un petit peu mon retour d'expérience sur l'impression de ce filament AA et qu'est-ce qu'il en fait un filament
+[0:23] particulièrement intéressant [Musique]
+[0:37] et pour rappel les filaments qui sont utilisés dans cette vidéo sont bien évidemment disponibles sur la boutique de polyfab 3d.fr et je vous propose même un code promotionnel spécifique pour le
+[0:49] filament AA qui vous offre 10 % de remise sur tous les filaments hasa que vous trouverez sur le site de polyfab 3d.fr donc on va s'intéresser à ce filament AA dans un premier temps
+[1:00] présenter le filament pour voir un petit peu à quoi il peut servir et dans quel cas est-ce qu'il est intéressant de l'envisager on va le comparer à un filament très proche que vous connaissez
+[1:11] sans doute l'ABS je vous donnerai quelques astuces et recommandations pour imprimer correctement ce filament hasard et pour terminer je vous montrerai quelques exemples d'impression que j'ai
+[1:22] pu réaliser ce filament AA est un filament proche de l'ABS il fait partie de la même famille des matériaux styéniques le S que vous retrouvez dans
+[1:33] ABS et dans AA indique la présence de styrène c'est donc un matériau qui sera odorant le stirène crée une odeur il aura également une toxicité qu'on
+[1:44] retrouvera pas forcément dans les PLA mais qu'on retrouvera également sous une autre forme dans l'ABS il est mécaniquement très proche de l'ABS on le
+[1:55] compare très souvent à l'ABS parce que à la fois d'un point de vue impression et d'un point de vue performance il est très proche de l'ABS on y reviendra justement sur ce point plus
+[2:05] particulièrement la grande différence de ce filament AA et c'est en ça qu'il est très intéressant c'est qu'il est adapté à l'extérieur il bénéficie naturellement
+[2:15] d'une très bonne résistance aux UV ce qui ferait que ce qui fait que vos pièces vont être beaucoup plus durables à l'extérieur aussi bien pour leur aspect que pour le performance il aura
+[2:26] également des résistances chimiques un petit peu différentes de l'ABS on le retrouve très souvent utilisé dans les environnements marins Salins car très résistant à cet environnement chimique
+[2:38] un petit peu particulier globalement un excellent filament pour toutes les applications extérieures c'est un filament qu'on retrouve d'ailleurs très souvent utilisé en carrosserie même si
+[2:50] le fait de peindre les pièces par la suite bon ne rend pas forcément indispensable le côté résistant aux UV dans ce cas-là mais en tout cas mécaniquement il est très résistant au
+[3:01] choc il accepte la flexion il est assez rigide résistant à la température ce qui fait globalement de lui un excellent matériau technique pour de l'application
+[3:11] fonctionnelle pour de l'outillage pour des pièces même esthétiqu mais mise en situation extérieure ou à des températures assez élevées l'exemple
+[3:21] parfait c'est l'intérieur d'une voiture il est également connu pour être un petit peu plus simple que l'ABS en terme d'utilisation on reviendra sur ce point-là mais il est vrai que c'est un
+[3:32] matériau qui a un comportement assez proche de l'ABS en terme d'impression il est effectivement un petit peu plus simple à utiliser et on va y revenir et justement on va comparer l'AZA à l'ABS
+[3:45] très souvent c'est des matériaux que l'on assimile et on va regarder en l'occurrence chez polymaker qui produit des équivalents le polylight ABS et le polylight AA il est intéressant de
+[3:56] regarder les fiches techniques pour pouvoir y voir juste justement les points de comparaison donc d'un côté on va pouvoir retrouver le polylight AA noir et le polylight ABS rouge
+[4:09] d'ailleurs on peut tout de suite voir que l'un des points différenciant entre l'ABS et lasaza et bien en l'occurrence ça peut être son prix effectivement l'AZA est souvent un petit peu plus cher
+[4:20] que l'ABS c'est un matériau un petit peu plus rare et c'est vrai qu'il est souvent un petit peu plus onéreux ce qui nous intéresse particulièrement ce sont les fiches techniques vous pourrez les
+[4:30] retrouver disponibles sur le site de polyfab 3D en téléchargement on va ouvrir les deux fiches techniques et pouvoir les comparer rapidement en
+[4:40] commençant par l'ABS donc on voit ici une résistance thermique aux alentours d'une centaine de degrés hein ces températures là indique le
+[4:50] ramollissement de la matière le changement un petit peu d'État la transition vers un état où le matériau va se ramollir aux alentours de 100° on
+[5:00] voit un melt index donc ça correspond à la capacité du matériau à se fluidifier en cours d'impression et ici il est précisé une valeur entre 9 et 14 g on
+[5:13] garde ça en tête et on ira comparer avec lasa une valeur plus élevée indiquera un matériau plus fluide et donc généralement plus performant en haute
+[5:24] vitesse ou capable de mieux gérer la haute vitesse en tout cas pour ce qu'il en est de son flux on retrouve pour l'ABS un module de Jung aux alentours de 2170 le module de Jung va nous indiquer
+[5:36] un petit peu la résistance du matériau quant à sa capacité à fléchir avant de rompre cette valeur est intéressante on va la comparer le sharpy impact strength
+[5:48] va ici indiquer la résistance à l'impact pour un ABS qui est correctement imprimé on a une valeur qui est assez élevée qui monte à 12 on va regarder rapidement les
+[5:58] paramètres d'impression du filament 245 265 température de plateau assez élevé aux alentours de 100° pas de ventilation et des vitesses d'impression qui ne sont
+[6:09] plus vraiment valables avec les nouvelles imprimantes on va maintenant s'intéresser à lasa donc on est ici sur une température une résistance thermique
+[6:20] similaire hein on voit même qu'on est supérieur en terme de Vicat softening température mais on a la température de glace transition qui est un tout petit peu inférieure donc globalement
+[6:30] équivalent à 2 3 degrés près au niveau de l'ABS pour ce qu'il en est du module de Jung on est supérieur à l'ABS donc on aura un matériau très légèrement plus rigide que l'ABS les propriétés ici sont
+[6:44] relativement similaires même si je note malgré tout des valeurs qui sont supérieures pour lasa en l'occurrence y compris le bending modulus qui est bien
+[6:56] supérieur sur lasa ici c'est la souplesse le bending modulus indique un petit peu la capacité de la matière justement à fléchir avant de rompre ici on parle pas de force mais vraiment de
+[7:07] taux de déformation avant la rupture et on voit que lasa est particulièrement résilient à ce niveau-là bah particulièrement intéressant déjà que laabs était assez connu pour être bon
+[7:18] làdedans et bien on voit que laaza est encore bien meilleur et c'est également la même chose le résistant charpie le résistance à l'impact où on est un tout petit peu en dessous de l'ABS mais
+[7:29] malgré tout on on reste sur des valeurs qui sont bien supérieures à ce que l'on pourrait retrouver sur des PLA par exemple au niveau des paramètres d'impression et bien là globalement c'est très similaire on extrude à peu
+[7:41] près à la même température on utilisera des colles ici il était pas forcément recommandé de col alors que pour l'ABS et pour laa j'aurais tendance à
+[7:51] recommander des coles bien évidemment on aura des paramètres intéressants de raft separation distance ce qui indique qu'il est potentiellement commander d'utiliser un raft et on y reviendra donc voilà
+[8:02] globalement ce qu'on pouvait voir en comparant les fiches techniques d'un ABS et d'un NASA en sachant que chez polymaker on travaille ici avec des matériaux bien développés pour l'impression 3D ça ne reflète pas
+[8:13] parfaitement l'ABS et lasa et leur performance en injection vous trouverez des valeurs différentes he généralement en injection et en impression 3D en tout cas le fait de prendre la même gamme de
+[8:24] filaments et de les comparer et bien vous confrontera concrètement à ce que vous aurez dans les mains en réalité et justement quelques conseils maintenant pour bien imprimer lasa lasa est un
+[8:36] filament on l'a vu plutôt haute température haute température d'extrusion haute température de plateau il a un taux de retrait qui est assez
+[8:47] important un petit peu comme l'ABS mais c'est là où il est un petit peu plus facile à utiliser c'est qu'il a un taux de retrait qui est malgré tout un petit peu plus faible que l'ABS je regrette
+[8:57] d'ailleurs que ce soit pas des informations qui soient communiquer même si il est vrai que c'est des choses qui varient malgré tout énormément en fonction de votre imprimante de vos
+[9:07] condition d'impression de la taille de vos objets de sa densité on y reviendra c'est très compliqué de vous donner ce type de de données qui serait pour autant très pratique dans tous les cas
+[9:18] pour ces matériaux ayant des hautes températures de transition vitreuse l'idéal ce serait de les imprimer dans une machine qui chauffe l'enceinte aux
+[9:28] alentours de ces températures ici idéalement pour de laa il faudrait une imprimante chauffée à 90° pour que la pièce ne se déforme pas le
+[9:39] refroidissement de la matière qui se fait progressivement et ce qui fait qu'une tension dans le refroidissement progressif qui accumule de la tension ce qui fait que les objets réussissent à se
+[9:50] décrocher du plateau ou voire même emporter le plateau on y reviendra la majorité des utilisateurs d'imprimante 3D ne sont pas équipés d'imprimante de ce type là moi non plus et donc quelques
+[10:02] astuces pour limiter au maximum les déformations les risques que vous pourriez avoir avec un matériaux comme lasa mais également vrai pour l'ABS préchauffer votre imprimante et votre
+[10:13] filament ici pour mes test j'ai utilisé l'imprimante effelson S1 qui est une imprimante fermée capable de chauffer sa bobine pour la sécher mais rien que le
+[10:24] fait de chauffer un petit peu la bobine aura un effet bénéfique sur la chaleur général dans l'imprimante et sur l'état du filament au moment où il intègre le
+[10:34] système donc quand je dis préchauffer votre imprimante c'est que bien souvent avant de lancer vos impressions mettez en chauffe l'imprimande pendant 10 15 20 minutes à la température d'impression un
+[10:45] plateau à 100° globalement vous fermez bien l'imprimante ça permettra à la chaleur d'être bien maintenu dans l'imprimante de manière stable pendant toute l'impression souvent la chaleur
+[10:58] est assez faible au départ de l'impression le temps qu'elle s'accumule et qu'elle se stock dans l'imprimante donc ça fait des petites variations on est moins chaud au début qu'à la fin donc voilà petite variation c'est pas
+[11:08] idéal donc là préchauffeer votre imprimante en amont ne l'ouvrez pas installez la colle bien avant lancez votre impression une fois que tout est bien chaud utiliser de la colle c'était
+[11:19] précisé en l'occurrence ici pour le filament de chez polymaker mais le filament que vous retrouvez chez forshape ou chez d'autres fabricants auront également la même recommandation
+[11:29] qui est d'utiliser de la colle car c'est un matériau qui comme on l'a dit a tendance à vouloir se décrocher du plateau et il réagit très bien à la colle dans certains cas la colle joue
+[11:39] tellement bien son rôle que c'est le plateau qui ne réussit pas à maintenir son adhérence ici en l'occurrence je vous montre ce qui s'est passé avec la S1 et une pièce massive en NASA
+[12:09] ou finalement le plateau a très bien joué son rôle la pièce est bien restée collée dessus avec la tension qui s'accumulait et bien finalement c'est le magnétisme du plateau qui n'a pas été
+[12:19] assez puissant retenir le soulèvement du plateau pièce déformée la machine qui a détecté qu'il n avait quelque chose qui n'y allait pas et donc un
+[12:29] impossible à réaliser dans des conditions telles que celle-là pour une pièce de ce format avec autant de matière autant de volume il est
+[12:39] finalement très peu recommandé de fabriquer des pièces en NASA déjà le temps entre chaque couche est relativement long ce qui fait que la
+[12:49] liaison intercouche ne sera pas optimale plus la pièce est grande plus elle va accumuler de la tension plus elle est massive plus elle va acc uler de la
+[12:59] tension plus elle est dense plus elle va accumuler de la tension sur ma pièce j'avais besoin d'avoir des coques qui soient particulièrement épièces dans certaines zone donc j'ai une grosse
+[13:09] densité dans mes coqus et ça c'est pas idéal pour gérer la déformation de la matière on préférerait laisser un petit peu de place à la matière pour accepter
+[13:19] un peu plus cette déformation plutôt que tout remplir et de lui laisser moins de latitude pour des plus petits objets et bien là le problème est moindre avec de
+[13:30] la colle la pièce malgré la tension qu'elle pourra accumuler ne réussira pas à se décoller si elle est bien collée
+[13:47] [Musique] [Musique] [Applaudissements] [Musique]
+[14:11] [Applaudissements] et franchement j'ai jamais eu de souci avec ça et elle n'aura pas assez de force pour décrocher votre plateau ou décoller ou soulever votre plateau donc
+[14:23] pour toutes les petites pièces en ASA que j'ai pu imprimer par la suite et bien plus aucun souci de là bien sûr et là je suis en train d'imprimer actuellement une pièce intermédiaire on
+[14:33] va dire d'un format assez grand mais un petit peu plus petit que celui qui a posé les problèmes mais plus grand que ceux qui ont parfaitement fonctionné donc je vous ferai un petit retour en
+[14:43] fin de vidéo sur cette pièce qui est encore en cours d'impression et d'ailleurs vous l'entendez peut-être pas mais la flson S1 est 1 m derrière la caméra elle imprime un matériau haute
+[14:53] température elle n'a donc pas besoin de ventilation et donc elle est particulièrement discrète ou en tout cas d'un bruit tout à fait adapté à un
+[15:03] environnement comme le mme concernant le paramétrage de ce filament on a vu il était indiqué des températures entre 240 et 260 265 avec des vitesses d'impression qui
+[15:14] étaient recommandé entre 30 et 50 mm/se et bien ça ça reste vrai pour avoir les performances idéales de votre filament il est recommandé de ne pas imprimer
+[15:25] trop vite avec les nouvelles imprimantes le filament AA comme la S se comporte plutôt très bien à haute vitesse il est capable de tenir jusqu'à des flux de 25 mm³ par seconde ce qui correspond au
+[15:37] débit maximum d'un PLA sur une imprimante bambou ou K1 par exemple donc typiquement la fluidité de lasa n'est pas une limite pour aller en haute vitesse la limite ce sera la performance
+[15:48] mécanique que vous allez avoir avec une impression faite à haute vitesse avec ma S1 j'ai imprimé lasa donc avec des flux à 25 mm³ parse une température d'extrusion plus plus élevé pour pouvoir
+[16:00] compenser cette haute vitesse 280 et j'avais un plateau à 100°r les impressions se sont parfaitement déroulé mécaniquement je suis persuadé que j'aurais eu de meilleurs résultats si
+[16:12] j'avais ralenti un petit peu les vitesses d'impression et c'est la logique avec ces filaments là si vous voulez maximiser les résistances mécaniques il va falloir faire attention à plusieurs choses premièrement la
+[16:24] vitesse la température d'extrusion et la ventilation souvent c'est trouver un mix entre tous ces paramètres qui va vous produire le résultat optimum j'aurais
+[16:36] tendance à vous recommander pour un maximum de performance d'utiliser une température aux alentours de 260 de70 et de ne pas excéder 15 mm³ par seconde en
+[16:47] terme de flux d'extrusion c'est un paramètre que vous retrouverez dans tous vos logiciels de slice maintenant bien souvent c'est intégré dans le filament mais vous pourrez souvent le retrouver dans les paramètres avancés de votre
+[16:57] slicer chaque matière impacte euh la vitesse réelle de fabrication de par ce volume ce débit maximum qu'on lui autorise euh sur MA1 il était réglé à 25
+[17:09] pour de lasa en descendant à 15 on aura de meilleurs résultats pour de la performance mécanique attendu si on veut avoir les mêmes performances que ce qui
+[17:19] est annoncé dans les fiches il vaut mieux ne pas utiliser les vitesses maximum ou haute vitesse ça va pas forcément perturber l'impression mais amoindrir les on intercouche et la
+[17:30] résistance de votre objet l'adhérence au plateau de ce matériau est importante on l'a vu il est recommandé pour les toutes petites pièces au minimum d'ajouter une bordure la le brim la bordure qui va
+[17:42] encercler votre modèle 3D lui permettre d'aider on va dire ces angles qui vont être les premiers à essayer de se décrocher à être maintenus un petit peu davantage sur le plateau on le verra
+[17:53] tout à l'heure j'ai imprimé des petites pièces avec des bordures malgré tout j'avais quand même un léger soulèvement les impressions sont allées au bout mais dimensionnellement très légère déformation la solution dans ce cas-là
+[18:04] c'est peut-être le rade a prioris ce qui est induit un petit peu via polymaker c'est que le radeau va permettre de créer une couche complètement stable
+[18:14] bien maîtrisé sur laquelle on viendra poser notre modèle 3D et là il est important de respecter une hauteur précise entre les deux pour que le
+[18:24] modèle puisse décrocher du radeau mais il ne faut pas qu'il se décroche pendant l'impression donc polymaker recommander une valeur entre 0,15 et 0,2 j'aurais même tendance à plutôt aller du côté des
+[18:35] 0,15 voir même un petit peu en dessous en sachant que la qualité de votre impression finale sera meilleure si l'écart entre les deux est plus faible
+[18:46] attention si l'écart est trop faible vous allez pas pouvoir séparer votre radeau de votre pièce pour mes pièces de très très grand format je vais également utiliser le radeau parce que c'est une
+[18:56] pièce que j'ai besoin d'imprimer pas forcé en NASA en l'occurrence mais j'aimerais bien la réussir en NASA donc je vais l'essayer avec leur Rado et je verrai si j'ai le temps de vous mettre
+[19:06] ça en fin de vidéo où je vous communiquerai ça plutôt sur les réseaux d'ailleurs n'hésitez pas à vous abonner à nos réseaux sociaux Instagram TikTok parfois YouTube SHS également mais en
+[19:17] tout cas c'est là qu'on publie généralement les contenus pour les petits tests comme ça ou les petits retours d'expérience suite à des vidéos comme celle petit point que j'ai rapidement abordé la ventilation pour ce
+[19:28] ce type de matériaux il faut réduire la ventilation au minimum voire même la désactiver si vous voulez une résistance maximum et une matière qui se déforme
+[19:38] qui réagisse le moins possible ou le plus lentement possible machine fermée bien évidemment quasiment aucune si ce n'est aucune ventilation sur la pièce il est important de continuer à ventiler le
+[19:49] Hot end mais en tout cas pour ce qu'il en est de la pièce ou des ventilations externes et bien il faut les éviter pour ce qu'il en est du plateau d'impression et bien globalement en fonction de la
+[19:59] dimension de vos pièces entre 90 et 100° essayez d'être autour de cette valeur de transition vitreuse qui était aux alentours de 97 98 idéalement si vous
+[20:10] avez un plateau à 95 qui a réellement une température de 95 et bien c'est parfait si vous avez un petit doute sur la puissance et la régulation de l'intégralité de votre plateau mettez
+[20:21] plutôt 100 particulièrement pour des grands objets qui rempliraient tout le plateau bon je vous montre maintenant quelques résultats d'impression avec ce filament AA donc j'ai utilisé
+[20:32] deux filaments AA le polylight AA colori polymaker til ce qui nous donne ce joli petit bleu vert bleu canard précisément
+[20:44] ici l'impression de cette fameuse grosse pièce et la liaison intercouche était franchement très bonne avec une température d'extrusion à 280 malgré une vitesse d'impression
+[20:55] plutôt élevée et bien la liaison intercouche était vraiment très bonne ce qui a posé problème en l'occurrence ici c'est vraiment la tension de la matière l'adhérence au plateau qui était
+[21:05] vraiment trop forte je réessayerai avec le radeau et je vous donnerai mon retour j'avais également fait l'essai cette fois-ci avec de l'écho AA de for shape donc même résultat je vous montre ça
+[21:16] mais vous le voyez ici he la pièce est censée être plane on voit bien ici qu'elle s'est complètement soulevée et c'est ici que le plateau avait également réussi à se soulever on voit que la
+[21:26] matière AA a cette cette souplesse et cette résistance et que malgré une impression à très haute vitesse c'est plutôt bien conservé donc vous voyez à
+[21:36] l'intérieur plein de petites pièces que j'ai également imprimé donc tout en même temps sur le plateau avec l'utilisation d'un radeau et en l'occurrence et bah
+[21:46] tout s'est plutôt bien passé qualité d'impression est excellente l'adhérence au plateau sur les radeau a tout a été très très bonne je n'ai eu aucun soulèvement aucune déformation l'aspect
+[21:58] inférieur de mes pièces est plutôt très bon franchement ça me suffit largement on a même des petits pignons comme ça qui se sont franchement également très
+[22:08] bien imprimé avec des choses qui sont solides franchement j'ai pu en tester ça fonctionne très bien vous voyez ici l'impression d'une pièce pour les
+[22:18] voitures l'occurrence pour les boucles de ceinture et vous voyez en dessous le petit radeau que j'avais fabriqué donc je vous montre un petit peu le décrochage de ce radeau mais globalement
+[22:29] et bien si le radeau est bien fait et bien il se décroche plutôt très bien il faut y aller avec délicatesse malgré tout mais vous voyez une fois le radeau
+[22:39] décroché un radeau peut être plus ou moins fin là je l'ai fait assez fin en l'occurrence mais voyez le radeau est parfaitement réussi la pièce se décroche
+[22:49] bien elle n'est pas du tout déformée euh bah voilà ça a très bien fonctionné ce sont ces petites piècesl en l'occurrence que j'avais imprimé avec simplement brim
+[22:59] et on voit que ces petites piècesl ont souffert d'un très léger soulèvement donc je vous montre ça d'un petit peu plus près mais globalement il aurait été préférable d'utiliser un radeau pour la
+[23:11] fabrication de ces pièces je les ai également imprimé avec la version de polymaker la déformation est un petit peu plus faible j'aurais tendance à dire
+[23:21] que la version de polymaker a sans doute un taux de retrait qui est un tout petit peu moins fort ce qui fait que bah il agit un tout petit peu mieux à ce type
+[23:31] de déformation et donc toutes les pièces que vous voyez ici hein ce sont des pièces qui ont pour vocation d'aller dans une voiture vous l'avez compris hein avec cette pièce pour les les boucles de ceinture ou pour ces petites
+[23:42] pièces qui vont s'assembler et produire un support de téléphone pareil qui restera dans une voiture l'intérêt de ce matériau est vraiment la résistance aux
+[23:54] UV la résistance thermique et encore une fois quand on le connaît et qu'on le maîtrise comme il se doit et on arrive à faire des choses qui sont
+[24:04] particulièrement intéressantes et résistante bon l'impression en cours n'est pas encore tout à fait terminée c'est encore quelque chose qui va aller dans un habitacle de voiture cette fois-ci plutôt un réceptacle de vide
+[24:16] poche pour mon collègue en l'occurrence donc je vous montre le résultat en fin de vidéo et également de l'impression de cette pièce-là sur Rado et vous verrez
+[24:26] si ça a fonctionné ou pas voilà ce que je pouvais vous dire sur l'impression du filament AA son intérêt ses limites libre à vous de l'essayer si vous avez
+[24:36] des applications qui peuvent le nécessiter pour rappel vous trouverez le code de 10 % disponible en description valable pour tous les filaments AA du site que ce soit la version de polymaker
+[24:48] mais également la version de forsape n'hésitez pas à nous proposer en commentaire s'il y a d'autres types de filaments que vous souhaiteriez qu'on évoque sous ce format là j'ai déjà eu l'occasion de faire il y a 3 ans de ça
+[24:59] du contenu autour des PETG des TPU des ABS j'avais pas fait la gamme complète je me rattrape désormais aujourd'hui avec laa il m'en reste encore quelques-uns n'hésitez pas à me préciser
+[25:11] ce qui vous intéresse le plus en commentaire en tout cas merci de votre attention pour nous soutenir vous connaissez allez faire un tour sur la boutique de polyfab 3d.fr abonnez-vous à nos réseaux sociaux mettez un like à
+[25:22] cette vidéo si elle a été utile dernière petite chose nous sommes actuellement mi-septembre dans un mois plus précisément le 18 19 et 20 octobre nous
+[25:32] serons présents je serai présent à la Maker fair de Lille polyfab 3D aura un stand nous représenterons en réalité crality lors de cet événement donc vous
+[25:42] pourriz retrouver des graveur laser les Falcon Pro 2 vous pourrez retrouver la K2 plus que j'attends impatiemment de recevoir pour pouvoir la tester mais
+[25:53] logiquement elle sera disponible pour la Maker fair de Lille on retrouvera également les nouveau scanner de créality et les imprimantes que vous avez l'habitude de retrouver n'hésitez
+[26:03] pas à nous rendre une petite visite si vous êtes dans le coin on sera ravi d'échanger avec vous je vous dis à très bientôt et merci encore pour votre soutien

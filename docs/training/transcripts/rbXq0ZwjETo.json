@@ -1,0 +1,57 @@
+{
+  "id": "rbXq0ZwjETo",
+  "title": "019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA",
+  "channel": "HB9BLA Wireless",
+  "duration": 647,
+  "upload_date": "20220327",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to IFA antennas",
+      "end_time": 68
+    },
+    {
+      "start_time": 68,
+      "title": "Analyzing the sensor board",
+      "end_time": 184
+    },
+    {
+      "start_time": 184,
+      "title": "Antenna testing concepts",
+      "end_time": 302
+    },
+    {
+      "start_time": 302,
+      "title": "VNA calibration and setup",
+      "end_time": 439
+    },
+    {
+      "start_time": 439,
+      "title": "Measuring antenna performance",
+      "end_time": 501
+    },
+    {
+      "start_time": 501,
+      "title": "Antenna tuning and trimming",
+      "end_time": 534
+    },
+    {
+      "start_time": 534,
+      "title": "Polarization and antenna gain",
+      "end_time": 601
+    },
+    {
+      "start_time": 601,
+      "title": "Summary and conclusions",
+      "end_time": 647
+    }
+  ],
+  "description": "PCB antennas are pretty common because they are small and cheap. Can we use them for our projects? How do they work? And: How can we test and tune them? Let’s look at an antenna for the 868-915MHz ISM bands. As a side-effect, you will learn how to measure impedances directly on a PCB.\n\nLinks:\nLiteVNA (Currently best \"NanoVNA\"): https://s.click.aliexpress.com/e/_ALJ8bh or https://amzn.to/3IE8cza\nIFA explanation video: https://youtu.be/KUMda5WOojU\n\nThe links above usually are affiliate links that support the channel (no additional cost for you). \nGithub: https://www.github.com/sensorsiot \nMy Patreon Page: https://www.patreon.com/AndreasSpiess \nIf you want to support the channel, please use the links below to start your shopping. No additional charges for you, but I get a commission (of your purchases in the next 24 hours) \nMy Amazon.com shop: https://www.amazon.com/shop/andreasspiess \nFor Banggood https://bit.ly/2jAQEf4 \nFor AliExpress: http://bit.ly/2B0yTLL For Amazon.de: http://amzn.to/2r0ZCYI \nFor Amazon UK: http://amzn.to/2mxBaJf For ebay.com: http://ebay.to/2DuYXBp \nhttps://twitter.com/spiessa \nAs an Amazon Associate, I earn from qualifying purchases",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

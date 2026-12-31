@@ -1,0 +1,33 @@
+[0:02] As I mentioned back in lesson number two, oscilloscope triggering is really important. But I didn't want to confuse you with a deep discussion about triggering when we were just talking
+[0:13] about waveform scaling. So what the heck is triggering? Simply put, it's synchronized picture taking.
+[0:23] Hi, I'm Johnny Hancock, product manager for Ksite Technologies InfiniVivision oscilloscopes. After a brief detour to talk about probing in lesson number three, let's
+[0:35] pick up where we left off in lesson number two. So, here's our two waveforms from our resistive divider network. Let's turn off channel two and just
+[0:46] focus on triggering on channel one since that's the source we are currently triggering on. This oscilloscope, every time it triggers, and I'll try to
+[0:56] explain what triggering is in just a minute, it captures 200,000 points. That's the memory depth specification on this oscilloscope. It is making taking
+[1:08] samples at a two gig sample per second rate. That's the maximum rate, which means the samples are 500 picos seconds
+[1:19] apart. So there are 200,000 points that make up this waveform and then the scope is updating that very quickly and
+[1:29] displaying it on screen. Now it may look to you like that's just a s single stored waveforms but it's updating very quickly. If I move the trigger level up
+[1:40] as you saw in the earlier lesson we lost trigger and all we see is a blur of waveforms. Now, what's happening now is
+[1:50] the scope is throwing up those 200,000 points in a random location. And so, this is supposed to be synchronized picture taking. Now, it's unsynchronized
+[2:03] display of of pictures. Well, you might be able to see this better if I slow our input signal down. So, I'm going to change the input. Right
+[2:14] now, it's a 20 kHz sine wave. I'm going to change it to just five hertz on the generator.
+[2:25] Okay. So, this is a much slower signal. I have to change the horizontal scaling in order to see it. So right now the trigger level is above
+[2:37] the waveform and you can see the every update of this waveform but it's not th putting the points up in the same spot
+[2:48] every time. It's not synchronized. It's putting points up randomly in different locations. That's not what we want. If I move the trigger level back down to
+[3:00] within the waveform, then it synchronizes again. This is the synchronization point right at center
+[3:10] screen. Let's speed things up again. I'm going to speed it back up to 20 kHz. Change the horizontal scaling again. Get
+[3:21] a couple. Let's just one cycle on screen now. Now notice as I change the trigger level, as I move the trigger level up, it looks like the waveform is shifting
+[3:32] to the left. That's because the waveform is crossing the trigger level at center screen at a different location on the waveform. So at this point point, this
+[3:44] is our synchronization point. If I move the trigger level down, the waveform shifts to the right, but we have a new synchronization point right
+[3:55] here. Let's put it back in the middle. And let's go into the trigger menu and see what some of the trigger settings are. So, over here,
+[4:06] remember the trigger section? It may be in a different location on your scope. There's a button that says trigger. On your scope, it may say menu. I'm going to press trigger
+[4:17] and then go into trigger type. And it says we're triggering on an edge. If I press that again, it gives some of
+[4:27] the different options. It says edge, pulse, width, pattern, rise, fall time. These are some advanced uh trigger types that we're going to see
+[4:37] in one of the later um lessons that we'll be covering. but we're triggering on an edge of the signal and that's what you'll be using most of the time. It
+[4:48] also says we're triggering on channel one. We could change that to channel two, but channel one is our trigger source. And it says we're triggering on a rising edge. Now, we can trigger on a
+[5:00] falling edge if we like. If I press slope, I could change it to falling. And now you can see this is the falling edge of the signal.
+[5:11] This is the trigger level. This is our synchronization point or our trigger point. We'll get into more advanced triggering later during this video
+[5:23] series. But in our next lesson, lesson number five, we'll be talking about better ways to perform measurements using cursors as opposed to counting
+[5:33] divisions and multiplying times scaling factors which I showed in lesson number two. Remember, Ksite has lots of technical resources on oscilloscopes for
+[5:43] engineering students that you can download at the URL listed on your screen. Go MIT Beavers. And a shout out to my favorite professor and friend at
+[5:55] MIT, Dr. Steven Leeb. [Music]

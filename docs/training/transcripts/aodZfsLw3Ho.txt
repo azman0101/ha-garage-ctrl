@@ -1,0 +1,58 @@
+[0:00] today I'll be testing a number of antennas for 33 megahertz also known as the 70 centimeter band and I'm gonna use them all on the same unit and walk away
+[0:12] with it and see when I lose signal so in total I've got seven antennas that I'm going to try and I'll just introduce you now to them the first one is a Center
+[0:23] loads quarter wave vertical it's got a magnetic base and it needs a ground plane which I'll provide by placing it on an old chassis that should be a
+[0:33] sufficient enough ground plane to to couple the other feel to it so I'll be walking out in the park behind me and whenever I lose signal I know how far
+[0:45] this antenna gets Bank the second antenna is a PCB what looks like a Jay Paul antenna a design that I found on eBay it only costs a dollar or
+[0:56] so but I was just very interested to see how this performs I'll leave a link to the page where you can find these down
+[1:06] below but yeah I'm just curious to see if this is a revolutionary new design or simply something you don't want to waste your time and money on the third antenna
+[1:17] I'm going to test is a helical antenna it's four for 33 megahertz don't get fooled by sizes in this case it's all
+[1:27] bound up and I've done it so that it is resonant for the band and working the fourth one is a sleeve dipole and you'll often recognize those because they have
+[1:37] a slightly wider base the sleeve is actually going over the coax inside at one point the coax will come out the center core and then the sleeve wraps
+[1:49] back on itself with some distance in the distance the greater the distance the better this is claimed as being 6 DB I gain so be really interested to see how
+[1:59] well this performs the 5th antenna is a PCB dipole I designed myself it's balanced for for 33 megahertz I hope I turned it well and made some
+[2:11] measurements with a antenna analyzer to get all the elements tuned to the right length and this is a slightly different antenna than you know more quarter wave
+[2:21] vertical or your monopole whereas with the the monopole or the quarter wave vertical you have to make your own ground plane dipole antennas work that
+[2:32] they have the ground plane with the radiating elements all in one go so when done properly this antenna I think should outperform the quarter
+[2:43] wave verticals so let's see how they go the the sixth antenna is effectively nothing more than a piece of wire in
+[2:53] another video I showed that the length of this wire is quite critical I've tuned it to 16 centimeters and that is measured from when you insert it in this
+[3:04] case in the SMA connector you start measuring that distance from the moment the wire clears the outer surface of the
+[3:14] shield basically that's where it protrudes out and that's where you start measuring so this is a 16 centimeter often known as a monopole it's just a
+[3:24] wire but tuned to a specific length often you'll find these antennas being shipped with Martino's that I'll be using inside these little boxes for
+[3:35] doing all the hard work and sending out the packets so this is just a simple piece of wire but be interested to see how well or not just performs the
+[3:45] seventh antenna is a dual bands helical antenna for two meters and seventy centimeters I'm a licensed an operator and I can use
+[3:56] those bands with much higher power than what we're using today I've got this antenna sometimes on my car one of its main benefits is that you can use it to
+[4:06] transmit quite a bit of power through it I think these are rated to 100 watts and that makes them ideal for being robust unobtrusive and being able to
+[4:17] we stand at higher power I've had to make a few adjustments here to actually mount them probably on the on the unit I'll show you so this is the unit that
+[4:27] we'll be using and I'll have to add it up like this again this is a 1/4 by vertical it's it's trimmed it's it's a helical inside you do need the ground
+[4:38] plane for that but on the car you would have this mounted flush on whatever roof or body of your car you're going to be using the eighth and last antenna that
+[4:51] I'll be testing today is a whip antenna I paid about $20 for this one be interesting to see how it works and whether it's feasible at all to use for
+[5:03] power telemetry projects again this is also poured away vertical so you need to blame for these antennas the ground
+[5:14] station that I'll be using today is housed in this little container I just feed it with 12 volt battery inside it's got a motor you know and the antenna
+[5:24] that I'll be using is the small the slim helical antenna the ground station is now powered with the 12 volt battery just for the first test I'm just using
+[5:37] the normal thin helical antenna that's the same one that's on the base station and when I turn it on I'm not sure if you can see that when I turn on the power to it it'll show me a yellow LED
+[5:50] every time it starts sending out packets when a packet is being received by the ground station the ground station will acknowledge that packet and then we send
+[6:02] it back at full power to the mobile unit when that packet is received I'm hearing a little beep in here I'm not sure if you can hear this
+[6:14] should be transmitting now so that's the sound that I'm hearing and every time I hear that beep I know that I've received a packet successfully and means that I'm
+[6:25] still in contact with base station when I've walked further around I stopped hearing those beeps and that's when I know I've gone to the edge of of the reception there to make that edge of the
+[6:37] reception area convenient in size I may have 200 meters 300 meters behind me but
+[6:47] I'm gonna use an attenuator on the signal so that when I send out the initial packet to the base station the signal is so weak that it is just barely
+[6:57] getting out and I expect that range to be around maybe 30 40 meters or so I've got a couple of ntinue adders here that
+[7:07] I'll be testing initially I'll be testing with a 30 DB attenuator 30 DB means that the output signal from this radio will be a thousand times less
+[7:18] power and that will still be picked up by the base station and then when a base station transmits its full power I should be definitely able to hear that
+[7:29] the base station is not attenuating its signal
+[7:40] you
+[8:03] okay so we've done our measurements this is the base station and I'm not sure if you can see there's a few yellow pegs there in the ground so just go and walk
+[8:14] towards you've each one of them and see where they ended up being placed the
+[8:24] first one here I'm not sure if you can read that that is our thin helical that is hmm what I thought was gonna be a
+[8:37] good ground station antenna was actually the worst before is interesting the second one really close to it is the pole you see the antenna and that's
+[8:51] interesting because they they're both are the worst performers and we go further this way we have here the accorded a fat helical and that is the
+[9:04] antenna that I have on my car sometimes it's the multiband for two meters and seventy centimeters here is a central
+[9:17] load of vertical and that's the antenna with the the magnetic base and as you
+[9:27] can see from the ground station it's not it's not too impressive especially if you consider that one
+[9:47] so here's the next one here we have a sleeve dipole performs a lot better not
+[9:57] the best antenna even though they promote this antenna as having here the
+[10:37] last two contenders that I published the results for the first one is the PCB
+[10:47] dipole antenna that I made so I'm very happy with the results actually as it seems to do quite well
+[10:58] and the next one is that a longer than 10 of them all it's the long helical with also a multiband antenna for 2 meters and 7 centimeters I use my
+[11:13] handheld radios it's probably one of the more expensive antennas I'm not sure if this is what you put away the projects and parts team of things it does give
+[11:27] you the farthest range

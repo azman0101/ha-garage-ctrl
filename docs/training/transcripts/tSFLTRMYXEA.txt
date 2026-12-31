@@ -1,0 +1,18 @@
+[0:01] Hi. So, I'm going to do a quick video on how to use the Riyol oscilloscope to do a uh a trigger. This is useful for if you're trying to capture something that happens uh not so often. In my case, I'm
+[0:12] doing some development with this uh Linux system on module. I've got it attached uh via my dev kit to a cellular modem and I was running into a problem where occasionally the cellular modem
+[0:22] would shut off when I was doing something that required a lot of bandwidth. My suspicion was that I was drawing too much power. And so I wanted to say, hey, um I want to monitor the power line and see if it ever drops
+[0:32] below a certain threshold. I have my probe attached to the line that's giving uh this red line here is what's giving me power to this uh cellular modem. And
+[0:44] so what I'm going to do is show how to set up the the Ryol oscilloscope so that you can do a trigger.
+[0:54] So you can see on here this yellow line I'm on channel one. Uh this yellow line here get the entire screen uh in view. Um you can see I'm at one
+[1:06] volt per division. So this is about 3.3 volts up here. And if I change the scale it becomes a little bit easier to see. But we're seeing a live um you know
+[1:16] we're pretty rock solid at 3.3 volts here. I'm going to adjust this to five microsconds per division. Actually, let's go to let's go to milliseconds. I'm going to physically
+[1:28] take the um I'm going to physically take the power off so we can kind of trigger an event uh manually. But what I want to do
+[1:38] is with the have the oscilloscope capture it at whatever point where I yank the the power. So, I'm going to go to the trigger menu. And this says what's your source
+[1:48] type? It's channel one. Um, I have a bunch of different ways I can trigger. I normally do edge and I want it to track capture falling. It's at 3.3 volts right now. Uh, I want to trigger if it ever
+[1:59] gets below oh, we'll say 2.6. That's the point we're interested in. Um, coupling DC, the hold off of 16
+[2:09] ns. This is more useful if you have a event that happens uh repeatedly. So you're saying, "Hey, ignore any event if it happens within 16 nconds of the last
+[2:19] event." All right. And so at this point, I've got my trigger set up. The trigger uh level, you can see over here, this is this this T here. Um it normally doesn't show it unless you're messing with the
+[2:30] level knob. So I'm going to set this here. And now I'm going to say I want to capture a single event. And when you hit single, everything disappears. I'm going to go
+[2:41] over here and I'm going to actually physically disconnect the probe. When I do that, you actually see um there was a little bit of chatter here as I was uh putting my finger on it. But this is the
+[2:52] event uh that was captured. So, I'm going to go forward now and I'm going to do some more testing with my module. Instead of physically disconnecting it, I'm going to see if it actually uh draws
+[3:02] enough power to to lower the line. But I just want to make a quick video on how to use trigger on your Ocope. Thanks.

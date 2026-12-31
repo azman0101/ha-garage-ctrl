@@ -1,0 +1,497 @@
+[0:00] In this video, we are going to talk about antenna design and not only about how to do PCB layout, but also how to measure it and maybe
+[0:10] tweak it and find out if your antenna works correctly. Is that right, Kaja? Yeah, or at least figure out if the antenna is the correct length
+[0:22] to resonate at the correct frequency and just see or try to optimize it for your custom design. Okay, so as an example we are going to use
+[0:34] one of your chips, but basically everything what we are going to talk about will apply on any kind of chip which is using antenna, Bluetooth or Wi-Fi,
+[0:45] everything is going to be very similar. Yeah, it's gonna be exactly the same. We're gonna have a look at our DK on the one of our 53 series.
+[0:57] Which one is it? We can show it. Yeah, we can show it here. So, it's this one.
+[1:07] It's the development kit for 5340. But it will be applicable to all other radios that work on 2.4 gigahertz.
+[1:17] Okay. So, we are going to talk about Bluetooth, but 2.4 2.5 is also Wi-Fi. These are like the most common antennas what people will... Yeah.
+[1:30] So, we will talk a little bit about this layout, about how to do it properly and then what else we have prepared? Can you show something else?
+[1:40] Yes. So, we're also gonna talk about where to start when you design and also with optimizing the radio, because the radio on the 5340 is
+[1:54] is needs to be tuned on the outside, so you filter the output to get optimized output power and harmonics.
+[2:04] So you have a real board on your table. Can we see it? Yes. And we have also the tools and everything. You will be doing some soldering.
+[2:14] Yeah, definitely. So, we will, I will try my best to show you guys how I'm going to do the measurements and solder on
+[2:27] external coax cable to be able to measure both on the radio and the antenna on my spectrum analyzer and network analyzer.
+[2:38] Yeah. So we will be using, what kind of tools for measuring we will be using? Let's see, we're going to use
+[2:48] this spectrum analyzer from Rohde & Schwarz and the network analyzer from Rohde & Schwarz as well. And why do we need them? Because we will see
+[2:58] how good... Yeah, we will see the conductor measurements. So on the radio side, we will see the output.
+[3:12] power and the harmonics and we will also tune the frequency accuracy, so that we know that the carrier that we're sending out is on the correct
+[3:25] frequency. And on the network analyzer, we will have a look at the the impedance match of the antenna and also to see that the resonant frequency is at 2.4,
+[3:39] which is what frequency we're using to sending our our signal on. Yeah. Yeah. Okay, I look forward for this.
+[3:50] Yeah. So, where do we start? So, where do we start? Yeah. We're going to first start off by figuring out what
+[4:03] IC we want to use, and that we already decided on, we're going to try using the 5340. So you go to our webpage
+[4:16] and then you type in our name or the product name,
+[4:26] you find our product, you see that it has the specification you want, you want to choose the correct size of the chip depending on how many GPIOs you want,
+[4:39] and then you go to Downloads. On Downloads, you will find our reference design, download it and open it in Altium.
+[4:51] So, I would like to point out, even if it's a different chip, the steps will be exactly the same, so go to chip manufacturer website, find some documentation, design guide, maybe reference board,
+[5:05] open it and continue. And do the reference design. Yeah. And then also on our, we have our info center.
+[5:16] This is nice. This is nice, where you have our product specification. Here you also find the reference circuitry and the PCB layout example.
+[5:29] But again, all of the reference circuitry is found in the Downloads. So open that one, there you will find PDF and Altium files
+[5:40] and you will find also the Gerber files if you use a different designer than Altium when designing your board. So, what is important when designing this antenna circuit?
+[5:50] So, when we have a look on on electronic circuit connection, what is important there, what do we need to be careful about? It's a lot of things, but the most important thing when you have a design
+[6:03] with a radio on board, you always should start with the antenna. And that is especially the antenna placement.
+[6:13] So you need to like, think about what are you designing? Are you designing something that is going to be put on a wall?
+[6:23] Is this going to be a standalone product? Is it going to be something that you put on your body, like a watch? And where should then the antenna be placed
+[6:35] to have as much room as possible to resonate and send out a signal. So that's antenna placement is maybe the most important stuff when you
+[6:47] when you design something with a radio on board. So usually it's somewhere on the edge of the board or then placed inside of the product where there is a lot of space around that.
+[6:58] Yeah. So for instance, if you have a watch, you would probably put it on the edge, but not on the on the top or bottom edge, maybe the top edge would be the perfect one because then you will have the most room.
+[7:12] It will be far as away from the person who's wearing it. But on a wall, it would be on the on the PCB side that is towards you,
+[7:23] if you use this picture as an example, and then maybe in the top as well, left or right corner or mid center.
+[7:33] So as an example, we we are going to have a closer look at the DK, but it's placed on the edge top. Can you show by cursor? I see where the antenna is, yeah.
+[7:44] Do you see the... On the right, yeah, I can see your cursor, yeah, so you can use it. And we also have it here as well. Yeah, and the antenna is on the edge where the Nordic...
+[7:55] Yeah, where the Nordic logo is. So, you can see the Nordic website, yeah. That's actually the the
+[8:09] the antenna, but you can also see here in Altium more clear where you see the antenna and this is an easy quarter wave
+[8:20] monopole printed PCB antenna. And just so it's said, it's free to just copy it if you want an easy antenna design.
+[8:30] So this is like the simplest one or? Yeah. This is one of the simplest antennas you can use. It's easy, very easy to design and
+[8:41] and it's quite effective. It takes some room, that's like the downside of this one. It will cover some room because it
+[8:51] needs to be approximately 22 millimeters length, but you also need 5 millimeters of clearance to the ground
+[9:01] to have room for our resonation and, but you only need one one matching component to match it,
+[9:12] in addition to adjusting the length of the antenna. So, where do you get information about size and dimensions of this antenna?
+[9:24] So, we actually have on our website, we have... And down here on the info center, sorry,
+[9:34] we have application notes and white papers. So we actually have a white paper on how to design a quarter wave printed monopole antenna
+[9:44] for 2.45 gigahertz. When you, can you scroll down a little bit? I would like to see what's... Yeah, in the white paper? Yeah?
+[9:54] Okay. So, and here you can see you can actually form it in with a bend or it can be straight. And this would be definitely the most
+[10:06] effective one because it has multiple rooms. So it would be less directional, but when you bend it, it will be a more directional antenna.
+[10:16] And the one which you have on your PCB... It's the one with the bend. Okay. Yeah. So it's just like...
+[10:26] So you can bend it any way you want, just keep 10 millimeters from the edge of the ground plane? As long as you don't add like many curves,
+[10:37] it would be okay with like one bend, if you would say so, but yeah, you can bend it in different directions, but then you also might have to adjust the length a bit different when you bend it.
+[10:50] So, you can basically design it on your PCB and then when you will be doing the tuning of the antenna then you will find out what kind of tuning you have to do to make it... Yeah, so the...
+[11:00] And the recommendation is that you you could use this as a base, but you have to add some extra length to it. Because theory and practice is not always the same,
+[11:14] so you can calculate the approximate length of the antenna, but always add always add a couple of millimeters of length. So you can, during measurement you can cut it off or something? Yeah.
+[11:26] That's exactly what I'm going to show you today. I haven't produced a decay with the longer antenna, but I've added on some length to the antenna to show you. And then we will remove it.
+[11:37] Yeah, the effect of actually adjusting the length. Okay. Can we go back to the electrical schematic? So,
+[11:48] how the antenna is... You can go back to the Infocenter and just go back to the pages with the schematic circuit. Yeah. Yeah, this one.
+[11:59] So, basically, antenna connection, as we can see, is two, you have there two capacitors and one inductor. So, how do you decide on these components,
+[12:09] why we need this component, what is it? Yeah, so this is actually the radio matching components, but I showed you here.
+[12:20] Then you can see I've added on some matching components for the antenna as well. I call them set one, set two, set three. It's just to show you that in most cases,
+[12:32] you need three matching components for the impedance matching of the antenna. But in some cases, like with the printed monopole quarter wave antenna, it would be fine to just keep set three,
+[12:45] because that is efficient enough, but if you go for, for instance, off the shelf chip antenna, most antenna vendors will recommend you to use a P or T network,
+[12:58] but then at least three discrete matching components. So, P network means the C1, L1, C21? Yeah, it's shaped as a P,
+[13:08] and then the T network is just the opposite, then you would add another series component and remove one of the the parallel components. Okay.
+[13:21] So, if someone is designing antenna circuit, ideally they would like to add these three components, C1, L1, C21, and even if in final design
+[13:33] some of them may not be fitted, but it's good to have them to tweak the antenna circuit. Definitely, add the footprint. And that's also why I say, usually say a P-network,
+[13:44] because if you end up not fitting them, the parallel components are able to not, just not be connected, but in a series component that would be need to be
+[13:54] at a zero resistor, for instance, if you end up not populating that component. Okay, so, what is important about placement of these components
+[14:04] and parameters of these components, like materials or size or something like this? So, what we say is follow the reference.
+[14:15] So, if our reference is to use 0402 or 0201 components use that, but it's also size dependent.
+[14:25] So it's not, let's say for instance, with the 5340 series, we use 0201 components, which is usually maybe a bit higher price than 0.4
+[14:38] and then, so the only thing is that just follow the specification that it's actually RF components and that
+[14:50] you have to be aware that the value of the components will change when the size of the component change. And that's why we always do kind of this final tuning.
+[15:03] So for the radio components, use the reference components values, but then
+[15:13] send it to Nordic or tune it yourself and then note that there might be an adjustment to the values. So, you can... Don't order a ton of
+[15:25] the actual values that you put in the schematic, wait until you're done with the tuning and then you can order. So, you can do this tweaking in your company?
+[15:35] I think you do it. Yeah, this is what I do. Helping our customer finding the, optimizing the RF and antenna design,
+[15:47] and then also doing it on testing the prototypes from our customers, tweaking the radio and tuning the antenna.
+[15:57] Is it paid service or you do it...? No, this is a free service that I do for customers. So, this is something you can find on our Developer Zone.
+[16:11] So I put the link here. I can show you. Find help and on...
+[16:22] This is not very often seen these days, like someone is really trying to help their customers for free. Yeah. That's very nice. Yeah. That's, we have,
+[16:34] I think that is one of our main, like one of our best selling points. We are actually quite many people working full-time supporting our customers in their
+[16:48] development of their design. So on DevZone, you can, search for answers, see if someone have,
+[16:58] if you run into a problem during development, someone else needs to run into this before go to DevZone, add as a question or,
+[17:09] or search on DevZone first and see if you can find something, and you will also find a usable guides and blogs and,
+[17:19] from Nordic, but also from other people who develop with Nordic. So for instance, under guides, we have hardware design, test and measurement,
+[17:30] and here I just released a general PCB design guidelines for the 53 series where you can
+[17:40] maybe have a bit more detailed explanation of what we are going through a bit today. Yeah. And also is telling you that you can make a private ticket,
+[17:54] ask for a hardware review. So you can upload your, your files without everyone seeing it, but only the people from Nordic and then
+[18:04] we can help you and give you feedback on your design and point you to a direction where you can improve your design. Okay. Yeah. Now we can go back.
+[18:16] Because I would like to talk about placement of the components. Can we have a look on on the Altium? Yeah. Yeah. So, where do we need to place these components?
+[18:28] Yeah. So, we can have a look here. This is the... Antenna output. Yeah, antenna output of the NRF.
+[18:39] So, this is the placement of the radio matching network, and this is quite important to pay attention to
+[18:49] because the length of this trace actually has an effect. So just make sure that you actually follow that.
+[18:59] So that's the first capacitor? Yeah. Okay. So I actually have a picture of it. So the track actually works as an inductor as well.
+[19:11] So it helps with the actual matching of the output impedance and filtering. That's the important thing here that the output
+[19:21] matching network actually works as a filter for filtering away harmonics. And when designing a 2.4 Bluetooth device or radio device,
+[19:33] you need to go through certifications and they have strict, very strict requirements that you need to meet to be able to have a product out there,
+[19:45] sending on 2.4 gigahertz. So, this sign here is quite important to follow. So, we say try to follow the reference design as close as you can
+[19:58] Including placement. Including placement of the matching components for the radio. Okay. So, when you actually start the design, you decide on the placement of the antenna,
+[20:12] as we said, where is the optimal placement. You place the antenna and then you place the rest of the RF path and the NRF.
+[20:22] And after you're done with the NRF, then you place everything else on your board. Okay, so this is a little bit a little bit special because you have there also the connector for the coax.
+[20:32] Yeah. And so, this is a UFL connector that is not needed in an end product. It's just since this is a development board,
+[20:45] it's nice for people who develop with it to easily be able to connect to a signal analyzer to have a look at the output or connect an external antenna,
+[20:56] which is also valid to attach to this connector. So, how do you use this? You directly solder the external antenna or… Because if you put there the connector, then also this PCB antenna will be connected to...
+[21:09] No, so this is actually a connector with the switch. So, when you connect something to this connector, you disconnect the PCB antenna. Can we find it on the internet? I didn't know this kind of connector exists.
+[21:21] [inaudible] I can find it in the boom here, actually. This exists. And...
+[21:31] Maybe you can click in Altium on this component, maybe it will show the... Yeah, I have it here, so just give me a second.
+[21:43] But yeah, this is a very useful connector to use in development,
+[21:53] but it's not needed in most cases in the end product. So yeah, I can... It's here.
+[22:04] Okay. Yeah. MM8130. So if someone would like to use it. Yeah. We can do it.
+[22:15] Okay. So, this was from the schematic point, from the PCB point.
+[22:25] Let's say we are going to... Okay, there is something else about PCB design, what is important, stack-up,
+[22:35] and also layout. So, what is important about... Okay, let's talk about what you think is more important. Yeah. Now, as I said, like, we talked about antenna placement
+[22:48] and then place the NRF, but then you need something to connect the antenna with the radio. Yeah. And then
+[22:58] the point here is that they need a way to meet. So, when we tune the radio, we tune it to around 50 ohm, so it has a 50 ohm impedance
+[23:08] and then they do the same with the antenna, so they have a 50 ohm meeting point. So between these, we kind of want to make sure that we get as less loss as possible on our signal.
+[23:22] So then we want to add a transmission line. 50 ohm transmission line. A 50 ohm transmission line, and we want it
+[23:32] to be in our case, a coplanar waveguide. Coplanar it means there is copper also on the side of the track. Correct. It's copper on the side, which is isolating it from other tracks
+[23:46] on our PCB, and you have a reference ground. Yeah. So, I opened this AppCAD, which is a free calculation tool. Altium has
+[23:56] a calculation tool as well, but I know that not everyone who developed with Altium. So, AppCAD is a nice tool to use. It's probably much more different tools to use, but this is quite nice.
+[24:09] And we put in the parameters for the decay. And then you can see if we change the width of the track,
+[24:20] you can see the impedance of the track changes. So try to optimize it for your design with the substrate you're using.
+[24:32] And then not too wide and then adjust also the distance to the ground on the sides will also affect the
+[24:44] the impedance. What I noticed and what is interesting, basically, I think this is 4-layer PCB, we can see it in the right panel,
+[24:54] it's 4-layer PCB, but basically the ground reference plane is on the layer 4, not on layer 2. That is correct and that is...
+[25:05] If you have the possibility, we recommend that you do the same, that you do the reference ground on the bottom and then you put a cut out under the RF path in the inner layers,
+[25:19] and this is just to reduce stray capacitance. It's just to try to as best as we can, try to not have noise on the RF path.
+[25:32] If you have, let's say you have a super small board, but you still have four layers, you want to be able to maybe use
+[25:42] this space in the two on the bottom layer to routing, or maybe you need to place a component under it, then add the reference ground in one of the,
+[25:53] in one of the inner layers. So, that's fine, but we try our very best to
+[26:04] to recommend that you try to put the cutout in the inner layers and use the reference ground on the bottom layer. It means when the bottom, when it is on the bottom layer, it means also the RF track is a little bit wider
+[26:17] than it would be if you place it on second layer. Yeah. And that will be effective, like as we could see here, that you could, if you change the height here.
+[26:29] So, let's see... it's two so it's closer, you will see the impedance go down. So, yeah.
+[26:40] So just just adjust for your custom design. So again, don't copy it directly from the reference design, this
+[26:52] width and track, unless you have the same substrate and the same layer stack, yeah. I would like to go back to the calculator. I'm just, because I haven't, I never seen it. What else is there? What kind of calculators?
+[27:05] Can you click on calculate or what...? Yeah, like if I click on calculate... Or what other calculators are...? Or main menu, maybe main menu.
+[27:15] Let's see. In the top, yeah. There it is, yeah. So you can see that you have different calculations. So here is just transmission lines
+[27:25] so you can do a microstrip and then coax ?ground?, yeah. You have a lot of options here. I have only used the coplanar waveguide in this one though, so...
+[27:36] but it's a quite nice tool. Okay, and so what else is important there? That's everything what we need to be careful about. Oh, under antenna there must be no
+[27:48] ground or no copper. No ground under the antenna. If you do a PCB PCB printed antenna. You have off the shelves antennas,
+[28:00] chip antennas, where you can have zero clearance. So if you are maybe, let's say, if you design something that is...
+[28:12] Yeah, super small or in some case you need something that is zero clearance to reference ground or ground. You can go online and see if you find the off the shelf antenna.
+[28:24] Antenna vendors, chip antenna vendors, they usually have like a selection guide or they help you find the correct antenna for your design.
+[28:35] And also if you have very little space, a chip antenna might be a good solution but just note that when you go down, when the antenna
+[28:46] decreases in size, the efficiency also decreases. That's what I wanted to point out. I think I've done a couple of videos on this topic and
+[28:56] other people told me exactly the same thing. If you use smaller and smaller and smaller antenna, it's not going to work as well as bigger antenna. No, and that's kind of…
+[29:08] It's just the way it is. This is a quarter wave, you could have used a half wave or full wave, then the antenna would be quite large. But
+[29:19] but again, it would be more effective, but you have to find something for your design. If you're designing something small, which you need a range of
+[29:30] within like your work desk, for instance, maybe it doesn't matter if the antenna is quite small. But if you're designing something that you need
+[29:40] a more significant range, then you have to pay even more attention to choosing a more effective antenna. So that's also kind of
+[29:50] in, yeah. As you go after doing a tuning, for instance, with Nordic test your product, test the prototype, see
+[30:02] does it meet my performance demand. And is that the performance demand realistic for the design you have created. Do you also measure the range of the antenna in your lab? No, okay.
+[30:17] No, we don't do. I heard it's not so simple. No, the easiest, and that's why I say like for your design, test for it with your test conditions,
+[30:29] you have chosen what you're making, tested in your, just like as your end user would have used the product.
+[30:39] Is it sufficient enough? So place it where it should be and go far away or find out where the signal is still available and where... That's the easiest,
+[30:49] cheapest way to test that you have sufficient range for your product. Okay. If it's a remote control to your TV, for instance, you know that most people wouldn't place the couch more than 6 meters away from the TV.
+[31:01] I wouldn't watch TV from the other room. Yeah, so just like try to test for your specific product and then again, when you develop and
+[31:12] are in the development phase, use the DK for instance, or the development kits for testing the application. And then you can also see does the DK have sufficient range for my design.
+[31:26] Maybe I can use a printed monopole antenna to use in your end design if you have the room for it. Yeah.
+[31:36] Okay. I know you also review these layouts, so what kind of mistakes you have seen people do in this antenna design?
+[31:48] So, one of the typical mistakes is not seeing that you need one separate matching network for the antenna and the radio, they kind of, you assume that the
+[32:00] matching network on our reference design is for the antenna, not for the radio. So, basically, that's why there are two sets of the components, one is for the
+[32:10] output from the chip and the other one is for the input of the antenna. Correct. So, in between there, it's a 50-ohm impedance. Can we show what I'm talking about so everyone understands? Yeah, that we can.
+[32:22] So, here. Yeah. So, we are talking, so the C1, L1, C21 is for the output from the chip
+[32:33] and Z1, Z2, Z3 is for the input to the antenna. Correct. But in your design, in the Altium design, are there Z1, Z2, Z3?
+[32:43] No, it's only a Z3. Ah, okay, it's only Z3. Yeah, because for... It's where the connector is, I think. Yeah. Can you show it? Yeah, of course.
+[32:55] You can see it here. Yeah. So you can see that it's one shunt component here. Okay. So for antenna input you often only need one component?
+[33:07] It depends on the antenna. So as I think I mentioned earlier, for a printed monopole and quarter wave antenna,
+[33:17] adjusting the length and having one component. You can change other parameters of the antenna, okay. Yeah. But for instance, for a chip antenna, off the shelf antenna,
+[33:27] I'm not able or you're not able to change the chip antenna or the length of the antenna. So to do impedance matching for a chip antenna, you would probably need a full P or T network.
+[33:41] And then I would say go with the suggestion from the antenna vendor. If the antenna vendor suggests that you use a P network, go for that.
+[33:51] If they suggest a T network, go for that and then follow the reference from the antenna vendor as well, following the footprint, the clearance to ground,
+[34:02] how you place the matching component for the antenna. And if the antenna is very close to the output from the chip, do you need still to separate matching or...?
+[34:14] Yeah, you still need to separate matching. Not because it's not possible to match it together but because it's very difficult
+[34:24] to validate that you have done a good job, because then suddenly you have to do the measurements radiated, which is much more costly and time consuming
+[34:37] than to actually do it conducted. And then why we choose 50 ohm as a reference is because like all RF instruments have the 50-ohm reference. Yeah. So when we have this 50-ohm reference point
+[34:49] in between the antenna matching and the radio matching, we can measure... We can measure it properly. Yeah, you can actually measure the output of the radio. Is it sufficient enough?
+[34:59] Do we have the output level we want? Do we have low enough harmonics? And then you can do the same looking towards the antenna, seeing that the impedance matching is good
+[35:11] and the resonant frequency is at the correct frequency. Okay, what else usually, what kind of mistakes usually people do? Yeah, then we have the routing directly under the RF path, that is a classic.
+[35:25] For instance, we have the RF path. Don't do this, don't do this, don't do any routing directly under the RF path,
+[35:35] except from the reference ground. Yeah. But if there is reference ground, as we were talking earlier, if there is reference ground on layer two, for example, then there can be components routing on layer four,
+[35:48] for example. Yes. Okay. That's correct. So, this is the example of the DK where I kind of put the power routing under the RF path.
+[36:00] Don't do this, do it in this way instead. So you have a proper clearance. How do you know how you need to place the vias?
+[36:12] Is there like a... I know there is some relationship between the distance between the vias and the frequency, what...? Yes, and it's not,
+[36:27] how do you say, in this small, small in a way, or low frequency, it's not a low frequency, but in microstrip or related, it's quite low frequency, it's not that relevant.
+[36:41] Okay. So just place the vias... Place multiple vias on the side of the, on the coupling or on the ground,
+[36:53] reference ground on the side. And it's just a way to kind of isolate it and make sure you don't get interference on the RF path. Okay.
+[37:03] So, but we don't have any direct recommendation on the distance, it's just like enough. Okay. So that's the thing you will,
+[37:15] you will get feedback from me if you haven't put any vias. Okay. I will suggest placement of vias for you, but... Yeah. Okay. Try to have the
+[37:27] a good amount of numbers of vias. What else? What else, yeah. And then, as you said, if you have the reference ground here, it's
+[37:40] it's not as critical, but make also sure that the actual reference ground covers all the way from the antenna feed and cover the entire
+[37:53] IC or the center pad of the IC to make sure that you have a common reference ground and return path for noise.
+[38:03] Since the radio is located here. How big has to be the opening on the layer 2 and layer 3 in this area under the antenna? Optimal, it would cover at least like the ground vias
+[38:18] on the side of the reference. You can see it's quite wider in this design, but covering like the vias is sufficient.
+[38:30] Okay? And then, we take it to like the first radio matching components, include the first radio matching components.
+[38:40] And then just do the same on both mid-layers. Okay. Yeah. Okay, so we talked about the components, we talked about how to calculate 50 ohms,
+[38:52] so how to come up with the trace width based on the stackup. It's basically ready, or isn't it? Are there any other mistakes what we should talk about?
+[39:04] Not typically on the RF path, so I think we're good on this topic. Okay, so basically we have our PCB and now we would like to
+[39:15] measure it or tweak it. Correct, correct. Okay, so what I'm going to try to show you is first, I can show you on Altium actually.
+[39:27] First, I'm going to use the connector and then we will see the output of the radio. And the first look we're going to have is that we're going to…
+[39:39] I've disconnected this and I put a 0 ohm for… So we will see directly how the parameters of the output from the chip.
+[39:51] Correct. And just to show you that when it's not properly matched, you won't see the output that you would prefer. Okay.
+[40:02] I'm curious how do we know it's not properly matched? So, you would see it on the harmonics level. Okay. Okay?
+[40:13] So, I will change camera. So we have this...
+[40:26] Yeah. We have this here. Yeah.
+[40:37] So the DK and then we have the cord from the
+[40:48] our signal analyzer and then it's connected, but of course we would need power
+[40:59] and we need to be able to talk to the IC. So I'm connecting my
+[41:09] interface with the DK. Do you need to run some special software to be able to do these measurements or it's enough just to power it up?
+[41:22] For the 53 or for all our designs, actually, we have radio example. Oh, okay, so you upload this
+[41:34] code for a radio example. Yeah, but for the 53 I'm actually writing directly to the registers just to...
+[41:50] Yeah, to turn on and off the radio. How do you do that? Can we see it? Yeah. Maybe I can put it in there
+[42:00] because it's no, it's just like a pre-made script. So, you won't see much, but let's see.
+[42:12] And if someone is using like different chips, they need to find this kind of firmware, correct? Yeah. So, basically there has to be something on the output to be able to measure it?
+[42:24] Yeah. Okay. Because, for instance now, you can see that it's connected, it's on, so
+[42:35] it's used, the radio now is in receiver mode but you don't see any interesting.
+[42:45] Yeah, because it's in receiver mode. Correct. So now we're going to put it in a 3dB constant carrier output.
+[42:57] And then we're going to start with looking at the carrier and then you can see that our
+[43:11] marker on M1, and this is put at 2.402 because I'm standing on channel 2. So, this is like where we put the carrier,
+[43:25] but the actual carrier is minus 15 kilohertz. Okay, so M1 is the place where we should see the peak. Correct.
+[43:35] And this is where this frequency accuracy comes in. Because we have an external crystal
+[43:45] that controls the radio and this is a 32 megahertz crystal. So this is actually something I do as well. I check the frequency accuracy
+[43:56] and you can adjust the load capacitors for the crystal to make sure that the the carrier is within requirements. How do you do it in registers?
+[44:08] Yes, for this one, we do it in registers because on the 53 series, we have internal load capacitors for... Can we see the tool what you are using to write to the registers?
+[44:20] I'm just using terminal on my computer. So, it's no...
+[44:30] Focus, focus. Let's see, we can show it here. So for instance, if I change the load capacitors,
+[44:42] let's put it to, we have this note of what it equals to. So it should be
+[44:52] around 12 picofarads for this design. So we add,
+[45:02] let's see, let's go a bit higher. Let's go to 14 picofarads. So we can see the difference? Yeah. Okay.
+[45:19] Oh, it moved to the... It moved. So you can see that it moves. So for this,
+[45:31] we need to adjust the internal load capacitors to move the carrier frequency,
+[45:41] so this is again, something I do for the customers when I do the radio tuning and the requirements is that the accuracy has to be within 40 PPM.
+[45:58] But during a lifetime with the crystal, it will drift. So that's kind of part of the calculation when you calculate the end of life of your product.
+[46:09] But then at least it's very important that when you start off, the accuracy has to be quite okay. So, what will happen if this peak is not exactly at 2.402 megahertz?
+[46:23] Is going to be less effective or it may not even work? That kind of depends,
+[46:33] because it depends how much. As I said, if it's within 40 PPM, it's okay.
+[46:44] Then everything will kind of work, you will pass certification, that is fine. But when you're out, then your receiver, if that isn't
+[46:58] the same one, so it's equally. Yeah. Just then it will have problems receiving the signal. Okay. Yeah. So,
+[47:09] so it's definitely important and also again, it's quite strict with the regulatory testing. So that's also you, when you're designing a Bluetooth device,
+[47:20] you're allowed to send within this frequency. And if your drift carrier is too far off, you don't want to go out there and use that product
+[47:31] because you don't want to interfere with other frequencies that are restricted frequency bands. So, now we have...
+[47:41] We see it move to the left, but we would like to move it where the N1 position is. So, we need to set the correct capacitor, and you know the value?
+[47:51] Yeah. So, now the load capacitors are set to 13, and we would like to go down to 12.
+[48:02] So, when the carrier is lower than the center frequency you're sending, then the load capacitors are too high. So, you need to go down in the components values.
+[48:14] So let's set it to 12 picofarad. So again, you use the serial console and change the register settings. So I
+[48:24] changed the register settings and then we will see that the carrier moves. It moved a little bit up. Yeah.
+[48:35] So then the our new carrier is...
+[48:46] It's 5.4. Okay. And that's good enough? That's good enough. That's 2.5 PPM. So, pretty good. How do you know it's 2.5 PPM?
+[48:58] So, it's a quite easy calculation. So, you just take the delta frequency and then you
+[49:11] put it over the carrier frequency. So you just do here it's 5.4 and then over 2.402.
+[49:25] Okay. And then 2.25. Yeah. And what is the maximum, the allowed maximum? Then the requirement for radio regulator testing is 40 PPM.
+[49:38] Okay. That's the hard limit. So even before it was okay. Yeah, yeah, yeah.
+[49:48] Yeah, but it's good to have it in the middle because of, I don't know, temperature or component changes or something they can... Yeah. And as I said, like, if you, when you choose a crystal for your design,
+[49:58] you will see that it has expected lifetime and how much the drift will be through over the years. So, the better the start is, the better it is,
+[50:09] because then you will increase the lifetime of your product. Okay. So to actually tune the frequency accuracy is quite good.
+[50:19] If you are designing a product with a longer lifetime, if you're designing a hobby project, which is, or a study project that is going to be
+[50:30] used for a couple of months, this is not a big issue. It's more making sure that you're, that the receiver and transmitter is...
+[50:40] Around same frequency. Yeah. So they are able to talk to each other. Yeah. So then let's look at the next window. We have the frequency
+[50:52] and then we need to set the offset. So what do we see? So now we're sending on
+[51:05] 0 dBm as output power. This is the TX, also the power setting for the radio. You change the mode
+[51:17] in the chip and set it as a transmitter? Yeah. So now it's sending as a [inaudible] carrier, 0 dBm output power, and then we want to have a look at the harmonics,
+[51:29] the level of the harmonics. So, and the level of the center frequency as well, or the signal we're sending. So, you can see this is straight out of the radio,
+[51:41] no matching components. The output power is quite good, it's 0 dBm, but the harmonics
+[51:52] are quite high. High, it means like minus 40 is high? Yeah. So, basically this is what we see, it's only half of the harmonics, correct?
+[52:04] Because on the on the left, there is 2.402. Yeah, so we don't see both sides, but the levels are the same. Yeah, okay. Yeah.
+[52:15] So that's correct. And then what we want to do, we want to adjust the levels to be low enough for the limits during certification.
+[52:28] And I think the strictest limit in like all the the test or a certification you can take around the world is minus 42.
+[52:38] It would pass even now or? It would pass even now. But it's on the edge. In a conducted stage. Okay. Because that's the...
+[52:50] We do the measurements conducted in a regular test, you would do a radiated test, and most of the time
+[53:00] conducted and regular are our radiated tests are quite the same but we like to give you a margin
+[53:10] so then when we do conducted, we would like to see the harmonics more close to minus 50 to make sure that you have some margin if you get some
+[53:22] some noise or something on the radiated signal. And here we don't see them like waves, but they are... No, we see it as... Yeah. So you don't see all the noise and all the carriers, and then
+[53:37] we see the estimated level on it and then the point here is to show you that when you add a matching network, you will lower the harmonics because you filter the output.
+[53:49] And then we try to find an impedance match or when the harmonics levels are low and then the output power is
+[53:59] as we want it to be, as the desired output power, the impedance of the, output impedance of the radios is... Can we take screenshot from this so we can compare it when we... Yeah, that we can.
+[54:11] That we can. Okay. Okay? Perfect. So, in the next step, we would like to bring lower the M1, M2 and
+[54:22] yeah, and the other. Yeah, correct. So... We would like to bring down the M1 and M2. Below minus 50 decibels. Yeah, around. Okay. Between 48 and 60.
+[54:35] Okay. Minus 48 and 60 would be okay. So, how do we do this? So, we do it by adding the components,
+[54:46] the matching components, and then I will change the camera again so that you can... You can see what you are doing.
+[54:57] See what I'm doing. Yeah. So, I'm going to change the DK here to a
+[55:10] DK that has the matching network on it, populated on it. So you don't have to solder it on the camera. No, this one I don't have to solder on.
+[55:21] Luckily. We will see some soldering later on. So, basically you removed the 0 ohm resistor and now you put there the
+[55:32] capacitor and inductor. Correct. Again, we will show it a little bit later on the picture what I'm talking about so everyone knows what components we fitted.
+[55:45] So, this is... Yeah, we can show it here, I guess.
+[56:02] So now these are populated with... And what are the values? Yeah. So 0.7 picofarad and 2.2 nanohenry. These are the default values. This is the default values from the reference design.
+[56:14] Okay. And as I said, this is where you start. So if you do the design with this 53
+[56:26] component, then you start with these values and then we... When we tune it, we might have to tweak the values a bit up or down,
+[56:37] depending on your custom design because ground, this is the ground, noise, how you have routed it will affect the impedance match of the output of the radio. I'm curious how you will know
+[56:50] what component to change and what direction to change it and how much change it. You could do the...
+[57:00] You could do it the way that you put it on with the, you look at the Smith chart, you look at the output impedance. Can we talk about it? We can talk about it. That's fine.
+[57:11] And then, but the difficult thing with the radio is that the load for the radio will change.
+[57:22] And then you have in different settings, you have different frequencies. So the optimal thing is there, we want to find the optimal load for the radio
+[57:33] and how we see that is, as I said earlier, the the level of the harmonics and the level of the output. Okay. So that's why I say start with our reference design,
+[57:44] because the easiest one way to do this is just like If I put the shunt component, one level up, what happens?
+[57:54] Okay. Yeah. We moved the second harmonics a bit down. Yeah. So, it's not… So, experimenting, yeah? Yes.
+[58:05] Okay, let's have a look what changed. I'm curious. So, now let's see.
+[58:15] We looked at 0 dBm last time and then we might have to
+[58:27] move the frequency again. So again, you will use the serial terminal. Even now I can see it's much lower.
+[58:37] Yeah. And that's also, yeah, that's correct, it's much lower, even though it's not matched yet, but that's...
+[58:51] We will need to change the component values for internal capacitors and this is quite easy with the 53, it is that you have the internal capacitors.
+[59:02] On the 52 series, you need to have external capacitors. So, you have to physically solder different capacitor. Yeah, on and off. So, here you can see
+[59:13] the output of the radio is a bit lower on the output power. Oh, yeah, I see it's not 0 dBm.
+[59:23] That's what it means? No, it's minus 0.8. This device also has a setting for 3 dBm, so the output power is a bit higher for that.
+[59:35] Okay, it's a little bit lower because before it was like straight connection from the chip to the scope and now we actually add this component, that's why it's a little bit lower and not 0 dBm. Okay. Yeah.
+[59:48] And also then the harmonics are way down, as you can see. So, you have, and this is kind of... It's the way RF works, it's sometimes you have to compromise between
+[1:00:01] the output power and get low enough harmonics, and that's why we try our best to find like the optimal match a network for your specific design,
+[1:00:12] having desired output power and low enough harmonics. Can you show the original screenshot so everyone can see what is the difference? That we can do.
+[1:00:26] We can maybe do like this. Yeah. It's easy. Yeah. So you can see that the
+[1:00:38] the output power has gone a bit down and then the harmonics have gone quite much down. OK. Yeah. And just note that the result summary down there is DBC.
+[1:00:50] And not so, but it's very close to it since it's zero. But yeah. So in the next step, after everyone tries these default components
+[1:01:00] then they should also try maybe a little bit higher or lower capacitor and a little bit higher or lower inductor to see what will happen? Yeah. So, what does it mean a little bit like
+[1:01:12] instead of 0.7 you 0.8 or what that difference? Yeah, 0.7 or 0.8 is not the normal, but maybe you could try like 0.5 or
+[1:01:26] or go up to 1. Okay. Picofarad... We have, I think it's on all the other 52 designs, it's usually 0.8 picofarad.
+[1:01:36] And then on the inductor side, I think it was 2.2 nanohertz where it says [inaudible], right. That we started with. So
+[1:01:46] try 2.7 and 1.8. You might even go higher or even lower, but just like go with like the normal components values
+[1:01:57] so you don't end up having like an enormous cost because you find some obscure component value.
+[1:02:07] So when I do this for for our customers, I use like this RF testing kit.
+[1:02:19] Okay. So there are these basic components and which are especially for RF. Yeah. So I guess they are from special materials and stable and...
+[1:02:31] Yeah, it's high frequency ceramic components.
+[1:02:42] I don't remember if I... It's okay, it's okay. Don't worry. Okay, so we find these values, the best values, and what is the next step? So we have to then
+[1:02:52] tweak the antenna input? Yeah. So now let's say that the radio is sufficiently matched. It's for 50 ohms.
+[1:03:02] Yeah, and then we have gone through the radio and we have done the crystal to correct the frequency accuracy. So we know we're quite compliant with the radio
+[1:03:13] and then we try to do our best for the performance and that's on the antenna side. Okay. And I've given the best output as we can from the radio,
+[1:03:23] sending as much power as we can on the desired setting and then we move on to the antenna. Okay. So
+[1:03:34] we have the network analyzer. I have put up two windows, one with the Smith charge,
+[1:03:45] so you know where the impedance is. And then we're going to try to look at the resonance frequency that is dipping at the correct frequency. How do we connect?
+[1:03:55] How we need to connect our board to? Yes. This is... I'm going to change the camera again, so you can see.
+[1:04:10] But on this one, I've connected an external coax cable
+[1:04:22] so and to connect to the network analyzer. So, you connected this external cable only to the antenna input?
+[1:04:32] Only to the antenna, yeah. So, can you show it on Altium? Yeah. So, in if you see here,
+[1:04:42] this, I removed the connector on the board, and then I solder on a coax cable where the inner cord is connected to this pad
+[1:04:52] and then I solder on the shield, the ground shield. And if someone is not using this connector, then they have to like cut it or what
+[1:05:02] they need to do to be able to measure the input of the antenna. Either you have to turn it around, the other way around, or you have to remove it or
+[1:05:13] add something to the connector and then soldier on here. But I mean, if they don't have in the design, if they don't have the... Oh yeah. Yeah, I'm sorry. Yeah, then you need to cut the RF path. Yeah.
+[1:05:23] So that's important. Like you can imagine if there wasn't a connector here, so these two traces were connected, I would cut the RF path
+[1:05:34] and that's also to not add extra length on the other side just looking at them, we want to just look at the antenna, we don't want to add some extra length to add a stub to our,
+[1:05:50] when we are actually only trying to look at the antenna because then it would be incorrect, it would affect the impedance. And others that are important when we do antenna tuning in
+[1:06:01] a normal antenna tuning, I would also require that the enclosure batteries everything that is close to the PCB,
+[1:06:12] so that we can see the effect of this and how it affects the antenna and tune it accordingly to everything, all the surroundings.
+[1:06:22] Okay, that's important to point out. Yeah, so with the DK, we don't have an enclosure, so it makes today a bit more easy.
+[1:06:34] But with the with... Housing or something enclosure. Yeah. It can actually shift properties of the antenna.
+[1:06:45] Correct. Okay. So, it's important to do the antenna tuning with the closest conditions as we can to like how the end product is going to be used.
+[1:06:56] So, that's also why in some cases you have to be creative when you do antenna tuning. Maybe you have to wear the product if it's going to be close to a person or if it's
+[1:07:09] sometimes you maybe need more of the end product than just like where the PCB is, it depends on what you're designing and what you're making. Okay, and I would like to point out, so before we
+[1:07:20] only measured the part between the chip and the connector, basically the connector disconnected the antenna. Antenna was not connected in the previous measurements.
+[1:07:31] Correct. So, the UFL connector on our DKs are with a built-in switch, so when you connect something there, you disconnect the onboard PCB antenna. Oh, it's automatic, okay. Yeah.
+[1:07:42] So, and then, so you can connect, you can do radio measurements in that way, or you can also connect an external antenna, if you want maybe a
+[1:07:54] more long-range product, maybe you want to use an external antenna, which is more effective. I didn't know it works automatically, so automatically as you connect something to the connector,
+[1:08:05] it will disconnect the antenna. It disconnects the antenna. Okay. So, let's measure the antenna. I'm curious, I'm very curious. Yeah. Okay. So, I'm going to do a bit of
+[1:08:16] soldering as we do this because I'm going to... First of all, we have the coax cable and this coax cable is going to be added to the cord from the
+[1:08:35] signal vector analyzer. So I need to adjust for the extra length that the coax cable is introducing.
+[1:08:48] So... So you need to adjust the length of the what? It's just like...
+[1:08:58] Oh yeah, so you are going to measure it with the coax cable first? Yeah. Okay. So this coax cable is connected to the signal analyzer, but I have
+[1:09:08] a same one connected to the to the vector analyzer. So I connect it to to here.
+[1:09:19] So I do the offset. Can we see what you are doing? Yeah. I'm sorry, I thought I was showing you the...
+[1:09:29] So... Okay. So what I do, I adjust the delay
+[1:09:41] and that is just because when I, so when we calibrate this instruments, we kind of calibrate with
+[1:09:52] this measure or this cable. But when I'm going to add the coax cable, it's going to add some extra length to the...
+[1:10:03] Coax cable, yeah. Yeah. So I just need to adjust for this extra length. So, can we see the cable? You connected the cable now to the...
+[1:10:16] Yeah. Coax on the... Can you show it on the camera? Yeah. Okay. And how did you know how much you need to change the
+[1:10:26] delay or the... Because you were changing something, so how did you know how much you need to change it? You were looking at the chart?
+[1:10:36] Yeah, I'm looking at the chart, so we want the starting position to be be in the right...
+[1:10:49] At the right, I can show you on this one because it's easier to point. It's not easy to where you see, but we wanted to start in this point. There is like the place we wanted to start.
+[1:11:01] So you kept changing the value until it was there. Correct. So I just adjust the... Can you do it again? I'm curious, where did you click?
+[1:11:11] What did you change? I don't know. Yeah. Okay. Let's see if we can try to do it again. So you see it here
+[1:11:21] and then I connect the cable. Yeah. I go to OFFSET EMBED.
+[1:11:32] Ah, because you are doing it directly on the... Yes. Okay. So one way loss and then the delay and then I,
+[1:11:45] I have this wheel that I can turn on the instrument. Yeah. I'm sorry. And that one wasn't maybe easy to see for you guys, but yeah. But yeah, so you can adjust the delay.
+[1:11:57] And then we've tried to find like that. [inaudible] And this M1, M2, M3, these are the frequencies what we are looking for?
+[1:12:10] Yeah, so our radio transmit on 2.4, but we use channel 0 to 80, so
+[1:12:22] 2.402 to 2.48 is like the optimal, so it's just like I show like the the mid, the lower and the high
+[1:12:33] part of the band which we actually want to use. So that's the markers, the easiest way for me to do the tuning.
+[1:12:44] So then we're going to solder on to a DK where I've added
+[1:12:56] some extra length to the antenna. So just to show you... Effect, what will happen when you make the antenna shorter or longer?
+[1:13:07] Yeah. Okay. So, the actual, I've added some extra copper here in the same width
+[1:13:18] as the as the the antenna. Okay. I'm curious. Yeah. I'm curious. Yeah.
+[1:13:30] So then I'm just going to solder on. So let's see how how real time we're going to do this tuning.
+[1:13:43] But yeah. How did you learn all these?
+[1:13:53] Some from my studies and then some you learn when you start working. But I did my, I did a master in electronic engineering
+[1:14:05] with analog circuit design and radio transmission as my main,
+[1:14:15] yeah. The last couple of years, yeah. So, and then, then you learn kind of to do,
+[1:14:26] I didn't have, I didn't have, I didn't specialize in antenna design for instance, but that you kind of learn
+[1:14:38] when you start working here, doing what I do at least. Let's see.
+[1:14:50] I was stuck. Okay. I will turn off the fan as well, so you don't have to listen to... I don't hear it.
+[1:15:01] I think Zoom is filtering out this. Okay, nice. Okay. So now you are connecting the board to... Yes. So what you see now is actually
+[1:15:14] the antenna on its own. So maybe I can do like this.
+[1:15:24] So, uh, you can see if I may affect the antenna.That's why it is important to place the
+[1:15:34] board into final system. If there's gonna be a watch, for instance, maybe I would place it close to my hand to see how it affects.
+[1:15:44] Okay? So... And then, what you can do, you can either memorize Smith chart and the impedance matching in your head or you can use the tool,
+[1:15:59] which is what I prefer to do, which is like the easiest way to do this. So we
+[1:16:09] choose where the antenna is at this moment. How do you know? I look at the VNA. So you are looking at the M2 point. Yes, correct.
+[1:16:22] So what would be nice is to actually share both screens with you. Let's see.
+[1:16:34] But I don't know if it's gonna be... No, it's not gonna... You're not gonna see all of it. What kind of software is this? This is Smith chart.
+[1:16:46] Okay, Help. Okay. It's just called Smith? Okay. Yeah, it's just called Smith. And so here basically you can
+[1:16:59] see what kind of capacitor and inductor values you need to use? Correct. So now our M2 is around here
+[1:17:13] and we just have to add the frequency that we're using. So
+[1:17:24] it's added there and then you can easily see what components you want to use, right? So for instance, here, a shunt capacitor will bring us down to the
+[1:17:39] impedance line. But then you can see that it's not the correct placement. Here is 50 ohm. It's 50 ohm. So we want it to be there.
+[1:17:50] But this is why for the monopole quarter wave antenna, you could, you can use the length of the antenna
+[1:18:00] and the matching network. So what we see here that the shunt component will bring us down, which is around 0.8 picofarad,
+[1:18:11] but the length of the antenna is too long. So we want to use the decrease in antenna length to get us to here. So basically we need to...
+[1:18:23] We will change what inductance or what is? So what I will do first, I will solder on
+[1:18:33] capacitor and then I will… And then we will make it shorter. Yeah, I will make it shorter. So, then we will try to see if we can…
+[1:18:43] Oh, so the capacitor will move it down and then by cutting or making it shorter antenna, we will move it to the left. We will move it to the left. Okay.
+[1:18:55] So, let's try and then I guess you have to cut this. It's okay, it's okay, don't worry. It's just pieces to see how it will look. But yeah.
+[1:19:06] So then I will just start by soldering on... The capacitor. Yeah. So now you can see real time what I actually do when I do the
+[1:19:16] tuning because it might be a bit time consuming. You can switch the camera. Yeah. That I can do, I'm sorry. Let's see. And then we can...
+[1:19:30] But this is all useful because for example, I didn't know about these kind of tools. And it's like super helpful. Yeah.
+[1:19:40] It's quite nice to have those tools to help you calculate and that, you know,
+[1:19:50] not everything you learn in school is in the front of your forehead at all times. So then remembering how to draw
+[1:20:00] and calculate on a Smith charge, I'm very glad that I can, I'm able to use, a calculation tool. And I do this.
+[1:20:12] Okay. So you can see now I added a 0.8 picofarad. But I don't see the...
+[1:20:26] Oh, you don't? I'm sorry. Let's see. Okay. So, now you can see that I actually moved
+[1:20:40] the impedance down. A little bit. Maybe it's even a little bit too much now. Maybe even a little bit too much. That is correct.
+[1:20:52] So, optimal might have been 0.7 here, but let's start here, and then we'll adjust the length a bit, and if we see that...
+[1:21:03] Okay, because when we adjust the length, again, it will affect… It will affect the impedance as well. Okay, so let's do it. So can you show on camera what you are doing?
+[1:21:15] Yeah. I will show you. So now I just connected it. And now
+[1:21:25] I will do the recording here as well. So on this, yeah,
+[1:21:36] if you see the more coppery colored, it's like added antenna length. Yeah, I can see. Yeah. Okay.
+[1:21:50] So, remove a little bit and I'm curious what is going to happen. Yeah. So, how it's going to look. How important is the information in the right window?
+[1:22:01] You are only using the left one where the chart is? No, it's, so the one on the right side is giving us
+[1:22:11] the indication of also the length of the antenna because you want the dip to be on the
+[1:22:21] on the resonant frequency. So again, the bottom dip optimal would be in 2.4, but it also shows off the bandwidth of the antenna.
+[1:22:35] So it's an important thing as well. It's kind of the two parts of the antenna tuning. You
+[1:22:45] you do the impedance match, but you also do to make sure that it's resonating at the correct frequency.
+[1:22:56] So yeah, but the easiest way to keep tuning it is to look at the impedance chart.
+[1:23:08] Okay. Let's try to, to cut the antenna a bit then. How do you know how much? You have been doing this for a long time, you know, exactly. Yeah.
+[1:23:20] And do very small parts out of time to moving it a bit by bit by bit. So, if I don't know how much I actually end up cutting, maybe like
+[1:23:33] 1,2 of a millimeter at the time it's kind of like, [inaudible]. Oh, it's really really tiny piece. [inaudible] maybe not small.
+[1:23:44] Let's say... Let's say... Let's see. I can see. It's just like, you know, when you start and then you just
+[1:23:55] try as you go. Okay, maybe I will cut. Yeah, I would say, okay,
+[1:24:05] between 0.5 and 0.8 millimeters at a time. Yeah, so let's see.
+[1:24:15] And then it's not as easy when it's it's not actual made by the PCB, it's added off turn.
+[1:24:26] Let's see how it looks. So yeah, I moved a bit more.
+[1:24:42] So, and basically, once you find the correct length, then PCB should be adjusted?
+[1:24:52] Yeah, correct. So, now you can see that we might want to increase the value of
+[1:25:02] the capacitor. So,
+[1:25:12] now you can see that we are around here. So, we moved it to here. It will not be correct the way I'm doing it now,
+[1:25:25] but it's just to show you that you might want to increase the capacitor a bit to move it down here again and then again adjust the length to move more out here.
+[1:25:38] So, it's basically plus 0.4. Yeah. Okay. So, so maybe I will change it up to one picofarad.
+[1:25:51] Let's just remove a bit more of the length, I think. Now I have to compare, right?
+[1:26:11] Let's see. And if you have different kind of antenna like the F inverted antenna or something else, you do it very similar way, you also
+[1:26:23] make it shorter or something? Yeah, correct. So, we try our very best to to find a good match with as few components as possible
+[1:26:38] because like in antenna design, the optimal is to or with the printer one, it's to optimize the length of the antenna to be the correct resin.
+[1:26:50] Right? So the optimal would to just be adjust the length and then one shunt capacitor to
+[1:27:01] to match the antenna. You have special soldering iron tip. Yeah, it's like with a twin tip.
+[1:27:12] Yeah. So you soldered both ends at once? Yeah. Easy desolder. Yeah, both, yeah. You like it? So, yes.
+[1:27:22] It's very nice. It's not always like the best one for details and yeah, but when you you solder off and on a component in one place
+[1:27:33] and multiple times, it's very nice to use this tweezer soldering pen. That is very nice. We used to have two soldering stations.
+[1:27:45] Yeah. So, we could use both. Okay. We're closing in here, you can see. This, I would say, is a pretty, pretty good match.
+[1:27:57] We can see also on the right picture that now M2 is at the bottom of the... Yeah. So, you can, that the length is corrected
+[1:28:09] so that the resonance frequency is good. And this also has a filtering effect, right? When the antenna, it's optimal for receiving and transmitting
+[1:28:21] on the frequency that we want to transmit and send on. And then the impedance match is pretty close.
+[1:28:32] How do you know what is the impedance? It's the... Ah, I see M2 is 60 and M1 is 45. That's what... Yeah. Okay. So, the optimal, in theory, is
+[1:28:45] 50, which is like this point, only this point. But again, since you have a frequency span, it's not
+[1:28:57] possible to get all three markers in that small, small space. But it's possible to get it pretty close.
+[1:29:07] Okay, I understand now. And... So, what else we could say about this? So, how do you know
+[1:29:17] when it's bad, when you need to adjust it? It would be more than like plus minus 10% or...? For instance, if the
+[1:29:27] the easiest thing is to see that you don't get a dip in the resonance frequency, then it's quite easy to see that, okay, it's not properly tuned
+[1:29:39] and then again, as we saw earlier, we saw that the in the beginning, the impedance was around here. Okay. It's not close to 50 ohms at all,
+[1:29:51] so you want to adjust it. Yeah. And is it automatic, like, when you find 50 ohms, is also the
+[1:30:02] dip going to be exactly at the resonance frequency? Yeah. It's kind of like linked.
+[1:30:13] Because this is the, and that's why I say it's, it's the two parts you look at when you tune. You can see up the resonance frequency is the correct one and then the impedance,
+[1:30:24] but they are linked. So of course, if the impedance is spot on the resonance frequency, it's okay, but
+[1:30:35] you can also kind of trick the impedance and that you're not able to do with the resonance frequency. So let's say that you have a...
+[1:30:48] If we would have had the beginning we had, but the length would have been a bit too long on the antenna, you can kind of move the impedance.
+[1:31:02] Okay, to 50, but the M2 would be somewhere else, not... Because the antenna has to be also tweaked to the... To the correct length, right? Hey, I understand. Yeah.
+[1:31:14] Because again, you want the antenna length to be compliant with the waveguide. Yes, exactly. Yeah. So this is a quarter wave. So we want to turn it to
+[1:31:24] a one fourth of the, quarter of the wave. And that's kind of how you see the resonance frequency, but with the impedance, if it's a bit off with the length,
+[1:31:36] you can trick it, adding more components. But you won't get to 50 ohm without adding the full P network. Yeah, I understand. And that's, as I said earlier, when,
+[1:31:47] with this printed PCB antenna, it's quite easy for you to adjust it to your specific design. If you choose an off the shelf antenna with a chip antenna, you're not able to adjust for the length or anything else.
+[1:32:01] You're only able to adjust the impedance. And that's why we add multiple... Components. Components. I understand. So the chip vendors has made them,
+[1:32:12] pre-made the antenna and then made it on or tested it on like reference boards. So that's also a thing when choosing an off the shelf antenna, try to choose one that has
+[1:32:23] a reference or a reference board that is almost the same size as the end product you're making. But again, we will help you tune no matter what type of antenna you choose.
+[1:32:36] So, if you do a chip antenna or PCB printed antenna, it doesn't matter, I will still help you out with the tuning. That's nice. So, basically now we are finished.
+[1:32:47] Everything what we have to do is connect antenna with the chip output and that's it. Yeah. So, for instance here, you would get a report,
+[1:32:57] I would say do these changes and then again you produce a new prototype with the corrected length of the antenna with the correct components values,
+[1:33:07] and then you do a test of the performance. How does it, do you meet your requirements? If you don't, you have to think,
+[1:33:17] what do I need to change to make it better or yeah. But yeah. This was so good. Thank you. Thank you very much, Kaja, for explaining all these. I...
+[1:33:30] I have never seen, or I have never learn about a lot of things what you were talking about, so it's new for me and
+[1:33:41] what is important, like, if I would be designing board with antenna, now I know what should be done after the antenna is designed and yeah, even if I don't have all the tools to do it,
+[1:33:54] I will know you can have a look. Yeah, and then if you design with Nordic, you you get some help as well. That can save actually a lot of money
+[1:34:05] because all this equipment is expensive, correct? Extremely, extremely, yeah. Yeah. So, most of our customers use our service and then of course some of them do have
+[1:34:16] their own equipment and do this their own. And again, if you use an off the shelf antenna, antenna vendors will tune or help tune your antenna as well.
+[1:34:26] But not everyone. Not everyone and not everyone will do it for free. Yeah. So, it's definitely a benefit to be able to do this service for our customers.
+[1:34:41] So, yeah. That's nice. Okay. Thank you. Okay. I really hope many people find this useful and I found it useful. So, thank you very much for sharing all this, your knowledge.
+[1:34:54] Yeah. You're welcome. And thanks for having me on! And, that's everything. Thank you very much for watching this video.
+[1:35:05] By the way, we are preparing some very interesting tutorials, so if you don't want to miss them, hit the Subscribe button. If you want, you can also check out our FEDEVEL online courses, where you will find everything important from basic board design
+[1:35:18] up to advanced hardware design and PCB layout. The link is in the description. That's all for this video, thank you again, don't forget to leave your comments and see you next time.
+[1:35:29] Bye!

@@ -1,0 +1,62 @@
+{
+  "id": "sbqMqb6FVMY",
+  "title": "Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs",
+  "channel": "hubmartin",
+  "duration": 724,
+  "upload_date": "20190118",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to RF hacking",
+      "end_time": 68
+    },
+    {
+      "start_time": 68,
+      "title": "Setting up the tools",
+      "end_time": 148
+    },
+    {
+      "start_time": 148,
+      "title": "Cloning the library",
+      "end_time": 204
+    },
+    {
+      "start_time": 204,
+      "title": "Analyzing radio frequency",
+      "end_time": 281
+    },
+    {
+      "start_time": 281,
+      "title": "Recording and demodulation",
+      "end_time": 354
+    },
+    {
+      "start_time": 354,
+      "title": "Analyzing the signal",
+      "end_time": 485
+    },
+    {
+      "start_time": 485,
+      "title": "Coding and compilation",
+      "end_time": 601
+    },
+    {
+      "start_time": 601,
+      "title": "Flashing and testing",
+      "end_time": 660
+    },
+    {
+      "start_time": 660,
+      "title": "Advanced applications",
+      "end_time": 724
+    }
+  ],
+  "description": "The goal is to create a 433 MHz radio transmitter gateway for all my wireless devices - mainly radio plugs, garage door and motorized projection screen.\n\nExample code:\nhttps://github.com/hubmartin/bcf-rf-ook\n\nUniversal Radio Hacker:\nhttps://github.com/jopohl/urh\n\nBigClown hardware:\nhttps://shop.bigclown.com/modules/",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

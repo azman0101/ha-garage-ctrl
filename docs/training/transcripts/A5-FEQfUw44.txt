@@ -1,0 +1,68 @@
+[0:00] in this lesson I'll show you how to create a simple two-piece box and we will start by creating a sketch on the XY plane we work in the part design
+[0:11] module and here at the beginning I create a rectangle with Dimensions 100 by
+[0:26] 70 okay close the sketch and now I will add an extrusion at 50 mm okay and now to make a box out of
+[0:39] this cubid we can use the thickness function or we can just create another sketch here and we can add a cut Extrusion so we can use the pocket
+[0:50] operation I will use the thickness operation here and leave the walls 7 mm thick because it will be a two-piece box and I want one part to overlap the other
+[1:02] and here I set the thickness to inwards so as not to increase the overall dimensions if necessary we can also add roundings in the corners and I will add
+[1:13] set roundings
+[1:28] here
+[1:38] okay here I would like to add an undercut so that in one part of the Box the undercut is outside and in the other part of the Box the undercut is inside
+[1:49] so that this can be assembled two parts together and this will be the first part this will be the lower part of the box and now I will add add such an undercut
+[2:01] here and we will add such an undercut in a moment because here we will have to switch to another module but once we are in the part design module we can also
+[2:12] add here any possible places for some fastenings and we can do it in such a way that for example we will create another sketch on this wall and create additional elements in the corners first
+[2:24] I will use the external geometry so that I have some reference okay I'll switch to section View and I'll choose draw rectangle and
+[2:35] I'll draw a rectangle from this point and I'll draw a rectangle from this point okay and now I choose the
+[2:45] dimensioning I add the dimensions of one line and now I select this line and this
+[2:57] line and here I select the equal equality constraint then I select this line this one and this one and I also select the equality constraint here when
+[3:08] drawing this rectangle I didn't hit this point so I select this point and this point and I choose the coincident constraint and we can also create a
+[3:19] circle here first I will create an auxilary line here and here and these lines will be construction lines and I create these lines to create
+[3:32] a circle in the middle of these lines now I select draw Circle and I draw the circle so that the center of the circle is connected with this line and I draw
+[3:43] the circle such that the center of this circle is connected with this line now I choose the diameter Dimension and here for example diameter 3 mm I will also
+[3:55] enter 3 mm here we could have used an equality constraint here here but we have only two circles so we can also Dimension these circles now I'm going to
+[4:07] place the center of this circle in the middle of this line I select these two points I select this point and I select the Symmetry constraint and I do the
+[4:18] same with these points and I also choose the Symmetry constraint okay let's close the sketch and now add the Extrusion of this
+[4:28] sketch here we Define the length of the Extrusion 15 mm and I will also add the rounding of these
+[4:44] edges okay here one Edge has only been selected so I choose select and select the next Edge I choose preview and now we have
+[4:57] two rounded edges click okay and here we have something like this and now in this part we will create an undercut and now
+[5:07] I will go to the part module and here we have an operation like shape Builder I select this
+[5:18] operation and here we select the wire from edes option and indicate the edges based on which the geometry is to be
+[5:28] created and we do this with the control key we indicate the geometry from which we will create such geometry and here I select create okay
+[5:41] and here we already have such a wire created we can turn off the visibility of this solid select this wire and go to the
+[5:52] part menu here select the 2D offset option and add an off set in the other direction it means to minus 3 mm to add
+[6:05] the offset inwards and here we select the fill offset option and okay and now we can create a solid based on this geometry select this geometry choose
+[6:17] Extrusion and here we choose the second Direction in the first along Direction enter zero and here enter 7 mm and click
+[6:29] okay and something like this has been created and now when I turn on the visibility of the first solid this two solids coincide with each other and now
+[6:41] I can subtract the second solid from this solid and to do this select the first solid then with the control key select the second solid and choose the
+[6:52] operation of subtracting one solid from the other and we have created something like this this wire is still visible here so I expand this operation and
+[7:04] click the space bar to turn off the visibility of this geometry and okay of course if necessary we can make the undercut deeper but here
+[7:14] I just wanted to show you how we can add such undercuts and now we will move on to creating the second part of the box and we can model it from scratch in a similar way or we can try to use this
+[7:26] part of the Box before adding this undercut and here I'm selecting this body then I choose control+ c and a window like this will appear and here I
+[7:38] want to copy everything okay and here I choose crl plus v and now I will turn off the visibility of this
+[7:49] solid then I turn on the visibility of this solid and here when it comes to making the undercut we can make the undercut in the same way but I may have
+[7:59] been a little husty when adding these additional elements and it would be better to do it after adding the undercut because now if we make the second part of the box from this part
+[8:10] then after assembling these two boxes these Fasteners will not fit into each other but it doesn't matter much I'm going to slide this out to see what it
+[8:20] looks like okay okay if we left this fastening
+[8:31] elements after assembling this box these elements will not fit into each other if we created this elements in each Corner then there would be no problem or we
+[8:41] could add such elements at this stage after adding this undercut if you are going to design such boxes pay attention to place these fastening elements
+[8:51] properly but I will not correct it because now if I edit the sketch that I created to get this Extrusion the model may break because in freut we cannot
+[9:01] edit sketches that were created in previous operations we can only edit sketches of the last operation but when it comes to these fastenings elements it
+[9:11] should not be a problem to add these elements here turn off the visibility of this part this is the first part we created and now we will create an
+[9:23] undercut in this place as in the previous case select the shape Builder and wire from edges and select these four edges create and
+[9:36] okay and now select this wire go to the part to the offset and here offset it by 4
+[9:48] mm maybe a little more okay and just like before fill
+[9:58] offset and okay and now select this geometry select Extrusion and here also in the other direction for 7
+[10:13] mm okay and subtract this solid from this solid and we have created something like this and as in the previous case I will
+[10:24] also turn off the visibility of this geometry and now I will turn on the visibility of this box and we have two box elements that we can put together of
+[10:34] course in practice it may turn out that you need to adjust something but here I just wanted to show you how you can create this type of box in which we have two parts that are supposed to be put
+[10:45] together and here when it comes to these fastenings elements here as you can see we don't have a through hole if you would like to create a through hole here
+[10:56] we can easily do it we can do it in this module but we can also switch to the part design module and we can do it in the part design module however now if you want to add a cutout operation based
+[11:08] on this solid for example I select this geometry and select the pocket operation information appears that this solid doesn't belong to the active body so now
+[11:19] I'm creating a new body based on this solid the solid has already been copied here I will turn off the visibility of this solid and notice that we have a
+[11:30] copy of this solid here and now I select these two geometries with the control key select the pocket operation and here I select through all so that I add holes
+[11:42] based on these geometries and if necessary we can also create sketch here we can either add the
+[11:54] shamer I will add a shamer on this hole or we can add a new sketch I will use
+[12:06] this geometri reference geometry okay and I'm going to create a circle here and the center of this circle coincides with the center of this
+[12:17] circle the center of this hole okay and now I add the pocket operation and this is how you can
+[12:27] approach the creation of these types of elements but as I mentioned at the beginning it is worth considering this project considering where any fastenings element will be if they will be there at
+[12:39] all and considering how to approach the design and after this lesson not everything may turn out to be clear but if you make a model of this box step by step and then make your own model
+[12:51] everything should be clear and I think that creating such boxes will not be a problem thanks for watching and please subscribe to this channel h

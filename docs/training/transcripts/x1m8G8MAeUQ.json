@@ -1,0 +1,107 @@
+{
+  "id": "x1m8G8MAeUQ",
+  "title": "PCB Antenna - How To Design, Measure And Tune",
+  "channel": "Robert Feranec",
+  "duration": 5732,
+  "upload_date": "20230831",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "What this video is about",
+      "end_time": 233
+    },
+    {
+      "start_time": 233,
+      "title": "Starting PCB antenna design (example nRF5340)",
+      "end_time": 558
+    },
+    {
+      "start_time": 558,
+      "title": "Where to get information about antenna dimensions",
+      "end_time": 719
+    },
+    {
+      "start_time": 719,
+      "title": "Antenna components and connection",
+      "end_time": 1104
+    },
+    {
+      "start_time": 1104,
+      "title": "Antenna and component placement",
+      "end_time": 1349
+    },
+    {
+      "start_time": 1349,
+      "title": "What is important in antenna PCB layout",
+      "end_time": 1638
+    },
+    {
+      "start_time": 1638,
+      "title": "AppCAD calculator",
+      "end_time": 1901
+    },
+    {
+      "start_time": 1901,
+      "title": "Common mistakes in PCB antenna designs",
+      "end_time": 2367
+    },
+    {
+      "start_time": 2367,
+      "title": "Measuring antenna output from the chip",
+      "end_time": 2600
+    },
+    {
+      "start_time": 2600,
+      "title": "Carrier frequency adjustment",
+      "end_time": 3058
+    },
+    {
+      "start_time": 3058,
+      "title": "Measuring output power and harmonics",
+      "end_time": 3550
+    },
+    {
+      "start_time": 3550,
+      "title": "Antenna output with matching components populated",
+      "end_time": 3767
+    },
+    {
+      "start_time": 3767,
+      "title": "Matching the antenna input",
+      "end_time": 4184
+    },
+    {
+      "start_time": 4184,
+      "title": "Calibrating cable",
+      "end_time": 4506
+    },
+    {
+      "start_time": 4506,
+      "title": "Measuring an antenna",
+      "end_time": 4615
+    },
+    {
+      "start_time": 4615,
+      "title": "Finding out capacitor value for antenna matching",
+      "end_time": 4988
+    },
+    {
+      "start_time": 4988,
+      "title": "Adjusting antenna length and measuring it",
+      "end_time": 5272
+    },
+    {
+      "start_time": 5272,
+      "title": "Done",
+      "end_time": 5732
+    }
+  ],
+  "description": "If you have a PCB antenna on your board, you need to know this. Thank you very much Kaja Sørbotten from Nordic Semiconductor.\n\nLinks:\n- Kaja's LinkedIn: https://www.linkedin.com/in/kaja-garbom-s%C3%B8rbotten-026239150/\n- Nordic Semiconductor: https://www.nordicsemi.com/\n- FEDEVEL courses: https://fedevel.com/courses\n\nChapters:\n00:00 What this video is about\n03:53 Starting PCB antenna design (example nRF5340)\n09:18 Where to get information about antenna dimensions\n11:59 Antenna components and connection\n18:24 Antenna and component placement\n22:29 What is important in antenna PCB layout\n27:18 AppCAD calculator\n31:41 Common mistakes in PCB antenna designs\n39:27 Measuring antenna output from the chip\n43:20 Carrier frequency adjustment\n50:58 Measuring output power and harmonics\n59:10 Antenna output with matching components populated\n1:02:47 Matching the antenna input\n1:09:44 Calibrating cable\n1:15:06 Measuring an antenna\n1:16:55 Finding out capacitor value for antenna matching\n1:23:08 Adjusting antenna length and measuring it\n1:27:52 Done\n\n------------------------------------------------------\nWould you like to support me? It's simple:\n\n- Sign up for online courses hosted on our platform: https://fedevel.com/\n- You can also support me through Patreon: https://www.patreon.com/robertferanec\n\nIt is much appreciated. Thank you,\n- Robert",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en",
+    "source": "auteur"
+  }
+}

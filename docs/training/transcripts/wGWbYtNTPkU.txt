@@ -1,0 +1,49 @@
+[0:02] [Music]
+[0:44] all right so we are live today we are going to be walking through the steps you can come around today we're going to be walking
+[0:55] through the steps of setting up a brand new blade RF this particular model that I have is the blade RF X 40 there's
+[1:05] really no point in purchasing or paying the extra money saying it's over $1,000 for the X 125 is it X 125 x 125 we're on
+[1:18] live on-site in Stuttgart Germany at a hackerspace space yep exactly Shaq space
+[1:31] D which is a great little kind of hacker hangout in Stuttgart which is cool because they actually don't have one of these in Silicon Valley do they I don't think that is there one in Silicon Valley really okay I take that back
+[1:43] there's not one in San Diego right for now I'm going to say there's none in San Diego until I'm corrected do you want to
+[1:56] be named in the video nope okay we have anonymous number one to my left and we have anonymous number two to my right and we're gonna be walking through how
+[2:07] to set up and install a brand-new no one blade RF and also actually how to set up and configure and run a rogue base
+[2:17] station using the blade RF one thing to note is that so you'll see like a little green light there on the blade RF I've just plugged it in it has not been
+[2:27] flashed yet with the with the latest firmware so we're gonna do a firmware upgrade on this blade RF and we're gonna walk through these set of procedures the
+[2:39] there like that there are two models there's really no reason to pay for the the $1,000 plus north of $1000 version I'm trying to remember the reason oh the
+[2:51] the X 125 actually handle different temperature conditions which is really interesting and so
+[3:01] there's really four normal somebody skin you know is that a skateboard so there's
+[3:12] really no reason to to pay that much money for it especially if you're doing what we're going to be doing which is doing a man-in-the-middle attacks through rogue base station against connected cars so with that I am
+[3:23] accessing the Linux host via TeamViewer because I like the screen and recording software and they don't have a Linux
+[3:33] version we're using team here I'm going to first walk through just showing you that I've got would you doesn't saying
+[3:46] we do hold on one second maybe they
+[3:56] don't know well pink they don't like pink let me see just trying to hit new one yeah they just don't let pain
+[4:08] through so this is the new on website where you can go and actually purchase a blade RF okay so let's go ahead and get
+[4:18] started will download the latest firmware to do that we actually will pull up our web browser and we're just
+[4:30] gonna run this command W get and grab the latest firmware from new ones and
+[4:42] that will grab the latest firmware image we have obviously I believe the blade our ships with a USB cable but yeah so
+[4:52] next you're gonna use the blade RF CLI to actually load the firmware now obviously one of the things that you're going to need to do is
+[5:05] make sure that the blade RF CLI and software is actually installed and I've actually written down all of the commands to actually perform this this operation so the first thing that we're
+[5:17] gonna do is is install Lib blade RF and blade RF CLI these are the instructions which I will also post in the article but we're just going to
+[5:27] walk through here and just copy and paste everything first you're going to add the repository to so you can run the
+[5:39] apt-get is so then add the PPA that's going to add the key so we don't get any
+[6:08] this is the blade RF package which is conveniently available and you didn't
+[6:20] have this installed on your computer before I did not so this is a brand new installation I'm using Linux Mint a lot of people you know ask why I don't
+[6:31] prefer Kali or something I I just you know when you run into issues with Kali like you know libraries conflicting libraries kernel header fire files you
+[6:43] rent issues where GNU radio is in some package and then you try to install from source your library pods that are all screwed up I always like just building things from scratch from the ground up so right now I'm just going through and
+[6:54] I'm grabbing all of the packages that are required
+[7:05] and it's there is their software that you can write a script and just have this automatically yeah I'll make a shell script and that way all this stuff
+[7:18] can be installed more easily quickly that would just you know . / it so this
+[7:30] is this is one of the things i was talking about so one of the things that we're gonna do next is we're going to install junior radio and Osmo SDR when
+[7:40] we do that you want to really make sure that the gnu radio package is not installed beforehand because if you install it from source and you have to package end the source installed you
+[7:51] actually run into conflicting library paths and it will mess everything up so i'm just be really sure that you don't have the package installed to remove the package you simply just type in apt-get
+[8:04] remove and then the name of the package but just make sure that the package isn't installed first this is the the
+[8:14] x40 version of the of the package so I'll put the 115 up there the X 115 or X 125 and for those of you who own that
+[8:26] alright so we're gonna go ahead and move on I'm gonna first I'm gonna load the firmware this is pretty easy we should be able to just type blade RF - CLI now
+[8:41] and then minus F and then the name of the image file final blade are via did
+[8:53] but could not open to do insufficient permission so it would help if we were actually less you
+[9:15] well there we go so that's that's that's how simple it is to flash the firmware you're basically running a double you get to grab the latest image file and
+[9:25] then you're just running the CLI program to go ahead and grab that image file and actually and you'll see here you'll notice now there are all three lights
+[9:37] are lit up and it's going through its process getting it staying its and the power cycles required for this to take effect okay let's see you know that
+[9:49] we've done that when the right operation completes power cycle the device so we
+[10:00] can go ahead and unplug this that will power cycle it and then we're just gonna plug it back
+[10:12] [Music]
