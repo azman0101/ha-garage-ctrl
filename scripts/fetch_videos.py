@@ -92,8 +92,9 @@ def recuperer(i, langue, cookies):
     Si seule la transcription échoue, les métadonnées sont gardées avec transcript_pending.
     """
     def echec(r):
-        lignes = [x for x in r.stderr.splitlines() if x.startswith("ERROR") or "429" in x] or r.stderr.splitlines() or ["erreur inconnue"]
-        return ("bloque" if any(b in r.stderr for b in BLOCAGE) else "erreur"), lignes[-1][:200]
+        bloque = [x for x in r.stderr.splitlines() if any(b in x for b in BLOCAGE)]
+        lignes = bloque or [x for x in r.stderr.splitlines() if x.strip()] or ["erreur inconnue"]
+        return ("bloque" if bloque else "erreur"), lignes[-1].split("; trying with URL")[0][:200]
 
     r = yt_dlp(["-J", f"https://www.youtube.com/watch?v={i}"], cookies)
     try:
@@ -120,8 +121,9 @@ def recuperer(i, langue, cookies):
     enregistrer(transcript=None, transcript_pending=True)
     with tempfile.TemporaryDirectory() as tmp:
         brut = Path(tmp) / "info.json"
-        # Sans webpage_url, yt-dlp ne refait pas toute la demande après un refus.
-        brut.write_text(json.dumps({k: x for k, x in info.items() if k != "webpage_url"}), encoding="utf-8")
+        # Après un refus, yt-dlp relance toute la demande sur webpage_url, ce qui aggrave la limitation :
+        # une adresse invalide l'en empêche et garde le message d'erreur d'origine.
+        brut.write_text(json.dumps({**info, "webpage_url": "about:blank"}), encoding="utf-8")
         r = yt_dlp(["--load-info-json", str(brut), "--write-subs" if origine == "auteur" else "--write-auto-subs",
                     "--sub-langs", piste, "--sub-format", "json3", "-o", f"{tmp}/sub.%(ext)s"], cookies)
         f = next(Path(tmp).glob("sub.*.json3"), None)

@@ -1,6 +1,8 @@
 """Tests hors ligne de fetch_videos.py."""
-import sys, unittest
+import json, sys, tempfile, unittest
 from pathlib import Path
+from subprocess import CompletedProcess
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import fetch_videos as f
@@ -28,6 +30,27 @@ class Texte(unittest.TestCase):
 
     def test_vide(self):
         self.assertEqual(f.texte({"events": []}), "")
+
+
+class Reprise(unittest.TestCase):
+    INFO = json.dumps({"id": "x", "duration": 5, "webpage_url": "https://y", "automatic_captions": {"en-orig": []}})
+    REFUS = "WARNING: Unable to download video subtitles: HTTP Error 429: Too Many Requests; trying with URL about:blank\nERROR: about"
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        for cible, valeur in (("SORTIE", Path(t.name)), ("ATTENTES", (0,))):
+            m = mock.patch.object(f, cible, valeur); m.start(); self.addCleanup(m.stop)
+
+    def test_refus_des_sous_titres_garde_les_metadonnees(self):
+        with mock.patch.object(f, "yt_dlp", side_effect=[CompletedProcess([], 0, self.INFO, ""), CompletedProcess([], 1, "", self.REFUS)]):
+            etat, detail = f.recuperer("x", "en", [])
+        self.assertEqual(etat, "bloque"); self.assertIn("429", detail)
+        self.assertTrue((f.SORTIE / "x.json").exists()); self.assertFalse(f.terminee("x"))
+
+    def test_blocage_reessaye_puis_arrete(self):
+        with mock.patch.object(f, "recuperer", return_value=("bloque", "")) as r, mock.patch("builtins.print"):
+            f.recuperer_tout({"a": {"language": "en", "title": "a"}, "b": {"language": "en", "title": "b"}}, [], 0)
+        self.assertEqual([c.args[0] for c in r.call_args_list], ["a", "a"])
 
 
 if __name__ == "__main__":
