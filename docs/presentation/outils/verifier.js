@@ -15,9 +15,19 @@ for(const [w,h] of [[390,844],[1440,900]]){
  dit(await p.evaluate(()=>[...document.querySelectorAll('button,a,input')].every(e=>(e.textContent||'').trim()||e.getAttribute('aria-label')||e.labels?.length)),T('commandes nommees'));
  dit(await p.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))))),T('liens internes'));
  // film
- const d=await p.evaluate(async()=>{const v=document.querySelector('#film');if(v.readyState<1){v.load();await new Promise(r=>v.onloadedmetadata=r)}return[v.duration,v.videoWidth,v.autoplay]});dit(d[0]>=30&&d[0]<=90&&d[1]===1280&&!d[2],T('film '+d[0].toFixed(1)+' s, sans lecture automatique'));
+ const d=await p.evaluate(async()=>{const v=document.querySelector('#film');if(v.readyState<1){v.load();await new Promise(r=>v.onloadedmetadata=r)}return[v.duration,v.videoWidth,v.autoplay]});dit(Math.abs(d[0]-require("../media/timelapse.json").duree)<0.2&&d[1]===1280&&!d[2],T('film '+d[0].toFixed(1)+' s, sans lecture automatique'));
  await p.locator('#reperes button').nth(3).click();await p.waitForTimeout(900);dit(await p.evaluate(()=>{const v=document.querySelector('#film'),t=v.currentTime;v.pause();return t>+document.querySelectorAll('#reperes button')[3].dataset.t}),T('repere du film'));
  const tr=p.locator('#transcription button');if(await tr.count()){await tr.nth(5).click();await p.waitForTimeout(1200);dit(await p.evaluate(()=>{const v=document.querySelector('#film'),b=[...document.querySelectorAll('#transcription button')];v.pause();return v.webkitAudioDecodedByteCount>0&&!v.muted&&v.textTracks[0].cues.length===b.length&&b[5].hasAttribute('aria-current')}),T('voix, sous-titres et transcription'))}else console.log('     (film sans voix off)');
+ await p.click('#atelier');
+ await p.waitForFunction(()=>document.querySelector('#gestes [aria-current]'),null,{timeout:5000});
+ dit(await p.evaluate(()=>{
+   const v=document.querySelector('#film'),a=document.querySelectorAll('#gestes button');
+   v.pause();
+   return a.length===12 && v.currentTime>=+a[0].dataset.t && !document.querySelector('#transcription [aria-current]') && !v.textTracks[0]?.activeCues?.length
+ }),T('atelier accessible sans sous-titres résiduels'));
+ const consigne=()=>p.evaluate(()=>!document.querySelector('#consigne').hidden),avant=await consigne();
+ await p.locator('#reperes button').first().click();await p.waitForTimeout(900);
+ dit(avant&&!await consigne(),T('consigne masquée hors de l’atelier'));await p.evaluate(()=>document.querySelector('#film').pause());
  // trajet, anime puis non
  await p.click('#trajet [data-p="2"]');await p.waitForTimeout(5200);dit(await p.evaluate(()=>document.querySelector('#v2').classList.contains('ouv')&&!document.querySelector('#v1').classList.contains('ouv')&&document.querySelectorAll('#etapes button')[5].getAttribute('aria-pressed')==='true'),T('trajet vers la porte 2'));
  await p.click('#anim');await p.click('#trajet [data-p="1"]');dit(await p.evaluate(()=>document.querySelector('#v1').classList.contains('ouv')&&getComputedStyle(document.querySelector('#v1')).transitionDuration==='0s'),T('animations desactivees'));
@@ -36,7 +46,7 @@ for(const [w,h] of [[390,844],[1440,900]]){
  await p.reload();dit(await p.locator('nav a.ok').count()===7&&await p.isChecked('#c-ech')&&(await p.innerText('#anim')).includes('non'),T('progression gardee'));
  // parcours complet au clavier
  await p.evaluate(()=>{document.activeElement.blur();scrollTo(0,0)});const vus=new Set;let prem;for(let i=0;i<500;i++){await p.keyboard.press('Tab');const k=await p.evaluate(()=>{const e=document.activeElement;if(e===document.body)return null;e.dataset.tab??=Math.random();return e.dataset.tab});if(!k||(vus.size>5&&k===prem))break;prem??=k;vus.add(k)}
- const att=await p.evaluate(()=>{const g=new Set;return[...document.querySelectorAll('a[href],button,input,video')].filter(e=>e.type!=='radio'||!g.has(e.name)&&g.add(e.name)).length});dit(vus.size>=att,T(`clavier : ${vus.size} arrets pour ${att} commandes`));
+ const att=await p.evaluate(()=>{const g=new Set;return[...document.querySelectorAll('a[href],button,input,video')].filter(e=>e.checkVisibility()&&(e.type!=='radio'||!g.has(e.name)&&g.add(e.name))).length});dit(vus.size>=att,T(`clavier : ${vus.size} arrets pour ${att} commandes`));
  // tailles de texte et contraste
  const pb=await p.evaluate(()=>{const L=c=>{const v=c.map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},P=s=>(s.match(/[\d.]+/g)||[]).map(Number),r=[];const t=document.createTreeWalker(document.body,4);while(t.nextNode()){const e=t.currentNode.parentElement;if(!t.currentNode.data.trim()||e.closest('script,svg,nav,.saut')||!e.offsetParent)continue;const s=getComputedStyle(e);let b=e,f;while(b&&(f=P(getComputedStyle(b).backgroundColor),f.length===4&&f[3]===0))b=b.parentElement;const a=L(P(s.color)),c=L((f||[255,255,255]).slice(0,3)),k=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);if(k<4.5||parseFloat(s.fontSize)<11)r.push(e.textContent.trim().slice(0,30)+' '+k.toFixed(1)+' '+s.fontSize)}return[...new Set(r)]});dit(!pb.length,T('contraste et taille du texte '+pb.slice(0,6).join(' | ')));
  if(out){fs.mkdirSync(out,{recursive:true});await p.evaluate(()=>localStorage.clear());await p.reload();for(const i of await p.locator('img').all())await i.scrollIntoViewIfNeeded();await p.evaluate(()=>scrollTo(0,0));await p.addStyleTag({content:'nav{position:static!important}'});await p.screenshot({path:`${out}/${w}-0.png`});for(let i=1;i<=7;i++)await p.locator('#n'+i).screenshot({path:`${out}/${w}-n${i}.png`});for(const k of ['regles','fin','glossaire','photos'])await p.locator('#'+k).screenshot({path:`${out}/${w}-${k}.png`})}
