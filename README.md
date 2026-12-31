@@ -4,6 +4,8 @@ Passerelle Thread → CAME 433,92 MHz pour deux portes de garage.
 
 Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Firmware ESPHome : [`firmware/gateway/`](firmware/gateway/README.md), compilé mais pas encore essayé sur une carte.
 
+Pour débuter : [présentation du projet en sept niveaux](docs/presentation/README.md), avec film, quiz et images d'assemblage.
+
 ## Étapes
 
 1. [ ] [Montage d'essai ESP32-H2](firmware/gateway/README.md) : les deux portes répondent ([essais et mesures](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))

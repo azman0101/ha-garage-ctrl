@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!--NOTE-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passerelle garage, pas à pas</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Lexend;src:url('media/lexend.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--vert:#0b563a;--vert2:#083f2b;--encre:#0e241b;--doux:#4b6055;--fond:#fff;--pale:#e9f0ea;--or:#e8c46a;--cuivre:#9a4f14;--etain:#c9d0d6;--rouge:#c1201a;--trait:#c3d1c7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}h3{font-size:21px;margin:0 0 8px}
+p{margin:0 0 14px;max-width:68ch}ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}li{margin:4px 0}
+a{color:var(--vert)}img,video{max-width:100%;height:auto;display:block}figure{margin:0}
+figcaption{font-size:14px;color:var(--doux);padding-top:8px}code{overflow-wrap:anywhere;font-size:.9em}
+.saut{position:absolute;left:-999px}.saut:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px}
+:focus-visible{outline:3px solid #1c62d6;outline-offset:3px;border-radius:4px}
+.bande{padding:clamp(40px,6vw,84px) max(5vw,18px)}.bande>*{max-width:1180px;margin-inline:auto}
+.pale{background:var(--pale)}.nuit{background:var(--vert);color:#fff}.nuit a{color:#fff}
+.intro{font-size:19px;margin-top:16px;margin-bottom:28px}.niv{font-weight:500;color:var(--cuivre);margin-bottom:8px}.nuit .niv{color:var(--or)}
+/* accueil */
+.accueil{background:var(--vert);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(620px,82vh)}
+.accueil>div{padding:clamp(32px,5vw,72px) max(5vw,18px);align-self:center}.accueil p{font-size:19px;margin-top:18px}
+.accueil figure{position:relative;min-height:300px}.accueil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.accueil figcaption{position:absolute;right:12px;bottom:12px;background:var(--encre);color:#fff;padding:4px 10px;border-radius:6px}.accueil .b{background:var(--or);color:var(--encre)}
+.etat{background:var(--vert2);color:#fff}.etat .bande{padding-block:26px}.etat ul{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}.etat b{display:block;font-size:20px;font-weight:600}.etat li{margin:0;font-size:15px}
+/* progression : sept pastilles a souder */
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait);padding:8px max(5vw,12px)}
+nav ol{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+nav li{margin:0}nav a{display:grid;place-items:center;min-height:46px;background:var(--or);color:var(--encre);border-radius:5px;text-decoration:none;font-weight:600;font-size:15px;position:relative;overflow:hidden}
+nav a span{position:relative;font-weight:500}nav a.ok{background:linear-gradient(160deg,#f3f6f8,#b7c0c8 55%,#dfe5ea)}nav a.ici{box-shadow:0 0 0 3px var(--vert)}
+nav .long{display:inline}
+/* chiffres */
+.n{color:inherit;text-decoration:underline;text-decoration-color:#8aa295;text-underline-offset:3px;font-weight:500;white-space:nowrap}
+.n.long2{white-space:normal}.n small,.leg small{font-size:12px;font-weight:500;padding:1px 6px;margin-left:5px;border-radius:4px;background:#dde7f7;color:#17407f;display:inline-block;line-height:1.5}
+.n.est small,.leg .est{background:#efe3f6;color:#5b2380}.n.cal small,.leg .cal{background:#dde7f7;color:#17407f}.n.sim small,.leg .sim{background:#d6eff0;color:#0c5358}.n.com small,.leg .com,.n.pc small,.leg .pc{background:#dcefd9;color:#1f5521}.n.att small,.leg .att{background:#fde7c7;color:#7a4300}
+.leg{font-size:15px}.leg small{margin:0 4px 0 0}.g{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}dfn{font-style:normal;font-weight:600}.def{color:var(--doux)}.nuit .def{color:#cfe2d6}
+.sec{background:var(--rouge);color:#fff;border-radius:10px;padding:20px 24px;margin:22px auto}.sec h3{display:flex;gap:10px;align-items:center}.sec h3::before{content:"!";flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--rouge);display:grid;place-items:center;font-weight:700}.sec a,.sec .def{color:#fff}.sec p:last-child,.sec ul:last-child{margin-bottom:0}
+.b{font:600 16px/1.2 Lexend,system-ui,sans-serif;min-height:46px;padding:12px 20px;border:0;border-radius:8px;background:var(--vert);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}.b.clair{background:#fff;color:var(--vert);box-shadow:inset 0 0 0 2px var(--vert)}
+.rang{display:flex;flex-wrap:wrap;gap:10px;margin-block:16px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px}.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+.choix>div{border-top:2px solid var(--vert);padding-top:14px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--trait)}th{font-weight:600}
+/* trajet */
+.trajet{background:var(--pale);border-radius:12px;padding:22px}.etapes{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.etapes button{width:100%;height:100%;min-height:92px;font:500 15px/1.3 Lexend,sans-serif;border:2px solid var(--trait);background:#fff;border-radius:10px;padding:10px;cursor:pointer;color:var(--encre);text-align:left}.etapes button b{display:block;color:var(--cuivre);font-size:14px;font-weight:600}
+.etapes button[aria-pressed=true]{border-color:var(--vert);background:var(--vert);color:#fff}.etapes button[aria-pressed=true] b{color:var(--or)}
+.sortie{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;margin-top:20px;align-items:start}.sortie [aria-live]{min-height:150px}
+.portes rect.v{transition:transform 1.2s ease}.portes .ouv{transform:translateY(-56px)}.fixe .portes rect.v{transition:none}
+/* carte cliquable */
+.carte{position:relative;overflow:hidden;border-radius:10px}.carte button{position:absolute;transform:translate(-50%,-50%);min-width:34px;height:34px;padding:0 8px;border-radius:17px;border:2px solid #fff;background:var(--encre);color:#fff;font:600 13px/1 Lexend,sans-serif;cursor:pointer}.carte button::after{content:"";position:absolute;inset:-6px}
+.carte button[aria-pressed=true]{background:var(--or);color:var(--encre);border-color:var(--encre)}
+.fiche{min-height:150px;padding:20px 0 0}
+/* barres */
+.bande>.barres{display:grid;gap:10px;margin-inline:auto}.barres div{display:grid;grid-template-columns:200px minmax(0,640px) 170px;gap:14px;align-items:center;font-size:15px}.barres i{display:block;height:22px;background:var(--cuivre);border-radius:3px}
+/* essais, etapes */
+.essai{background:#fff;border-radius:12px;padding:clamp(18px,3vw,30px);margin-bottom:20px}.essai h3{font-size:24px}.essai dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 18px;margin:14px 0}.essai dt{font-weight:600}.essai dd{margin:0}.essai dd ol{margin:0}
+.coche{display:flex;gap:12px;align-items:center;font-weight:600;min-height:46px;cursor:pointer}.coche input{width:26px;height:26px;accent-color:var(--vert);flex:none}
+.verdict{border-radius:12px;padding:26px;background:var(--encre);color:#fff}.verdict.go{background:var(--vert)}.verdict h3{font-size:clamp(26px,3.4vw,38px)}
+.pas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 40px;padding:36px 0;border-top:2px solid var(--trait);align-items:start}.pas h3{font-size:26px}.pas img{border-radius:10px}.pas figure+figure,.pas figure+.slot,.pas .slot+figure{margin-top:14px}.pas dl{margin:14px 0}.pas dt{font-weight:600;margin-top:12px}.pas dd{margin:2px 0 0}.pas .err{color:var(--rouge)}
+.slot{border:2px dashed #7d9487;border-radius:10px;padding:16px;display:grid;gap:4px;font-size:15px;color:var(--doux)}.slot b{color:var(--encre)}
+/* quiz */
+.quiz{margin-top:44px!important;border-radius:12px;background:#fff;border:2px solid var(--vert);padding:clamp(18px,3vw,30px);color:var(--encre)}.quiz fieldset{border:0;padding:0;margin:0 0 20px}.quiz legend{font-weight:600;font-size:18px;padding:0;margin-bottom:8px}.quiz label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border-radius:8px;cursor:pointer}.quiz label:hover{background:var(--pale)}.quiz input{width:22px;height:22px;accent-color:var(--vert);flex:none}.quiz .rep{padding:10px 14px;border-radius:8px;background:var(--pale);margin:6px 0 0}.quiz .rep.non{background:#fbe3e1}.quiz .fini{font-weight:600;font-size:19px;margin:0}
+.tl{background:var(--vert2);border-radius:12px;padding:14px}.tl video{width:100%;border-radius:6px;background:#e9f0ea}.tl .rang{margin-bottom:0}.tl button{background:#fff;color:var(--encre);border:0;border-radius:6px;padding:10px 12px;font:500 14px Lexend,sans-serif;min-height:44px;cursor:pointer}.tl small{color:var(--doux);font-size:13px}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 44px}.gl div{padding:12px 0;border-bottom:1px solid var(--trait);scroll-margin-top:90px}.gl div:target{background:var(--or)}.gl dt{font-weight:600}.gl dd{margin:0}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.brin{display:flex;align-items:end;gap:18px;height:190px}.brin i{width:16px;background:var(--cuivre);border-radius:2px;transition:height .4s}.fixe .brin i{transition:none}
+@media(max-width:900px){.accueil{grid-template-columns:minmax(0,1fr)}.accueil figure{min-height:46vw;order:-1}.trio{grid-template-columns:minmax(0,1fr)}.etat ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pas{grid-template-columns:minmax(0,1fr)}.pas>div:last-child{order:-1}.etapes{grid-template-columns:repeat(2,minmax(0,1fr))}nav .long{display:none}}
+@media(max-width:640px){.duo,.gl,.sortie{grid-template-columns:minmax(0,1fr)}.essai dl{grid-template-columns:minmax(0,1fr);gap:2px}.essai dd{margin-bottom:10px}.barres div{grid-template-columns:minmax(0,1fr);gap:4px}.n{white-space:normal}nav ol{gap:5px}
+.carte button{min-width:24px;height:24px;font-size:11px;padding:0 4px;border-width:1px}.carte button::after{inset:-4px}
+.st thead{display:none}.st tr{display:block;padding:10px 0;border-bottom:1px solid var(--trait)}.st td,.st th[scope=row]{display:block;border:0;padding:3px 0}.st td[data-l]::before{content:attr(data-l) " : ";font-weight:600}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}.fixe{scroll-behavior:auto}
+@media print{nav,.b,.rang{display:none}}
+</style>
+</head>
+<body>
+<a class="saut" href="#n1">Aller au premier niveau</a>
+<header>
+<div class="accueil"><div>
+<h1>Ouvrir le garage depuis Home Assistant</h1>
+<p>L'histoire d'une petite carte électronique, du besoin jusqu'au fer à souder. Pour quelqu'un qui débute : aucun mot compliqué sans explication.</p>
+<div class="rang"><a class="b" href="#n1">Commencer le niveau 1</a><button class="b clair" type="button" id="anim" aria-pressed="true">Animations : oui</button></div>
+</div><figure><img src="media/finale.webp" width="1440" height="945" alt="Image de synthèse de la carte terminée : à gauche l'antenne en zigzag, à droite le module ESP32-H2, devant une batterie branchée."><figcaption>Image de synthèse</figcaption></figure></div>
+<div class="etat"><div class="bande"><ul aria-label="État du projet">
+<li><b>Dessinée</b>La carte et ses fichiers de fabrication sont prêts.</li>
+<li><b>Simulée et compilée</b>Les calculs et le programme passent les contrôles.</li>
+<li><b>Pas encore fabriquée</b>Aucune carte n'existe. Rien n'a été mesuré.</li>
+<li><b>Un seul fait constaté</b>Un Flipper Zero ouvre la porte gauche (constat de la personne qui mène le projet, sans relevé dans le dépôt).</li>
+</ul></div></div>
+</header>
+<nav aria-label="Niveaux"><ol id="nav"></ol></nav>
+<main>
+<section class="bande pale" id="regles"><h2>Comment ça marche</h2>
+<p class="intro">Sept niveaux, un par étape du projet. Réponds juste au quiz d'un niveau et sa [[pastille]] se couvre d'étain, en haut de la page. Rien n'est verrouillé : tu peux lire dans l'ordre que tu veux.</p>
+<div class="leg"><p>Chaque chiffre souligné mène à sa source dans le dépôt (il faut alors une connexion). Son étiquette dit d'où il vient :</p>
+<p><small class="cal">calculé</small>par une formule. <small class="est">estimé</small>par un ordre de grandeur. <small class="sim">simulé</small>par un logiciel de circuits. <small class="com">compilé</small>programme construit, pas essayé. <small class="pc">vérifié sur PC</small>testé sans la carte. <small class="att">à mesurer</small>objectif, pas un résultat. Sans étiquette : un choix de conception ou une consigne.</p>
+<p><b>Aucun chiffre n'est « mesuré » :</b> la carte n'existe pas encore.</p></div>
+<div class="rang"><button class="b clair" type="button" id="raz">Effacer ma progression</button><span id="sauve" role="status"></span></div>
+</section>
+
+<section class="bande" id="n1" data-n="1"><p class="niv">Niveau 1 : le besoin</p><h2>Deux portes, une maison connectée, quinze mètres</h2>
+<p class="intro">Deux portes de garage CAME s'ouvrent avec une télécommande radio. Le but : les commander aussi depuis Home Assistant, sans modifier les moteurs et en gardant les télécommandes.</p>
+<div class="trio choix">
+<div><h3>Parler la langue des portes</h3><p>Chaque moteur a une carte radio CAME AF43S. Elle écoute sur {{433,92 MHz|con|R}}. Notre carte se fait passer pour une télécommande de plus : la première porte accepte {{jusqu'à 24 émetteurs|con|E#installation-de-référence}}.</p></div>
+<div><h3>Parler la langue de la maison</h3><p>Home Assistant pilote la maison. Il rejoint la carte par [[Thread]]. La carte, elle, reçoit l'ordre et le traduit en signal radio.</p></div>
+<div><h3>Tenir la distance</h3><p>La carte sera posée à {{~15 m|con|E#côté-home-assistant}} des portes au plus. La réserve de puissance est de {{~30 dB|est|C#portée-à-15-m-estimation}} : confortable sur le papier, à vérifier sur place.</p></div>
+</div>
+<h3 style="margin-top:44px">Suis un ordre, de l'écran à la porte</h3>
+<p>Appuie sur une porte pour envoyer un ordre, ou sur une étape pour la comprendre.</p>
+<div class="trajet" id="trajet"><div class="rang" style="margin-top:0"><button class="b" type="button" data-p="1">Envoyer à la porte 1</button><button class="b" type="button" data-p="2">Envoyer à la porte 2</button></div>
+<ol class="etapes" id="etapes"></ol>
+<div class="sortie"><div aria-live="polite" id="tinfo"></div>
+<svg class="portes" id="portes" viewBox="0 0 260 130" role="img" aria-label="Schéma de deux portes de garage, 1 et 2"><defs><clipPath id="c1"><rect x="18" y="42" width="100" height="70"/></clipPath><clipPath id="c2"><rect x="142" y="42" width="100" height="70"/></clipPath></defs><path d="M6 36 130 6l124 30v84H6z" fill="#cfdcd3"/><rect x="18" y="42" width="100" height="70" fill="#0e241b"/><rect x="142" y="42" width="100" height="70" fill="#0e241b"/><g clip-path="url(#c1)"><rect class="v" id="v1" x="18" y="42" width="100" height="70" fill="#9a4f14"/></g><g clip-path="url(#c2)"><rect class="v" id="v2" x="142" y="42" width="100" height="70" fill="#9a4f14"/></g><g fill="#0e241b" font-family="Lexend,sans-serif" font-size="13" font-weight="600" text-anchor="middle"><text x="68" y="36">Porte 1</text><text x="192" y="36">Porte 2</text></g></svg></div></div>
+<div class="sec"><h3>La carte ne voit pas la porte</h3><p>Elle envoie une impulsion et ne reçoit aucune réponse. Un ordre donné pendant une coupure du réseau peut même arriver en retard. Regarde toujours la porte avant de renvoyer un ordre, et ne lance jamais d'ouverture automatique sans confirmation.</p></div>
+<form class="quiz" data-q="1"></form></section>
+
+<section class="bande pale" id="n2" data-n="2"><p class="niv">Niveau 2 : les choix de conception</p><h2>Six choix, et la raison de chacun</h2>
+<p class="intro">Concevoir un [[PCB]], c'est surtout choisir. Voici ce qui a été retenu.</p>
+<div class="trio choix">
+<div><h3>La radio, comme une télécommande</h3><p>Rien à brancher dans le moteur. On ouvre son capot une seule fois, pour lui apprendre le nouveau code. Le code est fixe, comme celui des télécommandes d'origine. Sa faiblesse vient du système CAME : un code fixe peut être capté puis rejoué.</p></div>
+<div><h3>Thread, pour durer sur batterie</h3><p>La carte dort presque tout le temps et se réveille chaque seconde pour écouter. Un ordre met donc {{~1 s|att|FG#utiliser}} à partir.</p></div>
+<div><h3>ESP32-H2, le cerveau (U1)</h3><p>Il parle Thread sans pièce ajoutée. Son module porte des [[demi-trous|demi-trou]] sur trois côtés : on peut le souder au fer. Son [[firmware]] est construit avec ESPHome, fait pour Home Assistant.</p></div>
+<div><h3>MICRF113, la voix (U5)</h3><p>Une seule broche à piloter, aucun réglage. Il émet à {{+10 dBm|con|A#pièces-clés}}. Il ne sait pas dormir et consomme {{2 mA|con|A#pièces-clés}} : un interrupteur électronique, Q3, le coupe entre deux ordres.</p></div>
+<div><h3>Deux antennes, deux métiers</h3><p>Thread utilise l'antenne déjà fournie dans U1, à droite. Les portes utilisent le long zigzag de cuivre, à gauche. Elles sont à {{plus de 55 mm|con|C#isolation-24-ghz--433-mhz}} l'une de l'autre. Une [[antenne accordée]] pour 433,92 MHz conviendrait mal à Thread.</p></div>
+<div><h3>Une batterie rechargeable</h3><p>Une [[LiPo]] de {{1000 mAh|con|A#budget-dénergie-estimation-non-mesurée}} tiendrait {{6 à 9 mois|est|A#budget-dénergie-estimation-non-mesurée}}. L'USB-C la recharge et sert aussi à charger le programme.</p></div>
+</div>
+<h3 style="margin-top:48px">La carte, à explorer</h3><p>Choisis un repère pour savoir à quoi sert la zone.</p>
+<div class="carte" id="carte"><img src="media/dessus.webp" width="1600" height="800" alt="Image de synthèse de la carte vue de dessus. Les repères cliquables décrivent chaque zone."></div><p style="font-size:14px;margin:8px auto 0">Image de synthèse. U1, les boutons, le quartz et l'USB-C sont simplifiés.</p>
+<div class="fiche" id="fiche" aria-live="polite"></div>
+<h3 style="margin-top:36px">Où passe l'énergie</h3>
+<p>Le [[courant]] moyen se compte en microampères (µA), des millionièmes d'ampère. La [[tension]], elle, est fixée à {{3,3 V|con|D#simulations}} par U3.</p>
+<div class="barres"><div><span>Réveils Thread</span><i style="width:100%"></i>{{~125 µA|est|A#budget-dénergie-estimation-non-mesurée}}</div><div><span>Puce en veille légère</span><i style="width:68%;background:linear-gradient(90deg,var(--cuivre) 29%,#d9a77c 29%)"></i>{{25–85 µA|est|A#budget-dénergie-estimation-non-mesurée}}</div><div><span>Régulateur et fuites</span><i style="width:2.4%"></i>{{~2–3 µA|est|A#budget-dénergie-estimation-non-mesurée}}</div></div>
+<p style="margin-top:14px">Total : {{~150–210 µA|est|A#budget-dénergie-estimation-non-mesurée}}. Une mesure sur la vraie carte confirmera, ou non.</p>
+<form class="quiz" data-q="2"></form></section>
+
+<section class="bande" id="n3" data-n="3"><p class="niv">Niveau 3 : la carte prend forme</p><h2>D'un rectangle vide à une carte prête à commander</h2>
+<p class="intro">Le film dure @@DUREE@@ secondes, sans son. L'étiquette en haut à gauche dit toujours ce que tu regardes : une reconstitution, le vrai historique, ou une image de synthèse.</p>
+<div class="tl"><video id="film" controls preload="metadata" playsinline poster="media/timelapse.webp" width="1280" height="720" src="media/timelapse.mp4" aria-describedby="resume"></video><div class="rang" id="reperes">@@REPERES@@</div></div>
+<div class="duo" style="margin-top:34px"><div><h3>Ce qui est vrai, ce qui est rejoué</h3><p id="resume">L'historique garde cinq enregistrements de la carte. Entre deux, les étapes ne sont pas conservées. La pose des pièces et le tracé des pistes sont donc rejoués depuis la carte finale, dans un ordre choisi pour la vidéo. Les cinq états datés, eux, sont les vrais.</p><p>La carte finale compte {{666 segments|con|PCB}} de piste. Un [[via]] fait passer un signal d'une face à l'autre : il y en a {{224|con|PCB|224 vias}}. Le reste du cuivre est relié à la [[masse]].</p></div>
+<div><h3>Les cinq états enregistrés</h3><table class="st"><thead><tr><th>30 décembre 2026</th><th>Ce qui change</th></tr></thead><tbody>
+<tr><td>{{git:c3dbd83}}</td><td>Révision A : tout est placé et relié.</td></tr><tr><td>{{git:ebeda90}}</td><td>Révision B : l'emplacement du quartz Y1 était trop grand.</td></tr><tr><td>{{git:5f8bc0f}}</td><td>Scripts plus courts, même dessin.</td></tr><tr><td>{{git:aa0a1aa}}</td><td>Textes en anglais, même cuivre.</td></tr><tr><td>{{git:c30471a}}</td><td>Fausse alerte de [[court-circuit]] supprimée, même dessin.</td></tr></tbody></table></div></div>
+<h3 style="margin-top:36px">Ce que l'ordinateur a déjà vérifié</h3>
+<div class="scroll"><table class="st"><thead><tr><th>Question</th><th>Réponse</th><th>Ce que ça ne prouve pas</th></tr></thead><tbody>
+<tr><td>Le schéma et le dessin concordent-ils ?</td><td>{{0 erreur|pc|D#état-de-lerc-et-du-drc|DRC + parité schéma | 0}}, avec {{3 avertissements|pc|D#état-de-lerc-et-du-drc|2 : sérigraphie du connecteur USB}} connus (1 sur le schéma, 2 sur le dessin)</td><td data-l="Ne prouve pas">Que la carte marche</td></tr>
+<tr><td>Le 3,3 V tient-il pendant une émission ?</td><td>{{3,264 V|sim|D#simulations}}, il faut {{> 3,0 V|con|D#simulations}}</td><td data-l="Ne prouve pas">Le régulateur réel : son modèle est simplifié</td></tr>
+<tr><td>Et avec une batterie presque vide, radio au maximum ?</td><td>{{3,135 V|sim|D#simulations}}</td><td data-l="Ne prouve pas">La même chose</td></tr>
+<tr><td>Le programme se construit-il ?</td><td>Oui, il occupe {{37 %|com|FG#firmware-de-la-passerelle-esphome}} de la place prévue</td><td data-l="Ne prouve pas">Qu'il marche sur une carte</td></tr>
+<tr><td>Le message pour la porte est-il bien formé ?</td><td>{{Oui|pc|CT#test-radio-came|Les trames sont relues correctement}}, un logiciel indépendant le relit</td><td data-l="Ne prouve pas">Que le moteur l'accepte</td></tr></tbody></table></div>
+<form class="quiz" data-q="3"></form></section>
+
+<section class="bande pale" id="n4" data-n="4"><p class="niv">Niveau 4 : les tests avant de commander</p><h2>Se tromper sur un montage d'essai coûte moins cher</h2>
+<p class="intro">Avant de payer des cartes, on vérifie l'idée avec deux modules du commerce et quelques fils. Coche chaque essai quand il est <b>vraiment</b> réussi. Aucun ne l'est encore.</p>
+<div class="sec"><h3>Zone de la porte libre</h3><p>La porte peut bouger à chaque émission, même par erreur. Personne ni véhicule dessous ou devant. Garde-la toujours en vue. Sous le capot du moteur, il y a du {{230 V|con|CT#essai-sur-la-zl56}} : ne touche que le bouton ENC/RADIO, ou fais-toi aider.</p></div>
+
+<article class="essai"><h3>Essai 1 : le montage d'essai</h3><div class="duo"><dl><dt>But</dt><dd>Avoir un prototype alimenté, prêt à recevoir le programme.</dd><dt>Matériel</dt><dd>ESP32-H2-DevKitM-1, émetteur FS1000A marqué 433,92 MHz, fil droit de {{17,3 cm|con|FG#montage-dessai}}, fils de liaison, câble USB avec données.</dd><dt>Étapes</dt><dd><ol><li>Tout débrancher.</li><li>Préparer les fils selon le schéma, sans encore raccorder l'émetteur.</li><li>Copier <code>secrets.example.yaml</code>, le remplir, puis charger <code>devkit-h2.yaml</code>.</li></ol></dd><dt>Résultat attendu</dt><dd>Le programme démarre et l'ordinateur voit la carte.</dd></dl>
+<div><svg viewBox="0 0 420 250" role="img" aria-label="Câblage : 5V vers VCC, GND vers GND, GPIO10 vers DATA, fil de 17,3 cm sur ANT"><g font-family="Lexend,sans-serif" font-size="14" font-weight="500"><rect x="8" y="40" width="150" height="170" rx="8" fill="#0e241b"/><rect x="34" y="58" width="76" height="60" rx="4" fill="#c9d0d6"/><text x="22" y="198" fill="#fff">ESP32-H2</text><rect x="270" y="40" width="110" height="170" rx="8" fill="#0b563a"/><text x="284" y="198" fill="#fff">FS1000A</text><g fill="none" stroke-width="5"><path d="M158 70h112" stroke="#c1201a"/><path d="M158 110h112" stroke="#0e241b"/><path d="M158 150h112" stroke="#d8953b"/><path d="M380 60h12V8" stroke="#9a4f14"/></g><g fill="#0e241b" text-anchor="middle"><text x="214" y="62">5V → VCC</text><text x="214" y="102">GND → GND</text><text x="214" y="142" font-size="12.5">GPIO10 → DATA</text><text x="314" y="22">fil de 17,3 cm → ANT</text></g></g></svg>{{photo:montage-essai}}</div></div>
+<label class="coche"><input type="checkbox" data-c="t1">Essai 1 réussi</label></article>
+
+<article class="essai"><h3>Essai 2 : Thread, sans émetteur</h3><dl><dt>But</dt><dd>Vérifier que Home Assistant joint la carte là où elle sera posée.</dd><dt>Matériel</dt><dd>Le montage, <b>FS1000A débranché</b>, et un [[routeur de bordure]], comme le SLZB-MR4U.</dd><dt>Étapes</dt><dd><ol><li>Activer le mode Thread sur la radio libre du SLZB-MR4U. Ne pas toucher à celle qui gère Zigbee.</li><li>Vérifier que « Garage » et ses deux boutons apparaissent dans Home Assistant.</li><li>Déplacer la carte à son emplacement final. La redémarrer, couper puis rétablir le réseau.</li></ol></dd><dt>Résultat attendu</dt><dd>La carte revient seule à chaque fois et les deux boutons répondent.</dd></dl><label class="coche"><input type="checkbox" data-c="t2">Essai 2 réussi</label></article>
+
+<article class="essai"><h3>Essai 3 : le message, lu au Flipper Zero</h3><dl><dt>But</dt><dd>Vérifier que la bonne [[trame]] part pour chaque porte.</dd><dt>Matériel</dt><dd>Le montage complet, un Flipper Zero, et <b>deux codes d'essai inconnus des moteurs</b>.</dd><dt>Étapes</dt><dd><ol><li>Hors tension, raccorder le FS1000A.</li><li>Sur le Flipper : Sub-GHz, puis Read, {{433,92 MHz|con|F#2-observer-la-trame-du-prototype}}, AM650.</li><li>Appuyer une fois sur « Porte 1 », lire. Refaire avec « Porte 2 ».</li></ol></dd><dt>Résultat attendu</dt><dd>{{CAME, 24 bits|att|F#radio-43392-mhz}}, avec le code d'essai de la porte demandée. Garde ces codes pour toi : jamais de capture d'écran publiée.</dd></dl><label class="coche"><input type="checkbox" data-c="t3">Essai 3 réussi</label></article>
+
+<article class="essai"><h3>Essai 4 : les durées, vues par la bladeRF</h3><dl><dt>But</dt><dd>Mesurer le rythme exact du signal, comme avec un chronomètre très précis.</dd><dt>Matériel</dt><dd>bladeRF x40 en réception, antenne 433 MHz, ordinateur. <b>Ne jamais relier la sortie de l'émetteur à la bladeRF par un câble.</b></dd><dt>Étapes</dt><dd><ol><li>Se placer à quelques mètres, gain manuel au minimum.</li><li>Centrer sur {{434,170 MHz|con|F#2-observer-la-trame-du-prototype}}, à {{2 Méch/s|con|F#2-observer-la-trame-du-prototype}}.</li><li>Lancer l'enregistrement, puis appuyer une seule fois.</li><li>Mesurer l'unité de temps et la période, compter les répétitions.</li></ol></dd><dt>Résultat attendu</dt><dd>Unité de {{320 µs|att|F#2-observer-la-trame-du-prototype}}, période de {{47,68 ms|att|F#2-observer-la-trame-du-prototype}}, {{20 répétitions|att|F#2-observer-la-trame-du-prototype}}, et rien d'autre.</dd></dl><label class="coche"><input type="checkbox" data-c="t4">Essai 4 réussi</label></article>
+
+<article class="essai"><h3>Essai 5 : chaque porte, sous surveillance</h3><dl><dt>But</dt><dd>Prouver que chaque moteur accepte notre code. Une seule porte à la fois.</dd><dt>Matériel</dt><dd>Le montage, les télécommandes actuelles, une deuxième personne pour surveiller.</dd><dt>Étapes</dt><dd><ol><li>Vérifier que les télécommandes actuelles marchent. Petits interrupteurs 1 et 2 du moteur sur OFF. <b>Sur ON avec ENC/RADIO, ils effacent toutes les télécommandes.</b></li><li>À {{1–3 m|con|CT#essai-sur-la-zl56}} du moteur, maintenir ENC/RADIO : sa lumière clignote.</li><li>Sans relâcher, appuyer une fois sur BOOT (deux fois pour la porte 2). Lumière fixe : c'est appris. Relâcher.</li><li>Appuyer de nouveau sur BOOT : la porte doit démarrer.</li><li>Vérifier l'ancienne télécommande, puis recommencer depuis l'emplacement final.</li></ol></dd><dt>Résultat attendu</dt><dd>La porte bouge à chaque ordre et l'ancienne télécommande marche toujours. Cet essai valide le <b>code</b>. Il ne donne qu'une idée de la portée : l'antenne finale sera différente.</dd></dl><p>Cette procédure est celle de la carte moteur ZL56, celle de la porte 1. Pour l'autre moteur, vérifie d'abord sa notice.</p><label class="coche"><input type="checkbox" data-c="t5a">Porte 1 réussie</label><label class="coche"><input type="checkbox" data-c="t5b">Porte 2 réussie</label></article>
+
+<article class="essai"><h3>Deux vérifications de plus</h3><label class="coche"><input type="checkbox" data-c="u1">J'ai le module U1 (ESP32-H2-WROOM-02C-H4S) en main</label><label class="coche"><input type="checkbox" data-c="ech">J'ai imprimé la carte à l'échelle 1:1 et posé les vraies pièces dessus</label></article>
+<div class="verdict" id="verdict" role="status"></div>
+<form class="quiz" data-q="4"></form></section>
+
+<section class="bande" id="n5" data-n="5"><p class="niv">Niveau 5 : commander</p><h2>Le bon fichier, chez le bon fabricant</h2>
+<p class="intro">Le plus simple : le fabricant pose {{49 pièces|con|D#option--assemblage-partiel-par-jlcpcb}}, toi tu soudes les deux dernières, U1 et J2.</p>
+<div class="trio choix"><div><h3>Le dessin</h3><p>Les [[Gerbers|Gerber]] décrivent la carte, couche par couche. On les envoie dans un seul ZIP, sans l'ouvrir.</p></div><div><h3>Les pièces</h3><p>La [[BOM]] dit quoi poser. JLCPCB lit les références LCSC, Seeed les références du fabricant de la pièce.</p></div><div><h3>Les positions</h3><p>La [[CPL]] dit où poser. Celle de JLCPCB a des angles adaptés à sa propre bibliothèque.</p></div></div>
+<h3 style="margin-top:36px">Quoi envoyer</h3><div class="scroll"><table class="st"><thead><tr><th>Champ</th><th>JLCPCB</th><th>Seeed Fusion</th></tr></thead><tbody>
+<tr><td><b>Gerbers</b></td><td colspan="2"><a href="@/hardware/fab/jlcpcb/garage-gateway-gerbers-assemblage.zip"><code>garage-gateway-gerbers-assemblage.zip</code></a>, le même pour les deux</td></tr>
+<tr><td><b>BOM</b></td><td data-l="JLCPCB"><a href="@/hardware/fab/jlcpcb/garage-gateway-BOM-JLCPCB.csv"><code>garage-gateway-BOM-JLCPCB.csv</code></a></td><td data-l="Seeed"><a href="@/hardware/fab/seeed/garage-gateway-BOM-Seeed.csv"><code>garage-gateway-BOM-Seeed.csv</code></a></td></tr>
+<tr><td><b>CPL</b></td><td data-l="JLCPCB"><a href="@/hardware/fab/jlcpcb/garage-gateway-CPL-JLCPCB.csv"><code>garage-gateway-CPL-JLCPCB.csv</code></a></td><td data-l="Seeed"><a href="@/hardware/fab/seeed/garage-gateway-CPL-Seeed.csv"><code>garage-gateway-CPL-Seeed.csv</code></a></td></tr>
+<tr><td><b>Plan</b></td><td data-l="JLCPCB">Pas demandé</td><td data-l="Seeed"><a href="@/hardware/docs/implantation.pdf"><code>implantation.pdf</code></a></td></tr></tbody></table></div>
+<p style="margin-top:14px">Dans le formulaire : {{2 couches|con|D#commande|2 / FR-4 / 1,6 mm}}, {{1,6 mm|con|D#commande}} d'épaisseur, quantité {{5|con|D#commande|Quantité | 5}}, finition {{ENIG|con|D#commande}} si possible (des pastilles bien plates, plus faciles au fer).</p>
+<h3 style="margin-top:36px">Six pièges</h3><div class="duo"><ol><li><b>Commander avant d'avoir U1.</b> Il manque chez JLCPCB. Sans lui, la carte ne sert à rien.</li><li><b>Prendre la mauvaise variante de U1.</b> Il faut la fin <code>-H4S</code>. Le <code>-H2S</code> n'a que {{2 Mo|con|A#approvisionnement}} de mémoire.</li><li><b>Envoyer le mauvais ZIP.</b> Sans le mot « assemblage », le fichier met de la pâte sous U1, ce qui gêne sa pose.</li></ol><ol start="4"><li><b>Échanger les CPL.</b> Des pièces seraient tournées de travers.</li><li><b>Ne pas regarder l'aperçu.</b> Vérifie le point du premier contact de U2, U4 et U5, et l'USB-C tourné vers le bord.</li><li><b>Oublier les taxes.</b> Une livraison « DDP » les inclut. Sinon s'ajoutent la TVA ({{20 %|con|D#commande}}) et des frais de dossier.</li></ol></div>
+<p>Le stock de U5 était faible : {{67 pièces|con|A#approvisionnement}} fin décembre 2026. Vérifie-le le jour de la commande.</p>
+<form class="quiz" data-q="5"></form></section>
+
+<section class="bande pale" id="n6" data-n="6"><p class="niv">Niveau 6 : l'assemblage</p><h2>Deux pièces à souder, neuf étapes à réussir</h2>
+<p class="intro">Les gros plans sont des images de synthèse, avec des outils et quelques pièces simplifiés. Tes photos prendront place à côté. Entraîne-toi d'abord sur une carte d'essai.</p>
+<div class="duo"><div class="sec"><h3>Le fer</h3><p>Sa pointe brûle tout de suite et reste chaude longtemps après l'arrêt. Repose-le toujours sur son support, jamais sur la table. Débranche-le quand tu pars.</p></div>
+<div class="sec"><h3>Les fumées</h3><p>Elles viennent surtout du [[flux]] et irritent les poumons. Aère, ou utilise un aspirateur de fumée. Ne te penche pas au-dessus. Lave-toi les mains ensuite, surtout avec un étain au plomb.</p></div></div>
+<div class="duo" style="margin-bottom:40px"><div><h3>Le geste avant de commencer</h3><p>La [[brasure]] doit s'accrocher à la [[pastille]] et à la patte. Le [[flux]] l'y aide en nettoyant le métal.</p><p>Le geste de base : chauffer <b>la pastille et la patte ensemble</b>, puis toucher ce point avec le fil d'étain. L'étain doit couler tout seul. S'il fait une boule, c'est trop froid ou trop sale.</p></div><div><h3>Sur la table</h3><p>Fer réglable à panne fine, étain, flux, tresse à dessouder, [[multimètre]], alimentation réglable, loupe, pince fine, protection antistatique.</p><p>Pour voir le geste : <a href="https://www.youtube.com/watch?v=6rmErwU5E-k&amp;t=169s">les bases de la soudure</a> et <a href="https://www.youtube.com/watch?v=rGvvwXrv310&amp;t=307s">souder des demi-trous</a> (en anglais, choisies d'après leur transcription).</p></div></div>
+
+<article class="pas"><div>{{img:recue|Image de synthèse de la carte reçue du fabricant : 49 pièces posées, l'emplacement de U1 à droite et celui de J2 en bas sont vides|La carte telle qu'elle doit arriver : U1 et J2 manquent, c'est normal.}}{{photo:carte-recue}}</div><div><h3>1. Regarder avant de toucher</h3><dl><dt>Le geste</dt><dd>Comparer la carte à l'image. Chercher une pièce de travers, un manque, un pont d'étain. R18, J3 et J4 restent vides.</dd><dt class="err">L'erreur classique</dt><dd>Souder tout de suite, puis découvrir un défaut du fabricant qu'on ne peut plus lui signaler.</dd><dt>Le contrôle</dt><dd>À la loupe : le point des puces U2, U4 et U5, et les contacts de l'USB-C.</dd></dl><label class="coche"><input type="checkbox" data-c="a1">Fait</label></div></article>
+
+<article class="pas"><div>{{img:u1_aligner|Image de synthèse : le module U1 au-dessus de ses pastilles dorées, antenne vers le bord de la carte|U1 au-dessus de ses pastilles. Le dessin de son antenne est indicatif.}}{{photo:u1-pose}}</div><div><h3>2. Poser U1</h3><dl><dt>Le geste</dt><dd>Mettre un peu de flux sur les pastilles. Poser le module, antenne vers le bord droit. Aligner les trois côtés.</dd><dt class="err">L'erreur classique</dt><dd>Un décalage d'une broche : tout semble aligné, sauf une rangée.</dd><dt>Le contrôle</dt><dd>Regarder à la verticale, sur les trois côtés. Chaque demi-trou est au milieu de sa pastille.</dd></dl><label class="coche"><input type="checkbox" data-c="a2">Fait</label></div></article>
+
+<article class="pas"><div>{{img:u1_coins|Image de synthèse : la pointe du fer et le fil d'étain se rejoignent sur un coin du module|Un coin fixé. L'autre, en diagonale, suit.}}{{photo:u1-coins}}</div><div><h3>3. Fixer deux coins</h3><dl><dt>Le geste</dt><dd>Tenir le module à la pince. Souder un contact dans un coin, puis un autre dans le coin opposé.</dd><dt class="err">L'erreur classique</dt><dd>Souder tout un côté avant de vérifier. Le module ne se redresse plus.</dd><dt>Le contrôle</dt><dd>Vérifier encore l'alignement. S'il a bougé : refondre un seul coin et le remettre en place.</dd></dl><label class="coche"><input type="checkbox" data-c="a3">Fait</label></div></article>
+
+<article class="pas"><div>{{img:u1_bords|Image de synthèse : le fer soude un à un les contacts du bord de U1|Contact par contact, l'étain remonte dans le demi-trou.}}{{img:u1_pont|Image de synthèse d'un défaut : une goutte d'étain relie deux contacts voisins de U1|Le défaut à repérer : un pont d'étain entre deux contacts.}}{{photo:u1-bords}}</div><div><h3>4. Souder les bords de U1</h3><dl><dt>Le geste</dt><dd>Chauffer la pastille et le demi-trou ensemble, ajouter peu d'étain, retirer l'étain puis le fer. Alterner les côtés pour ne pas surchauffer.</dd><dt class="err">L'erreur classique</dt><dd>Trop d'étain : un pont relie deux voisins. Ajouter du flux, poser la tresse, chauffer par-dessus : elle boit l'excès.</dd><dt>Le contrôle</dt><dd>À la loupe : une petite pente brillante sur chaque contact, et rien entre eux.</dd></dl><p>À voir : <a href="https://www.youtube.com/watch?v=IjOh5ShVX_w&amp;t=87s">retirer un pont à la tresse</a> (en anglais).</p><label class="coche"><input type="checkbox" data-c="a4">Fait</label></div></article>
+
+<article class="pas"><div>{{img:u1_dos|Image de synthèse du dos de la carte : la pointe du fer touche l'un des trois trous sous U1|Au dos de la carte, les 3 trous mènent à la pastille centrale.}}{{photo:u1-dos}}</div><div><h3>5. Souder la pastille centrale de U1</h3><dl><dt>Le geste</dt><dd>Retourner la carte. Chauffer par {{les 3 trous|con|D#assemblage-et-première-mise-sous-tension}} et y faire couler l'étain, jusqu'au dessous du module. Elle relie U1 à la masse.</dd><dt class="err">L'erreur classique</dt><dd>L'oublier : elle est invisible du dessus. Ou chauffer trop peu : l'étain bouche le trou sans descendre.</dd><dt>Le contrôle</dt><dd>L'étain est bien descendu dans les trous. On ne voit pas le dessous : c'est une limite de la méthode au fer.</dd></dl><p>Avec de l'air chaud, l'ordre change : la pâte à souder se met <b>avant</b> de poser U1. <a href="https://www.youtube.com/watch?v=ADrIWwEWF44&amp;t=65s">Plusieurs méthodes en vidéo</a> (en anglais).</p><label class="coche"><input type="checkbox" data-c="a5">Fait</label></div></article>
+
+<article class="pas"><div>{{img:j2_poser|Image de synthèse : le connecteur blanc J2 au-dessus de ses deux trous, ouverture vers le bord|J2 entre par le dessus, ouverture vers le bord de la carte.}}{{img:j2_dos|Image de synthèse du dos de la carte : deux cônes d'étain autour des pattes de J2|Au dos, deux petits cônes brillants.}}{{photo:j2-dos}}</div><div><h3>6. Souder J2, la prise de batterie</h3><dl><dt>Le geste</dt><dd>Enfiler J2 dessus, bien à plat. Retourner la carte. Souder une patte, vérifier que J2 touche la carte, souder l'autre.</dd><dt class="err">L'erreur classique</dt><dd>Le monter à l'envers, ou souder les deux pattes alors qu'il penche.</dd><dt>Le contrôle</dt><dd>L'ouverture regarde le bord. Le « + » de la carte est du côté de la broche 1. L'étain forme un cône, pas une boule.</dd></dl><label class="coche"><input type="checkbox" data-c="a6">Fait</label></div></article>
+
+<article class="pas"><div>{{img:courts|Image de synthèse : les pointes rouge et noire du multimètre touchent les deux bouts du condensateur C4|Sur C4 : une pointe sur le 3,3 V, l'autre sur la masse.}}{{photo:courts-circuits}}</div><div><h3>7. Chercher les courts-circuits</h3><dl><dt>Le geste</dt><dd><b>Sans batterie ni USB.</b> Multimètre en mode continuité. Tester chaque alimentation contre la masse : USB (VBUS), batterie (VBAT), 3,3 V. Puis chacune contre les autres.</dd><dt class="err">L'erreur classique</dt><dd>Sauter cette étape. Un [[court-circuit]] détruit une pièce en un instant.</dd><dt>Le contrôle</dt><dd>Pas de bip continu. Un bip bref peut venir d'un condensateur qui se charge : attends une seconde.</dd></dl><label class="coche"><input type="checkbox" data-c="a7">Fait</label></div></article>
+
+<article class="pas"><div>{{img:labo|Image de synthèse : une alimentation de laboratoire affiche 3,70 V et 0,05 A maximum, reliée à J2 par un fil rouge et un fil noir|Alimentation simplifiée : 3,7 V, et pas plus de 50 mA.}}{{photo:premiere-tension}}</div><div><h3>8. La première mise sous tension</h3><dl><dt>Le geste</dt><dd><b>USB débranché.</b> Régler l'alimentation sur {{3,7 V|con|D#assemblage-et-première-mise-sous-tension}} et limiter le courant à {{50 mA|con|D#assemblage-et-première-mise-sous-tension}}. Rouge sur « + ». Allumer, puis mesurer sur C4.</dd><dt class="err">L'erreur classique</dt><dd>Oublier la limite de courant. Elle est ton filet : en cas de défaut, l'alimentation se retient au lieu de brûler la carte.</dd><dt>Le contrôle</dt><dd>{{3,3 V|att|D#assemblage-et-première-mise-sous-tension}} sur C4. Si la limite est atteinte, si ça chauffe ou si ça sent : couper et retourner à l'étape 7.</dd></dl><p>À voir : <a href="https://www.youtube.com/watch?v=IluZezVE9g0&amp;t=183s">régler une alimentation de laboratoire</a> (en français).</p><label class="coche"><input type="checkbox" data-c="a8">Fait</label></div></article>
+
+<div class="sec"><h3>La batterie LiPo peut prendre feu</h3><ul><li>Seulement une {{1S 3,7 V|con|A#approvisionnement}} <b>avec circuit de protection</b>. Pas de LiFePO4.</li><li>Ne jamais la percer, la plier, la serrer ni la souder directement.</li><li>Surveiller les premières charges. Si elle gonfle ou chauffe : débrancher, l'éloigner de tout ce qui brûle, ne plus jamais la charger.</li><li>La [[polarité]] des fiches n'est pas normalisée : deux batteries à la même prise peuvent être inversées.</li></ul></div>
+
+<article class="pas"><div>{{img:batterie|Image de synthèse : la fiche de la batterie devant J2, fil rouge du côté du signe plus|Avant de brancher : le fil rouge doit arriver du côté « + ».}}{{photo:batterie}}</div><div><h3>9. Brancher la batterie</h3><dl><dt>Le geste</dt><dd>Retirer l'alimentation. Mesurer la fiche de la batterie au multimètre, <b>avant</b> de la brancher. Comparer au « + » de la carte. Brancher.</dd><dt class="err">L'erreur classique</dt><dd>Se fier à la couleur des fils ou à la forme de la fiche.</dd><dt>Le contrôle</dt><dd>Ensuite, brancher l'USB : la lumière de charge s'allume, et l'ordinateur voit « USB JTAG/serial ». En fin de charge : {{4,20 V|att|D#assemblage-et-première-mise-sous-tension}}.</dd></dl><p>À voir : <a href="https://www.youtube.com/watch?v=hyN3iTemDf4&amp;t=14s">corriger une fiche inversée</a> (en anglais).</p><label class="coche"><input type="checkbox" data-c="a9">Fait</label></div></article>
+<form class="quiz" data-q="6"></form></section>
+
+<section class="bande" id="n7" data-n="7"><p class="niv">Niveau 7 : mesurer, accorder, habiller</p><h2>Ce qui reste à faire une fois la carte allumée</h2>
+<p class="intro">Tout ce niveau est « à faire ». Les valeurs ci-dessous sont des objectifs.</p>
+<h3>Mesurer</h3><div class="scroll"><table class="st"><thead><tr><th>Question</th><th>Objectif</th><th>Avec quoi</th></tr></thead><tbody>
+<tr><td>Le 3,3 V tient-il pendant une émission ?</td><td data-l="Objectif">{{> 3,0 V|att|F#alimentation-et-charge}}, aucun redémarrage</td><td data-l="Outil">Oscilloscope sur C5</td></tr>
+<tr><td>La carte dort-elle bien ?</td><td data-l="Objectif">{{~0,2 mA|att|F#alimentation-et-charge}} en moyenne</td><td data-l="Outil">Ampèremètre précis, pendant {{10 min|con|F#alimentation-et-charge}}</td></tr>
+<tr><td>La charge est-elle correcte ?</td><td data-l="Objectif">{{~196 mA|att|F#alimentation-et-charge}}, puis arrêt</td><td data-l="Outil">Ampèremètre côté J2</td></tr>
+<tr><td>Le message est-il bon ?</td><td data-l="Objectif">{{CAME, 24 bits|att|F#radio-43392-mhz}}</td><td data-l="Outil">Flipper Zero</td></tr>
+<tr><td>Chaque porte répond-elle toujours ?</td><td data-l="Objectif">{{20/20|att|F#radio-43392-mhz}} depuis l'emplacement prévu</td><td data-l="Outil">Toi, porte surveillée</td></tr></tbody></table></div>
+<div class="duo" style="margin-top:44px"><div><h3>Accorder l'antenne</h3><p>Le dernier brin est gravé <b>volontairement trop long</b> : on peut couper du cuivre, pas en rajouter. En coupant, la fréquence monte d'environ {{+1 MHz/mm|cal|C#dimensions-exactes-de-lantenne-imprimée}}. Le [[S11]] dit si le signal part ou s'il revient.</p><p>On mesure <b>avant</b> chaque coupe, carte dans son boîtier, puis on retire {{1 mm à la fois|con|C#réglage}}. Objectif : {{< −10 dB|att|C#réglage}}.</p><p><b>Sans appareil de mesure, ne coupe rien.</b> Telle quelle, la perte attendue reste de {{0 à ~2 dB|cal|C#réglage}}. En secours : un fil droit de {{17,3 cm|con|C#réglage}}.</p></div>
+<div class="essai" style="background:var(--pale)"><h3>Essaie la coupe, ici sans risque</h3><div class="rang" role="group" aria-label="Longueur du dernier brin" id="brins"></div><div class="brin" aria-hidden="true"><i style="height:160px"></i><i style="height:160px"></i><i style="height:160px"></i><i id="brin" style="height:160px;background:var(--or)"></i></div><p id="brinfo" aria-live="polite" style="margin-top:12px"></p></div></div>
+<h3 style="margin-top:36px">Habiller</h3><p>Aucun modèle de boîtier n'existe encore. Son cahier des charges est écrit :</p>
+<div class="trio choix"><div><h3>La matière</h3><p>PETG ou ASA, <b>sans carbone ni métal</b> : ils bloqueraient la radio. Vis en nylon.</p></div><div><h3>Les vides</h3><p>Carte de {{100 × 50 × 1,6|con|G#carte}} mm. Ni batterie, ni fil, ni métal sous les deux antennes, à gauche comme à droite.</p></div><div><h3>La batterie</h3><p>Sous la carte, dans son propre logement, avec du jeu : une LiPo gonfle en vieillissant.</p></div></div>
+<p style="margin-top:20px">Le boîtier vient avant l'accord final : le plastique et la batterie décalent la fréquence. Tous les détails : <a href="@G">cahier des charges</a>, <a href="@F">fiche de mesures</a>, <a href="@C#réglage">réglage de l'antenne</a>.</p>
+<form class="quiz" data-q="7"></form></section>
+
+<section class="bande nuit" id="fin"><h2>Et maintenant ?</h2><p class="intro" id="bilan"></p><p>La prochaine vraie action est l'essai 1 du niveau 4 : acheter un ESP32-H2-DevKitM-1 et un FS1000A, puis câbler quatre fils. La liste complète des achats est dans le <a href="@R#reste-à-acheter-ou-à-concevoir">README du projet</a>.</p></section>
+<section class="bande" id="glossaire"><h2>Glossaire</h2><dl class="gl" style="margin-top:22px">@@GLOSSAIRE@@</dl></section>
+<section class="bande pale" id="photos"><h2>Les photos à prendre</h2><p class="intro">Aucune photo n'est encore dans le dépôt. Dépose les tiennes dans <code>docs/presentation/photos/</code> sous le nom indiqué, relance le script, et elles remplacent les emplacements vides.</p><div class="sec"><h3>Avant de déposer une photo</h3><p>Pas de code de porte, d'écran Thread ni de mot de passe visible. Retire la position GPS enregistrée par le téléphone.</p></div><div class="scroll"><table class="st"><thead><tr><th>Photo</th><th>Moment</th><th>Cadrage</th><th>Éclairage</th></tr></thead><tbody>@@PHOTOS@@</tbody></table></div></section>
+</main>
+<footer class="bande"><p>Images de synthèse : Blender, d'après la carte KiCad du dépôt. Pièces courantes : modèles 3D de la bibliothèque KiCad (CC BY-SA 4.0). U1, USB-C, boutons, quartz, batterie et outils : formes simplifiées. Police : Lexend (licence OFL).</p></footer>
+<!--SCRIPT-->
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CLE='passerelle-garage';let mem={};try{mem=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+mem.niv??={};mem.coche??={};
+const garder=()=>{try{localStorage.setItem(CLE,JSON.stringify(mem))}catch(e){$('#sauve').textContent='Ce navigateur ne garde pas la progression.'}};
+const NOMS=['Le besoin','Les choix','La carte','Les tests','Commander','Assembler','Accorder'];
+$('#nav').innerHTML=NOMS.map((n,i)=>`<li><a href="#n${i+1}" id="p${i+1}"><span>${i+1}<span class="long"> ${n}</span></span></a></li>`).join('');
+const progres=()=>{let k=0;NOMS.forEach((n,i)=>{const ok=!!mem.niv[i+1];k+=ok;const a=$('#p'+(i+1));a.classList.toggle('ok',ok);a.setAttribute('aria-label',`Niveau ${i+1}, ${n}, ${ok?'réussi':'à faire'}`)});
+ $('#bilan').textContent=k===7?'Sept niveaux réussis : tu connais le projet de bout en bout.':`Tu as réussi ${k} niveau${k>1?'x':''} sur 7. Les quiz restent ouverts.`};
+/* animations */
+const reduit=matchMedia('(prefers-reduced-motion:reduce)');let anim=mem.anim??!reduit.matches;
+const majAnim=()=>{document.documentElement.classList.toggle('fixe',!anim);const b=$('#anim');b.textContent='Animations : '+(anim?'oui':'non');b.setAttribute('aria-pressed',anim)};
+$('#anim').onclick=()=>{anim=!anim;mem.anim=anim;garder();majAnim()};majAnim();
+/* niveau visible */
+const vue=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('ici',a.id==='p'+e.target.dataset.n))}),{rootMargin:'-45% 0px -50% 0px'});$$('[data-n]').forEach(s=>vue.observe(s));
+/* trajet */
+const ET=[['Home Assistant',`Tu appuies sur « Porte 1 » ou « Porte 2 ». C'est un bouton sans mémoire : après un redémarrage, rien n'est rejoué.`],
+['Routeur de bordure','Il fait passer l\'ordre du réseau de la maison au réseau Thread. Ici, un SLZB-MR4U.'],
+['ESP32-H2 (U1)',`La puce se réveille chaque seconde et trouve l'ordre. Délai attendu : {{~1 s|att|FG#utiliser}}.`],
+['Émetteur (U5)',`U1 allume l'émetteur, attend {{5 ms|con|E#installation-de-référence}}, puis lui dicte le code de la porte demandée.`],
+['Antenne 433,92 MHz',`Le zigzag de cuivre rayonne le message. La puce le répète : une séquence dure {{953,6 ms|cal|F#2-observer-la-trame-du-prototype}}.`],
+['Moteur CAME','Il reconnaît le code appris et fait bouger la porte. Personne ne prévient Home Assistant : lui ne sait pas si elle a bougé.']];
+$('#etapes').innerHTML=ET.map((e,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false"><b>${i+1}</b>${e[0]}</button></li>`).join('');
+let minut=[];const etape=i=>{$$('#etapes button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#tinfo').innerHTML=`<h3>${i+1}. ${ET[i][0]}</h3><p>${ET[i][1]}</p>`};
+const stop=()=>{minut.forEach(clearTimeout);minut=[]};
+$('#etapes').onclick=e=>{const b=e.target.closest('button');if(b){stop();etape(+b.dataset.i)}};
+$$('#trajet [data-p]').forEach(b=>b.onclick=()=>{stop();const v=$('#v'+b.dataset.p),fin=()=>{etape(5);v.classList.toggle('ouv');$('#tinfo').insertAdjacentHTML('beforeend',`<p><b>Schéma :</b> la porte ${b.dataset.p} se met en mouvement. En vrai, va le vérifier de tes yeux.</p>`)};
+ if(!anim){fin();return}ET.forEach((_,i)=>minut.push(setTimeout(()=>i===5?fin():etape(i),i*900)))});etape(0);
+/* carte cliquable : position en mm sur la carte de 100 x 50 */
+const ZO=[['Antenne',17,25,'L\'antenne des portes',`Un ruban de cuivre de {{366 mm|con|C#dimensions-exactes-de-lantenne-imprimée}}, replié en zigzag pour tenir sur la carte. Aucun cuivre dessous : il étoufferait les ondes.`],
+['Filtre',46.5,10.5,'Le filtre','Quelques petites bobines et condensateurs. Ils laissent passer la bonne fréquence et freinent les autres.'],
+['U5',63.2,8.5,'L\'émetteur','Le MICRF113 fabrique le signal des portes. Le programme l\'allume juste avant de parler et l\'éteint après.'],
+['Y1',71.65,17,'Le quartz','Le diapason de l\'émetteur. Il vibre à {{13,56 MHz|con|B2|13.56MHz}} et donne le rythme de toute la radio.'],
+['Q3',60.6,22.5,'L\'interrupteur de l\'émetteur','Un transistor. Il coupe le courant de U5 entre deux ordres, pour ménager la batterie.'],
+['U1',88,23.6,'Le cerveau','Le module ESP32-H2 parle Thread et commande l\'émetteur. <b>Tu le soudes à la main</b>, sur trois côtés.'],
+['Thread',94.5,33.5,'L\'antenne de Thread','Elle est dans le module U1, déjà réglée par son fabricant. Pas de métal ni de batterie à côté.'],
+['J1',83.1,46.4,'La prise USB-C','Elle recharge la batterie et charge le programme.'],
+['U2',70.45,37,'Le chargeur',`Il recharge la batterie à {{196 mA|con|B#valeurs-clés}} et s'arrête quand elle est pleine. Il chauffe : c'est prévu.`],
+['J2',61.6,46,'La prise de batterie','Le « + » est écrit à gauche. <b>Tu la soudes à la main.</b> Vérifie toujours le sens avant de brancher.'],
+['U3',62,30.5,'Le régulateur','Il transforme la tension variable de la batterie en 3,3 V stables.'],
+['Q1',47,33,'La mesure de batterie','Q1 et Q2 ne la branchent qu\'un instant : au repos, elle ne consomme rien.'],
+['BOOT',79.25,4.45,'Le bouton BOOT','Un appui : porte 1. Deux appuis : porte 2. Pratique pour apprendre la carte au moteur, sans réseau.']];
+$('#carte').insertAdjacentHTML('beforeend',ZO.map((z,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${z[0]} : ${z[3].replace(/"/g,'')}" style="left:${(z[1]+4)/108*100}%;top:${(z[2]+2)/54*100}%">${z[0]}</button>`).join(''));
+const zone=i=>{$$('#carte button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#fiche').innerHTML=`<h3>${ZO[i][3]}</h3><p>${ZO[i][4]}</p>`};$('#carte').onclick=e=>{const b=e.target.closest('button');if(b)zone(+b.dataset.i)};zone(5);
+/* film */
+$('#reperes').onclick=e=>{const b=e.target.closest('button');if(b){const f=$('#film');f.currentTime=+b.dataset.t+.05;f.play().catch(()=>{})}};
+/* cases a cocher et verdict */
+const BES={t1:'le montage d\'essai',t2:'Thread sans émetteur',t3:'le message au Flipper',t4:'les durées à la bladeRF',t5a:'la porte 1',t5b:'la porte 2',u1:'le module U1 en main',ech:'la carte imprimée à l\'échelle'};
+const verdict=()=>{const m=Object.keys(BES).filter(k=>!mem.coche[k]),v=$('#verdict');v.classList.toggle('go',!m.length);v.innerHTML=m.length?`<h3>Je ne commande pas</h3><p>Il manque : ${m.map(k=>BES[k]).join(', ')}.</p><p style="margin:0">C'est une bonne nouvelle : tu l'apprends avant de payer.</p>`:`<h3>Je commande</h3><p style="margin:0">Tous les essais sont cochés. Passe au niveau 5, et vérifie le stock de U5 le jour même.</p>`};
+$$('[data-c]').forEach(c=>{c.id='c-'+c.dataset.c;c.checked=!!mem.coche[c.dataset.c];c.onchange=()=>{mem.coche[c.dataset.c]=c.checked;garder();verdict()}});verdict();
+/* antenne : trois points calcules */
+const BR=[[48,'{{−4,4 dB|cal|C#dimensions-exactes-de-lantenne-imprimée}}','Gravé ainsi. Trop long : une partie du signal revient.'],[44,'{{−9,9 dB|cal|C#dimensions-exactes-de-lantenne-imprimée}}','Presque bon.'],[40,'{{−26 dB|cal|C#dimensions-exactes-de-lantenne-imprimée}}','Très bon, selon le calcul. La vraie longueur idéale peut être différente : seule la mesure décide.']];
+$('#brins').innerHTML=BR.map((b,i)=>`<button type="button" class="b clair" data-i="${i}">${b[0]} mm</button>`).join('');
+const brin=i=>{$$('#brins button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.classList.toggle('clair',k!==i)});$('#brin').style.height=BR[i][0]/48*160+'px';$('#brinfo').innerHTML=`<b>S11 :</b> ${BR[i][1]}<br>${BR[i][2]}`};$('#brins').onclick=e=>{const b=e.target.closest('button');if(b)brin(+b.dataset.i)};brin(0);
+/* quiz : la premiere reponse est la bonne, l'ordre affiche vient de la cle */
+const QZ={1:[['Home Assistant affiche « ordre envoyé ». La porte est-elle ouverte ?',['On ne sait pas, il faut regarder','Oui, forcément','Oui, si le réseau marche'],[1,0,2],'La carte émet sans rien recevoir. Seul un capteur d\'ouverture, ou tes yeux, donnent la réponse.'],['Que deviennent les télécommandes actuelles ?',['Elles continuent de marcher','Elles sont remplacées','Il faut les reprogrammer'],[2,1,0],'La passerelle s\'ajoute à la liste du moteur. Elle ne remplace personne.']],
+2:[['Pourquoi deux antennes ?',['Chaque fréquence demande sa propre taille d\'antenne','Pour aller deux fois plus loin','Une de secours'],[1,0,2],'Thread et les portes utilisent des fréquences très différentes. Une antenne réglée pour l\'une conviendrait mal à l\'autre.'],['Pourquoi couper l\'émetteur entre deux ordres ?',['Il consomme même sans rien émettre','Il fait du bruit','Il gêne l\'USB'],[2,0,1],'Le MICRF113 n\'a pas de mode veille. Allumé en permanence, il viderait la batterie bien plus vite.']],
+3:[['La simulation annonce 3,264 V. Que sait-on ?',['C\'est plausible, il faudra le mesurer','La carte donne 3,264 V','La carte est validée'],[1,0,2],'Une simulation vaut ce que vaut son modèle. Elle évite de grosses erreurs, elle ne remplace pas une mesure.'],['À quoi sert un via ?',['À relier les deux faces de la carte','À visser la carte','À aérer les pièces'],[0,2,1],'C\'est un petit trou métallisé. Le signal passe d\'une face à l\'autre.']],
+4:[['Pendant l\'essai Thread, que fait-on du FS1000A ?',['On le laisse débranché','On le met en marche','On le pose près de la porte'],[2,0,1],'On teste une chose à la fois. Sans émetteur, aucun risque de faire bouger une porte.'],['Le Flipper lit le bon code, mais la porte 2 n\'est pas testée. Tu commandes ?',['Non, pas encore','Oui, le code est bon','Oui, mais une seule carte'],[1,2,0],'Lire un message ne prouve pas que le moteur l\'accepte. Chaque porte doit être essayée.']],
+5:[['Le fabricant pose les pièces, sauf U1 et J2. Quel ZIP envoyer ?',['Celui avec « assemblage » dans son nom','L\'autre','Les deux ensemble'],[1,0,2],'Il ne met pas de pâte sous U1. Tu pourras poser le module sur des pastilles propres.'],['Peut-on envoyer la CPL de Seeed à JLCPCB ?',['Non','Oui, c\'est le même format','Oui, si on change son nom'],[2,0,1],'Celle de JLCPCB a des angles corrigés pour sa bibliothèque. Avec l\'autre, des pièces seraient mal tournées.']],
+6:[['L\'étain forme une boule et ne s\'étale pas. Pourquoi ?',['Surface trop froide ou trop sale','Pas assez d\'étain','La carte est à l\'envers'],[1,2,0],'Chauffe la pastille et la patte ensemble, et ajoute du flux.'],['À la première mise sous tension, l\'alimentation bloque à 50 mA. Que fais-tu ?',['Je coupe et je cherche un court-circuit','J\'augmente la limite','Je branche l\'USB pour aider'],[2,1,0],'La limite a fait son travail. L\'augmenter enverrait le courant dans le défaut.'],['La fiche de la batterie entre bien dans J2. Tu branches ?',['Après avoir vérifié + et – au multimètre','Oui, puisqu\'elle entre','Oui, si le fil rouge est à gauche'],[1,0,2],'La forme et la couleur ne garantissent rien. Seule la mesure compte.']],
+7:[['Tu n\'as pas de NanoVNA. Que faire de l\'antenne ?',['La laisser intacte','Couper un peu, au hasard','Couper jusqu\'au dernier repère'],[1,0,2],'Le cuivre coupé ne revient pas. Intacte, l\'antenne devrait suffire, et le fil droit reste en secours.'],['Quel plastique éviter pour le boîtier ?',['Celui chargé en carbone','Le PETG','L\'ASA'],[2,1,0],'Le carbone conduit l\'électricité : il bloque les ondes.']]};
+$$('form.quiz').forEach(f=>{const n=f.dataset.q,q=QZ[n],bon=new Set;
+ f.innerHTML=`<h3>Quiz du niveau ${n}</h3>`+q.map((x,i)=>`<fieldset><legend>${x[0]}</legend>${x[2].map(k=>`<label><input type="radio" name="q${n}-${i}" value="${k}">${x[1][k]}</label>`).join('')}<div aria-live="polite" data-r="${i}"></div></fieldset>`).join('')+`<p class="fini" role="status"></p>`;
+ const fini=()=>{$('.fini',f).textContent=mem.niv[n]?`Niveau ${n} réussi : ta pastille est soudée.`:''};fini();
+ f.onsubmit=e=>e.preventDefault();
+ f.onchange=e=>{const i=+e.target.name.split('-')[1],ok=e.target.value==='0',r=$(`[data-r="${i}"]`,f);ok?bon.add(i):bon.delete(i);r.innerHTML=`<p class="rep ${ok?'':'non'}"><b>${ok?'Juste.':'Pas tout à fait.'}</b> ${ok?q[i][3]:'Relis le niveau ou essaie une autre réponse.'}</p>`;if(bon.size===q.length){mem.niv[n]=1;garder();progres()}fini()}});
+progres();
+$('#raz').onclick=()=>{if(confirm('Effacer les quiz réussis et les cases cochées ?')){try{localStorage.removeItem(CLE)}catch(e){}location.reload()}};
+}
+</script>
+</body>
+</html>
