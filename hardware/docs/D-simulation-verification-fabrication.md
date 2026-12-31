@@ -48,6 +48,7 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 | Tâche | Échoue si | En local |
 |---|---|---|
 | Trames CAME | une durée émise ou l'ordre d'alimentation change | `python3 firmware/came-test/test/check.py` et `firmware/gateway/test/check.py` |
+| Guide vidéo | la source, le guide et les sections vidéo ne concordent plus, ou un lien interne est mort | `python3 -m unittest discover -s scripts/tests && python3 scripts/verify_videos.py check` |
 | Compilation | une des 4 cibles du test radio ou des 2 configurations ESPHome ne compile plus | `pio run -e esp32h2`, `esphome compile devkit-h2.yaml` |
 | Simulations | une mesure manque ou sort de sa plage | `python3 hardware/sim/check_sims.py` |
 | Fabrication | ERC/DRC en erreur, avertissement nouveau, ou fichier publié différent de la carte | `./hardware/scripts/archive_fab.sh && /usr/bin/python3 hardware/scripts/check_fab.py` |
@@ -96,10 +97,15 @@ Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#exp
 
 Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 
+<!-- videos:jlcpcb:debut (généré, modifier docs/training/videos.yaml) -->
+
 **Vidéos**
 
-- [Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc&t=63s) (Playduino, EN, 14 min) : le parcours de commande
-- [KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM) (Neumi, EN, 16 min) : envoi des Gerbers, BOM et CPL ; vidéo de 2023, le site a pu changer
+- [KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM&t=516s) (Neumi, EN, 15:48) : la vérification du placement
+- [Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc&t=63s) (Playduino, EN, ~14 min) : le parcours de commande
+- À lire : [JLCPCB : BOM et placement depuis KiCad (novembre 2026)](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad)
+
+<!-- videos:jlcpcb:fin -->
 
 Ces vidéos régénèrent les fichiers avec leurs propres outils : **envoyer ceux du dépôt**, qui excluent U1 et J2 et ont des rotations déjà corrigées.
 
@@ -116,6 +122,15 @@ Mêmes 49 pièces, mêmes exclusions. Fichiers à envoyer :
 
 Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa bibliothèque.
 
+<!-- videos:seeed:debut (généré, modifier docs/training/videos.yaml) -->
+
+**Vidéos**
+
+- [PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) (Simon Gelo, EN, durée inconnue) : le rôle de chaque fichier
+- À lire : [Seeed Fusion : guide du service](https://wiki.seeedstudio.com/Service_for_Fusion_PCB/), [Seeed Fusion : préparer la BOM](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders) (lien non vérifié)
+
+<!-- videos:seeed:fin -->
+
 ## Assemblage et première mise sous tension
 
 1. Pâte au pochoir (Sn63Pb37 ou SAC305), en masquant R18 qui reste vide. Pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
@@ -131,15 +146,19 @@ Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa 
 
 Avec un assemblage partiel par le fabricant, il reste U1 et J2 à souder, puis les étapes 4 à 8. S'entraîner d'abord sur une carte d'essai.
 
+<!-- videos:assemblage:debut (généré, modifier docs/training/videos.yaml) -->
+
 | Étape | Vidéos |
 |---|---|
-| Avant de commencer | [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE) (Tom's Basement, FR, 10 min)<br>[Soldering Crash Course](https://www.youtube.com/watch?v=6rmErwU5E-k) (wermy, EN, 16 min) |
-| 2 – bords de U1 | [How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310) (SparkFun, EN, 11 min)<br>[How to solder the castellated ESP32 module on a PCB](https://www.youtube.com/watch?v=OCP7BdmnL2I) (Elektor TV, EN, 2 min) |
-| 2 – pastille centrale de U1 | [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44) (Kaamos Tech, EN, 19 min) : air chaud, ou fer par le dos<br>[How to Solder QFN MLF Package by Hand](https://www.youtube.com/watch?v=X3Rc1s6EpSI) (DigiKey, EN, 13 min) : air chaud |
-| 3 – J2 | [How to Solder Through-Hole Components](https://www.youtube.com/watch?v=DJH7VLGJ4fs) (DigiKey, EN, 4 min)<br>[Solder Through-hole Components](https://www.youtube.com/watch?v=vAx89WhpZ3k) (SDG Electronics, EN, 5 min) |
-| 3 – retirer un pont | [Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys) (Olivier Becker, FR, 10 min) : tresse et pompe<br>[Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w) (nanofix, EN, 21 min) |
-| 4 – courts-circuits | [Comment savoir si un circuit intégré est MORT](https://www.youtube.com/watch?v=EthBylwEhdI&t=278s) (TronicsHack, FR, 13 min) : le réglage du multimètre |
-| 4 et 5 – mise sous tension | [Safe Circuit Board Power-Up](https://www.youtube.com/watch?v=M1B4t4Ukrwk) (Altium Academy, EN, 10 min)<br>[Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0) (Philippe Demerliac, FR, 11 min) |
-| 6 – batterie | [Reversing the Polarity on LiPo Battery JST Connectors](https://www.youtube.com/watch?v=hyN3iTemDf4) (PTSolns, EN, 6 min) : si la fiche est inversée<br>[DIY LiPo Charge/Protect/5V Boost Circuit](https://www.youtube.com/watch?v=Fj0XuYiE7HU) (GreatScott!, EN, 12 min) : rôle du circuit de protection |
+| Avant de commencer | [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) (Tom's Basement, FR, ~10 min)<br>[Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=46s) (wermy, EN, 16:11) |
+| 2 – bords de U1 | [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, durée inconnue) : ESP32-WROOM au fer, puis contrôle à la loupe<br>[SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310) (SparkFun Electronics, EN, ~11 min) : les bords de U1 |
+| 2 – pastille centrale de U1 | [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) (Kaamos Tech, EN, ~19 min) : le dessous de U1<br>[How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) \| Digi-Key Electronics](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) (DigiKey, EN, ~13 min) : air chaud |
+| 3 – J2 | [How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, ~4 min)<br>[SDG #066 Solder Through-hole Components - Soldering Techniques #02](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=14s) (SDG Electronics, EN, ~5 min) : retrait de ponts compris<br>À lire : [SparkFun : souder du traversant](https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering/all) |
+| 3 – retirer un pont | [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) (nanofix, EN, ~21 min) : retirer un pont<br>[Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys) (Olivier Becker, FR, ~10 min) : pompe et tresse |
+| 4 – courts-circuits | [Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, durée inconnue) : la liste de contrôle, en 90 secondes<br>[Comment savoir si un circuit intégré est MORT (sans datasheet !)](https://www.youtube.com/watch?v=EthBylwEhdI&t=278s) (TronicsHack, FR, ~13 min) : réglage du multimètre |
+| 5 – mise sous tension | [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk) (Altium Academy, EN, ~10 min) : première mise sous tension<br>[Cyrob : Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0) (Philippe Demerliac, FR, ~11 min) |
+| 6 – batterie | [Reversing the Polarity on LiPo Battery JST Connectors](https://www.youtube.com/watch?v=hyN3iTemDf4&t=76s) (PTSolns, EN, ~6 min) : si la fiche est inversée<br>[DIY LiPo Charge/Protect/5V Boost Circuit](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) (GreatScott!, EN, ~12 min) : rôle des circuits de charge et de protection |
+
+<!-- videos:assemblage:fin -->
 
 En cas de différence avec une vidéo, suivre la procédure ci-dessus.

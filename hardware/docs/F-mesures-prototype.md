@@ -16,12 +16,16 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 | Batterie seule, USB débranché | VBUS résiduel, état de « USB branché » | Proche de 0 V, « débranché » |
 | USB seul, sans batterie | Démarrage, ondulation de VBAT | Non garanti |
 
+<!-- videos:alimentation:debut (généré, modifier docs/training/videos.yaml) -->
+
 **Vidéos**
 
-- [How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc) (Andreas Spiess, EN, 18 min) : pourquoi un multimètre ne suffit pas toujours
-- [Nordic PPK2 First Look](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) (Nerdy Exile, EN, 10 min) : mesure d'un ESP32-C6 en veille et en émission
-- [What the heck is triggering?](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight, EN, 6 min) : déclenchement de l'oscilloscope
-- [Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, 3 min) : capturer une chute de tension
+- [Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) (Nerdy Exile, EN, ~10 min) : ESP32-C6 en veille et en émission
+- [#386 How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=219s) (Andreas Spiess, EN, ~18 min) : limites du multimètre, puis PPK2
+- [Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, ~3 min) : capturer une chute de tension
+- [Lesson 4: Triggering Part 1](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight Hands-On, EN, ~6 min) : déclenchement de l'oscilloscope
+
+<!-- videos:alimentation:fin -->
 
 Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revoir U3 ou le chemin d'alimentation avant toute autre fabrication.
 
@@ -80,12 +84,18 @@ La durée visible va du premier front montant au dernier front descendant : la p
 
 **Lire le code** — Flipper Zero : Sub-GHz → *Read*, 433,92 MHz, AM650. Il doit afficher CAME, 24 bits et le code donné par `show_codes` pour la porte demandée. La bladeRF sert aux durées, aux répétitions et aux niveaux.
 
+<!-- videos:radio:debut (généré, modifier docs/training/videos.yaml) -->
+
 **Vidéos**
 
-- [Flipper zero explication complète du module SubGhz](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, 36 min) : modes Read et Read RAW
-- [Flipper Zero - Sub GHz - Frequency Analyzer](https://www.youtube.com/watch?v=AMFvhXeDP38) (Low Orbit Flux, EN, 2 min)
-- [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY) (hubmartin, EN, 12 min) : capture et décodage OOK, avec un autre récepteur que la bladeRF
-- [Universal Radio Hacker - A beginners guide](https://www.youtube.com/watch?v=MTzFFOBYyZA) (Darwinius Maximus, EN, 16 min) : analyse d'une capture existante
+- [\[FR\] Flipper zero explication complète du module SubGhz !](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, ~36 min) : mode Read
+- [Flipper Zero - Sub GHz - Frequency Analyzer](https://www.youtube.com/watch?v=AMFvhXeDP38) (Low Orbit Flux, EN, ~2 min)
+- [BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18](https://www.youtube.com/watch?v=6Dtp06-uI38&t=300s) (Crazy Danish Hacker, EN, durée inconnue) : premiers essais de bladeRF-cli
+- [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, ~12 min) : signal 433 MHz de prises télécommandées
+- [low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho) (Marcel Post, EN, durée inconnue) : comparer huit antennes 433 MHz
+- À lire : [Nuand : bladeRF x40](https://www.nuand.com/product/bladerf-x40/), [Analyser un signal OOK 433 MHz avec une bladeRF xA4 et rtl_433 (article)](https://gerboise.fr/blog/analyzing-433-mhz-signals-with-bladerf/)
+
+<!-- videos:radio:fin -->
 
 Conserver localement les captures IQ, les codes, les journaux sensibles et les secrets Thread/ESPHome. Partager uniquement des résultats agrégés.
 

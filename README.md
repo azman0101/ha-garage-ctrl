@@ -16,13 +16,17 @@ Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Fi
 
 ## Vidéos à regarder avant de souder
 
-1. [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE) (Tom's Basement, FR, 10 min)
-2. [How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310) (SparkFun, EN, 11 min) : les bords de U1
-3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44) (Kaamos Tech, EN, 19 min) : le dessous de U1
-4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w) (nanofix, EN, 21 min) : retirer un pont
-5. [Safe Circuit Board Power-Up](https://www.youtube.com/watch?v=M1B4t4Ukrwk) (Altium Academy, EN, 10 min) : première mise sous tension
+<!-- videos:avant-de-souder:debut (généré, modifier docs/training/videos.yaml) -->
 
-Les autres sont dans les pages concernées : [assemblage](hardware/docs/D-simulation-verification-fabrication.md#vidéos-par-étape), [montage d'essai et Thread](firmware/gateway/README.md), [mesures](hardware/docs/F-mesures-prototype.md), [antenne](hardware/docs/C-routage-rf-antenne.md#réglage), [boîtier](hardware/docs/G-boitier.md#vidéos).
+1. [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) (Tom's Basement, FR, ~10 min) : les bases
+2. [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, durée inconnue) : les bords de U1
+3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) (Kaamos Tech, EN, ~19 min) : le dessous de U1
+4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) (nanofix, EN, ~21 min) : retirer un pont
+5. [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk) (Altium Academy, EN, ~10 min) : première mise sous tension
+
+<!-- videos:avant-de-souder:fin -->
+
+Toutes les autres, classées par étape : [guide vidéo](docs/training/GUIDE_VIDEO.md).
 
 ## Reste à acheter ou à concevoir
 
