@@ -6,11 +6,13 @@ Vidéos d'apprentissage, classées par phase du projet. **En cas de différence,
 
 ## À regarder avant de souder
 
-1. [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) (Tom's Basement, FR, 9:32) : les bases
-2. [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24) : les bords de U1
-3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) (Kaamos Tech, EN, 19:13) : le dessous de U1
-4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) (nanofix, EN, 21:12) : retirer un pont
+1. [Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11) : les bases
+2. [SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32) : les bords de U1
+3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) (Kaamos Tech, EN, 19:13) : le dessous de U1
+4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12) : retirer un pont
 5. [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38) : première mise sous tension
+
+*Vidéos non visionnées. Transcription lue : 5 sur 5. Les autres passages viennent des chapitres YouTube.*
 
 ## Lire les fiches
 
@@ -26,32 +28,34 @@ Vidéos d'apprentissage, classées par phase du projet. **En cas de différence,
 
 Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
-- **[Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) (Tom's Basement, FR, 9:32)**
-  - Matériel, erreurs de débutant, étamage, soudure de fils et de barrettes, nettoyage.
-  - Limites : Fils et barrettes traversantes ; pas de composant de surface.
-  - Passage : [0:47–8:04](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) matériel, erreurs, étamage, soudure et nettoyage (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2024-11-30.
-- **[Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=46s) (wermy, EN, 16:11)**
-  - Principes, erreurs courantes, traversant, fils, soudure sur pastilles et carte sur carte.
-  - Limites : Peu de composants de surface ; tresse et module radio non traités dans les chapitres.
-  - Passage : [0:46–4:16](https://www.youtube.com/watch?v=6rmErwU5E-k&t=46s) erreurs courantes (chapitres automatiques de YouTube)
+- **[Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11)**
+  - Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous, proche de notre pastille centrale.
+  - Limites : 300 à 325 °C avec une soudure au plomb. Pas de demi-trous.
+  - Passage : [2:49–4:16](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) erreurs courantes : joint froid, excès de soudure (transcription)
   - Passage : [6:16–9:16](https://www.youtube.com/watch?v=6rmErwU5E-k&t=376s) fils et composants traversants (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2020-07-18.
+  - Passage : [10:38–13:04](https://www.youtube.com/watch?v=6rmErwU5E-k&t=638s) souder deux cartes par des trous (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-07-18.
+- **[How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47)**
+  - Chauffer la pastille et la patte ensemble, apporter la soudure de l'autre côté, reconnaître un joint froid, retirer un excès, nettoyer.
+  - Limites : Composants à longues pattes, pliées pour tenir ; J2 se maintient autrement. Ne pas insister : son boîtier est en plastique.
+  - Passage : [1:02–2:56](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) souder un composant et juger la soudure (chapitres automatiques de YouTube)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-03-31.
 
 ### S2 – Souder les bords de U1
 
 Couverture : **couverte**. Dans le projet : [assemblage, étape 2](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
+- **[SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32)**
+  - Demi-trous d'un module radio : étamer une pastille, aligner et fixer le module, souder le reste, nettoyer, puis retirer un pont à la tresse.
+  - Limites : Pastille centrale non traitée. Environ 370 °C (700 °F), en sans-plomb. **Son flux soluble à l'eau est corrosif et conducteur s'il reste sur la carte** : préférer un flux sans nettoyage.
+  - Passage : [5:07–7:04](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) aligner, fixer un coin et souder (transcription)
+  - Passage : [7:14–7:55](https://www.youtube.com/watch?v=rGvvwXrv310&t=434s) nettoyer le flux (transcription)
+  - Passage : [8:05–9:50](https://www.youtube.com/watch?v=rGvvwXrv310&t=485s) retirer un pont (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2015-05-13.
 - **[Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24)**
   - Soudure au fer des bords d'un module ESP32-WROOM, sans air chaud ni four, avec flux, puis inspection des joints à la loupe.
   - Limites : Module ESP32-WROOM d'origine, plus grand que le WROOM-02C ; soudure de la pastille centrale non constatée.
   - Contrôlé : titre et chaîne, quelques images. Publiée : 2019-07-07.
-- **[SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=337s) (SparkFun Electronics, EN, 10:32)**
-  - Soudure à la main de demi-trous ; le tutoriel écrit de SparkFun décrit la même méthode avec fer fin, flux et tresse.
-  - Limites : Autre module que l'ESP32-H2 ; pastille centrale non traitée dans le tutoriel écrit.
-  - Passage : [5:37–7:04](https://www.youtube.com/watch?v=rGvvwXrv310&t=337s) souder le module (chapitres automatiques de YouTube)
-  - Passage : [8:07](https://www.youtube.com/watch?v=rGvvwXrv310&t=487s) corriger les défauts (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2015-05-13.
 
 À lire : [SparkFun : souder des demi-trous](https://learn.sparkfun.com/tutorials/how-to-solder-castellated-mounting-holes/all).
 
@@ -61,18 +65,19 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 2](../../hardwar
 
 **Attention :** les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai.
 
-- **[Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) (Kaamos Tech, EN, 19:13)**
-  - Pastille thermique : fer par le dos à travers un trou métallisé, puis air chaud.
-  - Limites : Circuits intégrés plus petits que U1. Chauffer U1 par ses 3 trous reste plus long : ne pas insister sur un module qui bouge.
-  - Passage : [2:17–5:46](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) par les trous, au dos (chapitres automatiques de YouTube)
-  - Passage : [8:43–14:50](https://www.youtube.com/watch?v=ADrIWwEWF44&t=523s) air chaud (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2019-04-13.
+- **[Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) (Kaamos Tech, EN, 19:13)**
+  - Pastille thermique soudée au fer par le dos : un gros trou, puis des vias, avec flux et pré-étamage. Puis air chaud à 320 °C.
+  - Limites : Circuits bien plus petits que U1. L'auteur juge l'air chaud difficile à maîtriser : la pièce glisse et les composants voisins fondent ou s'envolent.
+  - Passage : [1:05–2:20](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) par un gros trou, au dos (transcription)
+  - Passage : [2:26–8:35](https://www.youtube.com/watch?v=ADrIWwEWF44&t=146s) par des vias, au dos (transcription)
+  - Passage : [10:45–12:50](https://www.youtube.com/watch?v=ADrIWwEWF44&t=645s) air chaud, avec ses difficultés (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2019-04-13.
 - **[How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) \| Digi-Key Electronics](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) (DigiKey, EN, 13:29)**
-  - Pré-étamage des pastilles, flux, préchauffage et refusion à l'air chaud d'un boîtier à pastille centrale.
-  - Limites : Boîtier QFN, pas un module. L'auteur règle 300 °C et 50 à 60 % de débit sur sa station : à ajuster sur une carte d'essai.
+  - Pré-étamage, flux, préchauffage vers 150 °C en 1 à 2 minutes, refusion, refroidissement lent, puis inspection et contrôle des ponts.
+  - Limites : Boîtier QFN de quelques millimètres, pas un module. Station réglée à 300 °C et environ 50 % de débit. L'auteur conseille un flux sans nettoyage, car on ne peut pas nettoyer sous la pièce.
   - Passage : [3:52–6:11](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) étamage des pastilles et flux (chapitres automatiques de YouTube)
   - Passage : [7:44–10:37](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=464s) pose, chauffe et refroidissement (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2021-08-16.
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2021-08-16.
 
 ### S4 – Souder le connecteur de batterie J2
 
@@ -81,16 +86,17 @@ Couverture : **partielle**. Dans le projet : [assemblage, étape 3](../../hardwa
 **Attention :** souder J2 sans batterie branchée.
 
 - **[How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47)**
-  - Préparation, position de la panne, bonne soudure, correction d'une soudure froide ou d'un pont.
-  - Limites : Composants génériques, pas de JST-PH : ne pas s'attarder sur les broches de J2, son boîtier est en plastique.
+  - Chauffer la pastille et la patte ensemble, apporter la soudure de l'autre côté, reconnaître un joint froid, retirer un excès, nettoyer.
+  - Limites : Composants à longues pattes, pliées pour tenir ; J2 se maintient autrement. Ne pas insister : son boîtier est en plastique.
   - Passage : [1:02–2:56](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) souder un composant et juger la soudure (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2020-03-31.
-- **[SDG #066 Solder Through-hole Components - Soldering Techniques #02](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=14s) (SDG Electronics, EN, 4:50)**
-  - Traversant : geste de base, défauts, retrait de ponts.
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-03-31.
+- **[SDG #066 Solder Through-hole Components - Soldering Techniques #02](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=26s) (SDG Electronics, EN, 4:50)**
+  - Traversant : geste de base, défauts, retrait de ponts, et pourquoi ne pas apporter la soudure avec la panne (le flux brûle avant).
   - Limites : Composants génériques, pas de JST-PH.
-  - Passage : [0:14–1:24](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=14s) geste de base et défauts (chapitres automatiques de YouTube)
-  - Passage : [2:18–3:04](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=138s) retirer un pont (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2019-03-22.
+  - Passage : [0:26–1:15](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=26s) geste de base et manque de soudure (transcription)
+  - Passage : [2:45–3:00](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=165s) retirer un pont (transcription)
+  - Passage : [3:21–4:00](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=201s) à ne pas faire : soudure apportée par la panne (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2019-03-22.
 
 **Manque :** aucune vidéo trouvée sur un JST-PH coudé ; le geste traversant est le même.
 
@@ -102,16 +108,18 @@ Couverture : **partielle**. Dans le projet : [assemblage, étape 3](../../hardwa
 
 Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
-- **[Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) (nanofix, EN, 21:12)**
-  - Préparer la tresse, rôle du flux, étamage de la panne, température, démonstration.
-  - Limites : Méthodes de réparateur, avec matériel haut de gamme. L'ajout d'étain au plomb est inutile pour un simple pont.
-  - Passage : [11:28–15:06](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) flux et étamage de la panne (chapitres automatiques de YouTube)
-  - Passage : [16:55–19:35](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=1015s) démonstration (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-05-31.
-- **[Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys) (Olivier Becker, FR, 9:44)**
-  - Dessoudage à la pompe puis à la tresse.
-  - Limites : Traversant seulement ; les joints fins de U1 demandent une tresse étroite et du flux.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2018-10-01.
+- **[Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12)**
+  - Couper un petit morceau de tresse, ajouter du flux, garder la panne étamée et assez large, ne jamais tirer sur une tresse collée.
+  - Limites : Jusqu'à 425 °C et plus sur des cartes à réparer : commencer plus bas. L'étain au plomb ajouté est inutile pour un simple pont. Publicité de 9:14 à 11:34.
+  - Passage : [1:27–2:37](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) couper la tresse (transcription)
+  - Passage : [11:34–14:50](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=694s) flux et étamage de la panne (transcription)
+  - Passage : [19:17–19:35](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=1157s) tresse collée : ne pas tirer (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-05-31.
+- **[Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys&t=369s) (Olivier Becker, FR, 9:44)**
+  - Dessoudage à la pompe puis à la tresse, panne posée à plat, en coupant la tresse déjà chargée.
+  - Limites : Traversant sur carte simple face, fer à 350 °C. Les joints fins de U1 demandent une tresse étroite et du flux.
+  - Passage : [6:09–8:40](https://www.youtube.com/watch?v=L_zFn8HLNys&t=369s) tresse à dessouder (transcription)
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2018-10-01.
 
 ### S6 – Chercher un court-circuit
 
@@ -120,15 +128,16 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardwar
 **Attention :** carte hors tension, sans batterie ni USB.
 
 - **[Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, 1:41)**
-  - Avant toute alimentation : inspection, mesure de chaque ligne vers la masse, puis alimentation à courant limité, un bloc à la fois.
+  - Inspecter, mesurer chaque ligne vers la masse, alimenter à courant limité, puis essayer un bloc à la fois et tout noter.
   - Limites : Résumé très court d'un bureau d'études, qui présente ses services à la fin ; les gestes ne sont pas détaillés.
   - Passage : [0:33–0:58](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) les sept étapes (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-10-17.
-- **[Comment savoir si un circuit intégré est MORT (sans datasheet !)](https://www.youtube.com/watch?v=EthBylwEhdI&t=278s) (TronicsHack, FR, 13:06)**
-  - Réglage du multimètre, différence entre le bip d'un court-circuit et celui d'une faible résistance, contrôle masse/alimentation.
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-10-17.
+- **[Comment savoir si un circuit intégré est MORT (sans datasheet !)](https://www.youtube.com/watch?v=EthBylwEhdI&t=286s) (TronicsHack, FR, 13:06)**
+  - Réglage du multimètre et sens du bip : le sien sonne sous environ 23 Ω, donc un bip ne prouve pas toujours un court-circuit.
   - Limites : Teste des circuits intégrés isolés (555, 74LS00). Sur la carte, des condensateurs déchargés peuvent faire biper brièvement.
-  - Passage : [4:38–7:27](https://www.youtube.com/watch?v=EthBylwEhdI&t=278s) multimètre et recherche de court-circuit (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-09-27.
+  - Passage : [4:46–6:13](https://www.youtube.com/watch?v=EthBylwEhdI&t=286s) brancher le multimètre et comprendre le bip (transcription)
+  - Passage : [6:38–7:10](https://www.youtube.com/watch?v=EthBylwEhdI&t=398s) contrôle masse/alimentation (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-09-27.
 
 ### S7 – Première mise sous tension
 
@@ -137,17 +146,18 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardwar
 **Attention :** 3,7 V et 50 mA sur J2, USB débranché.
 
 - **[Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38)**
-  - Première mise sous tension d'une carte neuve. L'article d'Altium qui intègre la vidéo décrit : résistance de chaque ligne vers la masse, alimentation limitée en courant, puis tensions.
-  - Limites : Caméra thermique facultative. Notre limite de 50 mA et l'ordre des étapes priment.
+  - Résistance de chaque ligne vers la masse (quelques centaines d'ohms ou moins : suspect), branchement sortie coupée, départ à 50-100 mA, puis vérification des tensions.
+  - Limites : Caméra thermique facultative. Notre limite de 50 mA et l'ordre de nos étapes priment.
   - Passage : [0:43–3:28](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) mesurer les résistances (chapitres automatiques de YouTube)
   - Passage : [3:28–5:58](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=208s) première alimentation (chapitres automatiques de YouTube)
   - Passage : [7:43](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=463s) vérifier les tensions (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2023-03-29.
-- **[Cyrob : Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0&t=285s) (Philippe Demerliac, FR, 10:46)**
-  - Utilisation de base d'une alimentation de laboratoire, dont le réglage de la limitation.
-  - Limites : Présentation de l'instrument, pas d'une carte neuve.
-  - Passage : [4:45–10:00](https://www.youtube.com/watch?v=IluZezVE9g0&t=285s) régler la limitation (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2018-03-10.
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2023-03-29.
+- **[Cyrob : Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0&t=183s) (Philippe Demerliac, FR, 10:46)**
+  - Réglage de la tension et de la limite de courant, juste au-dessus de la consommation attendue.
+  - Limites : Le court-circuit qui sert au réglage se fait **aux bornes de l'alimentation, jamais sur la carte**. L'auteur laisse souvent 1 A et reconnaît que ce n'est pas la bonne pratique ; pour nous, 50 mA.
+  - Passage : [3:03–4:16](https://www.youtube.com/watch?v=IluZezVE9g0&t=183s) régler la limite (transcription)
+  - Passage : [4:44–6:31](https://www.youtube.com/watch?v=IluZezVE9g0&t=284s) choisir sa valeur (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2018-03-10.
 
 À lire : [Altium : première mise sous tension (article de la vidéo)](https://resources.altium.com/p/expert-tips-safely-powering-your-new-pcb-first-time).
 
@@ -157,16 +167,17 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardwar
 
 **Attention :** mesurer la polarité au multimètre avant de brancher. Cellule avec circuit de protection.
 
-- **[Reversing the Polarity on LiPo Battery JST Connectors](https://www.youtube.com/watch?v=hyN3iTemDf4&t=76s) (PTSolns, EN, 6:07)**
-  - La polarité des fiches JST-PH 2 mm varie selon les vendeurs ; comment inverser les contacts proprement.
-  - Limites : Ne remplace pas la mesure au multimètre. Sortir un seul contact à la fois : deux contacts nus qui se touchent mettent la batterie en court-circuit.
-  - Passage : [1:16–5:45](https://www.youtube.com/watch?v=hyN3iTemDf4&t=76s) méthode et exemple (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-10-21.
+- **[Reversing the Polarity on LiPo Battery JST Connectors](https://www.youtube.com/watch?v=hyN3iTemDf4&t=14s) (PTSolns, EN, 6:07)**
+  - Les deux sens de câblage des fiches JST-PH 2 mm existent selon les vendeurs ; inverser les contacts sans abîmer le verrou.
+  - Limites : Ne remplace pas la mesure au multimètre. **La vidéo sort les deux contacts avant de les remettre : isoler le premier au ruban**, sinon ils peuvent mettre la batterie en court-circuit. Une ou deux fois au maximum par fiche.
+  - Passage : [0:14–1:17](https://www.youtube.com/watch?v=hyN3iTemDf4&t=14s) les deux conventions (transcription)
+  - Passage : [1:17–5:45](https://www.youtube.com/watch?v=hyN3iTemDf4&t=77s) inverser les contacts (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-10-21.
 - **[DIY LiPo Charge/Protect/5V Boost Circuit](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) (GreatScott!, EN, 11:31)**
-  - Conception d'un petit circuit de charge et de protection pour une cellule LiPo.
-  - Limites : Autre circuit, avec sortie 5 V. **Ne pas le reproduire** : notre carte a son chargeur et la batterie doit avoir sa propre protection. Vidéo parrainée.
-  - Passage : [2:46–4:30](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) partie charge et protection (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2017-09-10.
+  - Rôle du chargeur (TP4056) et de la protection contre la décharge et le court-circuit (DW01).
+  - Limites : **Ne pas reproduire** : charge à 580 mA, sortie 5 V, première version ratée. Notre carte a son chargeur, et la batterie doit avoir sa propre protection. Vidéo parrainée par JLCPCB.
+  - Passage : [2:46–4:30](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) charge et protection (chapitres automatiques de YouTube)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2017-09-10.
 
 ## Commande des cartes
 
@@ -200,10 +211,10 @@ Couverture : **partielle**. Dans le projet : [assemblage partiel par Seeed Fusio
   - Limites : De 2021, par Seeed : l'interface a pu changer. Envoi du CPL, rotations et pièces non montées non constatés.
   - Contrôlé : titre et chaîne, quelques images. Publiée : 2021-08-19.
 - **[PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) (Simon Gelo, EN, 4:45)**
-  - Rôle des Gerbers, des perçages, du fichier de placement et de la BOM, sur un exemple KiCad.
-  - Limites : Ne montre pas le site de Seeed, ni les rotations et pièces non montées d'après ses chapitres.
+  - Rôle des Gerbers, des perçages, du fichier de placement et de la BOM ; pourquoi la référence fabricant (MPN) compte, comme chez Seeed.
+  - Limites : Les écrans d'envoi sont ceux de PCBWay, pas de Seeed. Ni rotations, ni pièces non montées.
   - Passage : [0:28–4:31](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) les fichiers et un exemple (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-04-17.
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-04-17.
 
 **Manque :** aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Envoi du CPL, rotations et pièces non montées non constatés.
 
@@ -219,11 +230,12 @@ Couverture : **partielle**. Dans le projet : [installer le firmware](../../firmw
 
 **Attention :** installer notre configuration, pas celle des vidéos. Le code TLV est un secret.
 
-- **[Usar Thread en ESPHome con ESP32-C6 o H2](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=77s) (La Choza Digital, ES, 9:47)**
-  - Configuration d'OpenThread dans ESPHome sur ESP32-C6 ou H2, avec un chapitre « Thread n'implique pas Matter ».
-  - Limites : En espagnol (activer les sous-titres traduits). Sa conclusion sur une consommation élevée ne vaut pas pour nos réglages : notre firmware est un appareil MTD qui dort entre deux interrogations.
-  - Passage : [1:17–5:20](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=77s) Thread sans Matter, matériel et configuration (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-08-31.
+- **[Usar Thread en ESPHome con ESP32-C6 o H2](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=156s) (La Choza Digital, ES, 9:47)**
+  - Bloc `openthread` avec le code TLV copié depuis Home Assistant, IPv6 activé, ajout par l'intégration ESPHome et mise à jour par Thread, plus lente. Confirme que Thread n'implique pas Matter.
+  - Limites : En espagnol, sous-titres de l'auteur. Selon la vidéo (août 2025), ESPHome n'avait pas de mode économe sur Thread : ce n'est plus le cas de notre configuration (`MTD`, `poll_period`).
+  - Passage : [2:36–3:43](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=156s) configurer OpenThread (transcription)
+  - Passage : [4:39–5:20](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=279s) ajouter l'appareil (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-08-31.
 - **[How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug) (Gevako, EN, 2:19)**
   - Ajout d'un relais ESPHome sur Thread : récupération du code TLV dans Home Assistant, puis ajout de l'appareil.
   - Limites : Produit d'un fabricant, configuré par son outil web : ne garder que la partie Home Assistant. Chez nous, le code TLV va dans `secrets.yaml`.
@@ -420,6 +432,7 @@ Couverture : **partielle**. Dans le projet : [observer la trame](../../hardware/
 
 | Vidéo | Raison | Remplacée par |
 |---|---|---|
+| [Comment souder (pour l'électronique) quand on débute ? TUTO](https://www.youtube.com/watch?v=V_HkMbssIGE) (Tom's Basement, FR, 9:32) | Montre la soudure posée d'abord sur la panne, puis portée sur la pièce : deux autres vidéos du guide expliquent que cela brûle le flux et donne des joints froids. L'auteur précise qu'il n'est pas un professionnel. Son flux (Griffon S39) n'est pas établi comme adapté à l'électronique. | [How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47) |
 | [Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM) (Neumi, EN, 15:48) | De 2023 : la remplaçante montre des écrans de 2025, les pièces non montées et la rotation de U1. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
 | [Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc) (Playduino, EN, ~14 min) | Contenu non confirmé : images limitées au présentateur, chapitres non lus. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
 | [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0) (Glooob Domo, FR, ~8 min) | Montre un SLZB-MR5U et une méthode plus complexe, avec un routeur de bordure extérieur à l'appareil. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, 8:06) |

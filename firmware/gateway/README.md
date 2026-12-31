@@ -28,6 +28,8 @@ ESP32-H2-DevKitM-1 et module FS1000A **433,92 MHz** :
 - [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) (DroneBot Workshop, EN, 29:50) : câblage du FS1000A et antenne
 - À lire : [DroneBot Workshop : modules 433 MHz (article)](https://dronebotworkshop.com/433mhz-rf-modules-arduino/)
 
+*Vidéos non visionnées. Transcription lue : 0 sur 1. Les autres passages viennent des chapitres YouTube.*
+
 <!-- videos:montage:fin -->
 
 La vidéo utilise un Arduino : garder les broches ci-dessus.
@@ -44,9 +46,11 @@ Il faut un routeur de bordure Thread dans Home Assistant.
 - [SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo](https://www.youtube.com/watch?v=voR4B7To82s&t=217s) (HectorziN \| Domótica y Home Assistant, ES, 16:08) : SLZB-MR4U, en espagnol
 - [Présentation du firmware SMLight SLZB-OS](https://www.youtube.com/watch?v=_cw5LgqeF0E) (Haade, FR, 9:12) : menus du SLZB-MR4U
 - À lire : [SMLIGHT : Thread Border Router](https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router), [Home Assistant : Thread](https://www.home-assistant.io/integrations/thread/)
-- [Usar Thread en ESPHome con ESP32-C6 o H2](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=77s) (La Choza Digital, ES, 9:47) : configurer OpenThread, en espagnol
+- [Usar Thread en ESPHome con ESP32-C6 o H2](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=156s) (La Choza Digital, ES, 9:47) : configurer OpenThread, en espagnol
 - [How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug) (Gevako, EN, 2:19) : récupérer le code TLV et ajouter l'appareil
 - À lire : [ESPHome : OpenThread](https://esphome.io/components/openthread/), [Appareil Thread avec ESPHome et ESP32-H2 (article)](https://botmonster.com/smart-home/esphome-thread-esp32-h2-device/)
+
+*Vidéos non visionnées. Transcription lue : 1 sur 5. Les autres passages viennent des chapitres YouTube.*
 
 <!-- videos:thread:fin -->
 

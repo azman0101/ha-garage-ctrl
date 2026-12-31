@@ -18,6 +18,10 @@ class Piste(unittest.TestCase):
     def test_langue_de_la_source_fausse(self):
         self.assertEqual(f.choisir_piste({"language": "es", "automatic_captions": {"en": [], "es-orig": []}}, "en")[0], "es-orig")
 
+    def test_traduction_jamais_choisie(self):
+        self.assertEqual(f.choisir_piste({"automatic_captions": {"en": [], "zh-orig": [], "zh": []}}, "en"), ("zh-orig", "automatique"))
+        self.assertEqual(f.choisir_piste({"automatic_captions": {"en": []}}, "en"), (None, None))
+
     def test_aucune(self):
         self.assertEqual(f.choisir_piste({}, "en"), (None, None))
 
@@ -47,10 +51,17 @@ class Reprise(unittest.TestCase):
         self.assertEqual(etat, "bloque"); self.assertIn("429", detail)
         self.assertTrue((f.SORTIE / "x.json").exists()); self.assertFalse(f.terminee("x"))
 
-    def test_blocage_reessaye_puis_arrete(self):
-        with mock.patch.object(f, "recuperer", return_value=("bloque", "")) as r, mock.patch("builtins.print"):
-            f.recuperer_tout({"a": {"language": "en", "title": "a"}, "b": {"language": "en", "title": "b"}}, [], 0)
-        self.assertEqual([c.args[0] for c in r.call_args_list], ["a", "a"])
+    def essais(self, etats):
+        videos = {i: {"language": "en", "title": i} for i in "abcdef"}
+        with mock.patch.object(f, "recuperer", side_effect=lambda i, *_: (etats.get(i, "ok"), "")) as r, mock.patch("builtins.print"):
+            f.recuperer_tout(videos, [], 0)
+        return "".join(c.args[0] for c in r.call_args_list)
+
+    def test_une_video_refusee_ne_bloque_pas_les_autres(self):
+        self.assertEqual(self.essais({"b": "bloque"}), "abbcdef")
+
+    def test_refus_repetes_arretent(self):
+        self.assertEqual(self.essais(dict.fromkeys("abcdef", "bloque")), "aabbcc")
 
 
 if __name__ == "__main__":

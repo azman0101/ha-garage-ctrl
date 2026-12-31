@@ -18,6 +18,7 @@ import yaml
 
 RACINE = Path(__file__).resolve().parents[1]
 SOURCE = "docs/training/videos.yaml"
+TRANSCRIPTIONS = "docs/training/transcripts"
 GUIDE = "docs/training/GUIDE_VIDEO.md"
 ETAPES = "S1 S2 S3 S4 S5 S6 S7 S8 C1 C2 E1 E2 E3 E4 B1 B2 M1 M2 A1 A2 A3".split()
 PREUVES = {"metadata": "titre et chaîne", "chapters": "chapitres", "transcript": "transcription",
@@ -25,7 +26,7 @@ PREUVES = {"metadata": "titre et chaîne", "chapters": "chapitres", "transcript"
 STATUTS = ("active", "replaced", "rejected")
 COUVERTURES = {"covered": "couverte", "partial": "partielle", "missing": "manquante"}
 DISPOS = ("available", "unavailable", "unknown")
-ORIGINES = {"author_chapters": "chapitres de l'auteur", "auto_chapters": "chapitres automatiques de YouTube",
+ORIGINES = {"transcript": "transcription", "author_chapters": "chapitres de l'auteur", "auto_chapters": "chapitres automatiques de YouTube",
             "initial_research": "non confirmé"}
 BALISE = re.compile(r"(<!-- videos:(?P<nom>[\w-]+):debut[^\n]*-->\n)(?P<corps>.*?)(<!-- videos:(?P=nom):fin -->)", re.S)
 LIEN_YT = re.compile(r"https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^\s)\]]*&)?v=|embed/|shorts/)|youtu\.be/)([\w-]{11})")
@@ -142,7 +143,9 @@ def valider(d):
                 err.append(f"{ou} : passage après la fin ({horodatage(b or a)})")
             if s.get("source") not in ORIGINES or not s.get("label"):
                 err.append(f"{ou} : passage sans origine ou sans libellé")
-            elif s["source"] != "initial_research" and "chapters" not in preuves:
+            elif s["source"] == "transcript" and "transcript" not in preuves:
+                err.append(f"{ou} : passage issu de la transcription sans la preuve « transcript »")
+            elif s["source"].endswith("_chapters") and "chapters" not in preuves:
                 err.append(f"{ou} : passage issu de chapitres sans la preuve « chapters »")
         if v.get("status") == "active" and (fin_max or 0) > 1200 and not v.get("segments"):
             err.append(f"{ou} : plus de 20 min sans passage utile")
@@ -232,6 +235,15 @@ def style_priorites(d, b):
 STYLES = {"list": style_liste, "table": style_tableau, "priorities": style_priorites}
 
 
+def mention(d, b):
+    """Dit au lecteur ce qui a réellement été contrôlé dans la section."""
+    lignes = [d["steps"][l["step"]]["videos"] or [] for l in b["rows"]]
+    ids = {i for v in lignes for i in (v[:1] if b["style"] == "priorities" else v)}
+    n = {p: sum(p in d["videos"][i]["evidence"] for i in ids) for p in ("full_review", "transcript")}
+    vues = f"Vues en entier : {n['full_review']} sur {len(ids)}" if n["full_review"] else "Vidéos non visionnées"
+    return f"*{vues}. Transcription lue : {n['transcript']} sur {len(ids)}. Les autres passages viennent des chapitres YouTube.*"
+
+
 def rendre_sections(d, nom_fichier, texte):
     """Remplace uniquement le contenu entre balises ; tout le reste est conservé."""
     attendues = {n for n, b in d["blocks"].items() if b["file"] == nom_fichier}
@@ -242,7 +254,7 @@ def rendre_sections(d, nom_fichier, texte):
 
     def f(m):
         b = d["blocks"][m["nom"]]
-        return m[1] + "\n" + "\n".join(STYLES[b["style"]](d, b)) + "\n\n" + m[4]
+        return m[1] + "\n" + "\n".join(STYLES[b["style"]](d, b)) + f"\n\n{mention(d, b)}\n\n" + m[4]
     return BALISE.sub(f, texte)
 
 
@@ -252,7 +264,7 @@ def rendre_guide(d):
          "Vidéos d'apprentissage, classées par phase du projet. **En cas de différence, suivre la documentation du projet.**", "",
          "## À regarder avant de souder", ""]
     b = next(x for x in d["blocks"].values() if x["style"] == "priorities")
-    o += style_priorites(d, b) + ["", "## Lire les fiches", "",
+    o += style_priorites(d, b) + ["", mention(d, b), "", "## Lire les fiches", "",
           "**Aucune vidéo n'a été visionnée en entier.**" if not any("full_review" in x["evidence"] for x in v.values())
           else "Les vidéos visionnées en entier portent la mention « visionnage complet ».", "",
           "- **Contrôlé** : ce qui a servi à vérifier la vidéo. « Quelques images » : images fixes extraites par YouTube, le plus souvent trois.",
@@ -306,6 +318,9 @@ def generer(d, racine=RACINE):
 def controler(racine=RACINE):
     d = charger(racine)
     err = valider(d)
+    for i, v in d["videos"].items():
+        if "transcript" in v["evidence"] and not (racine / TRANSCRIPTIONS / f"{i}.txt").exists():
+            err.append(f"vidéo {i} : transcription annoncée mais absente de {TRANSCRIPTIONS}")
     if err:
         return err
     try:

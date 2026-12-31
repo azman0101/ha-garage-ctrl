@@ -3,7 +3,7 @@
 #
 # Inconnu = null. claimed_duration_s : durée annoncée par la recherche initiale, non confirmée.
 # evidence : metadata (titre et chaîne), chapters, transcript, visual_sample (quelques images), full_review (vue en entier).
-# segments.source : author_chapters, auto_chapters (calculés par YouTube), initial_research (non confirmé).
+# segments.source : transcript (passage lu dans transcripts/ID.txt), author_chapters, auto_chapters (calculés par YouTube), initial_research (non confirmé).
 
 phases:
   soudure: "Soudure et mise en route"
@@ -21,13 +21,13 @@ steps:
     phase: soudure
     doc: {label: "assemblage", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
-    videos: ["V_HkMbssIGE", "6rmErwU5E-k"]
+    videos: ["6rmErwU5E-k", "DJH7VLGJ4fs"]
   S2:
     title: "Souder les bords de U1"
     phase: soudure
     doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
-    videos: ["h9_0Os9QEY8", "rGvvwXrv310"]
+    videos: ["rGvvwXrv310", "h9_0Os9QEY8"]
     references: [sparkfun_castellated]
   S3:
     title: "Souder la pastille centrale de U1"
@@ -250,22 +250,6 @@ blocks:
     rows: [{step: B1}, {step: B2}]
 
 videos:
-  "V_HkMbssIGE":
-    title: "Comment souder (pour l'électronique) quand on débute ? TUTO"
-    short_title: "Comment souder (pour l'électronique) quand on débute ?"
-    channel: "Tom's Basement"
-    language: fr
-    published: 2024-11-30
-    duration_s: 572
-    status: active
-    availability: available
-    checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : fer à la main près d'une petite carte, station réglée à 300."
-    summary: "Matériel, erreurs de débutant, étamage, soudure de fils et de barrettes, nettoyage."
-    limits: "Fils et barrettes traversantes ; pas de composant de surface."
-    segments:
-      - {start: 47, end: 484, source: author_chapters, label: "matériel, erreurs, étamage, soudure et nettoyage"}
   "6rmErwU5E-k":
     title: "Soldering Crash Course: Basic Techniques, Tips and Advice!"
     channel: "wermy"
@@ -275,13 +259,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Une image toutes les 10 s, sur toute la durée : étamage, erreurs, fils, barrettes, carte sur carte, contrôle au multimètre."
-    summary: "Principes, erreurs courantes, traversant, fils, soudure sur pastilles et carte sur carte."
-    limits: "Peu de composants de surface ; tresse et module radio non traités dans les chapitres."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Une image toutes les 10 s, sur toute la durée : étamage, erreurs, fils, barrettes, carte sur carte, contrôle au multimètre."
+    note: "les bases"
+    summary: "Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous, proche de notre pastille centrale."
+    limits: "300 à 325 °C avec une soudure au plomb. Pas de demi-trous."
     segments:
-      - {start: 46, end: 256, source: auto_chapters, label: "erreurs courantes"}
+      - {start: 169, end: 256, source: transcript, label: "erreurs courantes : joint froid, excès de soudure"}
       - {start: 376, end: 556, source: auto_chapters, label: "fils et composants traversants"}
+      - {start: 638, end: 784, source: transcript, label: "souder deux cartes par des trous"}
   "rGvvwXrv310":
     title: "SparkFun: How to Solder Castellated Vias"
     channel: "SparkFun Electronics"
@@ -291,14 +277,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : module à demi-trous tenu à la pince au-dessus de sa carte."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : module à demi-trous tenu à la pince au-dessus de sa carte."
     note: "les bords de U1"
-    summary: "Soudure à la main de demi-trous ; le tutoriel écrit de SparkFun décrit la même méthode avec fer fin, flux et tresse."
-    limits: "Autre module que l'ESP32-H2 ; pastille centrale non traitée dans le tutoriel écrit."
+    summary: "Demi-trous d'un module radio : étamer une pastille, aligner et fixer le module, souder le reste, nettoyer, puis retirer un pont à la tresse."
+    limits: "Pastille centrale non traitée. Environ 370 °C (700 °F), en sans-plomb. **Son flux soluble à l'eau est corrosif et conducteur s'il reste sur la carte** : préférer un flux sans nettoyage."
     segments:
-      - {start: 337, end: 424, source: auto_chapters, label: "souder le module"}
-      - {start: 487, end: null, source: auto_chapters, label: "corriger les défauts"}
+      - {start: 307, end: 424, source: transcript, label: "aligner, fixer un coin et souder"}
+      - {start: 434, end: 475, source: transcript, label: "nettoyer le flux"}
+      - {start: 485, end: 590, source: transcript, label: "retirer un pont"}
   "h9_0Os9QEY8":
     title: "Detailed soldering and inspection of Espressif ESP32-WROOM"
     channel: "Refik Hadzialic"
@@ -322,14 +309,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : cartes nues avec pastille centrale, carte tenue dans un étau."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : cartes nues avec pastille centrale, carte tenue dans un étau."
     note: "le dessous de U1"
-    summary: "Pastille thermique : fer par le dos à travers un trou métallisé, puis air chaud."
-    limits: "Circuits intégrés plus petits que U1. Chauffer U1 par ses 3 trous reste plus long : ne pas insister sur un module qui bouge."
+    summary: "Pastille thermique soudée au fer par le dos : un gros trou, puis des vias, avec flux et pré-étamage. Puis air chaud à 320 °C."
+    limits: "Circuits bien plus petits que U1. L'auteur juge l'air chaud difficile à maîtriser : la pièce glisse et les composants voisins fondent ou s'envolent."
     segments:
-      - {start: 137, end: 346, source: auto_chapters, label: "par les trous, au dos"}
-      - {start: 523, end: 890, source: auto_chapters, label: "air chaud"}
+      - {start: 65, end: 140, source: transcript, label: "par un gros trou, au dos"}
+      - {start: 146, end: 515, source: transcript, label: "par des vias, au dos"}
+      - {start: 645, end: 770, source: transcript, label: "air chaud, avec ses difficultés"}
   "X3Rc1s6EpSI":
     title: "How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) | Digi-Key Electronics"
     channel: "DigiKey"
@@ -339,11 +327,11 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : étamage des pastilles d'un QFN au fer, présentateur."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : étamage des pastilles d'un QFN au fer, présentateur."
     note: "air chaud"
-    summary: "Pré-étamage des pastilles, flux, préchauffage et refusion à l'air chaud d'un boîtier à pastille centrale."
-    limits: "Boîtier QFN, pas un module. L'auteur règle 300 °C et 50 à 60 % de débit sur sa station : à ajuster sur une carte d'essai."
+    summary: "Pré-étamage, flux, préchauffage vers 150 °C en 1 à 2 minutes, refusion, refroidissement lent, puis inspection et contrôle des ponts."
+    limits: "Boîtier QFN de quelques millimètres, pas un module. Station réglée à 300 °C et environ 50 % de débit. L'auteur conseille un flux sans nettoyage, car on ne peut pas nettoyer sous la pièce."
     segments:
       - {start: 232, end: 371, source: auto_chapters, label: "étamage des pastilles et flux"}
       - {start: 464, end: 637, source: auto_chapters, label: "pose, chauffe et refroidissement"}
@@ -356,10 +344,11 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : station, éponge, barrette tenue dans une plaque d'essai."
-    summary: "Préparation, position de la panne, bonne soudure, correction d'une soudure froide ou d'un pont."
-    limits: "Composants génériques, pas de JST-PH : ne pas s'attarder sur les broches de J2, son boîtier est en plastique."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : station, éponge, barrette tenue dans une plaque d'essai."
+    note: "le geste, en 4 minutes"
+    summary: "Chauffer la pastille et la patte ensemble, apporter la soudure de l'autre côté, reconnaître un joint froid, retirer un excès, nettoyer."
+    limits: "Composants à longues pattes, pliées pour tenir ; J2 se maintient autrement. Ne pas insister : son boîtier est en plastique."
     segments:
       - {start: 62, end: 176, source: auto_chapters, label: "souder un composant et juger la soudure"}
   "vAx89WhpZ3k":
@@ -371,14 +360,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : gros plan d'un joint en fusion, présentateur."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : gros plan d'un joint en fusion, présentateur."
     note: "retrait de ponts compris"
-    summary: "Traversant : geste de base, défauts, retrait de ponts."
+    summary: "Traversant : geste de base, défauts, retrait de ponts, et pourquoi ne pas apporter la soudure avec la panne (le flux brûle avant)."
     limits: "Composants génériques, pas de JST-PH."
     segments:
-      - {start: 14, end: 84, source: auto_chapters, label: "geste de base et défauts"}
-      - {start: 138, end: 184, source: auto_chapters, label: "retirer un pont"}
+      - {start: 26, end: 75, source: transcript, label: "geste de base et manque de soudure"}
+      - {start: 165, end: 180, source: transcript, label: "retirer un pont"}
+      - {start: 201, end: 240, source: transcript, label: "à ne pas faire : soudure apportée par la panne"}
   "L_zFn8HLNys":
     title: "Désoudage de composants électroniques #7"
     channel: "Olivier Becker"
@@ -388,11 +378,13 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : pompe à dessouder, fer sur des pistes de carte traversante."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : pompe à dessouder, fer sur des pistes de carte traversante."
     note: "pompe et tresse"
-    summary: "Dessoudage à la pompe puis à la tresse."
-    limits: "Traversant seulement ; les joints fins de U1 demandent une tresse étroite et du flux."
+    summary: "Dessoudage à la pompe puis à la tresse, panne posée à plat, en coupant la tresse déjà chargée."
+    limits: "Traversant sur carte simple face, fer à 350 °C. Les joints fins de U1 demandent une tresse étroite et du flux."
+    segments:
+      - {start: 369, end: 520, source: transcript, label: "tresse à dessouder"}
   "IjOh5ShVX_w":
     title: "Life Changing Tips for Wicking Solder"
     channel: "nanofix"
@@ -402,14 +394,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : carte sur tapis, rouleau de tresse."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : carte sur tapis, rouleau de tresse."
     note: "retirer un pont"
-    summary: "Préparer la tresse, rôle du flux, étamage de la panne, température, démonstration."
-    limits: "Méthodes de réparateur, avec matériel haut de gamme. L'ajout d'étain au plomb est inutile pour un simple pont."
+    summary: "Couper un petit morceau de tresse, ajouter du flux, garder la panne étamée et assez large, ne jamais tirer sur une tresse collée."
+    limits: "Jusqu'à 425 °C et plus sur des cartes à réparer : commencer plus bas. L'étain au plomb ajouté est inutile pour un simple pont. Publicité de 9:14 à 11:34."
     segments:
-      - {start: 688, end: 906, source: auto_chapters, label: "flux et étamage de la panne"}
-      - {start: 1015, end: 1175, source: auto_chapters, label: "démonstration"}
+      - {start: 87, end: 157, source: transcript, label: "couper la tresse"}
+      - {start: 694, end: 890, source: transcript, label: "flux et étamage de la panne"}
+      - {start: 1157, end: 1175, source: transcript, label: "tresse collée : ne pas tirer"}
   "uUMINoNyQPQ":
     title: "Board Bring-Up Checklist: Power On a New PCB Without Frying It"
     channel: "LA New Product Development Team"
@@ -419,10 +412,10 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : pointes de multimètre sur une carte hors tension, avec la légende « Check rails unpowered »."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : pointes de multimètre sur une carte hors tension, avec la légende « Check rails unpowered »."
     note: "la liste de contrôle, en 90 secondes"
-    summary: "Avant toute alimentation : inspection, mesure de chaque ligne vers la masse, puis alimentation à courant limité, un bloc à la fois."
+    summary: "Inspecter, mesurer chaque ligne vers la masse, alimenter à courant limité, puis essayer un bloc à la fois et tout noter."
     limits: "Résumé très court d'un bureau d'études, qui présente ses services à la fin ; les gestes ne sont pas détaillés."
     segments:
       - {start: 33, end: 58, source: author_chapters, label: "les sept étapes"}
@@ -435,13 +428,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : multimètre et présentateur."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : multimètre et présentateur."
     note: "réglage du multimètre"
-    summary: "Réglage du multimètre, différence entre le bip d'un court-circuit et celui d'une faible résistance, contrôle masse/alimentation."
+    summary: "Réglage du multimètre et sens du bip : le sien sonne sous environ 23 Ω, donc un bip ne prouve pas toujours un court-circuit."
     limits: "Teste des circuits intégrés isolés (555, 74LS00). Sur la carte, des condensateurs déchargés peuvent faire biper brièvement."
     segments:
-      - {start: 278, end: 447, source: author_chapters, label: "multimètre et recherche de court-circuit"}
+      - {start: 286, end: 373, source: transcript, label: "brancher le multimètre et comprendre le bip"}
+      - {start: 398, end: 430, source: transcript, label: "contrôle masse/alimentation"}
   "M1B4t4Ukrwk":
     title: "Safe Circuit Board Power-Up: Troubleshoot like a Pro"
     channel: "Altium Academy"
@@ -451,11 +445,11 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur au banc, alimentations, multimètre et caméra thermique."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur au banc, alimentations, multimètre et caméra thermique."
     note: "première mise sous tension"
-    summary: "Première mise sous tension d'une carte neuve. L'article d'Altium qui intègre la vidéo décrit : résistance de chaque ligne vers la masse, alimentation limitée en courant, puis tensions."
-    limits: "Caméra thermique facultative. Notre limite de 50 mA et l'ordre des étapes priment."
+    summary: "Résistance de chaque ligne vers la masse (quelques centaines d'ohms ou moins : suspect), branchement sortie coupée, départ à 50-100 mA, puis vérification des tensions."
+    limits: "Caméra thermique facultative. Notre limite de 50 mA et l'ordre de nos étapes priment."
     segments:
       - {start: 43, end: 208, source: auto_chapters, label: "mesurer les résistances"}
       - {start: 208, end: 358, source: auto_chapters, label: "première alimentation"}
@@ -469,12 +463,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : réglages en façade d'une alimentation double."
-    summary: "Utilisation de base d'une alimentation de laboratoire, dont le réglage de la limitation."
-    limits: "Présentation de l'instrument, pas d'une carte neuve."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : réglages en façade d'une alimentation double."
+    note: "régler la limite de courant"
+    summary: "Réglage de la tension et de la limite de courant, juste au-dessus de la consommation attendue."
+    limits: "Le court-circuit qui sert au réglage se fait **aux bornes de l'alimentation, jamais sur la carte**. L'auteur laisse souvent 1 A et reconnaît que ce n'est pas la bonne pratique ; pour nous, 50 mA."
     segments:
-      - {start: 285, end: 600, source: author_chapters, label: "régler la limitation"}
+      - {start: 183, end: 256, source: transcript, label: "régler la limite"}
+      - {start: 284, end: 391, source: transcript, label: "choisir sa valeur"}
   "hyN3iTemDf4":
     title: "Reversing the Polarity on LiPo Battery JST Connectors"
     channel: "PTSolns"
@@ -484,13 +480,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : batterie et fiche JST, extraction d'un contact à la pointe."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : batterie et fiche JST, extraction d'un contact à la pointe."
     note: "si la fiche est inversée"
-    summary: "La polarité des fiches JST-PH 2 mm varie selon les vendeurs ; comment inverser les contacts proprement."
-    limits: "Ne remplace pas la mesure au multimètre. Sortir un seul contact à la fois : deux contacts nus qui se touchent mettent la batterie en court-circuit."
+    summary: "Les deux sens de câblage des fiches JST-PH 2 mm existent selon les vendeurs ; inverser les contacts sans abîmer le verrou."
+    limits: "Ne remplace pas la mesure au multimètre. **La vidéo sort les deux contacts avant de les remettre : isoler le premier au ruban**, sinon ils peuvent mettre la batterie en court-circuit. Une ou deux fois au maximum par fiche."
     segments:
-      - {start: 76, end: 345, source: author_chapters, label: "méthode et exemple"}
+      - {start: 14, end: 77, source: transcript, label: "les deux conventions"}
+      - {start: 77, end: 345, source: transcript, label: "inverser les contacts"}
   "Fj0XuYiE7HU":
     title: "DIY LiPo Charge/Protect/5V Boost Circuit"
     channel: "GreatScott!"
@@ -500,13 +497,13 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : petit circuit imprimé de charge, vu de près."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : petit circuit imprimé de charge, vu de près."
     note: "rôle des circuits de charge et de protection"
-    summary: "Conception d'un petit circuit de charge et de protection pour une cellule LiPo."
-    limits: "Autre circuit, avec sortie 5 V. **Ne pas le reproduire** : notre carte a son chargeur et la batterie doit avoir sa propre protection. Vidéo parrainée."
+    summary: "Rôle du chargeur (TP4056) et de la protection contre la décharge et le court-circuit (DW01)."
+    limits: "**Ne pas reproduire** : charge à 580 mA, sortie 5 V, première version ratée. Notre carte a son chargeur, et la batterie doit avoir sa propre protection. Vidéo parrainée par JLCPCB."
     segments:
-      - {start: 166, end: 270, source: auto_chapters, label: "partie charge et protection"}
+      - {start: 166, end: 270, source: auto_chapters, label: "charge et protection"}
   "V2rnSN_lwjM":
     title: "PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)"
     channel: "Simon Gelo"
@@ -516,11 +513,11 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur seulement."
     note: "le rôle de chaque fichier"
-    summary: "Rôle des Gerbers, des perçages, du fichier de placement et de la BOM, sur un exemple KiCad."
-    limits: "Ne montre pas le site de Seeed, ni les rotations et pièces non montées d'après ses chapitres."
+    summary: "Rôle des Gerbers, des perçages, du fichier de placement et de la BOM ; pourquoi la référence fabricant (MPN) compte, comme chez Seeed."
+    limits: "Les écrans d'envoi sont ceux de PCBWay, pas de Seeed. Ni rotations, ni pièces non montées."
     segments:
       - {start: 28, end: 271, source: author_chapters, label: "les fichiers et un exemple"}
   "6O7aJwVFwW0":
@@ -532,13 +529,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur seulement."
     note: "configurer OpenThread, en espagnol"
-    summary: "Configuration d'OpenThread dans ESPHome sur ESP32-C6 ou H2, avec un chapitre « Thread n'implique pas Matter »."
-    limits: "En espagnol (activer les sous-titres traduits). Sa conclusion sur une consommation élevée ne vaut pas pour nos réglages : notre firmware est un appareil MTD qui dort entre deux interrogations."
+    summary: "Bloc `openthread` avec le code TLV copié depuis Home Assistant, IPv6 activé, ajout par l'intégration ESPHome et mise à jour par Thread, plus lente. Confirme que Thread n'implique pas Matter."
+    limits: "En espagnol, sous-titres de l'auteur. Selon la vidéo (août 2025), ESPHome n'avait pas de mode économe sur Thread : ce n'est plus le cas de notre configuration (`MTD`, `poll_period`)."
     segments:
-      - {start: 77, end: 320, source: author_chapters, label: "Thread sans Matter, matériel et configuration"}
+      - {start: 156, end: 223, source: transcript, label: "configurer OpenThread"}
+      - {start: 279, end: 320, source: transcript, label: "ajouter l'appareil"}
   "JO584nduPug":
     title: "How to Add a Thread Relay to Home Assistant (100% Local Control)"
     channel: "Gevako"
@@ -930,6 +928,21 @@ videos:
     limits: "De 2017 : suivre Nuand pour les commandes actuelles. Ni 433 MHz ni OOK. La suite de la série porte sur l'attaque de réseaux mobiles : s'arrêter à cette vidéo."
     segments:
       - {start: 255, end: null, source: auto_chapters, label: "préparation et mise à jour du firmware"}
+  "V_HkMbssIGE":
+    title: "Comment souder (pour l'électronique) quand on débute ? TUTO"
+    channel: "Tom's Basement"
+    language: fr
+    published: 2024-11-30
+    duration_s: 572
+    status: replaced
+    replaced_by: "DJH7VLGJ4fs"
+    reason: "Montre la soudure posée d'abord sur la panne, puis portée sur la pièce : deux autres vidéos du guide expliquent que cela brûle le flux et donne des joints froids. L'auteur précise qu'il n'est pas un professionnel. Son flux (Griffon S39) n'est pas établi comme adapté à l'électronique."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : fer à la main près d'une petite carte, station réglée à 300."
+    summary: "Bases de la soudure pour débuter."
+    limits: "Méthode déconseillée."
   "v9FglN80EMM":
     title: "Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly"
     channel: "Neumi"

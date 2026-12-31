@@ -25,6 +25,8 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 - [Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, 3:10) : capturer une chute de tension
 - [Lesson 4: Triggering Part 1](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight Hands-On, EN, 6:04) : déclenchement de l'oscilloscope
 
+*Vidéos non visionnées. Transcription lue : 0 sur 4. Les autres passages viennent des chapitres YouTube.*
+
 <!-- videos:alimentation:fin -->
 
 Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revoir U3 ou le chemin d'alimentation avant toute autre fabrication.
@@ -95,6 +97,8 @@ La durée visible va du premier front montant au dernier front descendant : la p
 - [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, 12:05) : signal 433 MHz de prises télécommandées
 - [low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho) (Marcel Post, EN, 11:31) : comparer huit antennes 433 MHz
 - À lire : [Nuand : bladeRF x40](https://www.nuand.com/product/bladerf-x40/), [Analyser un signal OOK 433 MHz avec une bladeRF xA4 et rtl_433 (article)](https://gerboise.fr/blog/analyzing-433-mhz-signals-with-bladerf/)
+
+*Vidéos non visionnées. Transcription lue : 0 sur 5. Les autres passages viennent des chapitres YouTube.*
 
 <!-- videos:radio:fin -->
 
