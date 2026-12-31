@@ -49,6 +49,8 @@ Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée
 - [3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=668s) (ModBot, EN, 16:36) : PETG
 - [Pourquoi et comment imprimer de l'ASA ?](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=560s) (Polyfab3D, FR, 26:33) : ASA
 
+*Vidéos non visionnées. Transcription lue : 0 sur 4. Les autres passages viennent des chapitres YouTube.*
+
 <!-- videos:boitier:fin -->
 
 Modèle 3D de la carte à importer : `kicad-cli pcb export step --subst-models -o carte.step hardware/garage-gateway.kicad_pcb`. Les composants n'y figurent que si les modèles 3D de KiCad sont installés.

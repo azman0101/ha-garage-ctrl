@@ -69,6 +69,8 @@ Le brin est **volontairement gravé trop long** : le solveur trouve une fréquen
 - [019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=303s) (HB9BLA Wireless, EN, 10:48) : même démarche, sur une antenne imprimée
 - [PCB Antenna - How To Design, Measure And Tune](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4184s) (Robert Feranec, EN, 1:35:32) : coax et réseau d'accord
 
+*Vidéos non visionnées. Transcription lue : 0 sur 4. Les autres passages viennent des chapitres YouTube.*
+
 <!-- videos:antenne:fin -->
 
 ## Portée à 15 m (estimation)

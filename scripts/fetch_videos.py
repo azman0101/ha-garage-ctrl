@@ -6,7 +6,7 @@
 """Récupère métadonnées et transcriptions des vidéos du guide, puis commit et push.
 
   uv run scripts/fetch_videos.py
-  uv run scripts/fetch_videos.py --cookies-from-browser firefox   # si YouTube bloque
+  uv run scripts/fetch_videos.py --cookies-from-browser firefox   # si YouTube demande de se connecter
 
 Sans uv : pip install "yt-dlp[default]" pyyaml, puis python3 scripts/fetch_videos.py
 Tout arrêt (blocage, erreur, Ctrl+C) commit et pousse ce qui est déjà récupéré ; relancer reprend la suite.
@@ -24,7 +24,8 @@ BRANCHE = "docs/videos-apprentissage"
 CHAMPS = ("id", "title", "channel", "duration", "upload_date", "language", "availability", "chapters", "description")
 BLOCAGE = ("not a bot", "Sign in to confirm", "HTTP Error 429", "Too Many Requests")
 
-ATTENTES = (60, 180, 300)  # secondes avant de réessayer une vidéo quand YouTube limite le débit
+ATTENTES = (60,)  # secondes avant de réessayer une vidéo refusée
+BLOCAGES_MAX = 3  # vidéos refusées de suite avant l'arrêt : une seule ne doit pas bloquer les autres
 
 
 def git(*a, capture=False):
@@ -38,17 +39,18 @@ def yt_dlp(args, cookies):
 
 
 def choisir_piste(info, langue):
-    """Sous-titres de l'auteur d'abord, sinon automatiques, dans la langue parlée (jamais une traduction)."""
+    """Sous-titres de l'auteur d'abord, sinon automatiques, dans la langue parlée.
+
+    Une piste automatique sans « -orig » peut être une traduction, que YouTube refuse souvent (429).
+    """
     manuels = [k for k in info.get("subtitles") or {} if k != "live_chat"]
-    autos = list(info.get("automatic_captions") or {})
+    originaux = [k for k in info.get("automatic_captions") or {} if k.endswith("-orig")]
     for code in dict.fromkeys(x.split("-")[0] for x in (info.get("language"), langue) if x):
-        for k in manuels:
-            if k.split("-")[0] == code:
-                return k, "auteur"
-        for k in (f"{code}-orig", code):
-            if k in autos:
-                return k, "automatique"
-    return next(((k, "automatique") for k in autos if k.endswith("-orig")), (None, None))
+        for pistes, origine in ((manuels, "auteur"), (originaux, "automatique")):
+            for k in pistes:
+                if k.split("-")[0] == code:
+                    return k, origine
+    return (originaux[0], "automatique") if originaux else (manuels[0], "auteur") if manuels else (None, None)
 
 
 def ecrire(chemin, contenu):
@@ -138,6 +140,7 @@ def recuperer(i, langue, cookies):
 
 
 def recuperer_tout(videos, cookies, pause):
+    refus = 0
     for n, (i, v) in enumerate(videos.items(), 1):
         if terminee(i):
             continue
@@ -147,13 +150,14 @@ def recuperer_tout(videos, cookies, pause):
             except Exception as e:  # une vidéo illisible ne doit pas arrêter les autres
                 etat, detail = "erreur", f"{type(e).__name__} : {e}"[:200]
             print(f"[{n}/{len(videos)}] {etat:7} {i} {v['title'][:50]} ({detail})", flush=True)
-            if etat != "bloque":
+            if etat != "bloque" or attente is None:
                 break
-            if attente is None:
-                print("\nYouTube bloque toujours. Relancer plus tard, ou avec --cookies-from-browser firefox (chrome, edge, safari).")
-                return
-            print(f"    YouTube limite le débit : nouvel essai dans {attente} s (Ctrl+C : arrêter et envoyer l'acquis)", flush=True)
+            print(f"    Refus de YouTube : nouvel essai dans {attente} s (Ctrl+C : arrêter et envoyer l'acquis)", flush=True)
             time.sleep(attente)
+        refus = refus + 1 if etat == "bloque" else 0
+        if refus == BLOCAGES_MAX:
+            print("\nPlusieurs refus de suite. Relancer dans quelques heures, avec --pause 20.")
+            return
         time.sleep(pause)
 
 
@@ -211,6 +215,9 @@ def main():
             if hasattr(signal, nom):
                 signal.signal(getattr(signal, nom), signal.SIG_IGN)
         faits = sum(map(terminee, videos))
+        reste = [i for i in videos if not terminee(i)]
+        if reste:
+            print(f"\nReste à récupérer : {', '.join(reste)}")
         print(f"\n{faits}/{len(videos)} vidéos terminées, dont {len(list(SORTIE.glob('*.txt')))} transcriptions.", flush=True)
         if not a.no_push:
             publie = publier(faits, len(videos))
