@@ -1,0 +1,22 @@
+[0:02] bonjour et bienvenue sur tutoyo donc là on va comme expliqué dans mon tutoriel faire la calibration du nano vna
+[0:12] l'objectif est de tester une antenne qu'on verra dans la prochaine vidéo donc la première étape dans la calibration ça va être de régler déjà la plage de
+[0:22] fréquence du test donc là on va sur la partie start euh par exemple commencer à 300 MHz notre plage de fréquence et puis
+[0:32] euh l'arrêter sur 600 MHz donc là on va bien faire nos tests entre 300 et 600 MHz c'est affiché en bas sur les sur les plages entre Start et stop ensuite pour
+[0:43] la calibration donc comme on l'a vu euh sur le tuto hein il faut aller dans le menu ici cal calibrate et faire dans l'ordre une
+[0:53] calibration donc avec le le bouchon euh qui correspond euh ici euh euh à un bouchon ouvert donc là on clique sur Open la
+[1:06] calibration se fait pour ce ce bouchon là ensuite on fait le petit bouchon court-circuit donc on reconnait petit
+[1:16] bouchon court circuit au bout on voit bien que les deux pistes sont sont collé sont connecté on clique sur short la calibration se fait pour short et
+[1:26] ensuite on finit par le load donc on met la petite charge de 50 Ohm d'impédance toujours sur le port 1 puisqu'on fait de la mesure
+[1:37] S11 et donc on s'arrête à open short et load on n'est pas obligé de faire le SH puisque on ne va pas utiliser le port 2 hein pour mesurer notre notre antenne donc là une fois qu'on a fini on clique
+[1:48] sur donne on sauvegarde dans un des réglages disponibles donc dans le 6 par exemple voilà donc là on a bien notre nano vna qui est calibré alors on
+[1:58] vérifie bien là il est open on a rien de connecté ou on met le bouchon open ça revient au même on est bien à droite de la bague de Smith si on met le bouchon
+[2:08] court-circuit on doit être à gauche de la bague de Smith donc là je suis avec le bouchon open on voit bien qu'on reste à droite et le bouchon court circuit hop
+[2:19] on voit bien qu'on arrive à gauche de la bague de Smith ici sur le dernier cercle et puis avec la charge on doit arriver sur le deuxième cercle
+[2:29] toujours avec une partie imaginaire à zéro le J doit être à zéro ici on est bien sur le 50ô d'impédance avec ici une
+[2:40] partie imaginaire très faible don on est à in 100 milli voilà donc là le Nano vna est maintenant calibré donc là pour les
+[2:51] traces je vous montre juste par défois elles sont bien configurer mais si on veut changer les traces d'affichage donc ici dans le display on choisit la la trace qu'on veut afficher ou modifier
+[3:01] par exemple là j'ai les traces 01 2 qui sont bien configurées donc 0 étant en jaune le log mag en bleu la bag de Smith
+[3:12] en vert le SWR et par exemple si on veut rajouter une trace he trois donc il a le clique sur la trace il y a un petit a qui apparaît qui veut dire qu'on va
+[3:22] configurer cette trace et là on choisit le format de cette cette trace he donc par exemple là il y a le délay qui est configuré on peut très bien imaginer d'afficher autre chose par rapport aux
+[3:34] différents réglages qui sont possibles donc là bon je vais laisser cette trace là désactiver donc la trace 3 je la désactive voilà donc là on peut tout
+[3:44] simplement mesurer la qualité de notre antenne donc ça on verra ça dans la prochaine vidéo

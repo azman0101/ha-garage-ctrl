@@ -1,0 +1,47 @@
+{
+  "id": "2XSAcWZh4DQ",
+  "title": "Two Protocols, One Device, Zero Add-ons",
+  "channel": "Using the Wrong Words On Porpoise",
+  "duration": 485,
+  "upload_date": "20260326",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 32
+    },
+    {
+      "start_time": 32,
+      "title": "Credits",
+      "end_time": 56
+    },
+    {
+      "start_time": 56,
+      "title": "What I've done",
+      "end_time": 176
+    },
+    {
+      "start_time": 176,
+      "title": "Setup Home Assistant to access an external OTBR",
+      "end_time": 310
+    },
+    {
+      "start_time": 310,
+      "title": "Add a new thread matter device",
+      "end_time": 418
+    },
+    {
+      "start_time": 418,
+      "title": "Matter and Thread on one device",
+      "end_time": 485
+    }
+  ],
+  "description": "In this video, I walk through the full setup of Thread OBR (Open Thread Border Router) running directly on the SMLight SLZB‑MR3U — no USB passthrough, no extra hardware, and no Home Assistant add‑on required. \n\nThis update lets the SMLight  SLZB‑MR3U run Zigbee AND Thread in one device, making your smart home cleaner, faster, and easier to manage. I show the firmware update, configuration steps, Home Assistant integration, Matter pairing, and how to get your Thread devices connected through the new onboard OBR.\n\nIf you're using the  SMLight SLZB‑MR3U or planning to upgrade your smart home network, this guide will walk you through everything step‑by‑step.\n\n\n👍 Like & Subscribe if this helped — it really supports the channel!\nSubscribe for more - https://www.youtube.com/channel/UC2ApL51kOA9bnJOLxjducnw?sub_confirmation=1\nV I D E O S    T O    W A T C H    N E X T :\nBeginning Home Assistant - https://www.youtube.com/watch?v=r_7NcEOw4T8&list=PLgFmYLxo1n9ugpGH2RIdfxEnvxAbrMV6w\n\nI've finally told my suitcases there will be no holiday this year. Now I'm dealing with the emotional baggage.\n\nJoin me on Social Media\nhttps://www.instagram.com/wrongwordsonporpoise/\nhttps://www.facebook.com/groups/1478616899489122\nhttps://x.com/WWOnPorpoise\nhttps://www.tiktok.com/@wrong.words.on.porpoise?lang=en\n\nWant to Help me out\nhttps://www.patreon.com/UsingTheWrongWordsOnPorpoise\nBuy a product from  - https://www.onporpoise.co.uk/recommendations/\n\nInquiries: hello@onporporise.co.uk\n\n#HomeAssistant #SmartHome #Thread #Matter #Zigbee #SLZBMR3U #OpenThread #BorderRouter #HomeAutomation #SmartHomeTech #SMLight \n\n\nChapters\n00:00 Intro\n00:32 Credits \n00:56 What I've done\n02:56 Setup Home Assistant to access an external OTBR\n05:10 Add a new thread matter device\n06:58 Matter and Thread on one device",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

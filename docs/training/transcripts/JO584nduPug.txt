@@ -1,0 +1,13 @@
+[0:00] In this video, I'll show you how to add a thread relay to home assistant using ESP home overopen thread. No Wi-Fi, no cloud, just local control. [muziek]
+[0:11] Let's go. First, we connect the smart relay to a PC using a USB cable. The green LED will now start blinking.
+[0:22] Next, let's retrieve the TLV code of the active thread network from Home Assistant. Go to settings thread [muziek] en klik
+[0:32] info icon. Copy the entire TLV code.
+[0:43] Open een new tab en go to gevaco.com/threat. Connect the relay by selecting the correct comport and clicking connect.
+[0:57] Paste the TLV code into the text field and then click on provision.
+[1:07] You can close the step. Now we need to be patient and wait until the green LED stays on continuously. After that, it might take a moment
+[1:18] before the relay becomes visible in home assistant. Go to settings, devices and services and check if the relay has been found.
+[1:30] Click on add and then on submit. Optionally, select a room and click finish.
+[1:43] The relay is now fully functional and can be controlled from home assistant. In the data you can see the thread
+[1:54] network channel and the role of the device. [muziek] The border router determines which role a device gets. In this case, you can see that the relay
+[2:05] ultimately takes on the role of router. And that's all there is to it. If you found this useful, like this video, leave a comment below or check the link
+[2:15] in the description for the hardware. [muziek] See you in the next one.

@@ -1,0 +1,62 @@
+[0:00] hello Martin here and welcome to another video last few days I was playing with these radio-controlled plaques and for a
+[0:11] long time I wanted to create some gateways some one transmitter which will control all radio plugs garage door
+[0:21] my remote-controlled projection screen and a lot of other things in the future so I bought a software-defined radio
+[0:32] create a library for big clown and I would like to present how easy is to copy the code from your garage or from
+[0:42] some radio plaques this will show you how to hack 433 megahertz devices with on-off keying which is also a eskimo
+[0:55] duration or okay modulation Malaysian and I also show how to use universal radio acre so let's start so we would
+[1:09] like do the same you will need 2 core module some battery module and for example battery module to press and to send your hecht signal for transmitting
+[1:24] I use this module 433 megahertz with some antenna on it but you can choose any kind module would you like also
+[1:39] download and install sorry universal radio hacker here are the instructions and it is Python application which you
+[1:50] just download and run you can also install install it for higher and then
+[2:00] you will also need pic on to chain two chain which is package of compilers so you can download one exam
+[2:12] on Windows or you can follow these instructions on install it on the Linux or for example Mac OS everything is
+[2:23] documented in documentation Porter alright so here's the library as you can
+[2:33] see it is it is not right now in the official main branch but it doesn't matter all you have to do is clone this
+[2:43] repository so in Windows open your background tool chain command line and you have to clone recursive this
+[2:54] repository okay okay we are cloning small cheat lessons okay
+[3:08] we can keep it cloning again okay don't forget the recursive because this will also clone other folders so now we can
+[3:21] keep this and we can look on universal radio Hecker which is here and the first thing I'd like to make sure is if my frequency is
+[3:31] right so I will use this spectrum analyzer first choose rtl-sdr frequency somewhere about 433 megahertz and I press Start and this waterfall and
+[3:43] spectrographs spectrum is displayed and I press the button and I immediately see the frequency the remote is transmitting
+[3:59] if I choose for I'm not a radio expect but if if I choose not sure why it disappeared okay again
+[4:12] if I choose exactly the middle then in SDR there's there's such there's one thing that you cannot sample exactly on
+[4:23] that frequency would you select it I don't know why so I choose slightly offset like I will click somewhere like here and the frequency is copied to this
+[4:36] input box and that's all I have to do in the first step I can close this dialog and now I will record the transmission so again rtl-sdr frequency stays and I
+[4:50] press start and I press the on button like that stop I can zoom to take a look
+[5:00] on how quality is our signal okay here's the 433 sign so this this seems okay and
+[5:10] you need to save this so I will say and when I close this it is automatically
+[5:20] opened in the main application okay the first thing I have to do is choose the right modulation which is a SK and now I
+[5:32] can try my luck and press out to detect parameters right now you can see small smile on my face because it seems like bit land is detected all right and also
+[5:44] as you can see every message seems similar which is good good thing so right now I will focus on the first
+[5:55] packet and I can do some basic checks because sometime this bit land is not detected right so you can always select
+[6:08] this smallest part the smallest part of the message which is the bit and you can take a look on the length and the length should be similar to 700 okay so if I
+[6:19] choose something like it's close to 700 microseconds which is this and the second thing you can check is how your bits are aligned so I can
+[6:30] select these bits and I can take a look how its snapping on the spaces on the
+[6:40] transmission if it's a if it's not aligned perfectly you can increase this error tolerance increase or decrease I'm not sure you have to experiment with
+[6:50] these two numbers if it's not dictated detect it alright okay now I can move to the demodulation and here is the
+[7:00] threshold I have to set you can see this signal is quite clear so it doesn't matter when I wear I exactly put this threshold also there's a filter which I
+[7:10] can apply but it's not necessary something something this is broke so I will not use this filter and now I can
+[7:21] switch to the hex and as you can see the repeated messages the packets all are the related the same which is fine so
+[7:32] you can be sure that your demodulation is done perfectly fine perfectly okay so I can copy this hex string to the
+[7:44] clipboard and I will remember this number 700 okay here it's already the git git clone it's already done so in
+[7:54] Windows or Linux I suggest calling code from here because it will also include the GCC compiler paths okay and project
+[8:09] is opened then open app application and here are a few things to notice first is that here is the initialization of the
+[8:20] library and it's set on Finn 10:15 and as you can see
+[8:32] then sorry pin 17 so data is pin 17 this is just the GPIO s and there's VCC on
+[8:45] pane 16 which means I will turn this GPIO to 1 and on pin to 15 is a G and D so I put a 0 here ok and here is the
+[9:07] other important thing this is a button event handler and every time you press the button this function is called and the function is located here and this
+[9:17] SDK can can see if you just click on the button or if you hold at the bottom so right now I will put the code here on
+[9:30] the click so bit land was 700 and the string is I will place the string from my clipboard save it and build this
+[9:42] example by ctrl shift B ok perfect
+[9:52] there is no task but it's not detected Thank You Visual Studio ok doesn't
+[10:02] matter we can build it right here so I will go to the project directory and call make 8 for 8 cores
+[10:16] so now after few second its billet so I'll connect core module to the USB and now I can flash the code VCF flesh is that busy it automatically
+[10:28] detects I have only one serial port on the computer so I was like this zero and its flashing so I can turn off
+[10:39] this plug and if I'm lucky right now so if I'm lucky and then after I press this button this plug will turn on and it is
+[10:49] perfect so you see that I have recorded the message and replied the same message
+[10:59] from this module I also have a remote control for my projection screen which you can see right here it is similar to this radio plots and I've also recorded
+[11:11] to signal with universal radio ecker it is a little bit longer and has different betrayed actually there are two pockets
+[11:21] so on this command which has to be sent with a small 5 millisecond delay and I put this coat on the event hold so when
+[11:32] I heard this button it will send radio signal to this projection screen ok and
+[11:43] you can see it's working so I can stop it and put it back with original remote control so I hope you've liked this
+[11:53] video let me know if you would like to know more about this hiking or universal radio hacker and see you in the next video bye

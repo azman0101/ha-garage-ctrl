@@ -1,0 +1,167 @@
+[0:00] Hi, I'm Josh and welcome to Electronics Unscripted, where we take an unscripted and intuitive look at topics in electronics.
+[0:10] Today, what we're going to be doing is walking through the process of getting a PCB design that you developed in KYAD submitted to JLC PCB for manufacturing.
+[0:23] And there are a number of plugins that we're going to use to facilitate this process. So, I'm going to walk you through what each one of those plugins are, how they work, and how they help in the process. It's not a perfect process
+[0:35] by any means. I come from Easy EDA, which is I don't know, it's about as perfect as you'd want to get if you're going to submit things to JLCPCB.
+[0:45] But one of the downsides of it is that you're really locked in to JLCPCB. There's, you know, you really can't submit a design anywhere else. you can't
+[0:55] take your design and export it and send it to PCB PCB way. You also it's not very easy to share your design. So if you wanted to put your uh design up in
+[1:06] GitHub or something like that, that's not really a great way to do it. So I was attracted to learning uh Kyad. I'm still learning. I'm by no means an expert in Kyad. I'm good enough to be
+[1:17] dangerous. I can mostly do everything that I used to be able to do in easy EDA, but I found it to be incredibly difficult to find the components and the
+[1:28] footprints and the symbols and so forth that you need in order to make that process transparent, smooth. This video will walk you through the individual
+[1:39] plugins that you need and then the process that you need to follow as you develop your schematic and your PCP layout to make sure that everything's going to flow smoothly when you finally
+[1:50] go to submit it to JLCPCB. So, what we're going to do is we're going to start out in Kyad and walk through some of the plugins that you need to install to be able to um take
+[2:03] your your project fully from schematic all the way to production. So, here's the list of plugins that I installed to support taking your your project
+[2:13] production with JLCPCB. So, the fabrication toolkit is important. What this does is it makes sure that for the most part when you go to export your
+[2:24] gerbers and your placement files and your bill of materials, they're properly formatted for JLCPCB and you're not going to have any problem with them. Impart Guey is uh I'm
+[2:37] assuming that's a misspelling of import. It kind of barely works, but it's a really good tool for if you can find the LCSSE part number, the website, you can enter it into import guey, and it will
+[2:49] pull down the footprints uh for it. It will pull down the schematics for it, uh the symbol library for it, and the 3D library for it. The last plugin is the
+[3:00] JLC PCB Kyad library. This is super cool. Um, what it is is somebody who's gone and done all this work for us for
+[3:10] most of the basic or preferred parts in the JLC PCB library. The preferred parts, if you don't know, are the ones that are going to be cheaper. If you don't use a preferred part and you're
+[3:21] using the economic uh assembly, and again, this doesn't matter if you're not doing assembly. If you're assembling it yourself, it another business. I don't
+[3:31] assemble things myself. I usually have them do it for me and I try to get the economic assembly. And if you do the economic assembly and you are not using a basic part, they're going to charge
+[3:41] you three bucks per part. Not per part, but per type of part. So basically per part number. If you get 10 of them, there's a $3 charge. And that's because when they're assembling these and
+[3:52] they're placing pick machines, they physically have to load in another spool because, you know, it's kind of a unique part. it's very unlikely that anybody else would be using that part in a run that
+[4:02] day. So, they have to stop their machine, they have to load in the spools with all of your parts and then go forward. Whereas, if you get one of the basic parts, they can run your project through a bunch of machines that have
+[4:13] all those preferred parts all already preloaded. So, it's much cheaper for them to do that way. So, the JLC PCB Kyad library is the library that will
+[4:23] basically make it so that you can just search for a 100 nanofharad capacitor and find find a component that's going to be one that's in their inventory, one that's a basic component, so it's not
+[4:33] going to cost you any extra, and then also it has the full symbol library, the the footprint, and the 3D all preconfigured for you. So, you don't don't even have to worry about it if you
+[4:43] pick from that. And I'll show you how that works in a second. So, the fabrication toolkit is available in the regular KYC plug-in library. That's
+[4:53] awesome. Impart GU is also available in the regular Kyad library, but there's a little bit of a hitch, at least in Kyad 9. It did not
+[5:04] install properly for me. So, I'll walk you through a possible fix for that if you have any issues with it. And then the final one, the JLC PCB Kyad library.
+[5:14] You need to install that manually. So, here's the GitHub for the JLCPCB Kyad library. Nice description of it. And then it has the installation
+[5:24] instructions for this. You want to add a custom repository in the kyad manager. So if we come in here and we go to repositories and manage, you can see
+[5:37] I've already added this one here. So you just want to click plus uh add the repository and click okay. And then from here you select that repository that
+[5:48] you've installed. Uh, and then you can see the new uh, JLC PCP Kyad library. And again, we've we've already got it here, but I think we can go ahead and do
+[5:58] an update. So, if you're running for this for the first time, you'd be installing it. And then after you're done installing it or updating it, you say apply pending changes and it's
+[6:08] downloading. So, yeah. So, I've got the JLC PCB Kyad library here as well. And we'll see how this works when we're picking parts in the schematic editor. Then we've got to do a little bit of
+[6:19] support for import guey uh for Kyad when it installs things. I'll show you the kind of the wacky uh guey interface of
+[6:29] this. So I think I need to go into my ECB here. And if we go to tools uh external plugins and we do import guey. What I typically tend to do is I
+[6:39] come down here and I give it a part number uh and do the manual import and do auto kyad settings. So let's go ahead and get an apart from them. So lc.com
+[6:57] LTV 247 that looks fun. Let's go ahead and do copy the LCSC part number. And if we put that in here,
+[7:08] the library save location. So that's the current location of my current project. And I'm going to go ahead and say manually import.
+[7:18] Uh it says it imported that part number. It made a symbol which is for your schematic. It made a footprint which is for your PCB. Also did a 3D model. So if you take a look in our finder, you can
+[7:28] see so here is the symbol. The uh footprint is in here. and the 3D models are in here. The next
+[7:38] part is is that we have to tell Kyad that there's something out here in these directories for it to use. So it doesn't
+[7:48] know anything about this directory kind of by default. So there's two particular places that we need to go in Kyad to link it up. So, this is really good for is if you don't have a basic part, if
+[7:59] you know the LCSC part number, uh you can get a part into here. We're in the PCB editor right now. And from the PCB editor, you can go into your manage
+[8:09] footprint libraries. And you can see the global libraries that we have. We don't want that. We want a project specific library list. You could manage this as a global library as well. So if you wanted
+[8:20] to basically share all the parts you've ever downloaded from JLCPCB, but you'd have to be a little more careful to download them into an external directory, not into your
+[8:30] project directory. For simplicity here, I'm just putting them in my project directory right here. So this is just going to be a project specific library. The nickname needs to be easy ADA
+[8:40] spelled like that. If you use anything else, things will break. Not quite sure why that is, but it just is. That's that. You just configure it this way and Bob's your uncle. Now we're going to go
+[8:50] over to the schematic editor, manage our symbol libraries. So we click over to the project uh specific libraries and here we see the easy8 and it's linked to
+[9:00] the kyad sim the uh symbol library basically. And that's that. So basically now we can use those components in our
+[9:12] layout. So if I wanted to place a symbol So I just searched for the LCSC part
+[9:24] number and you see in the EDA easy EDA subdirectory there um we get this part. Great. So what we're going to do is
+[9:34] we're going to start from scratch on this schematic. I've got an existing schematic here which I took a little screenshot of and we're going to we're just going to zoom right in on this. So,
+[9:46] this is a TI switch mode power supply. It takes 12 volts down to 5 volts. So, we're going to go find that part in
+[9:56] LCSC. And this is weird. In order to do I don't think we can get to the plug-in directory. we had to switch over to the PCB editor and then did tools external
+[10:07] plugins import guey. I'm not sure why that is. So, we're going to give it that part number manually import it. So, we're going to go back to our schematic editor and go ahead and place this
+[10:20] symbol. Give it that part number. And there we have our part. Okay. So, this is great. Uh, one of the things we're going to do, and this is a nice little trick, uh, I didn't know this early on,
+[10:32] but you can edit these symbols to have a layout that's more appropriate to kind of creating a clean schematic. Uh, so I can go ahead and I can edit this. Click
+[10:44] edit, and I can edit the symbol. And here we're in our symbol editor and we're going to put uh L1 up here
+[10:59] B in VN EN Do
+[11:09] [Music] [Music]
+[11:32] Okay, great. So, we've got this component, the switch mode power supply driver with our pins in the right order. Go ahead and save that. And there, now
+[11:42] we can see this component is properly configured. So, we need a 10 kiloohm resistor. So, we're going to go ahead and place a symbol and we'll do 10k.
+[11:54] Immediately, we see PCM JLC PCB uh resistors. So, these are all of the 10K resistors. And I think I'm just going to go for a basic 0603, which is a
+[12:07] moderate size. I guess I could go for a bigger one, but I'm not going to be hand assembling this. So, 0603 is just fine. Put this one in here. What other
+[12:18] resistors do we have in here? We have a 100k resistor. So, let's go ahead and do that again. Place the symbol 100 kiloohm
+[12:30] and we're going to go for 063 again and place this roughly over here. Uh we've got two of them. So there is our little
+[12:42] voltage divider. I think that's it for resistors. Let's go ahead and get this 1.5 microhenry inductor into our project. So I'm going to go find it in
+[12:53] our old one. And I've got the part number available. PCB editor. Uh import guey and import this one and place our
+[13:06] inductor. So there we can see that.
+[13:17] Just going to slide all this down so I've got a little more space here to work.
+[13:27] that guy there. Then I think all we've got left are all of the various capacitors here. And these should all be relatively standard
+[13:37] capacitors. I need 22 microfarads. So I'm going to go to the place menu here and I'm going to place a symbol and
+[13:47] we're going to go 22 microfarad. So, we got 603 and 803. And here we're going to go for the bigger ones because those are 25 volts.
+[14:02] 80 0805. That's a big enough guy here. So, need two of those. [Music]
+[14:16] Hey. Hey. Hey.
+[14:37] [Music]
+[14:49] [Music] [Music] And I think that's that's it. We're good
+[15:02] to go to We're going to update our PCB for the schematic. I think we're good. I don't see any errors here. We're going to just go ahead and update this PCB. And it's just
+[15:14] going to give us a pile of components to put in here. That's That's wonderful. Yay.
+[15:24] Um, and if we go ahead and take and view this in 3D viewer, I think it's going to complain about there's no board outline.
+[15:34] I think one of the problems is it doesn't always link in the 3D components. um when you use import guey. So that's one of the other things I wanted to show you. So if you can go in
+[15:46] and edit this footprint, edit 3D model. I think if we just edit this to be our project directory
+[15:56] tools preferences manage footprint library. So this is the
+[16:07] let's give it that directory. Okay. So can we edit this?
+[16:22] There we go. So that got it in there. So if I do this for the other one, I think that should fix as well. 3D viewer. Now I've got all of my
+[16:33] components here in 3D. Wonderful. Great. So, um, we're going to go ahead and draw a board outline for this. Let's just go
+[16:45] ahead and make this like 100 millimeters by 100 millimeters just to give ourselves a good amount of uh, space here. Let's do view 3D viewer.
+[16:56] There we go. So anyway, I'm going to be looking at the layout that I created originally in Easy EDA. So let's go ahead and take a look at that real
+[17:07] quick. Here you can see the inductor here. Uh the capacitors for the kind of the switching capacitors. Um
+[17:17] the input the output capacitors and then all of the various wiring for the uh switch mode power supply uh controller here.
+[17:29] [Music] In the
+[17:41] shadows plays like dayd.
+[17:58] Lose yourself. [Music]
+[18:18] Chase the night. Let it take you higher. [Music] In the traps, we're all
+[18:29] [Music] feels [Music]
+[18:41] Let's go. [Music] [Music]
+[18:58] Lights are flashing, energy supreme, riding waves of sound, lost in the dream.
+[19:11] Every heart [Music]
+[19:24] together. No holding back. Chase the night. Let it take you higher
+[19:37] in the [Music]
+[19:48] >> So, we've got our 12 to 5 volt DC 500 milliamp converter. A little label on the top there that tells us what this thing is. that if we were ever going to use it, we could have some mounting holes. Uh the next step is that we need
+[19:59] to run our uh DRC and run our DRC. And wow, first time zero errors. It's
+[20:11] not as if I ran this beforehand and clean anything up or anything. Actually, no. I didn't really have any errors the first time I ran it, which was amazing.
+[20:21] All I did, all I had was I'd used some smaller VAS and some of the um design roles were set for a larger via cut off. So I had to decrease the minimum hole
+[20:31] size and via size in the KIAG configuration so that it would allow it. And that's it. I do have quite a few warnings. Yeah. And these are uh I don't
+[20:42] know. It's it's not liking I've got a mounting hole from JLCPCB and it's just not liking something about it. but it's just a warning. Um, and then there's
+[20:52] some other warnings here that aren't terribly important. Copper sliver. I wonder what a copper sliver is. We're ready to send this off to production. There is one
+[21:03] thing that I did want to talk about here. Uh, I made extensive use of this kind of finicky impart GUI. The problem is after I installed it, it didn't work.
+[21:15] And I don't know if this is just related to Kyad 9, but it just doesn't install properly. So I have a couple of notes here. You have to find the version of
+[21:26] Python that's installed in Kyad. So I'm going to locate that on in the applications folder. It's actually inside of the Kyikad app. So
+[21:43] okay. So, I've changed into this giant directory here, and that might vary based on where you've installed it locally on Mac OS. And now we need to do /pip 3 install
+[21:58] easy eda to kyad. And we got a warning, but uh it
+[22:08] installed. And it's just reinstalling it here. I've already installed it, but this this is important. uh if you get an error message when you're using import GUI, you need to run this uh command
+[22:19] line to to take care of that. And now the next step is to use the tools external plugins uh the fabrication toolkit. There's not a lot to this plugin. Uh it does a lot
+[22:31] of things behind the scenes. It doesn't really have a lot of interactivity to it, but I'm just going to accept all the defaults here. Yeah. So there are a couple options here, but not a ton. what
+[22:42] the fabrication toolkit is. And it doesn't say anything about JLC PCB, but it's designed explicitly for JLC PCB. I don't think it'll work for any other um
+[22:53] PCB manufacturing house. So, we're just going to go ahead and do generate. And it then opens up this directory. And this is in the project directory. So,
+[23:04] it's a directory called production within your project directory. And then I think it's also got some backups here. But the files that it generates is a
+[23:14] a Gerber file. So if we open this uh archive utility, there we go. Let's take a look. So you can see all of the different uh Gerber files and so forth. I don't pretend to
+[23:25] understand all this, but these are all the vector layers that the manufacturing house needs to be able to put together all the various layers of your PCB. I
+[23:36] don't believe we use the net list. Positions is very important. It tells the uh pick and place machines where to position the components on the board. And the BOM is a list of components. And
+[23:47] very importantly, they're keyed properly such that JLCPCB will recognize the LCSC part numbers and get everything right
+[23:57] properly. Hopefully, the next step is we just go over to JLCPCB. All right, we're going to leave all the default options here and we're just going to upload our
+[24:08] Gerber file. So, we're going to find this production directory and just give it that zip file. And it understands how to download it, unpack it, and hopefully
+[24:18] the plugin did everything properly to give JLCPCB everything that it needs to create your component. Yeah. So, I've got this guy
+[24:29] in here. And now you are going to get it assembled. You click at assembly here and hopefully economic is an option for you. Sometimes if you selected some things up here. I've had some cases
+[24:40] where selecting a different color PCB or some different options up here made it so I could only get standard assembly and you want economic assembly,
+[24:50] especially if you went to the trouble of picking all of those basic components. And I don't really change any of the other options here. So, as of right now,
+[25:00] um you can see over here, it looks like it's going to be super cheap. But wait a minute. It doesn't know what parts you're using yet. Then we're just going to click next. And
+[25:11] we're going to give it our bill of materials. So, this is the bomb from that production directory. And the CPL is the positions.cssp. So,
+[25:22] this tells it all the parts and then the positions of those parts. And next step is it integrates them all together and it's going to give us a parts list, uh,
+[25:32] bill of materials, and the cost. You can see we actually did a really good job of getting these basic components. So that means if it weren't the basic component,
+[25:43] they would charge us $3 for every set of these. So for 10 of them or one of them, they would charge me $3. And then down here it says uh it doesn't know what
+[25:54] those hole components are which is fine. They are not part of they're not actual components. They're just you know kind of uh solder mask and uh and copper and
+[26:04] so forth. So they just get etched in. If there were any problems here um sometimes it will say you know uh there are multiple parts who matched. Pick one or the other of them. Or sometimes it'll
+[26:15] say it can't find a part in which case you could search for another part. And that will work if the part that you find has the same footprint. If you find a part that has a different footprint, all
+[26:25] bets are off. So like if you come in here and there's an 085 capacitor that JLCPCB isn't recognizing, um you can go ahead and pick another one and just do
+[26:36] it from here. So everything here is perfect. Um and we can see how much things are going to cost. And this is this look like it's going to be a relatively cheap board. Um, and it's
+[26:46] saying this project has un unselected parts. That's not a real error. It's just saying those whole components and there's no part for a hole. It's a it's a hole. It's empty. There's nothing
+[26:57] there. So, this is a really important step and it's a little bit scary. It mostly seems to get the placements right. Sometimes
+[27:08] rotation is off and badly off. So you need to look at every single component that you have where rotation is important and make sure that things are
+[27:20] rotated properly. And also uh it doesn't take this long to process. So we're just going to hit refresh here and hit next. Do not place.
+[27:35] There we go. That was much quicker. It looks uh it looks like we got lucky. uh we only have one component where rotation really matters and that is our
+[27:48] you know our controller here and it appears to the dot there is lined up with the silk screen dot and the I think there's like a little bit of a virtual dot so it it does appear to be placed
+[27:58] properly and every other component on here rotation doesn't matter so our capacitors are not they're not electrolytic capacitors so they don't have a polarity um so it doesn't just
+[28:09] really doesn't matter. So, let's take a look. I think I think we're fine. But if if there were an issue, say uh say this were rotated improperly, you you click
+[28:20] it and then you hit the space bar. So, you could have a situation where you come in here and you look at this and you're like, "Oh my god, that's horrible." It's it's fine. Uh you just want to hit the space bar a couple
+[28:31] times. Hopefully, it's aligned properly. And you can see it's aligned and it sucks green just perfectly. So, that's fine. You can also kind of nudge parts as well if they're not quite located in
+[28:42] the right place. And now uh comes the real oof. So, you know, total bill here is so the PCB is $7.40. Super cheap. The the assembly for five of them is $30,
+[28:54] which isn't bad. That's $6 a piece. And go ahead and save to cart. We're going to go ahead and go through the secure checkout and see what the
+[29:04] real damage is, though. Yeah, there we go. So, once we total up the uh shipping
+[29:15] estimate and the customs duties and taxes, um things get significantly more expensive. So,
+[29:25] yeah. So, if you do the standard direct line, things get significantly cheaper, but it says carriage paid to a named destination, duty tax, and the carrier clearance handling fees collected before
+[29:36] or at the time of delivery at the destination. So, I shipped one of my previous orders that way and I still haven't gotten it.
+[29:46] It's been six or seven weeks, so I think it's lost in the ether. And so, whatever amount of money I saved on that, you can see, oh, wow, that's half as expensive. I don't think you're going to save any
+[29:56] money doing that. I believe that may have worked for me a couple times in the past. It does not any longer. So, I would recommend going with the cheapest of the cheapest of the options here. So,
+[30:08] for example, if I select the I think the cheapest here is the UPS Express Saver DDP that is still doing the customs duties and has a cheaper shipping and
+[30:18] that's going to be $89. So, that's that. We went through the whole process of developing a schematic and a PCB in Kyikad. Picked all the right JLC PCB
+[30:28] components. Got all the footprints working. Got all the 3D elements working for the 3D view of our uh board and then
+[30:38] submitted it. The bill of materials and the positioning all worked perfectly. Even the rotations worked great. And we all went all the way through to order. I can't be responsible for the shock and
+[30:48] awe of tariffs and shipping from China, but you know, it is what it is. Uh it's still a lot cheaper than anywhere else. So, uh JLCPCB is a great option. Uh
+[31:00] they've done some wonderful work for me in the past and I think I'll be continuing to use them in the future as well. This isn't any sort of a paid advertisement. I don't know that anybody
+[31:10] watches me enough that it would matter. Um but yeah, I hope that this was helpful. Uh again, this was not meant to be a Kyad tutorial. There are a lot better ones out there than this one. Uh
+[31:22] maybe it would be worthwhile to walk through that uh particular little project in detail, piece by piece, and show people how to build something up in Kyad. That's not what this was meant to
+[31:32] be. That would be quite a bit longer and quite a bit more detailed, probably a lot more editing work as well. So, thank you

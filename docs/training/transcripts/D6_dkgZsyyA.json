@@ -1,0 +1,67 @@
+{
+  "id": "D6_dkgZsyyA",
+  "title": "[FR] Flipper zero explication complète du module SubGhz !",
+  "channel": "Kanjian",
+  "duration": 2146,
+  "upload_date": "20231011",
+  "language": "fr-FR",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "end_time": 59,
+      "title": "<Untitled Chapter 1>"
+    },
+    {
+      "start_time": 59,
+      "title": "Base du flipper zero sur le subghz",
+      "end_time": 203
+    },
+    {
+      "start_time": 203,
+      "title": "Radio settings (très rapidement)",
+      "end_time": 319
+    },
+    {
+      "start_time": 319,
+      "title": "Analyseur de fréquence",
+      "end_time": 715
+    },
+    {
+      "start_time": 715,
+      "title": "Ajout manuel",
+      "end_time": 945
+    },
+    {
+      "start_time": 945,
+      "title": "Les signaux sauvegardés",
+      "end_time": 986
+    },
+    {
+      "start_time": 986,
+      "title": "Read (lecture de signaux connus)",
+      "end_time": 1640
+    },
+    {
+      "start_time": 1640,
+      "title": "Read raw (lecture brute des signaux)",
+      "end_time": 1988
+    },
+    {
+      "start_time": 1988,
+      "title": "Weather station (station météo)",
+      "end_time": 2040
+    },
+    {
+      "start_time": 2040,
+      "title": "Conclusion",
+      "end_time": 2146
+    }
+  ],
+  "description": "Dans cette longue vidéo, on parle en détail du module SubGhz du flipper zero, on va voir la majorité des paramétrages (sauf le menu radio settings), donc l'analyseur de fréquence, le read, le read raw etc.\n\nN'hésitez pas à vous abonner et partagez la vidéo !\n\nLe chapitrage : \n\n00:58 Introduction\n00:59 Base du flipper zero sur le subghz \n03:23 Radio settings (très rapidement)\n05:19 Analyseur de fréquence\n11:55 Ajout manuel\n15:45 Les signaux sauvegardés\n16:26 Read (lecture de signaux connus)\n27:20 Read raw (lecture brute des signaux)\n33:08 Weather station (station météo)\n34:00 Conclusion\n\n\n\nLes pages wikipedia de la vidéo : \n\n🌐Explication AM : https://fr.wikipedia.org/wiki/Modulation_d%27amplitude\n🌐Explication FM : https://fr.wikipedia.org/wiki/Modulation_de_fr%C3%A9quence\n🌐Explication TE : https://fr.wikipedia.org/wiki/Quantification_(signal)\n\n\nLes documentations officielles : \n\n🌐Doc sur les fréquences autorisées par région du flipper zero : https://docs.flipper.net/sub-ghz/frequencies\n🌐Doc sur les protocoles / vendors supportés officiellement sur le flipper zero : https://docs.flipper.net/sub-ghz/supported-vendors\n🌐Doc sur les vendors qu'on peut ajouter manuellement via le flipper zero firmware officiel : https://docs.flipper.net/sub-ghz/add-new-remote\n\n🌐Documentation sur l'explication du format des fichiers SubGHZ : https://github.com/flipperdevices/flipperzero-firmware/blob/dev/documentation/file_formats/SubGhzFileFormats.md\n\nDISCLAIMER :\nMes vidéos sont à but éducatif uniquement.\nLe disclaimer complet est disponible ici : https://www.kanjian.fr/wp-content/uploads/2023/12/disclaimer_youtube.png\n\n\n▬▬▬▬▬▬▬ 📦 Informations liens AMAZON et Aliexpress  ▬▬▬▬▬▬\n\nTous les liens vers Amazon sont des liens sponsorisés / affiliés.\nTous les liens vers AliExpress sont des liens sponsorisés / affiliés.\n\n▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬  Les indispensables du FlipperZero ▬▬▬▬▬▬▬▬▬▬▬ \n\n📦Le Flipper Zero : https://shop.kanjian.fr/accueil/32-flipper-zero.html ou lien sponsorisé amazon : https://link.amazon/B0grgH2ok\n📦Mon kit de démarrage : https://shop.kanjian.fr/accueil/25-kit-de-demarrage-pour-flipper-zero.html\n📦Une coque en silicone (noire) : https://link.amazon/B0abcKjQ3\n📦Une coque en silicone (blanche) : https://link.amazon/B0d0IdRVp\n📦Une coque en silicone (orange) : https://link.amazon/B0hGz47RY (officiel et plus cher que les deux autres)\n📦Vitre de protection (pack de deux) : https://link.amazon/B0f1kyOJP ou https://shop.kanjian.fr/accueil/26-protection-d-ecran-pour-flipper-zero.html\n📦Une dragonne pour plus de sécurité : https://link.amazon/B09ff6PKc\n📦Carte NFC format carte :  https://shop.kanjian.fr/accueil/23-52-carte-nfc-avec-uid-modifiable-1356-mhz-format-porte-cles-compatible-flipper-zero.html#/34-carte_nfc-avec_stickers_colle\n📦Carte NFC format porte clé : https://shop.kanjian.fr/accueil/20-40-carte-nfc-avec-uid-modifiable-1356-mhz-format-porte-cles-compatible-flipper-zero.html#/14-couleur-bleu\n\n\n▬▬▬▬▬▬▬▬▬▬▬  Communauté / soutient ▬▬▬▬▬▬▬▬▬▬▬ \n\n🧑‍💻Discord : https://discord.gg/EGQJurMUwh\n🕊️Mon twitter : https://twitter.com/bsmt_nevers\n☕Soutenez moi via : https://www.buymeacoffee.com/inazo\n🛒Ma boutique Officielle : https://shop.kanjian.fr\n🧺Retrouvez ma boutique de goodies sur : https://kanjian.myspreadshop.fr/\n🏭Mes projets sur PCB Way : https://www.pcbway.com/project/member/?bmbno=0A4A7D3F-A993-45\n🌐Lien de parrainage sur PCB Way : https://pcbway.com/g/1G88Z3",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "fr-orig",
+    "source": "automatique"
+  }
+}

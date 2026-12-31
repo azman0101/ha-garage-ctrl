@@ -1,0 +1,87 @@
+{
+  "id": "voR4B7To82s",
+  "title": "SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo, Zigbee y Matter over Thread",
+  "channel": "HectorziN Home Automation",
+  "duration": 968,
+  "upload_date": "20260614",
+  "language": "es-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Cold Open - ¿El coordinador definitivo para Home Assistant?",
+      "end_time": 23
+    },
+    {
+      "start_time": 23,
+      "title": "Introducción al SLZB-MR4U y qué vamos a comprobar",
+      "end_time": 71
+    },
+    {
+      "start_time": 71,
+      "title": "Precio del SLZB-MR4U y para quién merece la pena",
+      "end_time": 80
+    },
+    {
+      "start_time": 80,
+      "title": "Unboxing y primeras impresiones",
+      "end_time": 110
+    },
+    {
+      "start_time": 110,
+      "title": "Instalación física y conexión por Ethernet",
+      "end_time": 217
+    },
+    {
+      "start_time": 217,
+      "title": "Configuración de las radios Zigbee y Thread",
+      "end_time": 242
+    },
+    {
+      "start_time": 242,
+      "title": "Modo Zigbee Hub - Funcionamiento autónomo",
+      "end_time": 352
+    },
+    {
+      "start_time": 352,
+      "title": "Modo Coordinador Zigbee + Integración con Zigbee2MQTT",
+      "end_time": 594
+    },
+    {
+      "start_time": 594,
+      "title": "Configuración de Thread en Home Assistant",
+      "end_time": 715
+    },
+    {
+      "start_time": 715,
+      "title": "Matter sobre Thread paso a paso",
+      "end_time": 805
+    },
+    {
+      "start_time": 805,
+      "title": "USB Passthrough - Z-Wave, LoRa y más posibilidades",
+      "end_time": 832
+    },
+    {
+      "start_time": 832,
+      "title": "Integración completa en Home Assistant",
+      "end_time": 909
+    },
+    {
+      "start_time": 909,
+      "title": "Conclusiones finales: ¿merece la pena el SLZB-MR4U?",
+      "end_time": 952
+    },
+    {
+      "start_time": 952,
+      "title": "Cómo migrar Zigbee2MQTT y ZHA entre coordinadores Zigbee",
+      "end_time": 968
+    }
+  ],
+  "description": "Tutorial completo de la gama SLZB-MR\nPRECIO DEL SLZB-MR4U: https://s.click.aliexpress.com/e/_EzOQOAK \n*📌CUPONES de DESCUENTOS de ALIEXPRESS (NOVIEMBRE 2026)*\n💰3€ para compras superiores a 18€: IFP4GDT4 / IFPSP1NN (6€ para nuevos clientes)\n💰6€ para compras superiores a 46€: IFP9B0D9 / IFPMT7XE\n💰13€ para compras superiores a 79€: IFP3SZSN / IFPCJSZJ\n💰23€ para compras superiores a 149€: IFPFKXCS / IFPUE0DL\n💰40€ para compras superiores a 235€: IFP5EE6U / IFPLAXHX\n💰60€ para compras superiores a 350€: IFPJNPCP / IFP64TTK\n💰76€ para compras superiores a 469€: IFPVGEZA / IFPZ83SB\n*📢Más CÓDIGOS ACTUALIZADOS en mi BLOG:* https://hectorzin.com/cupones-aliexpress\no https://www.youtube.com/post/UgkxMWL1N9ijPMLLdvCcOGQw9HFOSoQTXN4i\n📢Prueba varios ya que no todos son válidos para todos los productos ni todos los países!\n\n🚀 ¿Es el SLZB-MR4U el coordinador definitivo para Home Assistant?\n\nEn este vídeo pongo a prueba el nuevo SMLIGHT SLZB-MR4U, un coordinador Ethernet que promete combinar Zigbee, Matter y Thread en un único dispositivo gracias a sus dos radios independientes.\n\nDurante la prueba veremos si realmente merece la pena para una instalación de Home Assistant, cómo funciona con Zigbee2MQTT, cómo configurar Thread, cómo integrar dispositivos Matter y qué ventajas ofrece frente a otros coordinadores Zigbee tradicionales.\n\nAdemás, realizo una migración real de mi red Zigbee para comprobar si es posible cambiar de coordinador sin tener que volver a emparejar dispositivos ni reconstruir automatizaciones.\n\n🔗Más información y especificaciones en mi Blog: https://hectorzin.com/posts/slzb-mr4u-el-coordinador-definitivo-para-home-assistant-zigbee-matter-y-thread\n\n¿QUÉ VERÁS EN ESTE VÍDEO?\n✅ Unboxing del SLZB-MR4U\n✅ Configuración inicial\n✅ Acceso por red Ethernet\n✅ Configuración IP fija\n✅ Modo Zigbee autónomo\n✅ Integración con MQTT\n✅ Configuración con Zigbee2MQTT\n✅ Migración completa de una red Zigbee existente\n✅ OpenThread Border Router (OTBR)\n✅ Configuración de Thread\n✅ Integración de dispositivos Matter\n✅ USB Passthrough para futuras ampliaciones (Z-Wave, LoRa y otros dispositivos compatibles)\n✅ Conclusiones finales\n\n¿PARA QUIÉN ES ESTE VÍDEO?\n🔹 Usuarios de Home Assistant\n🔹 Usuarios de Zigbee2MQTT\n🔹 Personas que quieran migrar a Matter\n🔹 Usuarios interesados en Thread\n🔹 Makers y entusiastas de la domótica\n🔹 Instalaciones domésticas avanzadas\n🔹 Usuarios que buscan mejorar la cobertura Zigbee mediante Ethernet\n\nEQUIPOS Y TECNOLOGÍAS MENCIONADAS\n🔸 Home Assistant\n🔸 Zigbee2MQTT\n🔸 Zigbee\n🔸 Matter\n🔸 Thread\n🔸 OpenThread Border Router\n🔸 MQTT\n🔸 SMLIGHT\n🔸 SLZB-MR4U\n🔸 Domótica\n🔸 Smart Home\n🔸 Automatización del hogar\n🔸 Sensores Zigbee\n🔸 Coordinadores Zigbee Ethernet\n🔸 Z-Wave (USB Passthrough)\n🔸 LoRa (USB Passthrough)\n\n\n📢 Nota: Este video no está patrocinado. Los enlaces son de afiliados, lo que significa que puedo ganar una comisión si haces una compra, sin costo adicional para ti. ¡Gracias por apoyar el canal!\n\n🔗 Menciones hechas en el video:\n\n📢Minicurso gratuito de Home Assistant:\n🔗https://programarfacil.com/hector\n\n📢Conviértete en miembro de este canal para disfrutar de ventajas:\n🔗https://www.youtube.com/channel/UCltSYGEJZ7BpGEPW6PsMYDw/join\n\n📢Suscríbete si te gusta este tipo de contenidos!\n🔔https://www.youtube.com/@HectorziNo?sub_confirmation=1\n\n*⏱️ CAPÍTULOS*\n00:00 🚀 Cold Open - ¿El coordinador definitivo para Home Assistant?\n00:23 🏠 Introducción al SLZB-MR4U y qué vamos a comprobar\n01:11 💰 Precio del SLZB-MR4U y para quién merece la pena\n01:20 📦 Unboxing y primeras impresiones\n01:50 🔌 Instalación física y conexión por Ethernet\n03:37 📡 Configuración de las radios Zigbee y Thread\n04:02 🏠 Modo Zigbee Hub - Funcionamiento autónomo\n05:52 ⚡ Modo Coordinador Zigbee + Integración con Zigbee2MQTT\n09:54 🧵 Configuración de Thread en Home Assistant\n11:55 🔗 Matter sobre Thread paso a paso\n13:25 🔥 USB Passthrough - Z-Wave, LoRa y más posibilidades\n13:52 🏡 Integración completa en Home Assistant\n15:09 ✅ Conclusiones finales: ¿merece la pena el SLZB-MR4U?\n15:52 🔄 Cómo migrar Zigbee2MQTT y ZHA entre coordinadores Zigbee************************************************************************************************\n#aliexpresshaul #aliexpressgoodfinds #aliexpressfinds #aliexpressunboxing #HomeAssistant #Domótica #SmartHome",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "es",
+    "source": "auteur"
+  }
+}

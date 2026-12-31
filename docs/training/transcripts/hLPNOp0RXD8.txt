@@ -1,0 +1,54 @@
+[0:01] welcome this is the new nano vna f that i got from amazon we can bring up the menu here and i'm going to turn off all of these
+[0:12] traces they put them on initially but i don't like most of them and so i'm going to leave it like that so what this is showing is s11
+[0:23] which is going to allow me to measure my antennas and see how well they perform these are some of the items that come with it this is a load up here this is a short this is an open but this
+[0:35] thing comes calibrated when i got it it was calibrated to this port right here and so i didn't need to use those right away and it's very compact
+[0:47] this is the larger one this is 4.3 inch screen and i put it next to my cell phone over here so you can kind of see how it compares in size
+[0:57] so we're going to go over to the ham radio and i'm going to show you how my antenna performs as displayed on the nano vna but before we do that i just thought i'd
+[1:07] point out something here that's pretty amazing this is a commercial unit down here and these things cost tens of thousands of dollars
+[1:17] and the nano vna is just about equivalent to this not really of course uh this thing is an 18 inch rack mount and i don't know how high
+[1:27] probably 15 inches high total is in two boxes this is the main unit with the display and the controls this is what's called a directional coupler and that's
+[1:37] pretty much effectively built into the nano vna so you get all of this which normally sells for tens of thousands of dollars new or at least several thousand dollars
+[1:48] used and we're going to do that with a nano vna
+[1:58] so this is my ham radio this is a sp 102 and the case is off because i had some issues with it but got those fixed i think this is my antenna it's on the back of my house it's a
+[2:09] 4b tv i think is what it's called it's a multi-band antenna and it's not mounted very well it's right next to the house so it's going to detune it with the gutters
+[2:19] but it's a multi-band vertical as you can see and when you put one of these up you
+[2:29] have to tune the various radials and you can see up there there's only two radials and i only have two radials here as well and i had to do that
+[2:39] i think because of the gutter here but tuning these is quite a trick and the vna can help and here's how well that antenna is
+[2:50] performing i've got the nano vna set up to sweep from let's see start frequency three megahertz stop frequency
+[3:05] 23 megahertz i didn't go all the way up to the 10 meter band but this covers most of the bands um and the marker right now is over here and it's currently set
+[3:17] at 7.2 megahertz so that's our 40 meter band it looks like it's tuned a little low if i move the marker down here it
+[3:27] reads 7 megahertz but it works fine up to 7.4 how do i know it works fine actually 7.3
+[3:39] probably there's 7.2 the reference level is right here at this point you can see the little triangle here that's saying that that's
+[3:50] zero db return loss s11 what you want is at least one division down which is like here and so this is like two divisions down this is a very good
+[4:02] 50 ohm load a very good swr and everything is fine some of my other bands not so much so let's take a look i'm going to move the marker
+[4:12] so i'll move this up let's go up to the 20 meter band so i'm at 14.2 now so that one is not quite one full
+[4:22] division down from the reference level so you go from the reference level from here down to there not quite one division so probably needs a little tuning but it's not terrible
+[4:34] if i go on up look at the 15 meter band it needs work so this is 21.2
+[4:44] and we're not even getting very good and also the the low band the 80 meter band down here at the bottom so move the cursor way down there at the
+[4:54] bottom just a little bit of a dip there at 3.7 or so
+[5:04] let's take a closer look at the 80 meter band down here so i'm going to bring up the menu and change the start frequency to 3.5
+[5:17] megahertz and let's change the stop frequency to 4 megahertz okay that's better so it wasn't taking
+[5:29] enough points before and now it is taking enough points and it looks not horrible however we got to figure out what frequency this is i think that's 3.7 it's probably where i tuned it
+[5:40] originally so it's okay from about 3.725 it's good at 3.7 and
+[5:50] oops pretty good at 3.665 so that's a very quick intro to some of the things you can do with your nano vna
+[6:01] i did not tell you how i have this hooked up to the antenna so let me zoom out here so i currently have a sma to bnc
+[6:12] adapter and then i've got a bnc cable that i ran over to my radio set where it has the pl259 connectors
+[6:23] so you're going to need probably some adapters and you can get those from amazon or ebay or wherever one other interesting things you can do here
+[6:33] s11 we'll cover that in another video but essentially it's measuring the ratio of what comes back to what went out and converting it to db
+[6:44] and if you look at this point right here it's about 2 db down i can run the marker over there and we can see but it's about 2 db down what that tells me
+[6:54] now this is outside the band of where the antenna is working so i should have pretty much full reflection at that point and what that tells me is that the coax loss
+[7:04] from my office here where i have the radio out to the antenna is probably about 1 db in each direction so it's reading a total of 2 db down
+[7:15] here and i would infer then that i've got about 1 db of loss from the radio out to the antenna and that's not bad so that's another neat thing you can do
+[7:25] if you switch from thinking about swr to embracing this thing called s11 so that's it i hope you enjoyed this quick intro to the nano vna
+[7:37] there are a lot of other videos out there and i'd encourage you to look at them like unboxing the nano vna and some basic use scenarios for it but what i think i might add to what's
+[7:49] already out there is shown here some possible future videos on these units so i mentioned in this video that s11 is a
+[7:59] in many ways a much better way to assess your antenna performance than swr and in order to explain that i would need to define
+[8:10] s11 and then there's something also called s21 for amplifier gain measurements so i might make a video on this general topic of s parameters also since they're based on
+[8:21] forward and backward traveling waves in transmission lines or coaxes it makes sense to do a video on forward and backward traveling waves what really
+[8:32] are those and how do they work and then a really cool thing you can do with this nano vna is you can use it as a synthesized
+[8:42] signal generator so i might make a quick short video on how to do that you will need probably for many applications a step attenuator but you can get those
+[8:52] on ebay or somewhere so the nano vna the one i have puts out about plus 2 dbm a little over 1 milliwatt of output power
+[9:02] and if you want to use it as a signal generator you might want to control that output power make it a lot less if you're testing a receiver so you would need a attenuator
+[9:13] and so i'll show that in a video perhaps and then depending on how hard it is to cover these topics we might need some math i mean that's what radio art is about is capturing the physics and the
+[9:24] mathematics it's not going to be complicated stuff we can do this with algebra possibly some complex numbers but this would be a later video where we talk about what s11 and swr
+[9:35] really are in terms of mathematics and then of course smith charts i'm sure there are lots of videos out there on smith charts but i'll try to make one too that's it thank you

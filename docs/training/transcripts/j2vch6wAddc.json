@@ -1,0 +1,42 @@
+{
+  "id": "j2vch6wAddc",
+  "title": "Lesson 4: Triggering Part 1 - What the heck is triggering?",
+  "channel": "Keysight Hands-On",
+  "duration": 364,
+  "upload_date": "20211104",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to triggering",
+      "end_time": 30
+    },
+    {
+      "start_time": 30,
+      "title": "Oscilloscope data capture",
+      "end_time": 127
+    },
+    {
+      "start_time": 127,
+      "title": "The role of trigger levels",
+      "end_time": 240
+    },
+    {
+      "start_time": 240,
+      "title": "Trigger menu settings",
+      "end_time": 324
+    },
+    {
+      "start_time": 324,
+      "title": "Conclusion and resources",
+      "end_time": 364
+    }
+  ],
+  "description": "Oscilloscope triggering is very important in order to view a stable waveform on the oscilloscope’s display. Unfortunately, many engineering students never fully understand what triggering is about. The lesson explains what simple edge triggering is and compares it to synchronized picture-taking.\nLearn more: https://www.keysight.com/find/edk \n\n#oscilloscope #scope #trigger #triggering #scopetriggering #oscilloscopetriggering",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "4KMBHha5y0I",
+  "title": "Calibration du NanoVNA pour une mesure S11",
+  "channel": "S. P.",
+  "duration": 233,
+  "upload_date": "20250119",
+  "language": "fr",
+  "availability": "public",
+  "chapters": null,
+  "description": "Calibration du NanoVNA pour une mesure S11 afin de tester ou régler une antenne par exemple.\nLien vers le tuto https://tutoduino.fr/menu-sdr/nanovna/",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "fr-orig",
+    "source": "automatique"
+  }
+}

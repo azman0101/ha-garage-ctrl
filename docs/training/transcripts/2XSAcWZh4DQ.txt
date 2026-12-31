@@ -1,0 +1,42 @@
+[0:01] If you remember, in my last video, I set this up. It's a SLB MR3U. And it was really clever because it
+[0:11] could have a Zigbee and matter, well, thread, not matter. Um the problem was you had to plug it into here to set it up and do all sorts
+[0:22] of stuff. I've got an update. So, we no longer need this, but we do need this. So, let's roll the credits and get straight into it.
+[0:41] >> [music]
+[0:56] >> So, what I've done is I have uh sorted out my POE. So, I know that's all right. I've sorted out my POE.
+[1:08] Um and then what I did was I went back to the um adapter and down the bottom in settings and tools,
+[1:18] I went to firmware update, check for updates, and I found this one which says thread plus open
+[1:28] open thread border router running on the device means I haven't got to put it in Home Assistant. So, let's flash that one, shall we? Yes, we want to do it.
+[1:39] While it's doing that, I'll just read the paper.
+[1:51] Okay, the update finished. I'll just put my newspaper away. Okay, so it should be different now.
+[2:02] So, if I go into mode, I've got Zigbee coordinator. Done that before, so we'll leave that alone. But, we've got thread to remote, which we
+[2:12] were doing on the last video. Then we've got this one, thread open border router on this device.
+[2:26] But, it's a beta release, but IP6, did a video on IP6, that's up there. All right, we're going to need to know this.
+[2:38] So, I'm going to click enable. There we go. Let's just go quickly back into mode. Yeah, open border router. So, let's flip
+[2:49] back to Home Assistant and deal with that. Okay, so in Home Assistant, we just need
+[2:59] to go down to settings, devices and services, add an integration,
+[3:11] open
+[3:23] one of those. Put in the Oh, okay. Uh nobody read that, that's wrong.
+[3:41] Okay, so that's the number that it told us to do. So, we'll click submit and then click finish, and we've got an open border router.
+[3:54] Okay, so if I go to matter,
+[4:04] and I'm going to delete this and add it back in again. So, [snorts] we do that.
+[4:16] Okay, so it's gone. So, let's switch over to the phone and add a device using our new border router.
+[4:28] We won't do that quite yet because we got this message. But, I think we can solve that by clicking it to the phone. So, we will switch over to
+[4:38] the phone. So, the next thing we need to do is go to the um open uh thread border router and update
+[4:51] these numbers. Um and it gives a different encryption code. So, I'm going to uh switch to a new tab
+[5:01] and then come back so you can't see what my encryption code is, and then we'll jump to Home Assistant.
+[5:13] So, let's add this to Home Assistant. So, on the phone, I need to go into settings. There's lots of ways of doing this. I'm going to do it by matter and
+[5:24] say add a new device and say no, it's a new device cuz I'm going to have to wipe it. Open the camera settings and find the QR code.
+[5:35] >> [gasps] >> The phone's already set to 2.4 GHz. I'm going to plug the phone there cuz they're plug-in and [snorts] hold the button down for I
+[5:45] think it's 12 seconds until it starts flashing. Like that. And then on the phone, say I'm ready,
+[5:56] and it starts connecting to the device. Now we're generating matter credentials.
+[6:06] Now we're connecting to the thread network. Connecting to Home Assistant, and hopefully on the screen, you'll see
+[6:16] uh a plug join matter. There it is. Okay, so I click done on the phone. And we don't need that anymore.
+[6:27] >> [sighs and gasps] >> Uh I'm just going to move this out of the way, but leave it on cuz we might need it. So, in matter, we've got
+[6:37] a plug which I can switch on and off. And just to prove the point, I can switch on
+[6:47] and off. So, we're connected by the thread border router on the MR3.
+[7:00] Okay, that's uh it for today's video. Hopefully, that'll provide uh if you get an MR3, that you've got
+[7:11] matter and thread all in one device, and you can now kind of position it wherever you like. I'm still not completely happy about matter. Well,
+[7:22] I'm happy with matter. I'm not quite so happy about thread, and I'm not very happy about Google. I'm going to do a video of all the problems that you can have
+[7:33] that I've cut out of these videos because they're a bit peculiar at times, and because I've got so much stuff here, it causes its own problems. If you could
+[7:44] uh like and subscribe, that would be great. And uh I will see you on the next one. Unless you want to watch this one here
+[7:56] or this one up here. I'll see you on the next one.

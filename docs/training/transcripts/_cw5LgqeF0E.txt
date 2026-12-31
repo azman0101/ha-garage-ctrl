@@ -1,0 +1,51 @@
+[0:00] Et salut les compagnons. Aujourd'hui, je vais te présenter ungle un peu particulier qui a de qui possède deux puces Zigbis Red, un multiprotocole. J'en ai besoin pour une installation.
+[0:11] Donc SMLite m'a fourni le SLZB MR4U qui possède depuis Zigbi. Mais la force de ceongle, mise à part qu'il se déporte et qu'il se connecte directement en RG45
+[0:22] POE, il se connecte aussi en Wii et il dispose d'un OS, un système d'exploitation propre à la clé SLZBOS, fabriqué donc par SM Lite. Cette vidéo a
+[0:35] pour but d'agrémenter justement un article dédié à ce produit. Donc passons directement à l'interface graphique. Et là on peut voir qu'on se connecte directement en mdns au nom de dule
+[0:48] pointlocal slzzbmr4u.local. Donc tu tombes sur cette page du tableau de bord tu as toutes les connectiques là tu peux voir que tu es en wifi au port one euh la le le jour de l'appareil les
+[1:01] la l'horaire. Tu peux avoir le mode jour le mode nuit. Sur la page du tableau de bord. Tu retrouves les infos de l'appareil des trois puces radio 1, radio 2 et du corps USP32. Donc tu vois
+[1:12] que là il y a deux puces, une syllab 32 MG26 et une Texas Instrument CC26 74 P10 de puces de dernière génération. Euh là,
+[1:22] tu as tout toutes les modes de connexion, tu retrouves long paramètres sur le tableau de bord, enfin sur le l'interface. Ensuite, tu tu te tu
+[1:32] cliques pardon sur mode. Là, c'est un super une super interface. Donc d'un simple clic, tu vas changer le firmware de tes radios et les paramétrer comme tu veux. Là, tu peux voir que la syllaber
+[1:44] sur SRED ainsi que la Texas Instrument, je l'ai paramétré sur coordinateur Zigby. Ainsi, je vais pouvoir contrôler un réseau SRED et un compte un réseau Zigby propre à cette clé. Euh tu peux
+[1:56] activer le mode proxy Bluetooth. Ça ça peut être intéressant pour euh la connexion de l'interfage des module Bluetooth euh sur ton réseau domotique.
+[2:06] Euh le point internet vers Wii, ça c'est pas mal aussi. Euh tu retrouves là, il est désactivé parce que je suis connecté en Wi-Fi. Pour te connecter à Internet,
+[2:16] tu branches en internet et tu sélectionnes le mode connexion Ethernet sur cette interface et tout se fait automatiquement. Si tu as des soucis, tu cliques sur les points d'interrogation et puis tu retrouves des informations
+[2:27] vachement utiles. Là, tu retrouves, voilà, tu as un autre point d'interrogation, elle t'explique vraiment bien comme tout se passe et tu as juste à suivre un petit peu les infos. Tu n'oublie pas de cliquer sur
+[2:38] sauvegarder à la fin de de de la page. Euh, tu vois que là, tu as un mode Zigby Hub. Ça te permet de prendre et de connecter cette clé surtout d'utiliser
+[2:48] cette clé hors système d'exploitation pardon comme home assistant. Euh donc c'est en version beta. Euh dans cette version tu retrouves sur la gauche Hubzigby avec le tableau de bord du hub
+[3:01] connectés directement le MQTT si tu veux en paramétrer un plus tous les tous les paramètres de ce hub. Actuellement tu ne retrouveras aucune info vu que je ne l'ai pas activé ce hub. Ensuite, tu
+[3:12] passes sur la page réseau. Tu peux autoriser l'IPV6, désactiver le MDNS surtout si ton réseau ne le permet pas. Tu as toutes les options Ethernet et la configuration des Wi-Fi avec la
+[3:22] recherche des réseaux Wii. Là, tu vois qu'on est connecté sur Nicooxygène avec euh ses statuts. Euh n'oublie pas de sauvegarder. Ensuite, tu passes à MQTT. Si tu veux te connecter à un broker,
+[3:33] c'est pas la peine pour Home assistant. Vu que ta clé est reconnue directement. On le verra par la suite par mais pour JID, Open App ou autre, tu peux
+[3:43] paramétrer ce broker afin de connecter et de d'interfacer cette clé directement avec ce ce système d'exploitation. Ensuite, tu as des informations utiles,
+[3:53] Zigby, 2, MQTT, ZHA et USB. Donc, tu vois que pour la puce syllab en cliquant sur Zigb MQTT, tu paramètres ces infos directement dans home assistant par
+[4:03] exemple et ta clé fonctionnera. Tu as les mêmes infos pour Z ou pour l'USB. Pareil pour l'autre puce. Voilà, il suffit de regarder, de copier et c'est
+[4:13] terminé. Tu peux sélectionner, changer la vitesse des bodes si tu voulais des deux puces. Tu peux il y a des options avancées que je n'ai pas paramétré pour
+[4:23] le moment. Et tu peux même changer les adresses IE. Ça ça peut être utile si tu veux changer la la clé Zigbi par exemple du réseau Zigby 2 MQTT. Ben, tu as juste
+[4:35] à relier et tu valides et ta nouvelle clé sera reconnue de façon transparente. Ensuite, la sécurité, ça c'est surtout pour accéder à cette interface SL ZBOS
+[4:47] version 324. tu peux activer les IP blanches, désactiver le server web, enfin tu peux faire plein de choses. Le VPN, une des grandes forces de SLZBOS, te permet de te connecter en VPN,
+[4:58] surtout si tu voulais déporter ce par exemple dans une résidence secondaire, tu mets euh tu te connectes en VPN à home assistant et tu pourrais utiliser
+[5:08] cette clé euh en distant. Donc ça c'est pas mal si tu veux utiliser qu'un système d'exploitation avec plusieurs clés zigb qui se trouvent à des endroits différents. Ensuite les DDNS si tu veux
+[5:19] accéder à cette interface via internet, pas de souci, tu actives les DDNS, tu rends ton adresse euh IP et euh tu vois avec GT et tout ça et après tu peux
+[5:29] accéder directement. Tu as des infos sur le mode de passage USB vers Ethernet. Toujours pareil hein, sur chaque page, tu retrouves des points de d'interrogation. Donc avec des accès
+[5:40] directs au manuel, c'est très bien fait. Voilà, ça t'explique bien que c'est pour utiliser ces périphériques USB à distance via IP.
+[5:50] Ensuite, tu as une page nouvelle page script et automatisation où là tu peux rédiger des scripts, installer des scripts et faire fonctionner des fonctions supplémentaires sur cette clé.
+[6:01] Attention à le faire avec précaution. parce que ben moi j'ai réussi à planter le système. Du coup, j'ai dû le réinitialiser et réuploader le firmware online mais c'est faisable. Donc tu
+[6:12] vois, tu as le point d'interrogation, tu as directement un accès GitHub avec des scripts déjà écrits. Euh pour terminer, tu as les paramètres, les réglages généraux que tu retrouves, donc le nom
+[6:23] de ton MDNS, tu sauvegardes, voilà, calibration du capteur de température si tu voulais, ça c'est top. Mise à jour des micro logiciels, encore mieux. Tu
+[6:33] peux vérifier et flasher chaque puce. Donc tu vois là, on est sur la 3 2 4. Il se trouve qu'il y a la 325. Là, tu le vois, flash 324 installé. Tu cliques juste sur Flash 325 en dev et tu cliques
+[6:45] sur OK et ça ça s'installe. Pardon. Euh pareil pour les deux puces, Zigby Sred, tu peux le faire d'ici. Tu vérifies les mises à jour. Là, tu vois qu'on est bien
+[6:56] en SED. Euh là, c'est des versions de développement. Pareil, tu as les petits boutons flash, tu flashes et c'est fait. Pareil pour l'autre puce, hein. Et tu peux aussi flasher un firmware personnalisé bien sûr. Euh, tu peux
+[7:07] aussi activer des mises à jour automatiques de Zigbi. Bon, je te le conseille pas. Paramètres LED, tu désactives ou tu mets en mode nuit les leds qu'il y a sur la clé, hein. Bon, là, elles sont très très discrètes, donc
+[7:18] tu peux les laisser activer. Euh paramètres NTP, c'est bien sûr pour l'euratage et la journalisation et le débogage. Si tu veux maintenant travailler sur SLZB, tu peux très bien
+[7:29] euh activer le système de journalisation. Euh bien sûr, il y a du une page à propos sujet suggéré pardon des bugs et
+[7:39] un redémarrage. Bon, maintenant, on passe bien sûr à home assistant et ben tu vas te rendre compte que tout est natif. Là, je l'ai déjà installé, elle est là. Euh elle te elle est
+[7:51] automatiquement découverte une fois sur le réseau. Ensuite tu l'installes, tu as un appareil et puis là tu as accès à toutes les fonctions d'un simple d'une simple page. Et ça c'est top. Tu peux
+[8:02] redémarrer le cœur, tu peux désactiver les LEDs, tu vois les firmware Zigby à jour, tu peux redémarrer le Zigby, tu vois qu'une des puces, bon elles sont nommées en zigby, une en SED et l'autre
+[8:14] est en coordinateur Zigby avec la température des puces. Bref, c'est que du bonheur franchement. Euh c'est des c'est un matériel que je conseille he
+[8:24] SML, c'est un fabricant de depuis quelques années de qui est vraiment spécialisé dans les zigbi. Et bon, les les les clés, le PVC, le plastique est
+[8:35] un petit peu chip mais sans sans être non plus dégueulasse. Mais en tout cas, le système fonctionne très bien et ce sont des clés qui ont un très une très
+[8:45] bonne très bonne capté. une très bonne émission. Donc voilà, euh pour faire simple, SLZ BOS, ça fonctionne encore mieux que chez Sonov, surtout sur le
+[8:56] Dongle Max. Euh c'est tout ce que j'ai à dire pour cette vidéo et puis sinon je te conseille de lire l'article concernant le cette ce d'ongle que tu
+[9:06] retrouves en bas de cette page. Je te remercie et je te dis salut les compagnons.

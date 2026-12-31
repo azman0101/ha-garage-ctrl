@@ -1,0 +1,37 @@
+{
+  "id": "7ax-VmkeHrE",
+  "title": "3D Model Perfect PCB Project Boxes in Minutes! | Fusion360 Tutorial",
+  "channel": "Garage Tinkering",
+  "duration": 1808,
+  "upload_date": "20241109",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 43
+    },
+    {
+      "start_time": 43,
+      "title": "Exporting the PCB",
+      "end_time": 126
+    },
+    {
+      "start_time": 126,
+      "title": "Modelling in Fusion360",
+      "end_time": 1682
+    },
+    {
+      "start_time": 1682,
+      "title": "The result",
+      "end_time": 1808
+    }
+  ],
+  "description": "Need a perfectly sized project box for your PCB that you've designed in KiCad or another similar board design software? Let me show you how to do it easily using a STEP export and Fusion360\n\n❤️Consider supporting our projects on Patreon - https://www.patreon.com/GarageTinkering\n☕Buy me a coffee - https://www.buymeacoffee.com/garagetinkering\n\n00:00 Intro\n00:43 Exporting the PCB\n02:06 Modelling in Fusion360\n28:02 The result\n\n#tinkering #3dprinting #fusion360",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

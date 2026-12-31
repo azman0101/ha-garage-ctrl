@@ -1,0 +1,47 @@
+{
+  "id": "wGWbYtNTPkU",
+  "title": "The Hitchhiker's Guide to Hacking Connected Cars (Part 1: Setting up your BladeRF)",
+  "channel": "Brier & Thorn",
+  "duration": 624,
+  "upload_date": "20171102",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "end_time": 133,
+      "title": "<Untitled Chapter 1>"
+    },
+    {
+      "start_time": 133,
+      "title": "set up and configure and run a rogue base station using the blade rf",
+      "end_time": 203
+    },
+    {
+      "start_time": 203,
+      "title": "accessing the linux host via teamviewer",
+      "end_time": 258
+    },
+    {
+      "start_time": 258,
+      "title": "download the latest firmware",
+      "end_time": 455
+    },
+    {
+      "start_time": 455,
+      "title": "install junior radio and osmo sd",
+      "end_time": 511
+    },
+    {
+      "start_time": 511,
+      "title": "load the firmware",
+      "end_time": 624
+    }
+  ],
+  "description": "This is the first episode in the Hitchhiker's Guide to Hacking Connected Cars: Setting up your BladeRF \n\nIn this episode, I'll walk you through configuring your BladeRF and flashing it for the first time with the latest firmware to prepare our kit for the rogue base station man-in-the-middle attacks against head units (HUs) and Telematics Control Units (TCUs) in our penetration tests in later episodes\n\nMore information is available on my homepage at www.alissaknight.com.\n\nContact Brier & Thorn today for infotainment system (HU) and Telematics Control Units (TCU) penetration testing at www.brierandthorn.com\n\nNuand BladeRF x40: https://www.nuand.com/blog/product/bladerf-x40/\n\n********************************************\nInstall libbladeRF and BladeRF-cli\n\nEasy installation for Ubuntu: The bladeRF PPA\n$ sudo add-apt-repository ppa:bladerf/bladerf\n$ sudo apt-get update\n$ sudo apt-get install bladerf libbladerf-dev bladerf-firmware-fx3 bladerf-fpga-hostedx40\n\nVerify the firmware upgrade succeeded by using bladerf-cli to test basic functionality of the BladeRF: (See Figure 1-4)\n$ bladerf-cli -p",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  }
+}

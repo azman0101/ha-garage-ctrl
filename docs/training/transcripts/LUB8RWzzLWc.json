@@ -1,0 +1,92 @@
+{
+  "id": "LUB8RWzzLWc",
+  "title": "#386 How to measure low Currents for ESP/Arduino? Power Profiler, Otii, µCurrent Gold, Joulescope",
+  "channel": "Andreas Spiess",
+  "duration": 1055,
+  "upload_date": "20210613",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction",
+      "end_time": 27
+    },
+    {
+      "start_time": 27,
+      "title": "IoT Power Challenges",
+      "end_time": 75
+    },
+    {
+      "start_time": 75,
+      "title": "Measuring Current",
+      "end_time": 146
+    },
+    {
+      "start_time": 146,
+      "title": "Understanding Brownouts",
+      "end_time": 219
+    },
+    {
+      "start_time": 219,
+      "title": "Multimeter Limitations",
+      "end_time": 286
+    },
+    {
+      "start_time": 286,
+      "title": "Deep Sleep Measurements",
+      "end_time": 331
+    },
+    {
+      "start_time": 331,
+      "title": "Specialized Power Tools",
+      "end_time": 405
+    },
+    {
+      "start_time": 405,
+      "title": "Nordic Profiler Kit II",
+      "end_time": 477
+    },
+    {
+      "start_time": 477,
+      "title": "Profiling with PPK2",
+      "end_time": 564
+    },
+    {
+      "start_time": 564,
+      "title": "Battery Emulation",
+      "end_time": 623
+    },
+    {
+      "start_time": 623,
+      "title": "PPK2 Technical Details",
+      "end_time": 710
+    },
+    {
+      "start_time": 710,
+      "title": "Analyzing Energy Data",
+      "end_time": 774
+    },
+    {
+      "start_time": 774,
+      "title": "Measuring Tiny Currents",
+      "end_time": 820
+    },
+    {
+      "start_time": 820,
+      "title": "Tool Comparison Verdict",
+      "end_time": 961
+    },
+    {
+      "start_time": 961,
+      "title": "Summary and Best Practices",
+      "end_time": 1055
+    }
+  ],
+  "description": "Measuring the power consumption of battery-operated IOT devices is tricky. In this video, we will look at how to measure tiny currents, and in a next video, we will use this knowledge to test some new ESP32 boards.\nI will introduce you to the new Power Profiler Kit II from Nordic and compare it with other well-known tools to determine which one is the best value for your money.\nI am a proud Patreon of @GreatScott!,  @ElectroBOOM,  @Electronoobs,  @EEVblog, and others. No Docker, No Microsoft Teams, Zoom\n\nLinks:\nMicro Current Gold: https://www.eevblog.com/projects/ucurrent/\nCurrent Ranger: https://lowpowerlab.com/guide/currentranger/\nPower Profiler Kit II: https://www.nordicsemi.com/Software-and-tools/Development-Tools/Power-Profiler-Kit-2\nPPK II available at: https://www.adafruit.com/product/5048\nOtii: https://www.qoitech.com/otii/\nJoulescope: https://www.joulescope.com/products/joulescope-precision-dc-energy-analyzer\nBattLab-One: https://www.elektor.com/battlab-one-battery-life-optimizer-with-enclosure\nLilygo T7 : https://s.click.aliexpress.com/e/_9JQvgP or https://amzn.to/3iztqoL\nBattery Holder: https://s.click.aliexpress.com/e/_AD17ZM\n\nThe links above usually are affiliate links that support the channel (no additional cost for you).\nSupporting Material and Blog Page: http://www.sensorsiot.org\nGithub: https://www.github.com/sensorsiot\nMy Patreon Page: https://www.patreon.com/AndreasSpiess\nDiscord: https://discord.gg/JfgDSa8\nIf you want to support the channel, please use the links below to start your shopping. No additional charges for you, but I get a commission of your purchases to buy new stuff for the channel\nMy Amazon.com shop: https://www.amazon.com/shop/andreasspiess\nFor Banggood https://bit.ly/2jAQEf4\nFor AliExpress: http://bit.ly/2B0yTLL\nFor Amazon.de: http://amzn.to/2r0ZCYI\nFor Amazon UK: http://amzn.to/2mxBaJf\nFor ebay.com: http://ebay.to/2DuYXBp\n\nhttps://www.facebook.com/profile.php?id=100013947273409\nhttps://twitter.com/spiessa\nhttps://www.instructables.com/member/Andreas%20Spiess/\nPlease do not try to email me. This communication channel is reserved for my primary job\nAs an Amazon Associate, I earn from qualifying purchases\n#no#midroll#ads",
+  "fetched_on": "2026-12-31",
+  "transcript": {
+    "track": "en",
+    "source": "auteur"
+  }
+}
