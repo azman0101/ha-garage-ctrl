@@ -9,3 +9,6 @@ hardware/fab/garage-gateway-fabrication.zip
 
 .esphome/
 secrets.yaml
+
+# Cookies de navigateur (scripts/fetch_videos.py)
+*cookies*.txt
