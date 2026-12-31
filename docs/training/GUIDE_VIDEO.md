@@ -188,15 +188,15 @@ Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../.
 **Attention :** envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos.
 
 - **[Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41)**
-  - Commande d'assemblage chez JLCPCB : envoi des Gerbers, de la BOM et du CPL, confirmation des pièces non montées, puis rotation de U1 dans l'aperçu.
+  - Envoi des Gerbers, de la BOM et du CPL chez JLCPCB, pièces sans référence laissées non montées, puis contrôle des rotations : l'auteur les dit parfois très fausses et les corrige avec la barre d'espace.
   - Limites : Le début crée la carte et ses fichiers : inutile ici, les nôtres sont prêts. Frais et droits de douane pour les États-Unis.
-  - Passage : [24:01–28:44](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) commande chez JLCPCB (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-07-15.
-- **[Avoid Fatal Production Flaws with JLCPCB and KiCad](https://www.youtube.com/watch?v=ml03PUSPxDk) (Signal Drift, EN, 10:16)**
-  - Erreurs de rotation et de décalage entre KiCad et l'aperçu JLCPCB, et leur correction par l'extension Fabrication Toolkit.
+  - Passage : [24:01–28:44](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) envoi des fichiers, pièces et rotations (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-07-15.
+- **[Avoid Fatal Production Flaws with JLCPCB and KiCad](https://www.youtube.com/watch?v=ml03PUSPxDk&t=69s) (Signal Drift, EN, 10:16)**
+  - Trois pièces mal placées dans l'aperçu JLCPCB : les reconnaître à la broche 1 et les corriger. **Modifier la BOM efface les corrections faites à la main.**
   - Limites : Notre CPL JLCPCB est déjà corrigé : s'en servir pour reconnaître une erreur, sans appliquer la méthode à nos fichiers.
-  - Passage : [0:00–2:35](https://www.youtube.com/watch?v=ml03PUSPxDk) reconnaître une erreur de placement (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-11-09.
+  - Passage : [1:09–3:41](https://www.youtube.com/watch?v=ml03PUSPxDk&t=69s) reconnaître et corriger une rotation (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-11-09.
 
 À lire : [JLCPCB : BOM et placement depuis KiCad (novembre 2026)](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad).
 
@@ -207,16 +207,16 @@ Couverture : **partielle**. Dans le projet : [assemblage partiel par Seeed Fusio
 **Attention :** utiliser le CPL Seeed, jamais celui de JLCPCB.
 
 - **[Get a Quotation in Seconds with Seeed Fusion PCB Assembly Service](https://www.youtube.com/watch?v=Azo8prJpH_Q) (Seeed Studio, EN, 1:19)**
-  - Demande de devis d'assemblage dans le formulaire de Seeed, avec envoi de la BOM.
-  - Limites : De 2021, par Seeed : l'interface a pu changer. Envoi du CPL, rotations et pièces non montées non constatés.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2021-08-19.
+  - Demande de devis chez Seeed Fusion : Gerbers, paramètres de la carte, onglet d'assemblage, BOM, puis devis.
+  - Limites : De 2021, par Seeed : l'interface a pu changer. 78 secondes ; ni CPL, ni rotations, ni pièces non montées.
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2021-08-19.
 - **[PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) (Simon Gelo, EN, 4:45)**
   - Rôle des Gerbers, des perçages, du fichier de placement et de la BOM ; pourquoi la référence fabricant (MPN) compte, comme chez Seeed.
   - Limites : Les écrans d'envoi sont ceux de PCBWay, pas de Seeed. Ni rotations, ni pièces non montées.
   - Passage : [0:28–4:31](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) les fichiers et un exemple (chapitres de l'auteur)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-04-17.
 
-**Manque :** aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Envoi du CPL, rotations et pièces non montées non constatés.
+**Manque :** aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Aucune des deux ne montre le CPL dans ce formulaire, les rotations ou les pièces non montées.
 
 À lire : [Seeed Fusion : guide du service](https://wiki.seeedstudio.com/Service_for_Fusion_PCB/), [Seeed Fusion : préparer la BOM](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders) (lien non vérifié).
 
@@ -236,10 +236,12 @@ Couverture : **partielle**. Dans le projet : [installer le firmware](../../firmw
   - Passage : [2:36–3:43](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=156s) configurer OpenThread (transcription)
   - Passage : [4:39–5:20](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=279s) ajouter l'appareil (transcription)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-08-31.
-- **[How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug) (Gevako, EN, 2:19)**
-  - Ajout d'un relais ESPHome sur Thread : récupération du code TLV dans Home Assistant, puis ajout de l'appareil.
-  - Limites : Produit d'un fabricant, configuré par son outil web : ne garder que la partie Home Assistant. Chez nous, le code TLV va dans `secrets.yaml`.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2026-04-16.
+- **[How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug&t=22s) (Gevako, EN, 2:19)**
+  - Copier le code TLV du réseau Thread dans Home Assistant, puis ajouter un relais ESPHome sur Thread.
+  - Limites : Produit du commerce, configuré par l'outil web du fabricant : ne jamais y coller notre code TLV, qui va dans `secrets.yaml`.
+  - Passage : [0:22–0:43](https://www.youtube.com/watch?v=JO584nduPug&t=22s) copier le code TLV (transcription)
+  - Passage : [1:18–1:43](https://www.youtube.com/watch?v=JO584nduPug&t=78s) ajouter l'appareil (transcription)
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2026-04-16.
 
 **Manque :** la seule vidéo trouvée qui configure un H2 ou un C6 est en espagnol ; celle en anglais montre un produit du commerce.
 
@@ -253,21 +255,23 @@ Couverture : **couverte**. Dans le projet : [valider Thread sans émetteur](../.
 
 **Attention :** ne pas changer le mode de la radio qui gère Zigbee. D'après SMLIGHT, le mode routeur de bordure coupe le pont Wi-Fi et le Zigbee Hub intégré ; l'autre radio continue de fonctionner.
 
-- **[Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, 8:06)**
-  - Routeur de bordure Thread intégré à un SMLIGHT, sans module complémentaire, puis ajout dans Home Assistant ; Zigbee et Thread sur le même appareil.
-  - Limites : SLZB-MR3U, de la même série que le MR4U. Ignorer l'ajout Matter, à partir de 5:10.
-  - Passage : [2:56–5:10](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) relier Home Assistant au routeur de bordure (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-03-26.
-- **[SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo](https://www.youtube.com/watch?v=voR4B7To82s&t=217s) (HectorziN \| Domótica y Home Assistant, ES, 16:08)**
-  - Installation du SLZB-MR4U : réseau, réglage des deux radios, Zigbee2MQTT, puis Thread dans Home Assistant.
-  - Limites : En espagnol (activer les sous-titres traduits). Liens d'achat affiliés. Ne pas suivre le mode Zigbee Hub ni la migration Zigbee.
-  - Passage : [3:37–4:02](https://www.youtube.com/watch?v=voR4B7To82s&t=217s) réglage des radios Zigbee et Thread (chapitres de l'auteur)
-  - Passage : [9:54–11:55](https://www.youtube.com/watch?v=voR4B7To82s&t=594s) Thread dans Home Assistant (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-06-13.
-- **[Présentation du firmware SMLight SLZB-OS](https://www.youtube.com/watch?v=_cw5LgqeF0E) (Haade, FR, 9:12)**
-  - Présentation du firmware SLZB-OS sur un SLZB-MR4U.
-  - Limites : Tour d'horizon ; réglage de Thread non constaté.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2026-03-12.
+- **[Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=78s) (Using the Wrong Words On Porpoise, EN, 8:06)**
+  - Installer sur un SMLIGHT le firmware qui contient le routeur de bordure, l'activer, puis ajouter l'intégration Open Thread Border Router dans Home Assistant.
+  - Limites : SLZB-MR3U, de la même série que le MR4U ; fonction en version bêta dans la vidéo. S'arrêter à 3:54 : la suite concerne Matter.
+  - Passage : [1:18–3:54](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=78s) installer, activer et relier à Home Assistant (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-03-26.
+- **[SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo](https://www.youtube.com/watch?v=voR4B7To82s&t=362s) (HectorziN \| Domótica y Home Assistant, ES, 16:08)**
+  - Réglage des deux radios, puis routeur de bordure Thread **installé dans Home Assistant** et relié à l'appareil par le réseau. Le mode intégré est seulement évoqué, à 14:38.
+  - Limites : En espagnol, sous-titres de l'auteur. **Ne pas suivre la migration Zigbee** (de 6:38 à 9:31) ni changer de réseau Thread préféré sans raison. La suite, dès 11:48, concerne Matter.
+  - Passage : [6:02–6:38](https://www.youtube.com/watch?v=voR4B7To82s&t=362s) choisir le mode Thread (transcription)
+  - Passage : [9:54–11:36](https://www.youtube.com/watch?v=voR4B7To82s&t=594s) Thread dans Home Assistant (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-06-13.
+- **[Présentation du firmware SMLight SLZB-OS](https://www.youtube.com/watch?v=_cw5LgqeF0E&t=92s) (Haade, FR, 9:12)**
+  - Menus de SLZB-OS sur un SLZB-MR4U : une radio en Thread, l'autre en Zigbee, mises à jour et découverte par Home Assistant.
+  - Limites : La liaison du routeur de bordure avec Home Assistant n'est pas montrée. Appareil fourni par SMLIGHT. L'auteur a bloqué le sien avec un script.
+  - Passage : [1:32–1:58](https://www.youtube.com/watch?v=_cw5LgqeF0E&t=92s) mode de chaque radio (transcription)
+  - Passage : [7:39–8:24](https://www.youtube.com/watch?v=_cw5LgqeF0E&t=459s) dans Home Assistant (transcription)
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2026-03-12.
 
 À lire : [SMLIGHT : Thread Border Router](https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router), [Home Assistant : Thread](https://www.home-assistant.io/integrations/thread/).
 
@@ -277,11 +281,12 @@ Couverture : **couverte**. Dans le projet : [montage d'essai](../../firmware/gat
 
 **Attention :** DATA sur GPIO10 du H2, module 433,92 MHz.
 
-- **[Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) (DroneBot Workshop, EN, 29:50)**
-  - Modules 433 MHz bon marché, longueur d'antenne et modulation d'amplitude.
-  - Limites : Arduino et bibliothèque générique : garder nos broches et notre firmware.
-  - Passage : [3:55–10:58](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) modules, antenne et modulation (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2018-02-17.
+- **[Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=237s) (DroneBot Workshop, EN, 29:50)**
+  - Broches du module émetteur 433 MHz, fil quart d'onde d'environ 17,3 cm et principe de la modulation par tout ou rien.
+  - Limites : Arduino et bibliothèque RadioHead : garder nos broches et notre firmware. **Garder le fil droit** : l'auteur le dit aussi efficace enroulé, mais les antennes hélicoïdales courtes sont parmi les dernières du comparatif de l'étape A3.
+  - Passage : [3:57–6:42](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=237s) broches et antenne (transcription)
+  - Passage : [6:43–8:30](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=403s) modulation par tout ou rien (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2018-02-17.
 
 À lire : [DroneBot Workshop : modules 433 MHz (article)](https://dronebotworkshop.com/433mhz-rf-modules-arduino/).
 
@@ -291,16 +296,16 @@ Couverture : **couverte**. Dans le projet : [observer la trame](../../hardware/d
 
 **Attention :** uniquement sur son propre matériel, sans publier de code.
 
-- **[\[FR\] Flipper zero explication complète du module SubGhz !](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, 35:47)**
-  - Tour complet du menu Sub-GHz : analyseur de fréquence, Read et Read RAW.
-  - Limites : À n'utiliser que sur son propre matériel. Ne pas publier de capture : le code est une clé.
-  - Passage : [16:26–27:20](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) lire un signal connu (Read) (chapitres de l'auteur)
-  - Passage : [5:19–11:55](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=319s) analyseur de fréquence (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2023-10-11.
+- **[\[FR\] Flipper zero explication complète du module SubGhz !](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=319s) (Kanjian, FR, 35:47)**
+  - Sub-GHz du Flipper Zero : analyseur de fréquence, seuil de réception pour ignorer les voisins, puis Read.
+  - Limites : Firmware modifié et antenne externe ; notre lecture n'en a pas besoin. À 24:52, l'auteur se trompe : **TE est une durée en microsecondes**. S'arrêter à 27:15 : la suite enregistre et réémet des signaux. Ne pas publier de capture : le code est une clé.
+  - Passage : [5:19–10:02](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=319s) analyseur de fréquence et seuil (transcription)
+  - Passage : [16:25–20:35](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=985s) lire un signal connu (Read) (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2023-10-11.
 - **[Flipper Zero - Sub GHz - Frequency Analyzer](https://www.youtube.com/watch?v=AMFvhXeDP38) (Low Orbit Flux, EN, ~2 min)**
-  - Analyseur de fréquence du Flipper Zero, pour vérifier la fréquence d'émission.
-  - Limites : Vidéo verticale, sans description ; ne montre pas le mode Read d'après les images.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2025-03-23.
+  - L'analyseur de fréquence affiche les trois derniers signaux captés, sans les enregistrer.
+  - Limites : Vidéo verticale, sans description. Donne la fréquence, pas le code : utiliser ensuite Read.
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2025-03-23.
 
 À lire : [Flipper Zero : lire un signal](https://docs.flipper.net/sub-ghz/read).
 
@@ -311,29 +316,36 @@ Couverture : **couverte**. Dans le projet : [observer la trame](../../hardware/d
 Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boitier.md).
 
 - **[Simple Electronic Enclosure in FreeCAD](https://www.youtube.com/watch?v=A5-FEQfUw44) (CAD CAM Lessons, EN, 13:01)**
-  - Boîtier en deux parties dans FreeCAD.
-  - Limites : Boîtier générique : appliquer nos cotes et zones sans métal. Découpe USB-C et plots non constatés.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : date inconnue.
-- **[3D Model Perfect PCB Project Boxes in Minutes!](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=43s) (Garage Tinkering, EN, 30:09)**
-  - Boîtier dessiné autour d'une carte importée dans Fusion, puis modélisé à ses dimensions.
-  - Limites : Fusion demande un compte. Nos jeux et nos zones radio priment.
-  - Passage : [0:43–28:02](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=43s) export STEP et boîtier dans Fusion (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2024-11-09.
+  - Boîtier en deux parties dans FreeCAD : volume creusé, plots, puis feuillure pour emboîter le couvercle.
+  - Limites : Boîtier générique. L'auteur reconnaît que ses plots sont mal placés : les dessiner **après** la feuillure. Ni ouverture USB-C ni zones sans métal : appliquer nos cotes.
+  - Passage : [0:00–2:01](https://www.youtube.com/watch?v=A5-FEQfUw44) volume creusé (transcription)
+  - Passage : [4:59–7:10](https://www.youtube.com/watch?v=A5-FEQfUw44&t=299s) feuillure (transcription)
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : date inconnue.
+- **[3D Model Perfect PCB Project Boxes in Minutes!](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=87s) (Garage Tinkering, EN, 30:09)**
+  - Exporter la carte en STEP depuis KiCad, puis dessiner le boîtier autour : jeu, plots, trous de vis et couvercle.
+  - Limites : Fusion demande un compte. **Ne pas copier ses vis dans les quatre coins** : chez nous, aucune vis ni métal près des antennes. Pas d'ouverture USB-C. Projet parrainé par PCBWay.
+  - Passage : [1:27–2:53](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=87s) export STEP depuis KiCad (transcription)
+  - Passage : [3:40–13:10](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=220s) fond, parois et plots (transcription)
+  - Passage : [13:05–19:30](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=785s) couvercle et vis (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2024-11-09.
 
 ### B2 – Imprimer en PETG ou ASA
 
 Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boitier.md#usage).
 
-- **[3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=668s) (ModBot, EN, 16:36)**
-  - Propriétés du PETG, matériel et réglages du trancheur.
-  - Limites : Pas de réglage des jeux d'assemblage d'après ses chapitres.
+- **[3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=514s) (ModBot, EN, 16:36)**
+  - PETG à 240-245 °C, plateau vers 70 °C, ventilation à 50 % ; sécher la bobine à 65 °C pendant 2 h ou plus.
+  - Limites : **Colle en bâton sur PEI lisse**, sinon la pièce peut arracher le revêtement. Rien sur les jeux d'assemblage.
+  - Passage : [8:34–9:39](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=514s) plateau et colle (transcription)
+  - Passage : [9:51–11:07](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=591s) séchage (transcription)
   - Passage : [11:08](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=668s) réglages du trancheur (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2022-01-29.
-- **[Pourquoi et comment imprimer de l'ASA ?](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=560s) (Polyfab3D, FR, 26:33)**
-  - Caractéristiques de l'ASA et réglages d'impression.
-  - Limites : L'ASA demande un caisson et une bonne aération. Chaîne d'un vendeur de filament.
-  - Passage : [9:20–20:00](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=560s) réglages de l'ASA (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2024-09-20.
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2022-01-29.
+- **[Pourquoi et comment imprimer de l'ASA ?](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=602s) (Polyfab3D, FR, 26:33)**
+  - Propriétés de l'ASA, préchauffage, colle, radeau et ventilation coupée pour limiter le décollement des pièces.
+  - Limites : Imprimante fermée et pièce aérée : le styrène sent et a une toxicité. Sa grande pièce s'est décollée avec le plateau. Pour un boîtier en intérieur, le PETG est plus simple. Chaîne d'un vendeur de filament.
+  - Passage : [10:02–11:30](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=602s) préchauffage et colle (transcription)
+  - Passage : [17:30–20:30](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=1050s) radeau, ventilation et plateau (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2024-09-20.
 
 ## Mesures
 
@@ -341,30 +353,34 @@ Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boi
 
 Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge).
 
-- **[Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) (Nerdy Exile, EN, 9:59)**
-  - Mesure d'un ESP32-C6 au PPK2 en mode source, USB débranché, puis estimation d'autonomie.
-  - Limites : Wi-Fi et ESP-NOW, pas Thread. **PPK2 à la place de la batterie, jamais en plus**, USB débranché.
-  - Passage : [4:39–9:37](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) sécurité, câblage et mesures (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-10-31.
-- **[#386 How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=219s) (Andreas Spiess, EN, 17:35)**
-  - Pourquoi un multimètre ne suffit pas toujours, et comparaison d'outils de mesure.
-  - Limites : Cartes ESP32 d'origine. Le chapitre sur l'émulation de batterie remplace la batterie : ne jamais brancher les deux.
-  - Passage : [3:39–5:31](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=219s) limites du multimètre et veille (chapitres automatiques de YouTube)
-  - Passage : [6:45–10:23](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=405s) Power Profiler Kit II (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2021-06-13.
+- **[Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?](https://www.youtube.com/watch?v=D_GeCXIrokI&t=281s) (Nerdy Exile, EN, 9:59)**
+  - ESP32-C6 au PPK2 en mode source, USB débranché : câblage, lecture d'une courbe, veille à 13 µA, puis estimation d'autonomie.
+  - Limites : Wi-Fi et ESP-NOW, pas Thread : ses valeurs ne valent pas pour notre carte. **PPK2 à la place de la batterie, jamais en plus.**
+  - Passage : [4:41–5:25](https://www.youtube.com/watch?v=D_GeCXIrokI&t=281s) sécurité et câblage (transcription)
+  - Passage : [6:42–7:15](https://www.youtube.com/watch?v=D_GeCXIrokI&t=402s) lire le courant de veille (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2026-10-31.
+- **[#386 How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=105s) (Andreas Spiess, EN, 17:35)**
+  - Un multimètre en gamme mA fait chuter la tension : son ESP32 redémarre à chaque pic. Le PPK2 évite ce défaut, en série ou en source.
+  - Limites : ESP32 d'origine en Wi-Fi. Si la carte redémarre pendant la mesure, passer en gamme A avant de l'accuser. En mode source, ne jamais laisser la batterie branchée.
+  - Passage : [1:45–5:36](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=105s) défauts du multimètre (transcription)
+  - Passage : [8:00–10:02](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=480s) PPK2 en série, puis en source (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2021-06-13.
 
 ### M2 – Oscilloscope : chute de tension et trame
 
 Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge).
 
-- **[Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, 3:10)**
-  - Réglage du déclenchement d'un Rigol pour attraper une chute de tension.
-  - Limites : Menus propres à Rigol. Pour nous : seuil à 3,0 V sur C5, masse de sonde courte.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2025-03-13.
-- **[Lesson 4: Triggering Part 1](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight Hands-On, EN, 6:04)**
-  - Principe du déclenchement d'un oscilloscope, d'après le titre.
+- **[Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA&t=98s) (Louie Earle, EN, 3:10)**
+  - Rigol : source, front descendant, seuil, puis « Single » pour attraper une seule chute de tension.
+  - Limites : Seuil de 2,6 V dans la vidéo ; pour nous, 3,0 V sur C5, avec une masse de sonde courte.
+  - Passage : [1:38–2:52](https://www.youtube.com/watch?v=tSFLTRMYXEA&t=98s) régler et capturer (transcription)
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2025-03-13.
+- **[Lesson 4: Triggering Part 1](https://www.youtube.com/watch?v=j2vch6wAddc&t=94s) (Keysight Hands-On, EN, 6:04)**
+  - Pourquoi l'image défile sans déclenchement, rôle du niveau, de la source et du front.
   - Limites : Général ; pas de chute de tension ni de trame radio.
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2021-11-04.
+  - Passage : [1:34–3:25](https://www.youtube.com/watch?v=j2vch6wAddc&t=94s) rôle du niveau (transcription)
+  - Passage : [4:01–5:11](https://www.youtube.com/watch?v=j2vch6wAddc&t=241s) source et front (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2021-11-04.
 
 ## Antenne et radio
 
@@ -372,15 +388,18 @@ Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardw
 
 Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/docs/C-routage-rf-antenne.md#réglage).
 
-- **[Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I) (S. P., FR, 3:54)**
-  - Étalonnage ouvert, court-circuit, charge du NanoVNA pour mesurer le S11.
-  - Limites : Étalonnage à la prise de l'appareil ; chez nous, il se fait **au bout du coax soudé**.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2025-01-19.
-- **[NanoVNA - Overview and antenna measurements with S11](https://www.youtube.com/watch?v=hLPNOp0RXD8&t=168s) (MegawattKS, EN, 9:47)**
-  - Lecture du S11 d'une antenne et réglage de la plage de fréquence.
-  - Limites : Antenne HF verticale, pas 433 MHz.
-  - Passage : [2:48–6:05](https://www.youtube.com/watch?v=hLPNOp0RXD8&t=168s) mesurer une antenne (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2020-08-03.
+- **[Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I&t=22s) (S. P., FR, 3:54)**
+  - Plage de fréquence, étalonnage ouvert, court-circuit et charge, sauvegarde, puis contrôle des trois points sur l'abaque de Smith.
+  - Limites : Étalonnage à la prise de l'appareil, de 300 à 600 MHz ; chez nous, il se fait **au bout du coax soudé**. La mesure d'antenne est dans une autre vidéo.
+  - Passage : [0:22–1:58](https://www.youtube.com/watch?v=4KMBHha5y0I&t=22s) plage et étalonnage (transcription)
+  - Passage : [1:58–2:51](https://www.youtube.com/watch?v=4KMBHha5y0I&t=118s) contrôler l'étalonnage (transcription)
+  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2025-01-19.
+- **[NanoVNA - Overview and antenna measurements with S11](https://www.youtube.com/watch?v=hLPNOp0RXD8&t=170s) (MegawattKS, EN, 9:47)**
+  - Lire le creux de S11, resserrer la plage pour le voir correctement et estimer la perte du câble.
+  - Limites : Antenne de 3 à 23 MHz. **L'auteur se passe d'étalonnage** : chez nous il est obligatoire, au bout du coax.
+  - Passage : [2:50–4:27](https://www.youtube.com/watch?v=hLPNOp0RXD8&t=170s) lire la courbe (transcription)
+  - Passage : [4:59–5:54](https://www.youtube.com/watch?v=hLPNOp0RXD8&t=299s) resserrer la plage (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-08-03.
 
 À lire : [Tutoduino : NanoVNA (article)](https://tutoduino.fr/menu-sdr/nanovna/).
 
@@ -390,16 +409,19 @@ Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardwa
 
 **Attention :** couper le brin est irréversible : garder une carte intacte.
 
-- **[019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=303s) (HB9BLA Wireless, EN, 10:48)**
-  - Étalonnage, mesure puis accord par raccourcissement d'une antenne imprimée.
-  - Limites : Antenne en F pour 868-915 MHz. Chez nous on ne coupe que si la fréquence est trop basse, 1 mm à la fois.
-  - Passage : [5:03–8:54](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=303s) étalonnage, mesure et accord (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2022-03-27.
-- **[PCB Antenna - How To Design, Measure And Tune](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4184s) (Robert Feranec, EN, 1:35:32)**
-  - Étalonnage du câble, mesure de l'antenne, choix d'un composant d'accord et ajustement de la longueur.
-  - Limites : À 2,4 GHz, avec du matériel de laboratoire : valeurs non transposables à 433 MHz.
-  - Passage : [1:09:44–1:27:52](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4184s) câble, mesure, accord et longueur (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2023-08-31.
+- **[019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=287s) (HB9BLA Wireless, EN, 10:48)**
+  - Coax soudé à la place du module, mesure puis raccourcissement d'une antenne imprimée ; montre que la main, la table et la batterie décalent la fréquence.
+  - Limites : Antenne en F pour 868 MHz. Il étalonne à la prise puis compense le câble par un retard électrique ; nous étalonnons au bout du coax. On ne coupe que si la fréquence est trop basse, 1 mm à la fois.
+  - Passage : [4:47–7:17](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=287s) étalonnage et point de mesure (transcription)
+  - Passage : [7:17–8:54](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=437s) mesure et raccourcissement (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2022-03-27.
+- **[PCB Antenna - How To Design, Measure And Tune](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=3961s) (Robert Feranec, EN, 1:35:32)**
+  - Chez Nordic : compenser le câble, mesurer l'antenne, choisir un condensateur sur l'abaque de Smith, puis raccourcir l'antenne. Régler avec le boîtier et la batterie en place.
+  - Limites : À 2,4 GHz, avec du matériel de laboratoire : ni ses valeurs ni ses coupes de 0,5 à 0,8 mm ne se transposent à 433 MHz.
+  - Passage : [1:06:01–1:06:34](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=3961s) pourquoi garder boîtier et batterie (transcription)
+  - Passage : [1:08:16–1:12:00](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4096s) compenser le câble (transcription)
+  - Passage : [1:16:55–1:28:30](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4615s) condensateur puis longueur (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2023-08-31.
 
 ### A3 – Recevoir la trame et comparer les antennes avec la bladeRF x40
 
@@ -407,20 +429,24 @@ Couverture : **partielle**. Dans le projet : [observer la trame](../../hardware/
 
 **Attention :** réception par antenne seulement. Ne jamais relier l'émetteur à l'entrée RX.
 
-- **[Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, 10:25)**
-  - Installation des outils et mise à jour du firmware d'une bladeRF x40.
-  - Limites : De 2017 : suivre Nuand pour les commandes actuelles. Ni 433 MHz ni OOK. La suite de la série porte sur l'attaque de réseaux mobiles : s'arrêter à cette vidéo.
-  - Passage : [4:15](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) préparation et mise à jour du firmware (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2017-11-02.
-- **[Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, 12:05)**
-  - Capture et décodage d'une télécommande 433 MHz dans Universal Radio Hacker.
-  - Limites : Autre récepteur que la bladeRF, d'après la recherche initiale. **S'arrêter à 8:06** : la suite programme un émetteur. Ne pas réémettre une trame de porte.
-  - Passage : [3:24–8:06](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) réception, démodulation et analyse (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2019-01-18.
-- **[low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho) (Marcel Post, EN, 11:31)**
-  - Essai en extérieur de huit antennes 433 MHz bon marché, dont un simple fil.
-  - Limites : Modules Moteino, pas de bladeRF : reprendre l'idée, une seule variable à la fois, pas ses résultats.
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2017-10-31.
+- **[Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=302s) (Brier & Thorn, EN, 10:25)**
+  - Installation des outils par dépôt PPA sur Linux Mint et mise à jour du firmware d'une bladeRF x40 avec `bladeRF-cli`, puis débranchement.
+  - Limites : De 2017 : suivre Nuand pour les commandes et le fichier actuels. Ni 433 MHz ni OOK. La série prépare ensuite une attaque de réseau mobile : s'arrêter à cette vidéo.
+  - Passage : [5:02–7:20](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=302s) installer les outils (transcription)
+  - Passage : [8:31–10:12](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=511s) mettre à jour le firmware (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2017-11-02.
+- **[Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=201s) (hubmartin, EN, 12:05)**
+  - Universal Radio Hacker : trouver la fréquence, se décaler un peu du centre, enregistrer, puis mesurer la durée d'un bit et comparer les trames.
+  - Limites : Récepteur RTL-SDR, pas bladeRF. **S'arrêter à 7:44** : la suite programme un émetteur qui rejoue la trame. Ne pas le faire avec une porte.
+  - Passage : [3:21–5:10](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=201s) fréquence et enregistrement (transcription)
+  - Passage : [5:20–7:35](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=320s) durée des bits et trames (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2019-01-18.
+- **[low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho&t=386s) (Marcel Post, EN, 11:31)**
+  - Huit antennes 433 MHz comparées à pied, une seule changée à la fois, avec un atténuateur de 30 dB pour réduire la distance d'essai. Les hélicoïdales courtes sont parmi les dernières.
+  - Limites : Modules Moteino, un seul essai par antenne. Le résultat du simple fil n'est pas dans la transcription. Reprendre la méthode, pas le classement.
+  - Passage : [6:26–7:19](https://www.youtube.com/watch?v=aodZfsLw3Ho&t=386s) méthode et atténuateur (transcription)
+  - Passage : [8:23–11:28](https://www.youtube.com/watch?v=aodZfsLw3Ho&t=503s) résultats (transcription)
+  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2017-10-31.
 
 **Manque :** aucune vidéo trouvée sur la réception OOK à 433 MHz avec une bladeRF, la mesure des durées ou la comparaison d'antennes avec ce récepteur. La fiche F décrit ces mesures et leurs limites.
 
@@ -435,12 +461,12 @@ Couverture : **partielle**. Dans le projet : [observer la trame](../../hardware/
 | [Comment souder (pour l'électronique) quand on débute ? TUTO](https://www.youtube.com/watch?v=V_HkMbssIGE) (Tom's Basement, FR, 9:32) | Montre la soudure posée d'abord sur la panne, puis portée sur la pièce : deux autres vidéos du guide expliquent que cela brûle le flux et donne des joints froids. L'auteur précise qu'il n'est pas un professionnel. Son flux (Griffon S39) n'est pas établi comme adapté à l'électronique. | [How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47) |
 | [Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM) (Neumi, EN, 15:48) | De 2023 : la remplaçante montre des écrans de 2025, les pièces non montées et la rotation de U1. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
 | [Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc) (Playduino, EN, ~14 min) | Contenu non confirmé : images limitées au présentateur, chapitres non lus. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
-| [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0) (Glooob Domo, FR, ~8 min) | Montre un SLZB-MR5U et une méthode plus complexe, avec un routeur de bordure extérieur à l'appareil. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, 8:06) |
-| [Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU) (Tinker Tut, EN, ~9 min) | SLZB-MRW10, contenu Thread non confirmé, seconde moitié sur Matter. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, 8:06) |
-| [BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18](https://www.youtube.com/watch?v=6Dtp06-uI38) (Crazy Danish Hacker, EN, durée inconnue) | De 2016, modèle de bladeRF non précisé ; la remplaçante porte sur la x40. | [Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, 10:25) |
+| [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0) (Glooob Domo, FR, ~8 min) | Montre un SLZB-MR5U et une méthode plus complexe, avec un routeur de bordure extérieur à l'appareil. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=78s) (Using the Wrong Words On Porpoise, EN, 8:06) |
+| [Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU) (Tinker Tut, EN, ~9 min) | SLZB-MRW10, contenu Thread non confirmé, seconde moitié sur Matter. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=78s) (Using the Wrong Words On Porpoise, EN, 8:06) |
+| [BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18](https://www.youtube.com/watch?v=6Dtp06-uI38) (Crazy Danish Hacker, EN, durée inconnue) | De 2016, modèle de bladeRF non précisé ; la remplaçante porte sur la x40. | [Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=302s) (Brier & Thorn, EN, 10:25) |
 | [How to solder the castellated/edge-plated ESP32 module on a PCB](https://www.youtube.com/watch?v=OCP7BdmnL2I) (Elektor TV, EN, ~2 min) | Annoncée comme une soudure au fer ; les images montrent de la pâte à la seringue et un passage au four, impossible avec U1 à poser sur une carte déjà assemblée. | [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24) |
 | [FASTEST Way to Detect Shorts on Motherboards \| laptop motherboard short circuit repair 2](https://www.youtube.com/watch?v=o7OqvwqNCbo) (Electronics Repair Basics_ERB, EN, ~9 min) | Cartes mères de PC portables, trop éloignées d'une carte neuve à deux couches. | [Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, 1:41) |
-| [Universal Radio Hacker - A beginners guide to decoding SDR digital signals](https://www.youtube.com/watch?v=MTzFFOBYyZA) (Darwinius Maximus, EN, ~16 min) | Part d'une capture déjà enregistrée, et l'image centrale montre une sinusoïde, pas de l'OOK ; la remplaçante montre un vrai signal 433 MHz. | [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, 12:05) |
+| [Universal Radio Hacker - A beginners guide to decoding SDR digital signals](https://www.youtube.com/watch?v=MTzFFOBYyZA) (Darwinius Maximus, EN, ~16 min) | Part d'une capture déjà enregistrée, et l'image centrale montre une sinusoïde, pas de l'OOK ; la remplaçante montre un vrai signal 433 MHz. | [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=201s) (hubmartin, EN, 12:05) |
 | [Seeed Studio Fusion PCB Assembly (PCBA) Service](https://www.youtube.com/watch?v=D5mZ0V0KqEE) (Seeed Studio, EN, 3:34) | Présentation commerciale de 2018 : ni envoi des fichiers, ni BOM, ni placement. | — |
 
 ## Maintenance
