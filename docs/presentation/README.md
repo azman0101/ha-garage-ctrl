@@ -40,13 +40,14 @@ Un mot mal prononcé se corrige dans `voix/pronunciation.json`, après écoute s
 
 ## Atelier de soudure dans le film
 
-Après la présentation de U1 et J2, le bouton **Voir directement l’atelier** permet de revoir douze séquences illustrées. Elles reprennent les neuf étapes du niveau 6. La narration originale s’interrompt pendant les gestes et reprend pour la conclusion. Les instructions sont aussi disponibles en texte sous le lecteur. Cocher la pause entre les gestes pour avancer à son rythme.
+Après la présentation de U1 et J2, le bouton **Voir directement l’atelier** permet de revoir douze séquences illustrées. Elles reprennent les neuf étapes du niveau 6. La voix dit le geste, l’écran garde le détail et les contrôles. Les instructions sont aussi disponibles en texte sous le lecteur. Cocher la pause entre les gestes pour avancer à son rythme.
 
 Les vues de synthèse proviennent de Blender. La coupe animée de la soudure est un schéma pédagogique. Sa durée ne donne aucune consigne de chauffe. Les méthodes proposées restent à vérifier sur la carte réelle.
 
-Le mode `film` de `outils/construire.sh` produit d’abord le film court avec `timelapse.py`. Puis `atelier.py` insère l’atelier avant la conclusion, décale les repères et laisse les prises FLAC intactes. Les titres, durées et consignes se règlent dans `PLANS` et `GESTES`. Pour remonter uniquement l’atelier, repartir du MP4 court et de son JSON associé, puis lancer depuis ce dossier :
+Le mode `film` de `outils/construire.sh` produit d’abord le film court avec `timelapse.py`. Puis `atelier.py` insère l’atelier avant la conclusion, décale les repères et laisse les prises FLAC intactes. Chaque séquence dure au moins le temps de sa voix, et le schéma de l’étape 4 suit les quatre phrases de sa scène. Le script est dans [`voix/atelier/script.md`](voix/atelier/script.md). Les titres, durées et consignes se règlent dans `PLANS` et `GESTES`. Pour remonter uniquement l’atelier, repartir du MP4 court et de son JSON associé, puis lancer depuis ce dossier :
 
 ```bash
+python3 outils/voix.py --dossier voix/atelier   # ne redemande que les scènes modifiées
 python3 outils/atelier.py
 python3 outils/construire_page.py
 ```

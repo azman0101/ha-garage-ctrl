@@ -1,5 +1,7 @@
-"""Insère l'atelier illustré avant le carton final du film monté par timelapse.py."""
+"""Insère l'atelier illustré avant le carton final du film monté par timelapse.py.
+Si sa voix off existe (voix.py --dossier voix/atelier), chaque séquence dure au moins le temps de sa scène."""
 import json
+import math
 import subprocess as sp
 import tempfile
 from functools import lru_cache
@@ -8,7 +10,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 MEDIA = Path(__file__).resolve().parents[1] / 'media'
+VOIX = MEDIA.parent / 'voix' / 'atelier'
 FPS = 24
+ATTENTE = .5   # silence avant chaque scène : la pause facultative ne coupe pas le premier mot
 INK = '#092727'
 GOLD = '#ffcb62'
 MINT = '#95e3c9'
@@ -58,6 +62,31 @@ GESTES = [
     'Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint.',
     'Éloigne le fer et laisse le joint refroidir sans bouger le module.',
 ]
+
+
+def voix():
+    """[(wav, durée parlée, phrases)] par séquence, ou [] si la voix n'est pas générée."""
+    if not (VOIX/'timings.json').exists():
+        return []
+    scenes = json.loads((VOIX/'timings.json').read_text())
+    if [s['scene'] for s in scenes] != [p[2] or 'geste' for p in PLANS]:
+        raise ValueError('Scènes de la voix et séquences de l’atelier différentes')
+    if any(not (VOIX/(s['scene']+'.wav')).exists() for s in scenes):
+        raise ValueError('Relancer voix.py --dossier voix/atelier : WAV absents')
+    return [(VOIX/(s['scene']+'.wav'), s['duree'], s['phrases']) for s in scenes]
+
+
+def durees(parole):
+    """Durée de chaque séquence, arrondie à l'image (12 par seconde)."""
+    return [max(p[1], math.ceil((ATTENTE+parole[i][1])*12)/12 if parole else 0) for i, p in enumerate(PLANS)]
+
+
+def temps_du_geste(t, bornes):
+    """Ramène t aux quatre temps de 3 s du schéma, chacun calé sur sa phrase."""
+    for k in range(4):
+        if t < bornes[k+1]:
+            return 3*k + 3*max(0, t-bornes[k])/(bornes[k+1]-bornes[k])
+    return 11.99
 
 
 @lru_cache(None)
@@ -112,8 +141,8 @@ def coupe(d, t):
     d.text((625,367),'Fil d’étain',WHITE,police(24))
 
 
-def plan(i, t, photo):
-    etape, duree, vue, titre, geste, controle, cible = PLANS[i]
+def plan(i, t, photo, duree, bornes):
+    etape, _, vue, titre, geste, controle, cible = PLANS[i]
     im = Image.new('RGB', (1280,720), INK)
     d = ImageDraw.Draw(im)
     d.text((36, 34), 'ATELIER  /  '+str(etape)+' SUR 9', GOLD, police(25,650))
@@ -128,8 +157,9 @@ def plan(i, t, photo):
             for couleur, ep in [(INK, 8), (GOLD, 4)]:
                 d.arc((x-r,y-r,x+r,y+r), -90, -90+int(360*min(1,t/.75)), couleur, ep)
     else:
-        coupe(d, t)
-        geste = GESTES[int(t//3)]
+        g = temps_du_geste(t, bornes)
+        coupe(d, g)
+        geste = GESTES[int(g//3)]
     y = bloc(d,838,126,415,titre,35,GOLD,650)
     y = bloc(d,838,y+32,407,geste,28,WHITE)
     y = bloc(d,838,y+34,407,controle,24,MINT)
@@ -151,7 +181,10 @@ def monter(film):
     fin, nom = infos['reperes'].pop()
     assert nom == 'Fin'
     debut = round(fin*FPS)/FPS
-    duree = sum(p[1] for p in PLANS)
+    parole = voix() if infos.get('phrases') else []
+    secs = durees(parole)
+    duree = sum(secs)
+    dites = []
     infos['atelier'] = []
     with tempfile.TemporaryDirectory(dir=film.parent) as temp:
         sortie = Path(temp)/'film.mp4'
@@ -161,28 +194,43 @@ def monter(film):
                    '[1:v]fps=24,format=yuv420p[mid]',
                    '[a][mid][b]concat=n=3:v=1:a=0[v]']
         if son:
-            filtres += [f'[0:a]atrim=end={debut},asetpts=PTS-STARTPTS,apad=pad_dur={duree}[c]',
-                        f'[0:a]atrim=start={debut},asetpts=PTS-STARTPTS[d]',
-                        '[c][d]concat=n=2:v=0:a=1[audio]']
+            fmt = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=mono'
+            if parole:   # entrées 2 et suivantes : une scène par séquence
+                filtres += [f'[{i+2}:a]{fmt},adelay={int(ATTENTE*1000)},apad,atrim=end={s},asetpts=PTS-STARTPTS[s{i}]' for i, s in enumerate(secs)]
+                filtres += [''.join(f'[s{i}]' for i in range(len(secs)))+f'concat=n={len(secs)}:v=0:a=1,loudnorm=I=-16:TP=-1.5,{fmt},apad,atrim=end={duree},asetpts=PTS-STARTPTS[m]']
+            else:
+                filtres += [f'anullsrc=r=48000:cl=mono,{fmt},atrim=end={duree}[m]']
+            filtres += [f'[0:a]{fmt},apad,atrim=end={debut},asetpts=PTS-STARTPTS[c]',
+                        f'[0:a]{fmt},atrim=start={debut},asetpts=PTS-STARTPTS[d]',
+                        '[c][m][d]concat=n=3:v=0:a=1[audio]']
         cmd = ['ffmpeg','-loglevel','error','-i',str(film),'-f','rawvideo','-s','1280x720',
-               '-pix_fmt','rgb24','-r','12','-i','-','-filter_complex',';'.join(filtres),'-map','[v]']
+               '-pix_fmt','rgb24','-r','12','-i','-',*[x for w,_,_ in parole for x in ('-i',str(w))],'-filter_complex',';'.join(filtres),'-map','[v]']
         if son:
             cmd += ['-map','[audio]','-c:a','aac','-b:a','128k']
         cmd += ['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',
                 '-movflags','+faststart','-map_metadata','-1',str(sortie)]
         with sp.Popen(cmd, stdin=sp.PIPE) as ff:
             t = debut
-            for i,(etape,sec,vue,titre,geste,controle,_) in enumerate(PLANS):
+            for i,(etape,_,vue,titre,geste,controle,_) in enumerate(PLANS):
+                sec = secs[i]
+                bornes = [0,3,6,9,12]
+                if parole:
+                    dites += [[round(t+ATTENTE+d,2),p] for d,p in parole[i][2]]
+                    if not vue:
+                        assert len(parole[i][2])==4, 'le schéma attend quatre phrases'
+                        bornes = [0]+[ATTENTE+d for d,_ in parole[i][2][1:]]+[sec]
                 photo = Image.open(MEDIA/(vue+'.webp')).convert('RGB').resize((768,504), Image.Resampling.LANCZOS) if vue else None
                 infos['atelier'].append([round(t,3),etape,titre,geste if vue else ' '.join(GESTES),controle])
-                for k in range(sec*12):
-                    ff.stdin.write(plan(i,k/12,photo).tobytes())
+                for k in range(round(sec*12)):
+                    ff.stdin.write(plan(i,k/12,photo,sec,bornes).tobytes())
                 t += sec
         if ff.returncode:
             raise RuntimeError('Échec du montage')
         for phrase in infos.get('phrases',[]):
             if phrase[0]>=fin:
                 phrase[0]=round(phrase[0]+duree,2)
+        if infos.get('phrases'):
+            infos['phrases'] = sorted(infos['phrases']+dites)
         infos['reperes'].append([round(t,3),nom])
         infos['duree']=round(infos['duree']+duree,1)
         sortie.replace(film)

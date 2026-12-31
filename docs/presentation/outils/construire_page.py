@@ -76,7 +76,8 @@ ph=''.join(f'<tr><td data-l="Photo"><b>{x["titre"]}</b><br><code>{x["nom"]}.jpg<
 tl=json.load(open(P+'/media/timelapse.json')); TX=tl.get('phrases') or []
 atelier=tl.get('atelier',[])
 for t,etape,titre,geste,controle in atelier:   # chiffres du film : memes sources que ceux de la page
-    for v in re.findall(r'\d+(?:,\d+)?\s(?:mA|V)\b',geste+' '+controle):
+    dit=' '.join(p for d,p in TX if t<=d<tl['reperes'][-1][0]) if t==atelier[0][0] else ''   # la voix de l'atelier, une seule fois
+    for v in re.findall(r'\d+(?:,\d+)?\s(?:mA|V)\b',geste+' '+controle+' '+dit.replace(' milliampères',' mA').replace(' volts',' V')):
         a='assemblage-et-première-mise-sous-tension'
         if re.search(r'(?<![\w,.])'+re.escape(norm(v))+r'(?!\w)',norm(section('D',a))) is None: E.append(f'atelier, « {titre} » : « {v} » absent de D#{a}')
         CITES.append((v,'atelier du film','D#'+a))
@@ -84,19 +85,19 @@ def chrono(t):
     return f'{int(t)//60}:{int(t)%60:02d}'
 def bouton(t,nom):
     return f'<button type="button" data-t="{t}">{html.escape(nom)} <small>{chrono(t)}</small></button>'
-debut=atelier[0][0] if atelier else None
+debut=atelier[0][0] if atelier else None; parle=any(atelier and debut<=t<tl['reperes'][-1][0] for t,_ in TX)
 reperes=''.join(bouton(t,n) for t,n in tl['reperes'] if not atelier or t<debut)
 texte=''
 if atelier:
     conclusion=tl['reperes'][-1][0]
-    reperes+=f'<div class="atelier">Atelier de soudure · sans voix off</div>'
+    reperes+=f'<div class="atelier">Atelier de soudure{"" if parle else " · sans voix off"}</div>'
     reperes+=''.join(bouton(t,titre) for t,_,titre,_,_ in atelier)+bouton(conclusion,'Conclusion')
     texte='<details id="gestes"><summary>Lire les gestes et les contrôles de l’atelier</summary>'
     for t,etape,titre,geste,controle in atelier:
         texte+=f'<article>{bouton(t,titre)}<p>{html.escape(geste)} {html.escape(controle)}</p></article>'
     texte+='</details>'
 tx='<details id="transcription" open><summary>Transcription de la voix off</summary><p>Touche une phrase pour l’entendre.</p><div>'+' '.join(f'<button type="button" data-t="{t}">{html.escape(p)}</button>' for t,p in TX)+'</div></details>' if TX else ''
-s=(corps+sep+script).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',reperes).replace('@@TRANSCRIPTION@@',texte+tx).replace('@@DUREE@@',chrono(round(tl['duree']))).replace('@@SON@@','La voix de synthèse (Gemini) reprend pour la conclusion.' if TX else 'Film sans son.').replace('<!--SCRIPT-->','')
+s=(corps+sep+script).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',reperes).replace('@@TRANSCRIPTION@@',texte+tx).replace('@@DUREE@@',chrono(round(tl['duree']))).replace('@@SON@@','Voix de synthèse (Gemini), sous-titres et transcription.' if parle else 'L’atelier est sans son. La voix de synthèse (Gemini) reprend pour la conclusion.' if TX else 'Film sans son.').replace('<!--SCRIPT-->','')
 # liens @SOURCE#ancre
 s=re.sub(r'href="@(\w+(?:#[^"]*)?)"',lambda m:f'href="{url(m[1])}"',s)
 s=re.sub(r'href="@/([^"]+)"',lambda m:(os.path.exists(f'{R}/{m[1]}') or E.append('fichier absent : '+m[1])) and f'href="{GH}blob/main/{m[1]}"' or '',s)
