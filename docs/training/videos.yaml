@@ -256,8 +256,7 @@ videos:
     channel: "Tom's Basement"
     language: fr
     published: 2024-11-30
-    duration_s: null
-    claimed_duration_s: 572
+    duration_s: 572
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -287,38 +286,39 @@ videos:
     title: "SparkFun: How to Solder Castellated Vias"
     channel: "SparkFun Electronics"
     language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 632
+    published: 2015-05-13
+    duration_s: 632
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
+    evidence: [metadata, chapters, visual_sample]
     evidence_note: "Trois images fixes : module à demi-trous tenu à la pince au-dessus de sa carte."
     note: "les bords de U1"
     summary: "Soudure à la main de demi-trous ; le tutoriel écrit de SparkFun décrit la même méthode avec fer fin, flux et tresse."
     limits: "Autre module que l'ESP32-H2 ; pastille centrale non traitée dans le tutoriel écrit."
+    segments:
+      - {start: 337, end: 424, source: auto_chapters, label: "souder le module"}
+      - {start: 487, end: null, source: auto_chapters, label: "corriger les défauts"}
   "h9_0Os9QEY8":
     title: "Detailed soldering and inspection of Espressif ESP32-WROOM"
     channel: "Refik Hadzialic"
     language: en
-    published: null
-    duration_s: null
+    published: 2019-07-07
+    duration_s: 744
     status: active
     availability: available
     checked_on: 2026-12-31
     evidence: [metadata, visual_sample]
     evidence_note: "Trois images fixes : fer sur les demi-trous d'un module ESP32, stylo de flux, inspection à la loupe."
     note: "ESP32-WROOM au fer, puis contrôle à la loupe"
-    summary: "Soudure au fer des bords d'un module ESP32-WROOM, avec flux, puis inspection des joints à la loupe."
+    summary: "Soudure au fer des bords d'un module ESP32-WROOM, sans air chaud ni four, avec flux, puis inspection des joints à la loupe."
     limits: "Module ESP32-WROOM d'origine, plus grand que le WROOM-02C ; soudure de la pastille centrale non constatée."
   "ADrIWwEWF44":
     title: "Different Techniques of Soldering IC Thermal Pads"
     channel: "Kaamos Tech"
     language: en
     published: 2019-04-13
-    duration_s: null
-    claimed_duration_s: 1153
+    duration_s: 1153
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -335,8 +335,7 @@ videos:
     channel: "DigiKey"
     language: en
     published: 2021-08-16
-    duration_s: null
-    claimed_duration_s: 809
+    duration_s: 809
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -353,8 +352,7 @@ videos:
     channel: "DigiKey"
     language: en
     published: 2020-03-31
-    duration_s: null
-    claimed_duration_s: 227
+    duration_s: 227
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -369,8 +367,7 @@ videos:
     channel: "SDG Electronics"
     language: en
     published: 2019-03-22
-    duration_s: null
-    claimed_duration_s: 290
+    duration_s: 290
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -387,8 +384,7 @@ videos:
     channel: "Olivier Becker"
     language: fr
     published: 2018-10-01
-    duration_s: null
-    claimed_duration_s: 584
+    duration_s: 584
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -402,8 +398,7 @@ videos:
     channel: "nanofix"
     language: en
     published: 2025-05-31
-    duration_s: null
-    claimed_duration_s: 1272
+    duration_s: 1272
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -420,7 +415,7 @@ videos:
     channel: "LA New Product Development Team"
     language: en
     published: 2026-10-17
-    duration_s: null
+    duration_s: 101
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -436,8 +431,7 @@ videos:
     channel: "TronicsHack"
     language: fr
     published: 2026-09-27
-    duration_s: null
-    claimed_duration_s: 786
+    duration_s: 786
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -452,38 +446,41 @@ videos:
     title: "Safe Circuit Board Power-Up: Troubleshoot like a Pro"
     channel: "Altium Academy"
     language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 578
+    published: 2023-03-29
+    duration_s: 578
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
+    evidence: [metadata, chapters, visual_sample]
     evidence_note: "Trois images fixes : présentateur au banc, alimentations, multimètre et caméra thermique."
     note: "première mise sous tension"
     summary: "Première mise sous tension d'une carte neuve. L'article d'Altium qui intègre la vidéo décrit : résistance de chaque ligne vers la masse, alimentation limitée en courant, puis tensions."
     limits: "Caméra thermique facultative. Notre limite de 50 mA et l'ordre des étapes priment."
+    segments:
+      - {start: 43, end: 208, source: auto_chapters, label: "mesurer les résistances"}
+      - {start: 208, end: 358, source: auto_chapters, label: "première alimentation"}
+      - {start: 463, end: null, source: auto_chapters, label: "vérifier les tensions"}
   "IluZezVE9g0":
     title: "Cyrob : Utilisation basique des alimentations de labo"
     channel: "Philippe Demerliac"
     language: fr
-    published: null
-    duration_s: null
-    claimed_duration_s: 646
+    published: 2018-03-10
+    duration_s: 646
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
+    evidence: [metadata, chapters, visual_sample]
     evidence_note: "Trois images fixes : réglages en façade d'une alimentation double."
-    summary: "Utilisation de base d'une alimentation de laboratoire, d'après le titre."
+    summary: "Utilisation de base d'une alimentation de laboratoire, dont le réglage de la limitation."
     limits: "Présentation de l'instrument, pas d'une carte neuve."
+    segments:
+      - {start: 285, end: 600, source: author_chapters, label: "régler la limitation"}
   "hyN3iTemDf4":
     title: "Reversing the Polarity on LiPo Battery JST Connectors"
     channel: "PTSolns"
     language: en
     published: 2025-10-21
-    duration_s: null
-    claimed_duration_s: 367
+    duration_s: 367
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -499,8 +496,7 @@ videos:
     channel: "GreatScott!"
     language: en
     published: 2017-09-10
-    duration_s: null
-    claimed_duration_s: 691
+    duration_s: 691
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -516,7 +512,7 @@ videos:
     channel: "Simon Gelo"
     language: en
     published: 2026-04-17
-    duration_s: null
+    duration_s: 285
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -532,7 +528,7 @@ videos:
     channel: "La Choza Digital"
     language: es
     published: 2025-08-31
-    duration_s: null
+    duration_s: 587
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -548,7 +544,7 @@ videos:
     channel: "Gevako"
     language: en
     published: 2026-04-16
-    duration_s: null
+    duration_s: 139
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -562,8 +558,7 @@ videos:
     channel: "DroneBot Workshop"
     language: en
     published: 2018-02-17
-    duration_s: null
-    claimed_duration_s: 1790
+    duration_s: 1790
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -579,8 +574,7 @@ videos:
     channel: "Kanjian"
     language: fr
     published: 2023-10-11
-    duration_s: null
-    claimed_duration_s: 2147
+    duration_s: 2147
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -611,8 +605,7 @@ videos:
     channel: "CAD CAM Lessons"
     language: en
     published: null
-    duration_s: null
-    claimed_duration_s: 781
+    duration_s: 781
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -626,26 +619,24 @@ videos:
     short_title: "3D Model Perfect PCB Project Boxes in Minutes!"
     channel: "Garage Tinkering"
     language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 1809
+    published: 2024-11-09
+    duration_s: 1809
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
+    evidence: [metadata, chapters, visual_sample]
     evidence_note: "Trois images fixes : présentateur seulement."
     note: "Fusion, à partir du modèle 3D de la carte"
-    summary: "Boîtier dessiné autour d'une carte importée dans Fusion, d'après le titre et la recherche initiale."
+    summary: "Boîtier dessiné autour d'une carte importée dans Fusion, puis modélisé à ses dimensions."
     limits: "Fusion demande un compte. Nos jeux et nos zones radio priment."
     segments:
-      - {start: 43, end: 1682, source: initial_research, label: "import de la carte et boîtier"}
+      - {start: 43, end: 1682, source: author_chapters, label: "export STEP et boîtier dans Fusion"}
   "TEAD8yKPEkc":
     title: "3d Printing PETG For Beginners! Great For Functional Parts"
     channel: "ModBot"
     language: en
     published: 2022-01-29
-    duration_s: null
-    claimed_duration_s: 996
+    duration_s: 996
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -679,8 +670,7 @@ videos:
     channel: "Andreas Spiess"
     language: en
     published: 2021-06-13
-    duration_s: null
-    claimed_duration_s: 1055
+    duration_s: 1055
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -697,8 +687,7 @@ videos:
     channel: "Nerdy Exile"
     language: en
     published: 2026-10-31
-    duration_s: null
-    claimed_duration_s: 599
+    duration_s: 599
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -715,8 +704,7 @@ videos:
     channel: "Keysight Hands-On"
     language: en
     published: 2021-11-04
-    duration_s: null
-    claimed_duration_s: 364
+    duration_s: 364
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -729,9 +717,8 @@ videos:
     title: "Using Rigol Oscilloscope Trigger to detect voltage drop"
     channel: "Louie Earle"
     language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 191
+    published: 2025-03-13
+    duration_s: 190
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -745,8 +732,7 @@ videos:
     channel: "S. P."
     language: fr
     published: 2025-01-19
-    duration_s: null
-    claimed_duration_s: 234
+    duration_s: 234
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -774,24 +760,24 @@ videos:
     title: "019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA"
     channel: "HB9BLA Wireless"
     language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 648
+    published: 2022-03-27
+    duration_s: 648
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
+    evidence: [metadata, chapters, visual_sample]
     evidence_note: "Trois images fixes : antenne imprimée reliée par coax à un NanoVNA."
     note: "même démarche, sur une antenne imprimée"
-    summary: "Accord d'une antenne imprimée au NanoVNA, d'après le titre."
-    limits: "Autre forme d'antenne et autre fréquence. Chez nous on ne coupe que si la fréquence est trop basse, 1 mm à la fois."
+    summary: "Étalonnage, mesure puis accord par raccourcissement d'une antenne imprimée."
+    limits: "Antenne en F pour 868-915 MHz. Chez nous on ne coupe que si la fréquence est trop basse, 1 mm à la fois."
+    segments:
+      - {start: 303, end: 534, source: auto_chapters, label: "étalonnage, mesure et accord"}
   "x1m8G8MAeUQ":
     title: "PCB Antenna - How To Design, Measure And Tune"
     channel: "Robert Feranec"
     language: en
     published: 2023-08-31
-    duration_s: null
-    claimed_duration_s: 5732
+    duration_s: 5732
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -807,8 +793,7 @@ videos:
     channel: "hubmartin"
     language: en
     published: 2019-01-18
-    duration_s: null
-    claimed_duration_s: 725
+    duration_s: 725
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -823,16 +808,16 @@ videos:
     title: "low-cost 433MHz antenna shootout (eight of 'em)"
     channel: "Marcel Post"
     language: en
-    published: null
-    duration_s: null
+    published: 2017-10-31
+    duration_s: 691
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
+    evidence: [metadata, chapters, visual_sample]
     evidence_note: "Trois images fixes : essai sur un terrain, antennes filaires sur un petit module radio."
     note: "comparer huit antennes 433 MHz"
-    summary: "Essai en extérieur de huit antennes 433 MHz bon marché, d'après le titre."
-    limits: "Module émetteur différent et pas de bladeRF : reprendre l'idée, une seule variable à la fois, pas ses résultats."
+    summary: "Essai en extérieur de huit antennes 433 MHz bon marché, dont un simple fil."
+    limits: "Modules Moteino, pas de bladeRF : reprendre l'idée, une seule variable à la fois, pas ses résultats."
   "0RzE770XXYA":
     title: "Designing a PCB in KiCad for JLCPCB Assembly"
     channel: "Signal Drift"
@@ -854,7 +839,7 @@ videos:
     channel: "Signal Drift"
     language: en
     published: 2025-11-09
-    duration_s: null
+    duration_s: 616
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -870,7 +855,7 @@ videos:
     channel: "Seeed Studio"
     language: en
     published: 2021-08-19
-    duration_s: null
+    duration_s: 79
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -884,7 +869,7 @@ videos:
     channel: "Using the Wrong Words On Porpoise"
     language: en
     published: 2026-03-26
-    duration_s: null
+    duration_s: 486
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -901,7 +886,7 @@ videos:
     channel: "HectorziN | Domótica y Home Assistant"
     language: es
     published: 2026-06-13
-    duration_s: null
+    duration_s: 968
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -919,7 +904,7 @@ videos:
     channel: "Haade"
     language: fr
     published: 2026-03-12
-    duration_s: null
+    duration_s: 552
     status: active
     availability: available
     checked_on: 2026-12-31
@@ -934,7 +919,7 @@ videos:
     channel: "Brier & Thorn"
     language: en
     published: 2017-11-02
-    duration_s: null
+    duration_s: 625
     status: active
     availability: available
     checked_on: 2026-12-31

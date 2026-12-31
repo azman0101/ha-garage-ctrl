@@ -63,11 +63,11 @@ Le brin est **volontairement gravé trop long** : le solveur trouve une fréquen
 
 **Vidéos**
 
-- [Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I) (S. P., FR, ~4 min)
+- [Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I) (S. P., FR, 3:54)
 - [NanoVNA - Overview and antenna measurements with S11](https://www.youtube.com/watch?v=hLPNOp0RXD8&t=168s) (MegawattKS, EN, 9:47) : lire une courbe S11
 - À lire : [Tutoduino : NanoVNA (article)](https://tutoduino.fr/menu-sdr/nanovna/)
-- [019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA](https://www.youtube.com/watch?v=rbXq0ZwjETo) (HB9BLA Wireless, EN, ~11 min) : même démarche, sur une antenne imprimée
-- [PCB Antenna - How To Design, Measure And Tune](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4184s) (Robert Feranec, EN, ~96 min) : coax et réseau d'accord
+- [019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA](https://www.youtube.com/watch?v=rbXq0ZwjETo&t=303s) (HB9BLA Wireless, EN, 10:48) : même démarche, sur une antenne imprimée
+- [PCB Antenna - How To Design, Measure And Tune](https://www.youtube.com/watch?v=x1m8G8MAeUQ&t=4184s) (Robert Feranec, EN, 1:35:32) : coax et réseau d'accord
 
 <!-- videos:antenne:fin -->
 

@@ -44,9 +44,9 @@ Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée
 
 **Vidéos**
 
-- [Simple Electronic Enclosure in FreeCAD](https://www.youtube.com/watch?v=A5-FEQfUw44) (CAD CAM Lessons, EN, ~13 min) : fond et couvercle
-- [3D Model Perfect PCB Project Boxes in Minutes!](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=43s) (Garage Tinkering, EN, ~30 min) : Fusion, à partir du modèle 3D de la carte
-- [3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=668s) (ModBot, EN, ~17 min) : PETG
+- [Simple Electronic Enclosure in FreeCAD](https://www.youtube.com/watch?v=A5-FEQfUw44) (CAD CAM Lessons, EN, 13:01) : fond et couvercle
+- [3D Model Perfect PCB Project Boxes in Minutes!](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=43s) (Garage Tinkering, EN, 30:09) : Fusion, à partir du modèle 3D de la carte
+- [3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=668s) (ModBot, EN, 16:36) : PETG
 - [Pourquoi et comment imprimer de l'ASA ?](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=560s) (Polyfab3D, FR, 26:33) : ASA
 
 <!-- videos:boitier:fin -->
