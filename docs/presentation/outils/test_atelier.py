@@ -1,9 +1,12 @@
 """Contrôles du montage publié, sans réseau ni régénération Blender."""
 import json
+import shutil
 import subprocess as sp
+import tempfile
 import unittest
+from pathlib import Path
 
-from atelier import ATTENTE, MEDIA, PLANS, VOIX, durees, temps_du_geste
+from atelier import ATTENTE, MEDIA, PLANS, VOIX, durees, temps_du_geste, voix
 
 
 class Film(unittest.TestCase):
@@ -41,8 +44,20 @@ class Film(unittest.TestCase):
         self.assertEqual([temps_du_geste(t, bornes) for t in (0, 2.5, 5, 9, 11)], [0, 1.5, 3, 6, 9])
         self.assertLess(temps_du_geste(14, bornes), 12)
 
-    def test_sans_voix(self):
-        self.assertEqual(durees([]), [p[1] for p in PLANS])
+    def test_muet_et_jeu_incomplet(self):
+        """timings.json est versionné : sa présence ne prouve pas que les prises sont là."""
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            shutil.copy(VOIX/'timings.json', d)
+            self.assertEqual(durees(voix(muet=True, dossier=d)), [p[1] for p in PLANS])
+            with self.assertRaisesRegex(ValueError, 'WAV absents : recue, '):
+                voix(dossier=d)
+            for s in json.loads((d/'timings.json').read_text())[:-1]:
+                (d/(s['scene']+'.wav')).touch()
+            with self.assertRaisesRegex(ValueError, 'WAV absents : batterie$'):
+                voix(dossier=d)
+            (d/'batterie.wav').touch()
+            self.assertEqual(len(voix(dossier=d)), len(PLANS))
 
 
 if __name__ == '__main__':

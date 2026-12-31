@@ -48,7 +48,7 @@ Le mode `film` de `outils/construire.sh` produit d’abord le film court avec `t
 
 ```bash
 python3 outils/voix.py --dossier voix/atelier   # ne redemande que les scènes modifiées
-python3 outils/atelier.py
+python3 outils/atelier.py                        # ou --muet, sans la voix de l'atelier
 python3 outils/construire_page.py
 ```
 

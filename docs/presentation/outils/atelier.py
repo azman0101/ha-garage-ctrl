@@ -1,8 +1,10 @@
 """Insère l'atelier illustré avant le carton final du film monté par timelapse.py.
-Si sa voix off existe (voix.py --dossier voix/atelier), chaque séquence dure au moins le temps de sa scène."""
+Si sa voix off existe (voix.py --dossier voix/atelier), chaque séquence dure au moins le temps de sa scène.
+Sans elle, demander l'atelier muet avec --muet : timings.json est versionné, son absence ne suffit pas à le savoir."""
 import json
 import math
 import subprocess as sp
+import sys
 import tempfile
 from functools import lru_cache
 from pathlib import Path
@@ -64,16 +66,19 @@ GESTES = [
 ]
 
 
-def voix():
-    """[(wav, durée parlée, phrases)] par séquence, ou [] si la voix n'est pas générée."""
-    if not (VOIX/'timings.json').exists():
+def voix(muet=False, dossier=VOIX):
+    """[(wav, durée parlée, phrases)] par séquence, ou [] pour un atelier muet. Un jeu incomplet est une erreur."""
+    if muet:
         return []
-    scenes = json.loads((VOIX/'timings.json').read_text())
+    if not (dossier/'timings.json').exists():
+        raise ValueError('Voix de l’atelier absente : lancer voix.py --dossier voix/atelier, ou demander --muet')
+    scenes = json.loads((dossier/'timings.json').read_text())
     if [s['scene'] for s in scenes] != [p[2] or 'geste' for p in PLANS]:
         raise ValueError('Scènes de la voix et séquences de l’atelier différentes')
-    if any(not (VOIX/(s['scene']+'.wav')).exists() for s in scenes):
-        raise ValueError('Relancer voix.py --dossier voix/atelier : WAV absents')
-    return [(VOIX/(s['scene']+'.wav'), s['duree'], s['phrases']) for s in scenes]
+    absents = [s['scene'] for s in scenes if not (dossier/(s['scene']+'.wav')).exists()]
+    if absents:
+        raise ValueError('Relancer voix.py --dossier voix/atelier, WAV absents : '+', '.join(absents))
+    return [(dossier/(s['scene']+'.wav'), s['duree'], s['phrases']) for s in scenes]
 
 
 def durees(parole):
@@ -173,7 +178,7 @@ def plan(i, t, photo, duree, bornes):
     return im
 
 
-def monter(film):
+def monter(film, muet=False):
     meta = film.with_suffix('.json')
     infos = json.loads(meta.read_text())
     if 'atelier' in infos:
@@ -181,7 +186,7 @@ def monter(film):
     fin, nom = infos['reperes'].pop()
     assert nom == 'Fin'
     debut = round(fin*FPS)/FPS
-    parole = voix() if infos.get('phrases') else []
+    parole = voix(muet) if infos.get('phrases') else []   # film muet : atelier muet
     secs = durees(parole)
     duree = sum(secs)
     dites = []
@@ -238,4 +243,4 @@ def monter(film):
 
 
 if __name__ == '__main__':
-    monter(MEDIA/'timelapse.mp4')
+    monter(MEDIA/'timelapse.mp4', muet='--muet' in sys.argv[1:])

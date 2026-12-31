@@ -313,9 +313,10 @@ for(const b of [...chapitres,...gestes,...phrases]) b.onclick=()=>lire(+b.datase
 if(phrases.length && typeof VTTCue!=='undefined'){
  const piste=film.addTextTrack('captions','Français','fr');
  piste.mode='hidden';
+ const bornes=[...gestes.map(b=>+b.dataset.t),finAtelier];   // un sous-titre s’arrête au changement de geste et à la conclusion
  phrases.forEach((b,i)=>{
   const t=+b.dataset.t, suivant=phrases[i+1]?+phrases[i+1].dataset.t:9999;
-  const fin=[debutAtelier,finAtelier].find(x=>x>t+.1)??9999;   // un sous-titre ne déborde ni dans l’atelier, ni dans la conclusion
+  const fin=bornes.find(x=>x>t+.1)??9999;
   piste.addCue(new VTTCue(t,Math.min(fin,suivant),b.textContent));
  });
 }
