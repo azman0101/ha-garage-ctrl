@@ -1,0 +1,37 @@
+{
+  "id": "hyN3iTemDf4",
+  "title": "Reversing the Polarity on LiPo Battery JST Connectors",
+  "channel": "PTSolns",
+  "duration": 367,
+  "upload_date": "20251021",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 76
+    },
+    {
+      "start_time": 76,
+      "title": "Method",
+      "end_time": 126
+    },
+    {
+      "start_time": 126,
+      "title": "Example",
+      "end_time": 345
+    },
+    {
+      "start_time": 345,
+      "title": "Closing Notes",
+      "end_time": 367
+    }
+  ],
+  "description": "The 2-Pin JST-PH 2.0 connector is found on many LiPo batteries used in hobby drones, RC cars and toys, and of course electrical boards and modules. These are handy little connectors, but there is one problem - the polarity convention. About half of the vendors connect the negative (black wire) on the left and the positive (red wire) on the right sides. The other half does it the other way around.\n\nThis can be an issue if the board or electronics you want to plug the LiPo battery into has the reversed polarity convention. Plugging in the LiPo terminals backwards can cause damage to onboard components on many boards that do not have reversed polarity protection.\n\nIt is easy to reverse the polarity on these JST connectors. In this video we demonstrate how this is done in a manner that preserves the integrity of the connector.\n\n*** \n\nDatasheets & supporting material on PTSolns Documentation Repository:\nhttps://docs.ptsolns.com\n\nPTSolns website:\nhttps://ptsolns.com\n\nPTSolns IDE to program microcontroller development boards:\nhttps://ptsolns.com/ide\n\nPTSolns Distributors:\nhttps://ptsolns.com/distributors\n\nPTSolns Product Catalog:\nhttps://ptsolns.com/catalog\n\nPTSolns Tinker Thoughts:\nhttps://ptsolns.com/tinker-thoughts\n\nChapters:\n00:00 Intro\n01:16 Method\n02:06 Example\n05:45 Closing Notes\n\n#LiPo #diy #battery",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

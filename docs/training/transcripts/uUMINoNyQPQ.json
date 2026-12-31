@@ -1,0 +1,42 @@
+{
+  "id": "uUMINoNyQPQ",
+  "title": "Board Bring-Up Checklist: Power On a New PCB Without Frying It",
+  "channel": "LA New Product Development Team",
+  "duration": 101,
+  "upload_date": "20261018",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Why board bring-up matters",
+      "end_time": 20
+    },
+    {
+      "start_time": 20,
+      "title": "Plan it in the PCB design review, then set the rule",
+      "end_time": 33
+    },
+    {
+      "start_time": 33,
+      "title": "The 7 step bring-up checklist",
+      "end_time": 58
+    },
+    {
+      "start_time": 58,
+      "title": "ESD care and the habit that stops repeat bugs",
+      "end_time": 77
+    },
+    {
+      "start_time": 77,
+      "title": "In house in Ruston, Louisiana, and your next step",
+      "end_time": 101
+    }
+  ],
+  "description": "Board bring-up is the first power-on and step-by-step validation of a new PCB assembly: you prove each circuit works, with only enough firmware to exercise the hardware, before an enclosure or a beta depends on the boards.\n\nIn this 90 second explainer:\n- Plan bring-up in the PCB design review: test points, a debug header and a written plan\n- The rule: nothing gets power until it passes the unpowered checks\n- The checklist: label and log, inspect before power, measure each rail to ground, first power from a current limited supply, probe the clock and reset, flash a tiny firmware image and blink an LED, then bring up one block at a time\n- Handle every board as ESD sensitive\n- The habit: write down every bodge wire and part swap, and plan for more than one spin\n\nRead the full board bring-up checklist: https://lanpdt.com/board-bring-up/\n\nWant a second set of eyes on your first prototype boards? Book a free initial consultation: https://calendly.com/lanpdt/lanpdt-initial-consultation\n\nChapters\n0:00 Why board bring-up matters\n0:20 Plan it in the PCB design review, then set the rule\n0:33 The 7 step bring-up checklist\n0:58 ESD care and the habit that stops repeat bugs\n1:17 In house in Ruston, Louisiana, and your next step\n\nSources: Circuit Cellar, Board Bring-Up (https://circuitcellar.com/resources/quickbits/board-bring-up/); ASSET InterTech, What is Board Bring-Up (https://asset-intertech.com/what-is-board-bring-up-and-why-does-it-take-so-long/); ESD Association, ESD Fundamentals Part 1 (https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/)\n\nLA NPDT designs, engineers and prototypes in house in Ruston, Louisiana.\n\n#boardbringup #pcb #hardwaredevelopment",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

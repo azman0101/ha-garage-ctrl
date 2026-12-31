@@ -1,0 +1,47 @@
+{
+  "id": "ADrIWwEWF44",
+  "title": "Different Techniques of Soldering IC Thermal Pads",
+  "channel": "Kaamos Tech",
+  "duration": 1153,
+  "upload_date": "20190413",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Thermal pad basics",
+      "end_time": 62
+    },
+    {
+      "start_time": 62,
+      "title": "Hand soldering techniques",
+      "end_time": 136
+    },
+    {
+      "start_time": 136,
+      "title": "Soldering with vias",
+      "end_time": 346
+    },
+    {
+      "start_time": 346,
+      "title": "Regulator installation",
+      "end_time": 523
+    },
+    {
+      "start_time": 523,
+      "title": "Hot air soldering",
+      "end_time": 890
+    },
+    {
+      "start_time": 890,
+      "title": "Final components and tips",
+      "end_time": 1153
+    }
+  ],
+  "description": "Going through a couple of different ways to solder thermal pads on ICs. Hot air is the bulletproof technique that works always but if you make the PCBs yourself there are other ways as well, such as plated hole and soldering from bottom side.\n\n\nDIY. AUDIO. ELECTRONICS.\nhttp://nihtila.com\n\nContact:\nhttp://nihtila.com/contact/",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

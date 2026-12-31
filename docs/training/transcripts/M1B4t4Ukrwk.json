@@ -1,0 +1,42 @@
+{
+  "id": "M1B4t4Ukrwk",
+  "title": "Safe Circuit Board Power-Up: Troubleshoot like a Pro",
+  "channel": "Altium Academy",
+  "duration": 577,
+  "upload_date": "20230330",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to board power",
+      "end_time": 42
+    },
+    {
+      "start_time": 42,
+      "title": "Measuring circuit resistance",
+      "end_time": 208
+    },
+    {
+      "start_time": 208,
+      "title": "Safe initial power-up",
+      "end_time": 358
+    },
+    {
+      "start_time": 358,
+      "title": "Thermal imaging diagnostics",
+      "end_time": 462
+    },
+    {
+      "start_time": 462,
+      "title": "Verifying voltage regulation",
+      "end_time": 577
+    }
+  ],
+  "description": "Altium Develop gives your team real-time visibility into designs, BOMs, and manufacturing — so your next PCB build goes from schematic to prototype without the guesswork: https://www.altium.com/develop?utm_source=youtube&utm_medium=video&utm_campaign=pcb-design-for-beginners&utm_content=safe-circuit-board-power-up-troubleshoot-like-a-pro\n\nAre you looking for a way to power up your new PCB design safely? In this article, Mark shares his expert strategies to minimize the risk of damage to the board or components during the first power-up. Don't let your hard work go to waste - read the article to learn more about using a multimeter, a current-limited power supply, and a thermal imager to identify problems with your board and bring it online for the first time safely.\n\nDon't forget to follow us on social to stay up-to-date on the latest Altium Academy content. \n👉 Follow Altium on Twitter: https://twitter.com/altium \n👉 Follow Altium on Linkedin: https://www.linkedin.com/company/altium/ \n👉 Follow Altium on Facebook: https://www.facebook.com/AltiumOfficial/ \n\n\nThe Altium Academy is an online experience created to bring modern education to PCB Designers and Engineers all across the world. Here you can access a vast library of free training and educational content covering everything from basic design to advanced principles and step-by-step walkthroughs. Join industry legends as they share their career knowledge, review real-life design projects, or learn how to leverage one of Altium's leading design tools. No matter your level of experience, the Altium Academy can help you become a better Designer and Engineer! \n\nAbout Altium LLC\nAltium LLC (ASX:ALU), a global software company based in San Diego, California,  is accelerating the pace of innovation through electronics. From individual inventors to multinational corporations, more PCB designers and engineers choose Altium software to design and realize electronics-based products.\n\n\n#Altium #PCBdesign #Electronics",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

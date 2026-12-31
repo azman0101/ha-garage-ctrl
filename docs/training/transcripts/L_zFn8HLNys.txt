@@ -1,0 +1,51 @@
+[0:00] [Musique]
+[0:11] bonjour et bienvenue dans cette vidéo aujourd'hui je vais vous montrer comment réussir un dessoudage de composants sur une carte simple phase 1 donc ça veut
+[0:22] dire qu'il ya de l'état que d'un côté de cette carte les composants sont traversants on va réaliser un dessoudage donc par exemple
+[0:32] on va dessoudé c'est ces deux condensateurs le premier on le décidera à l'aide d'une pompe à dessouder montrerait la technique et le second on le décidera la tresse donc pour ce faire
+[0:46] il vous faut bien évidemment un fer à souder donc moi j'utilise un fer à souder à température réglable donc pour un dessoudage efficace je suis entre 350
+[0:56] et 400 degrés donc là je suis plutôt à 350 degrés voilà et il vous faudra également la pompe
+[1:06] la pompe à dessouder donc là la pompe à dessouder donc ses lacets ne pourront pas des sous des manuels inquiet qui est toute simple qui coûte pas grand chose donc la pompe à dessouder elle possède
+[1:17] aucun piston qui remonte sous l'action d'un resort qui est donc déclenché par mon doigt sur cette gâchette et donc ce resort qui va faire remonter le piston
+[1:28] va avoir tendance à aspirer l'air qui est au bout de 7 de cet embout de pompe à dessouder en plastique et donc ça ça va aspirer les
+[1:39] teints à l'état liquide donc il faut absolument que l'étain soit le plus liquide possible au moment où on actionne la pompe à dessouder une pompe à dessouder manuelle elle ce n'est toi
+[1:51] c'est à dire que il faut de temps en temps des vies c'est le bout de la pompe pour sortir les résidus d'étain et en
+[2:04] rien à quelques-uns là qui serait à l'intérieur voilà donc là on voit le ressort je verrai engager leur sort dans la pompe élargissez
+[2:20] voilà voilà donc par exemple pour dessouder condensateurs là je vais donc disposer
+[2:34] cette carte alors soit on a un support de carte ne pose il est stable directement sur la table pour moi je vais utiliser un appareil qui s'appelle une troisième
+[2:44] main voilà qui va me permettre de supporter cette carte [Musique]
+[3:00] [Musique] correctement si leur couverture pendant sept heures voilà il est là
+[3:11] donc les deux soudure que je vais attaquer soit donc celle ci et de là
+[3:24] alors quand on est sur une carte qui a été soulevée il ya quelques années le plus simple on arrive toujours mieux a inspiré de l'étain récent qui a été
+[3:35] nettoyée parce que dans dans les temps il ya du décapant et ça permet de nettoyer la soudure donc je fais europe assez la soudure un petit peu avec de l'été un récent cette fumée qu'on voit
+[3:45] s'envoler c'est le décapant ça nettoie un petit peu et donc là maintenant je vais pouvoir me munir je me pompe à dessouder que je vais armée première
+[3:56] étape toujours faire fondre les teints en premier après d'un geste rapide on va placer la pompe en vertical de
+[4:07] tubes donc en plaçant la pompe la plus vertical possible ça me permettra d'aller chercher les teints qui tout au fond
+[4:20] alors je peux pas appuyer trop fort parce que je suis sur une troisième main au lit vite avant que l'état ne se re solidifie pareil pour l'autre
+[4:41] tac et donc au bout de quelques coups on commence à voir apparaître le trou
+[4:54] [Musique] dans la carte et crds voilà peu mieux on voit que les trous ont commencé à
+[5:04] apparaître après il reste plus qu'à bouger un petit peu composants si jamais il était encore collés sur un bord et on peut le sortir facilement à la main
+[5:14] voilà donc là c'était le dessoudage donc à la pompe maintenant on va utiliser une très sale et soudée alors une tresse à dessouder dans la croissance semble voilà la
+[5:27] tresse à dessouder c'est ni plus ni moins du cuivre traité de son nom est en fait le trait à dessouder va utiliser un mécanisme qui s'appelle la capillarité
+[5:37] un petit peu comme quand on trempe un sucre dans le café on voit le sucre qui va monter le café pardon qu'il va monter le long du sucre non qu'on à la
+[5:48] verticale et pourtant ben ça va contre la gravité et voilà on va utiliser ce même principe pour essayer de faire monter les teints liquide sur ses traits ceux sur ses traces métalliques
+[5:59] alors pour que l'étain liquide se colle dessus hein c'est toujours le même principe quand on fait de la soudure c'est l'état va toujours se transférer sur l'élément le plus chaud donc c'est
+[6:09] pour ça qu'il faut absolument que la trécey dessoudé soit l'élément que chaud donc je repère un petit peu les deux soudure qui concerne mon condensateurs
+[6:19] comme étant la main en dessous non content que voilà ce sont donc
+[6:29] les deux studios ici et là vous nous intéresser comme tout à l'heure on va nettoyer un petit peu ses soudures avec son vieil donc je remets de l'étang neuf
+[6:42] à la première est pour l'heure la tusiad voilà et c'est maintenant donc je vais
+[6:54] resserré un petit peu ma troisième main parce que j'ai peur que ça bouge
+[7:05] ce que je vais avoir besoin d'appuyer un petit peu donc je prends ma trace je la place sur la soudure à traiter et
+[7:17] seulement après je mets mon fer à souder bien à plat dessus pourquoi plat pour maximiser la surface de transfert de chaleur du fer à souder les manchots
+[7:27] vert je n'ai pas indifférent faire du fer à souder les manchots vers la tresse qui normalement va recueillir les temps et dès que j'aurai coincé la tresse avec
+[7:38] le fer à souder on va surtout enlever les doigts qui tenait la tresse pourquoi parce que mes doigts eux aussi vont emmagasiner de la chaleur et je vais avoir tendance avec
+[7:48] les doigts a déjà à me brûler puis ensuite à refroidir la traite ce qui est surtout parce qu'on l'a donc je mets tu es bout d'un moment on va voir la tresse qui changent de couleur qui devient
+[7:59] couleur argentée et on voit que l'état a été transférée donc de la bastille un pastis et la wii à la patte du composant
+[8:09] vers une adresse donc vous pourrez faire la deuxième dans la foulée il faut savoir qu'une trêve qui a été déjà chargé en est un bain et va empêcher le monde de la montée en température pour
+[8:19] qu'on va faire c'est qu'on va couper tout de suite ce morceau de tresses il est inutilisable donc on va l'enlever il va il est
+[8:30] inutilisable on peut pas réutiliser une presque a déjà été imbibée et donc on va faire la même chose avec la deuxième pâte du composant on lâche et on attend que la température monte suffisamment
+[8:40] pour absorber les tops et voilà vous avez entendu le condensateur vient carrément de tomber je vois qu'il reste un petit peu déteint
+[8:51] donc je vais donc le condensateur est tombé il reste un petit peu d'états je vais l'enlever toujours à la tresse donc je vais couper ce morceau de presse qu'elle était imbibé et je vais nettoyer
+[9:04] correctement la bastille pour éventuellement accueillir un nouveau condensateur que je vais ressouder peut-être cet emplacement parfois il vaut même mieux plier la
+[9:15] tresse et l'enrouler autour de la panne dû faire ça permet de mieux encore transférer la chaleur et donc comme ça je peux nettoyer proprement
+[9:26] l'emplacement voilà donc j'espère que les techniques de dessoudage à la pompe et la tresse
+[9:36] sont maintenant acquise merci et à bientôt

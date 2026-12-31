@@ -1,0 +1,26 @@
+[0:05] hi today we're going to be doing a soldering tutorial for through hole components on the pcbs I recently had made at jlc PCB right so before you start soldering you just want to make
+[0:16] sure that your tip's nice and clean that you're able to Tin it properly and then just give it a wipe before you start soldering so the basic process for soldering through whole Parts is simply
+[0:26] to bring the soldering iron to the pad and the lead that you're trying to solder and then flow some solder into the joint and then you'll see it solidify and leave a nice shiny joint
+[0:37] and then here it is from a slightly different angle so heating up the joint applying some solder and then allowing it to solidify and here you can see it from the top side of the PCB and the
+[0:47] solder managed to make it the whole way through the Barrel in this example we have what would be classed as a defect so basically not enough solder has been applied here and we haven't got solder
+[0:59] coverage on at least 270° worth of the pad and the barrel so to rectify this all you need to do is reheat the joint and add some more solder to Reflow the
+[1:09] entire joint on a three hole plated board it's perfectly acceptable to solder from either side of the PCB so here we have
+[1:19] an example of soldering a resistor from the top side of the board so here you can see we managed good coverage of the pad and the component leg and we have an acceptable
+[1:30] shaped solder fillet and then here we have an example of two resistors the one on the left with the correct amount of solder and then the one on the right with the
+[1:40] minimal amount of solder which just about achieves an acceptable amount of solder through the barrel so you can see it achieved at least 50% through the plated through hole for things like dip packages you
+[1:52] should be able to get a rhythm going and just heating up the leg and the pad and applying a small amount of solder each time
+[2:03] and here you can see we got the target shape for the solder filp between the leg and the pad on the PCB and then here we have a closeup of
+[2:13] soldering the legs from a dip package in this example we have a 5mm RGB LED and what we're going to try and
+[2:23] do is create a solder bridge between the legs of the LEDs I'm using multicore solder and actually because it's a very good solder and has good flux in it it's surprisingly difficult to bridge across
+[2:34] the pads if you're using a much cheaper solder with worse flux it's more likely that you're going to be able to get this to occur so the easiest way to rectify this
+[2:45] is to Simply put a bit of flux across the legs and then use some solder Wick to Wick away the excess solder and then you can just touch up the joint again
+[2:55] with a bit of new solder uh just to tidy everything back up and here we have the same situation on a
+[3:06] ceramic capacitor and depending on the solder Wick that you're using it may or may not already have impregnated flux in it but there's no harm in adding additional flux to the
+[3:21] PCB here we have an example of how not to solder a component onto a PCB and that is to apply the solder to the tip and then try and solder the component onto the board and what happens is the
+[3:32] flux basically Burns off and then the solder will no longer wet onto the pad or the component leg so to rectify this simply you can just add some more flux to the board and
+[3:44] then Reflow the solder joint alternatively you can just add some more solder to the joint and it should have enough flux in there to Reflow The Joint
+[3:56] acceptably and here we basically have the same situation again where playing with the solder joint with your soldering iron has burnt off all of the flux and then the solder no longer forms
+[4:06] the shiny joint so all that you need to do again to rectify this is either apply a bit more solder to the joint or to apply some flux and Reflow the entire
+[4:21] joint so hopefully you found that video useful the process for soldering through Hall Parts is pretty straightforward so the video is quite short and to the point in in the next video we're going to be having a look at some different
+[4:31] types of solder to see how they compare when soldering the same Parts on the PCB and then following on from that we're going to be looking at doing some surface mount soldering so I hope you
+[4:42] enjoyed the video and until next time thanks for watching

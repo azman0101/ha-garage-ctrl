@@ -1,0 +1,47 @@
+{
+  "id": "V2rnSN_lwjM",
+  "title": "PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)",
+  "channel": "Simon Gelo",
+  "duration": 285,
+  "upload_date": "20260417",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 28
+    },
+    {
+      "start_time": 28,
+      "title": "Gerber & Drill files",
+      "end_time": 62
+    },
+    {
+      "start_time": 62,
+      "title": "Position files",
+      "end_time": 84
+    },
+    {
+      "start_time": 84,
+      "title": "BOM",
+      "end_time": 237
+    },
+    {
+      "start_time": 237,
+      "title": "Example",
+      "end_time": 271
+    },
+    {
+      "start_time": 271,
+      "title": "Outro",
+      "end_time": 285
+    }
+  ],
+  "description": "In this video, I walk you through the essential files required for PCB assembly, including Gerbers, drill files, BOM (Bill of Materials), and Pick & Place files, using a real example in KiCad.\nBy the end, you’ll know what to export and send to your manufacture.\n\nCheck out my personal website: https://gelotek.com/\n\n#tutorial  #kicad  #pcbdesign  \n\nChapters:\n00:00 Intro\n00:28 Gerber &  Drill files\n01:02 Position files\n01:24 BOM\n03:57 Example\n04:31 Outro",
+  "transcript": {
+    "track": "en",
+    "source": "auteur"
+  },
+  "fetched_on": "2026-12-31"
+}

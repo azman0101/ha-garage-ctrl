@@ -1,0 +1,20 @@
+[0:07] This video will teach you the basics of through-hole soldering and get you started on small-scale projects. Let's begin with the equipment you'll need. An iron or a soldering station, flux core
+[0:17] solder, a pair of safety glasses, and if you aren't in a well-ventilated room, you can use a fume extractor to remove the potentially harmful flux fumes. It may also be helpful to have a flux pen,
+[0:29] a flux remover pen, solder wick, and tip tinning paste. Begin by turning on the soldering station and let it heat up.
+[0:39] Next, you can put on your safety glasses and turn on the fume extractor.
+[0:49] Once the solder station is at the set temperature, first thing you're going to want to do is clean the tip of the iron. To do this, either wipe it on a wet sponge or use brass wool. Do this until
+[0:59] the tip is shiny and all the oxidation is removed. If needed, you can also use tip tinning paste. Now place the component into the board.
+[1:13] Slightly bend the leads to hold it in place. Position the tip of the soldering iron so it makes contact with the pad on the board and the component lead at the same time. Place the solder onto the
+[1:23] other side of the lead and once both the pad and the lead are heated properly, solder will begin to flow. Now that the component is soldered into place, clean the tip of the iron with brass wool or a
+[1:34] wet sponge and return the iron to its holder. When all the connections are made, add a small amount of solder to the tip before storing as this will help to prevent oxidation and will help to extend the
+[1:45] life of the tip. A good solder joint should look like a chocolate kiss. This means there was the proper amount of solder placed with good connections made. Common bad solder joints include cold joints where the pad
+[1:57] was not properly heated, so no connection was made between lead and the pad. Joints with insufficient wetting of the post, meaning there wasn't enough heat applied, or one of the surfaces was not properly cleaned. Shorts or bridges
+[2:08] between two connection points, or joints with too much or too little solder applied. Now let's go over a few extra tips that may help as issues arise. If a surface is not clean or it seems the
+[2:19] solder is not adhering as it should, use flux to clean all the surfaces and the component leads and then try again. The flux will activate from the heat of the soldering iron. When there is a bridge or a joint with
+[2:29] too much solder, place solder wick over the excess solder and firmly press down with the heated soldering iron. Solder wick contains flux that will help to soak up any of the solder that is being
+[2:39] heated. If a solder joint has too little solder, simply reheat and add more solder. When soldering heavily oxidized wires, like those found on a car trailer harness, carefully scrape the outside of
+[2:50] the wires to get to the bare metal and then use plenty of flux to help clean the oxidation and allow solder to flow. When finished, it's a good practice to clean off any remaining flux residue as
+[3:01] it may attack traces on your circuit board if left for an extended period of time. You can either purchase flux cleaner or try taking it off with nail polish remover and an old toothbrush. Make sure safety glasses are worn during
+[3:12] this process. When soldering header pins or sockets, it helps to plug them into a breadboard or another board with same spacing to hold them as perpendicular as possible while soldering. Now you should
+[3:22] be able to get started working on simple through-hole soldering projects on your own. Want to watch more videos like this? Like and subscribe. Sourced from
+[3:33] YouTube.

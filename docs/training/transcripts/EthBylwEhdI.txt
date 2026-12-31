@@ -1,0 +1,71 @@
+[0:10] Comment savoir si un circuit intégré est effectué sans même ? Dans cette vidéo, je vais essayer de répondre à cette question en testant plusieurs circuits intégrés avec un multimètre.
+[0:20] Le tout hors circuit. Il aussi il existe plusieurs testeurs de circuits intégrés sur le marché. J'ai regardé une vidéo sur ce modèle-là. Malheureusement, la vidéo était en anglais. Mais avec ce
+[0:31] testeur de circuit intégré, on arrivait à tester la majorité des circuits intégrés, mais pas tous. Et leur prix tourne autour de 20 euros en montant, ça
+[0:41] dépend du modèle. Il y a des modèles plus performants. Si vous faites de la réparation au quotidien, bon, ça peut vous aider à aller rapidement. Sans tarder, je vous laisse regarder la
+[0:51] vidéo. Un petit rappel sur comment lire correctement le brochage d'un circuit intégré. Ici, on a un circuit intégré à huit broches et un circuit intégré à 14 broches. Quand je débutais
+[1:01] l'électronique, je lisais comme ça. Là, le prof dit que on regarde la marque ici, c'est la première pin. Je faisais 1 2 3 4 5 6 7 8. C'est ce que je faisais
+[1:15] avant quand je débutais l'électronique. Mais comme ça, ça semble logique. Logiquement, on quitte 4 et on lit 5 ici. Mais on fait pas comme ça. La norme
+[1:26] de la lecture des circuits intégrés dit que on commence ici. On identifie là, l'encoche ici et le petit point là qui montre la première broche. On lit 1
+[1:37] jusqu'à la dernière broche ici qui est 7 et on lit la broche qui est à l'opposé ici de celui-là. Ici, ça donne 8 et on remonte jusqu'à là et ici, ça fait 14
+[1:50] broches. C'est comme ça qu'on lit et non logiquement. Voici les circuits intégrés qu'on va tester aujourd'hui. C'est deux circuits intégrés à huit broches, ce sont les
+[2:00] célèbres NE555. Celui-là est bon, mais celui-là est défectueux. Et ceux-là, ce sont des circuits à 14
+[2:10] broches, ce sont des circuits logiques. Ici, le nom c'est 74LS00. Ce sont des portes logiques NON ET. Et ceux-là sont bons.
+[2:22] Nous allons comparer un bon et un défectueux et un bon et un bon pour pouvoir comprendre comment ça marche. Je vous explique le principe derrière le test.
+[2:33] Ici, nous avons un bon composant. On sait que ce composant est bon à 100 % et celui-là ici, c'est le composant cible. Ce qu'on va faire, c'est qu'on va tester
+[2:44] les pins deux par deux et nous allons faire la comparaison ici. De rappel, ce test ne montre pas le fonctionnement principal du circuit intégré. Ça nous permet juste de de
+[2:55] pouvoir tester des composants qui sont qui ont des broches accessibles au niveau des différents pins. Imaginez si il y a à l'intérieur,
+[3:05] nous avons une diode qui est reliée entre cette pin et cette pin là et on sait que cette pin là est bon, on doit avoir la même chose ici. C'est comme ça qu'on va faire le test. Les valeurs
+[3:17] qu'on va considérer principalement ici, ce sont les tensions de seuil des diodes car ce sont des valeurs qui sont un peu fixes. Voilà. Euh aussi, on peut avoir d'autres
+[3:29] valeurs comme des valeurs de charge du condensateur et on sait très bien que le condensateur varie de l'un à l'autre. On peut avoir
+[3:39] une mesure ici entre deux broches ici et ne pas avoir la même mesure ici. Même si les deux circuits intégrés sont bons. Donc, nous allons nous appuyer sur des
+[3:50] choses plus fiables comme les tensions des seuils des différentes diodes. Le problème avec cette méthode de test, c'est le nombre de combinaisons possibles. Pour un circuit intégré à
+[4:01] huit broches, on aura 56 combinaisons possibles. Et pour un circuit intégré à 14 broches, on aura 182 combinaisons possibles. Car un composant polarisé, le
+[4:14] tester comme ça c'est différent de le tester comme ça. Et euh c'est cette formule qui qui me donne les différents nombres de
+[4:25] combinaisons. Et la bonne nouvelle ici, c'est qu'on va pas faire toutes les méthodes ou toutes les combinaisons. Si on a un court-circuit entre le positif et la masse d'un circuit
+[4:36] intégré, c'est que euh ce composant est HS. On n'a pas besoin d'un d'une autre combinaison. Comme les circuits intégrés sont des composants polarisés, vérifiez
+[4:46] que votre multimètre est bien polarisé aussi. Ici, vous allez brancher votre sonde rouge ici. Vous avez V ici pour les différentes tensions, tensions
+[4:57] continues et alternatives. Ici, vous avez le symbole de l'oméga pour les résistances. Et ici, le MA vont ensemble, c'est milliampères. Donc je
+[5:07] branche la sonde rouge ici. Et ici, euh vous avez le COM ici, c'est pour la zone négative. Ici, vous branchez là. Et pour faire le test de
+[5:19] continuité, vous faites venir ici, là. Regardez les Oubliez la diode ici, regardez très bien le symbole.
+[5:29] Quand je vais toucher les deux sondes, ça va biper. Ça bipe parce que ici euh j'ai une résistance inférieure à 23 ohms pour mon
+[5:40] multimètre. Vérifiez euh au euh la fiche technique de votre multimètre car euh un une résistance de 20 ohms ici qui est une bonne résistance. Quand je vais
+[5:51] faire le test, ça va biper. Mais ça veut pas forcément dire que le composant est HS. Donc euh mes points circuit intégré, quand ça bipe, comme c'est pas une résistance, c'est que c'est un
+[6:02] court-circuit. C'est ce qu'il faut retenir. Mais quand vous êtes face à une résistance ou une bobine, il faut faire attention quand ça bipe. Et euh pour mon multimètre, pour faire le test de la
+[6:14] diode, j'appuie sur fonction pour passer en mode test de diode. Nous allons commencer avec le NE555. Je vous conseille d'avoir le brochage du
+[6:26] composant en question. Ici, j'ai imprimé ça en petit format ici. On voit que nous avons ici ground ici, qui veut dire la masse, et ici le positif là. Nous allons
+[6:39] commencer à faire le test de court-circuit pour vérifier voir qu'on n'a pas un court-circuit entre la masse et l'alimentation ici. On on veut pas
+[6:49] tout On veut pas faire toutes les combinaisons. Hein, on va faire comme ça. On voit qu'on n'a pas de court-circuit. Comme ça aussi, on voit qu'on n'a pas de
+[6:59] court-circuit. On échange là. On voit aussi qu'on n'a pas de court-circuit. Ici aussi, on n'a pas de court-circuit. Celui-là, celui-là ne donne pas un
+[7:10] court-circuit. Nous allons continuer le test. Je vais aller au niveau de la pin 2 ici
+[7:20] contre toutes ces pins là. On voit que il y a pas de bip. Ici aussi, la pin 2
+[7:30] et euh j'ai ra Ici, on a un bip là. Dans c'est pas bon. Donc ici, euh le test est
+[7:41] très court. On voit que avec la pine 2 et la pine 7, nous avons un court-circuit pour euh
+[7:51] le NE555 défectueux. Et ici euh avec la pine 2 et la pine 7 ici, on n'a pas de court-circuit.
+[8:03] On voit que on n'a pas eu besoin de faire toutes les combinaisons. On peut passer au niveau de ce composant. Ici euh ça confirme que celui-là n'est pas bon car il y a un court-circuit ici.
+[8:16] Nous sommes maintenant autour du circuit logique. On va faire le test. Je rappelle que ces deux composants-là sont identiques. Donc on va plus approfondir les différents cas qu'on
+[8:26] peut voir et comment ne pas faire une fausse interprétation. Ici euh je vais faire identifier. Ici j'ai euh le brochage là.
+[8:36] Je vais tester d'abord la masse et euh l'alimentation positive pour voir si elles sont pas en court-circuit. Ici.
+[8:48] Ici euh et euh avec euh les breadboards, c'est facile de faire une erreur ici quand on n'est pas bien orienté.
+[8:59] Là, on voit qu'on a pas de court-circuit. Ici aussi euh Ici, on voit qu'on a pas de court-circuit et on peut continuer.
+[9:10] Je peux ramener la sonde au niveau d'ici et faire contact avec tous les différentes pines pour voir qu'on n'a pas de court-circuit.
+[9:23] Non, pas de court-circuit. Je vais passer au test de la diode. Ici j'appuie sur fonction et je vais faire le test de la diode. Ici euh comme on a le schéma ici, ça va
+[9:35] nous aider. Ce que va faire, on va essayer de voir aussi, est-ce qu'on a pas euh une connexion entre l'entrée ici et l'entrée ? On va passer en mode diode.
+[9:45] Je fais un ici, deux ici, on a rien. Si. Je vais inverser car
+[9:55] les tests ce sont différents quand change les broches. Ici, on a rien. OK. Je vais faire entre sortie
+[10:07] donc qui est la pin 3 ici, 3 et je vais refaire ici.
+[10:18] On voit qu'on a rien. Ici, la pin 1 ici. On a rien. On vient, on refait la même chose ici.
+[10:31] On a rien. On inverse. Il faut faire attention avec les breadboards car vous pouvez manquer les
+[10:41] différents trous Là, on voit aussi qu'on a rien. Entre la pin 3 et 2, on a rien. Et on a rien.
+[10:51] OK. Ici aussi, on doit avoir quelque chose de différent. On va voir quelle la pin est 4. 1 2 3 4
+[11:02] ici. Et là, on doit rien avoir parce que ces deux-là sont identiques et on a rien eu ici. Donc on devrait rien avoir ici. Donc c'est qui est le cas.
+[11:13] Là, je vais essayer de brancher la sonde là au niveau de la masse ici et aller là voir.
+[11:23] Là, j'ai une valeur. Je vais refaire la même chose. On voit que le noir est au niveau de la dernière pin, le ground et celui-là est au niveau de la sortie de la porte Nante. Je vais refaire la même
+[11:33] chose ici. Voilà. Et là, OK, on a la même chose.
+[11:46] Là, on voit que c'est identique. Si euh je vais inverser pour voir ce que ça va donner. Il faut faire attention pour ne pas répéter les mêmes combinaisons, sinon on va perdre du temps. Ici, on
+[11:57] voit euh le truc euh une tension qui est sans mal attention de ce d'une diode. Ici, on va faire la même chose ici.
+[12:07] Voilà. Et ici, on voit que on a la même chose. Là, euh on peut pas finir toutes les
+[12:17] combinaisons. Il y a 182 combinaisons. On peut pas toutes se les finir, mais comparer euh les valeurs que vous allez lire ici et les valeurs que vous allez lire ici,
+[12:28] quand euh c'est bon pour euh la majorité, pour tous les combinaisons que vous aurez, que vous allez pouvoir faire, ici euh et prenez euh des références sur la tension de ce de la
+[12:38] diode euh les 0.5, 0.6 comme ça, ça va vous permettre de pouvoir dire aussi le composant euh cible ou le composant suspect est défectueux ou bien voilà, il
+[12:50] est bon. Merci d'avoir regardé la vidéo jusqu'à la fin. Si vous avez aimé la vidéo, n'hésitez pas à vous abonner et de liker. Et aussi, j'ai fait une vidéo sur les opto-coupleurs, n'hésitez pas à
+[13:01] aller regarder la vidéo. On se retrouve dans une prochaine vidéo.

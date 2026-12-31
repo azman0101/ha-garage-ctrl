@@ -1,0 +1,52 @@
+{
+  "id": "Fj0XuYiE7HU",
+  "title": "DIY LiPo Charge/Protect/5V Boost Circuit",
+  "channel": "GreatScott!",
+  "duration": 691,
+  "upload_date": "20170910",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Project introduction",
+      "end_time": 90
+    },
+    {
+      "start_time": 90,
+      "title": "PCB design tools",
+      "end_time": 166
+    },
+    {
+      "start_time": 166,
+      "title": "Designing the charger",
+      "end_time": 270
+    },
+    {
+      "start_time": 270,
+      "title": "Designing the booster",
+      "end_time": 377
+    },
+    {
+      "start_time": 377,
+      "title": "Assembly and testing",
+      "end_time": 454
+    },
+    {
+      "start_time": 454,
+      "title": "Redesigning the board",
+      "end_time": 562
+    },
+    {
+      "start_time": 562,
+      "title": "Final performance testing",
+      "end_time": 691
+    }
+  ],
+  "description": "Where to order 10 PCBs for $2: https://jlcpcb.com\nSave cost on Components: https://lcsc.com\nThanks to JLCPCB for sponsoring this video\n\nSupport me for more videos:  https://www.patreon.com/GreatScott\nHow to Solder properly: https://youtu.be/VxMV6wGS3NY\nTP5410 Test: https://youtu.be/aND0j2Y2IkM\nFacebook: https://www.facebook.com/greatscottlab\nTwitter: https://twitter.com/GreatScottLab\n\nEasyEDA project files: https://easyeda.com/GreatScott/LiPoChargeProtectBoost_copy-3d9f4c3ddc7347d7861776340b9b90b7\nMore project information (Gerber Files, Parts list!,....) on Instructables: https://www.instructables.com/id/DIY-LiPo-ChargeProtect5V-Boost-Circuit/\n\nIn this video I will show you how I combined a couple of ICs in order to create a charge/protect/5V boost circuit for a single cell LiPo battery. Along the way I will show you how I designed the PCB, how I ordered it and what kind of problems occured while soldering the components and testing the circuit.\n\nMusic:\n2011 Lookalike by Bartlebeats\nKilling Time, Kevin MacLeod\n(incompetech.com)",
+  "transcript": {
+    "track": "en",
+    "source": "auteur"
+  },
+  "fetched_on": "2026-12-31"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "V_HkMbssIGE",
+  "title": "Comment souder (pour l'électronique) quand on débute ? TUTO",
+  "channel": "Tom's Basement",
+  "duration": 572,
+  "upload_date": "20241130",
+  "language": "fr",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Intro",
+      "end_time": 27
+    },
+    {
+      "start_time": 27,
+      "title": "Soudure ou brasure !?",
+      "end_time": 47
+    },
+    {
+      "start_time": 47,
+      "title": "Le matériel requis",
+      "end_time": 186
+    },
+    {
+      "start_time": 186,
+      "title": "Les erreurs à ne pas faire",
+      "end_time": 253
+    },
+    {
+      "start_time": 253,
+      "title": "Étamer un PCB",
+      "end_time": 278
+    },
+    {
+      "start_time": 278,
+      "title": "Étamer des fils de cuivre",
+      "end_time": 305
+    },
+    {
+      "start_time": 305,
+      "title": "Souder des fils sur un PCB",
+      "end_time": 380
+    },
+    {
+      "start_time": 380,
+      "title": "Souder des headers sur un PCB",
+      "end_time": 438
+    },
+    {
+      "start_time": 438,
+      "title": "Nettoyer ses soudures",
+      "end_time": 484
+    },
+    {
+      "start_time": 484,
+      "title": "A vous de jouer !",
+      "end_time": 572
+    }
+  ],
+  "description": "Souder ou braser quand on débute la domotique et l'électronique, ça peut sembler difficile. Pourtant ça ne l'est pas !\nDans ce tuto vidéo je vous explique comment bien débuter la soudure orientée électronique.\nVous verrez, c'est très simple, il suffit d'avoir les bons accessoires et ensuite, ça va tout seul !\nJe vous explique les erreurs à ne pas commettre qui sont souvent celles qu'on fait lorsqu'on débute (je suis aussi passé par là, rassurez-vous !) avant de vous expliquer comment faire pour : préparer un PCB, préparer des fils, souder des fils sur un PCB et souder des headers sur un PCB.\n\nJ'espère que cette vidéo vous sera utile et qu'elle vous permettra d'aborder plus sereinement mes prochaines vidéos sur la création de capteurs pour la domotique !\n\n🛒 Produits utilisés dans la vidéo :\n👉 Station de soudure (variante 245) : https://s.click.aliexpress.com/e/_DEW9b8z\n👉 Fer à souder : https://amzn.to/4fRmHkC\n👉 Étain Sn60PbCu2 : https://amzn.to/3CUl3QL\n👉 Flux de soudure \"no clean\" : https://amzn.to/3B656Gv\n👉 Paille pour nettoyer la panne de son fer : https://s.click.aliexpress.com/e/_DdsWubP\n👉 Nettoyant contact : https://amzn.to/3Zc8ibJ\n\n📁 Téléchargez les fichiers STL du projet ici : https://makerworld.com/en/models/628949#profileId-553642\n\n👍 Comme toujours, si vous appréciez mon travail, n'oubliez pas à vous abonner, de liker, commenter et partager la vidéo !\n\n#nas #homeassistant #diy #bricolage #tomsbsmt\n\nPour me suivre sur les réseaux :\n            📲 DISCORD : https://discord.gg/YumSMhjTEZ\n            📲 FACEBOOK https://www.facebook.com/tomsbasement\n            📲 TIKTOK https://www.tiktok.com/@tomsbasementyt\n            📧 MAIL tomsbasementyt@gmail.com (pour propositions commerciales uniquement)\n\nChapitres :\n00:00 Intro\n00:27 Soudure ou brasure !?\n00:47 Le matériel requis\n03:06 Les erreurs à ne pas faire\n04:13 Étamer un PCB\n04:38 Étamer des fils de cuivre\n05:05 Souder des fils sur un PCB\n06:20 Souder des headers sur un PCB\n07:18 Nettoyer ses soudures\n08:04 A vous de jouer !\n========================\nMusiques :\n\"Tropic Fuse\" - French Fuse\n\"Mono Nuclear\" - Tr4X",
+  "transcript": {
+    "track": "fr",
+    "source": "auteur"
+  },
+  "fetched_on": "2026-12-31"
+}

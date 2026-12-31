@@ -1,0 +1,50 @@
+[0:00] Ahora bien, se lo que estáis pensando, ¿y en cuanto se reduce el consumo? Pues vamos a verlo. Buenas, os doy la bienvenida de nuevo a la Choza Digital. En el video de hoy vamos a ver como conectar
+[0:12] un ESP32 a nuestra red  usando Thread en vez de Wifi, y todo gracias a ESPHome. Como muchos ya sabréis, existen  multitud de modelos de ESP32, entre ellos tenemos algunos con  compatibilidad con Zigbee y Thread,
+[0:24] siendo el ESP32-C6 uno de los más interesantes, ya que soporta Wifi, Bluetooth, Zigbee y Thread, todo en una sola placa, y con un precio que ronda  entre 3 y 10€, según el modelo.
+[0:34] Pues bien, aunque muchos llevamos años esperando  que ESPHome añadiera soporte para Zigbee, finalmente el elegido ha sido Thread. Gracias al componente OpenThread, podremos conectar nuestro ESP32 a la red,
+[0:45] y usarlo exactamente igual que  si estuviera conectado por Wifi. Home Assistant lo detectará automáticamente, podremos controlar sensores y botones, y todo sin ningún tipo de diferencia.
+[0:55] Incluso podremos actualizar el  firmware de forma inalámbrica, aunque ya aviso de que es bastante lento, sobre todo si lo comparamos con Wifi, pero bueno, es lo que es.
+[1:05] La única diferencia está en  la configuración inicial, donde tendremos que indicar los datos de  nuestra red Thread en vez de la de Wifi, como es lógico. Aparte de eso, el funcionamiento  será prácticamente idéntico.
+[1:16] Y antes de que preguntéis: No, esto no convierte nuestro  dispositivo en Matter, ni podremos integrarlo directamente  en Alexa o Google Home. Thread es simplemente un protocolo  de comunicación inalámbrica.
+[1:26] Igual que los dispositivos Wifi no tienen  por qué ser Matter, aquí pasa lo mismo. En este caso, hablamos de  un dispositivo ESPHome que, en lugar de usar Wifi, utilizará Thread, pero seguirá dependiendo de  Home Assistant para controlarlo.
+[1:38] ¿Qué necesitaremos para usar Thread en un ESP32? Pues lo principal es un modelo  compatible, como puede ser el C6 o el H2. Aunque aviso, el H2 no tiene Wifi,  solo Thread, Bluetooth y Zigbee.
+[1:51] Y tenemos que tener configurada nuestra red  Thread, tal y como expliqué en un vídeo anterior. Os dejo en la descripción  enlaces a placas compatibles y el vídeo donde explico cómo montar la red. Una vez tengamos todo listo,  podemos pasar a configurarlo.
+[2:03] Bien, lo primero será ir a Home Assistant,  ESPHome, y creamos un nuevo dispositivo. Vamos a llamarlo «thread».
+[2:13] Pulsamos el siguiente, conectamos y  seleccionamos nuestro dispositivo. Cuando termine de instalarse, pulsamos en Editar.
+[2:24] Y como vemos, nos ha creado la  configuración normal, la de siempre. La única diferencia es que  aquí indica que es un ESP32-C6, ya que es el modelo de la placa,  pero por lo demás es todo igual.
+[2:36] Lo que debemos hacer es eliminar  toda la configuración de Wifi, en este caso, quitamos este bloque  y quitamos también el portal.
+[2:46] Ahora debemos configurar OpenThread,  para ello escribimos openthread, y aquí nos va a pedir una serie de datos  que son muchísimos y que nadie conoce.
+[2:58] Podríamos rellenarlos todos o podremos  usar la versión corta que es el TLV, pero claro, este valor tampoco lo conocéis. Así que lo único que tenemos que hacer es  ir a «Configuración», abrimos otra pestaña,
+[3:12] vamos a «Dispositivos y  Servicios», pulsamos en Thread, y en nuestra red pulsamos en este icono, y aquí nos aparece. Copiamos este «chorizo» y lo pegamos.
+[3:27] Ahora lo único que nos indica es  que nos falta activar el IPv6, para ello escribimos network: enable_ipv6: True
+[3:41] y con esto ya tenemos configurado OpenThread. Vamos a crear un sensor de  prueba, de tipo Template, Nombre «Aleatorio»,
+[3:54] intervalo de actualización cada 10 segundos, y vamos a hacer que devuelva un número aleatorio, y así ya tenemos un sensor.
+[4:06] Pulsamos en Instalar, indicamos  conectado a este equipo, y conectamos. Bien, ya terminó de instalarse, me aparece como online,
+[4:17] ahora pulsamos en Log, de forma inalámbrica, y  aquí podemos ver que está conectado a Thread. Si por un casual aún os aparece  que sigue cortándose la wifi,
+[4:28] es porque Google Chrome os está mandando  el mismo archivo una y otra vez, tiene un tipo de caché que da problemas, en este caso tenéis que borrar el caché  de Google Chrome y volver a flashearlo,
+[4:39] eso solo pasa cuando lo enviáis por  USB, de forma inalámbrica no pasa. Una vez tengamos claro que está  en Thread, ya podemos añadirlo.
+[4:51] Si no lo detecta automáticamente, solo tenemos que ir a Configuración ->  Dispositivos y Servicios -> Añadir Integración, buscamos ESPHome, y ponemos el  nombre, en este caso thread.local,
+[5:04] pulsamos en Enviar, y listo. Y aquí tenemos nuestro dispositivo, con un  sensor aleatorio, que como veis va cambiando,
+[5:14] y puedo actualizarlo a partir  de este momento por OTA. Ahora podemos configurar por ejemplo un LED. Esta placa trae un led RGB. En el GPIO8, el número de led tiene 1,
+[5:26] y el chipset es el WS2812, le ponemos nombre «LED», indicamos el orden RGB y pulsamos en Instalar,
+[5:38] indicamos de forma inalámbrica y se  va a instalar a través de Thread. Es un poco más lento pero funciona igual. Bien, después de 3 minutos se ha  terminado de flashear, pulsamos en Stop,
+[5:50] y podemos ver como está actualizado, Dispositivos y Servicios -> ESPHome. Aquí tenemos nuestro LED,
+[6:05] que podemos controlarlo como cualquier  otro, funcionando perfectamente. Como veis solo hay que quitar el wifi, poner  Open Thread y activar el IPV6, y ya estaría.
+[6:18] No hay que hacer nada más. Ahora bien, sé lo que estáis pensando, ¿y en cuanto se reduce el consumo? Pues vamos a verlo. Bien, aquí tengo las dos placas  corriendo exactamente el mismo programa,
+[6:29] solo cambia que usan wifi o Thread. Primero voy a conectar la blanca que es el Thread, vemos que tengo un consumo de 0.078  amperios, lo que equivale a 0.4W,
+[6:42] por debajo de medio vatio está bastante bien, lo interesante es que el consumo es muy estable, prácticamente no varía nada,
+[6:52] alguna pequeña variación pero mínimo. Desconectamos y ahora vamos a conectar  la placa roja que es la de wifi,
+[7:04] vemos ahí como el consumo se  dispara, lo cual está dentro normal, pero ahora va bajando, y ronda los  0.04 0.05 va variando por ahí...
+[7:17] Lo cual se queda en torno a 0.20W - 0.30W.
+[7:27] Pues resulta que aunque el consumo de wifi es  algo inestable, de media consume menos que Thread.
+[7:38] Tranquilo, esto tiene una explicación: Ahora mismo la implementación de  OpenThread de ESPHome no está completa, le falta el modo de ahorro de energía, que  es precisamente lo que hace que consuma poco.
+[7:49] Ese modo permite apagar la antena durante  unos segundos reduciendo muchísimo el consumo y encenderla solo en el momento  justo para enviar o recibir datos. El router fronterizo esperará que el dispositivo  se active así que no se pierda información.
+[8:01] Además hay otro detalle, la mayoría  de los ESP32 utilizan WiFi 4, que no tiene nada que ver  con que usen las 2.4 o 5 GHz, mientras que el ESP32-C6 utiliza WiFi 6,
+[8:12] que tiene un sistema de  ahorro parecido al de Thread y ya está bien implementado, por eso si comparamos con un ESP32C3 por ejemplo, veremos que el consumo es  bastante similar a los de Thread.
+[8:22] Así que cuando se complete la  implementación del modo ahorro deberíamos notar una reducción  considerable de consumo, pero por el momento toca esperar. Quiero aclarar que el consumo que he  estado mostrando es de toda laa placas,
+[8:33] incluyendo el regulador de  tensión, el USB y etc... Si usáis placas pensadas para  batería, el consumo será menor, pero como la comparación entre WiFi y  Thread en las mismas condiciones nos sirve.
+[8:44] Seguro que alguno todavía esté pensando, ¿Pero ese tiempo de apagado va a  hacer que el dispositivo vaya lento? Pues ese tiempo es configurable y dependerá de la urgencia que lo que necesitemos  que responda en otro dispositivo,
+[8:55] si es un sensor de temperatura, pues nos  da igual que tarde 2 o 3 segundos más, en el caso de que sea un relé  necesitamos que actúe lo antes posible, así que podremos configurarlo de entre  varios segundos a unos pocos milisegundos.
+[9:06] Y la otra pregunta que tenéis, ¿y qué pasa con Zigbee? La implementación de Thread no afecta a Zigbee más allá de añadir suporte para placas H2 y C6. El principal problema de Zigbee  es que usa su propio protocolo,
+[9:18] y esto requiere rehacer muchísimas  cosas de las que utiliza ESPHome. De hecho, existe un proyecto  experimental para usar Zigbee en ESPHome, pero es más una prueba de  concepto que algo útil realmente.
+[9:29] Si os interesa podría hacer un video probándolo, pero ya os aviso de que está muy verde. En fin, os dejo por aquí otros videos  sobre Zigbee para que le echéis un ojo. Espero que os haya gustado el video, que os  sea de utilidad y nos vemos en el siguiente.

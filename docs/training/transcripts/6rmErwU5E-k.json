@@ -1,0 +1,62 @@
+{
+  "id": "6rmErwU5E-k",
+  "title": "Soldering Crash Course: Basic Techniques, Tips and Advice!",
+  "channel": "wermy",
+  "duration": 971,
+  "upload_date": "20200719",
+  "language": "en-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction",
+      "end_time": 70
+    },
+    {
+      "start_time": 70,
+      "title": "Soldering concepts",
+      "end_time": 166
+    },
+    {
+      "start_time": 166,
+      "title": "Common mistakes",
+      "end_time": 256
+    },
+    {
+      "start_time": 256,
+      "title": "Through-hole components",
+      "end_time": 376
+    },
+    {
+      "start_time": 376,
+      "title": "Working with wire",
+      "end_time": 505
+    },
+    {
+      "start_time": 505,
+      "title": "Soldering wire to boards",
+      "end_time": 556
+    },
+    {
+      "start_time": 556,
+      "title": "Soldering to pads",
+      "end_time": 635
+    },
+    {
+      "start_time": 635,
+      "title": "Component to board",
+      "end_time": 803
+    },
+    {
+      "start_time": 803,
+      "title": "Tools and equipment",
+      "end_time": 971
+    }
+  ],
+  "description": "Blog post: https://sudomod.com/soldering-crash-course/\nPatreon: https://www.patreon.com/sudomod\nDiscord server: https://discord.gg/8BDrDjQ\nsudomod shop: https://shop.sudomod.com\n\nMusic from epidemicsound.com",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

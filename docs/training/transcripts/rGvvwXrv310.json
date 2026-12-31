@@ -1,0 +1,52 @@
+{
+  "id": "rGvvwXrv310",
+  "title": "SparkFun: How to Solder Castellated Vias",
+  "channel": "SparkFun Electronics",
+  "duration": 632,
+  "upload_date": "20150513",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to castellations",
+      "end_time": 79
+    },
+    {
+      "start_time": 79,
+      "title": "Required tools and materials",
+      "end_time": 179
+    },
+    {
+      "start_time": 179,
+      "title": "Preparing to solder",
+      "end_time": 265
+    },
+    {
+      "start_time": 265,
+      "title": "Preparing the soldering iron",
+      "end_time": 337
+    },
+    {
+      "start_time": 337,
+      "title": "Soldering the module",
+      "end_time": 424
+    },
+    {
+      "start_time": 424,
+      "title": "Cleaning flux residue",
+      "end_time": 487
+    },
+    {
+      "start_time": 487,
+      "title": "Fixing mistakes",
+      "end_time": 632
+    }
+  ],
+  "description": "SparkFun's Creative Engineer, Shawn Hymel, teaches us how to solder castellated vias.",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

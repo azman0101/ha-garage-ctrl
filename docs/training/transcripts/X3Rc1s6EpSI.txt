@@ -1,0 +1,76 @@
+[0:00] many surface-mount electronic components can be soldered by hand using just a soldering iron however there are many out there that cannot as they have pads that are underneath the component body
+[0:11] that you simply can't get to with a soldering iron tip we'll specifically look at how to use a
+[0:22] hot air station to place this quad flat no leads or qfn component you'll see similar packages with many different names but qfn is probably the most
+[0:32] popular when you have leads on four sides of the component body if only two sides have leads that will likely be called something like small outline no leads or son
+[0:44] here are some other names you might come across and many are vendor-specific to start you'll want to find a reflow profile for your part or solder the linear regulator that i picked did
+[0:55] not have a profile so i found one for the sac 305 lead-free solder that i plan to use note that if you use a different type of solder the temperatures and
+[1:05] timing will likely be different the idea is that we need to slowly raise the board and component temperature to around 150 degrees celsius over the
+[1:15] course of one to two minutes this is known as the soak zone from there we want to raise the temperature of solder to its melting point over 20 to 30 seconds this particular
+[1:25] lead-free solder should begin to melt at around 217 degrees the solder will fully reflow and be workable above 225 degrees but we want to keep it below 250 degrees
+[1:37] so that we don't damage the component or the pcb note that we only have about 60 seconds at that temperature range to work or we risk damaging the part or pcb if you
+[1:48] see blisters or bubbles start to appear in the top layer of your pcb that's known as delamination and it means things got too hot for too long once we've placed the component and
+[1:58] ensured good solder connections in that reflow zone we want to slowly cool the component and board back down to 150 degrees over the course of about 15 to 30
+[2:09] seconds this is to avoid thermally shocking anything on the board large gradients and temperature could cause things to crack or break normally you'd set up a reflow oven
+[2:19] profile using data like this which would reflow all of the solder joints on your board at the same time however we're going to attempt to replicate this profile by hand
+[2:30] using a hot air station we'll set the temperature and airflow of the station to a certain amount and leave it there during the whole process we'll do our best to heat the board and solder joints by controlling
+[2:41] the distance between the board and the hot air nozzle if we take a look at the qfn part here you can see that there are outer pads and these are the ones that make the
+[2:51] power ground and signal connections these are going to be the most important but one of the things that makes a qfn so tricky is this center pad because you cannot get a
+[3:01] soldering iron anywhere near this to reflow the solder underneath it it's often necessary for both a ground connection as well as heat dissipation that flows through the solder connection
+[3:12] to the board in order to keep the chip cool another thing you'll often run into with these qfn parts is that the side of the pad here may not be connected
+[3:23] to the pad underneath and it's usually more important to get the solder connected to the pad that's underneath if there's a broken connection then the top little copper part
+[3:33] is just to be used as an alignment to make sure that you've lined up with the pad on the pcb this one does look like there is a connection which means you could potentially solder this part by hand
+[3:44] however for some parts there is not a connection between the side and the ground pad which makes it even harder to do with a soldering iron to start you'll need to tin all of the
+[3:54] pads on your pcb i recommend applying a bunch of phlox in order to do this and then i like to start with the center pad just in case i mess up i can go back
+[4:04] with some solder wick in order to remove the solder and try again be patient with this part as it can take some time to heat up the pad especially if you have some vias to a
+[4:14] larger ground plane on the underside like i do with this part the solder on the center pad should be as even as possible and try to get it to be a thin layer you don't want this one to bubble
+[4:24] up and be higher than the surrounding pads because then the part is just going to rock on top of that and not be able to create a connection with the side pads once you're done with that part you'll
+[4:34] need to apply solder to the side pads to do that you can try to add solder to each pad individually but for very small parts like this i often find it easier just to create a
+[4:44] ball of hot solder on the tip of my iron and then drag it across all of the pads make sure that your pads are sufficiently fluxed if you try this drag method
+[4:54] i highly recommend using no clean flux and no clean flux core solder for this practice simply because you will end up with flux underneath the qfn package which will be nearly impossible
+[5:05] to clean without specialized equipment because i don't have access to that equipment i don't want to use any flux that requires cleaning such as rma or water soluble flux in my experience
+[5:16] rma flux can be a little corrosive to boards over time which means it's probably fine for prototypes if you leave flux on the board but i wouldn't leave it on the board for
+[5:26] products water soluble flux from what i have seen can conduct small amounts of electricity which might really mess up some analog components so i'd be very careful about
+[5:36] using it even if it's a little easier to clean than rma because of all this i'm using lead free no clean solder and no clean flux and if you come across any
+[5:47] bridges you can simply swipe or drag your hot iron across them just to break them once again make sure you reapply flux if you mess up like i mentioned earlier
+[5:57] you can use solder wick to remove the solder from any of the pads and try again when you're done you should have a nice even layer of solder across all of the pads including the center pad
+[6:07] and you're ready to start with the hot air portion if you have access to a thermocouple it can be very helpful note that the tip of the thermocouple this little bead here is actually meant
+[6:17] to be soldered inside of a solder joint so you can get a very good read on the temperature of that joint as it goes through the reflow process as you can see this is going to be very
+[6:27] difficult the actual bead of this thermocouple is a lot bigger than my little pads here for this qfm the best i'm going to be able to do is tape the thermocouple down in the
+[6:38] near vicinity of the part this will at least give me a decent reading of the ambient temperature around the part during the soak phase but i will probably have to do the
+[6:48] reflow portion and part placement by eye and guess on the temperature that's going to be a little tricky but we're making prototypes here not trying to do something exact i'll turn on my hot air station and let
+[7:00] it warm up i like to set the temperature to 300 degrees c which should make the air coming out of the nozzle hot enough and give us enough time to work with the part so that it can be placed properly
+[7:11] i also set the air to about 50 you'll notice that this particular station goes between about 25 and 100 and somewhere between 50 and 60 on the
+[7:23] reading works well enough for me the faster the air moves out the faster you'll heat up parts which is good but you also run the risk of blowing parts off the board i find that
+[7:34] 50 is about right for preventing my qfn part from being blown off the board while still heating everything up appropriately this will take some experimentation now
+[7:44] that we have all the pads tinned and we've added our thermocouple i'm going to apply some flux over everything then i'm going to put the part right on
+[7:56] top it's going to be floating a little bit make sure you line up the pin one marker on the part with the pin one marker on your footprint you'll want to make sure that the pads on the part line up with the pads on the
+[8:06] footprint you can do this by using something like a microscope or a loop getting down next to the part and making sure that everything lines up
+[8:17] i recommend not relying on the silk screen for this as it can be misleading sometimes then i'm going to hold the nozzle of my hot air gun
+[8:27] a couple of inches above the board and just slowly circle around the board letting the board soak and this is known as the soak zone
+[8:37] we want to get the board the entire board temperature up to about 150 degrees celsius over the course of about one to two minutes we do this so that the flux activates
+[8:48] which helps to remove oxides from our surfaces that we want to solder you don't want to heat things too fast as it can cause a thermal shock and your components are bored
+[8:58] and if there's a large gradient between a cold side and a hot side this could lead to things breaking our thermocouple here can tell us about when the board reaches 150 degrees c
+[9:10] but remember that it's really measuring the ambient air temperature that's near the board since it's not actually embedded in the board itself you could also use a hot plate or one of
+[9:20] those underside blowers that moves air up underneath your board to slowly heat things up to that soak zone temperature this is obviously super helpful when you're working with a larger board and you need to heat
+[9:31] everything up slowly rather than trying to use a hot air gun for this however my board is small enough it's only one inch by one inch so i can get away with just soaking
+[9:41] everything using the hot air coming out of the nozzle once you're happy with this soak zone temperature begin to slowly move the hot air gun down towards your component again making small circles
+[9:52] if your air is moving too quickly you will find that you will blow off components so adjust that as necessary once again this will probably take a lot of experimentation at some point your nozzle will be
+[10:02] essentially right on top of your component and keep making those small circles you'll want the nozzle to be about a quarter inch to half an inch away from the component
+[10:12] you want to heat up appropriately to reflow the solder without blowing the part off i can kind of tap the part down and when you're done slowly move your nozzle away taking about 15 to 30 seconds
+[10:23] once your board reaches 150 degrees celsius then you can remove the hot air completely and just let the board cool naturally after that remember that it's still hot so you'll
+[10:33] probably want to let it sit for a few minutes when you're done you can inspect your soldering job using a loop or a microscope if you have one loops are really cheap which is why i like
+[10:43] them i use like a 10x zoom and you're looking at the sides to make sure that the pads have made connection to the footprint and that there's no bridging and what
+[10:53] you want to do is turn the component around and view each of the sides if you see any missed connections or the part is offset or you find some bridging there are a
+[11:03] few ways you can fix this i also highly recommend using a multimeter to check for bridge connections and you can do this just by touching probes to various pins i would check all of the
+[11:15] orders of pins at least the ones that you have access to to see if that there's a short if you find that there are solder bridges between the pads when you look on the side or underneath the component
+[11:25] or maybe the component is offset a little bit or some of the pads did not make a good connection the first thing you may want to try is to redo the soldering process where you
+[11:35] flux everything reheat everything with the hot air gun following the same reflow profile and then see if you can tap it a bit with some tweezers to get it to reseat the other thing you can do is if you
+[11:46] just see a couple of easy bridges is to get some flux in there and then use a nice clean soldering iron tip and then drag it along the edge just
+[11:56] trying to reflow those joints so that the solder breaks and reforms connecting to the pads when you're done you can assemble the other components i recommend working from your most complicated part like the
+[12:07] qfn you just placed and going out this may not always be the case but i generally find this to be the easier strategy when trying to assemble a board by hand once we are
+[12:18] fairly sure that the soldering looks good we can connect the board and proceed with the smoke test here i'm just going to give the input 5 volts and make sure nothing explodes
+[12:29] then i'm going to take my multimeter and test my outputs so the first output should be 3.3 volts this is a simple ldo i threw together a
+[12:40] pcb for it so that i could test soldering qfns just like this it gives me three outputs with a 5 volt input first should be 3.3 volts
+[12:52] then it should be 2.5 volts and then finally it should give me 1.8 volts this is a fairly simple part and a fairly simple board so i'm happy to see it working
+[13:02] if you don't have access to a reflow oven i've found that this is a decent way to solder qfn parts i hope it helps and happy soldering
+[13:21] [Music] you
