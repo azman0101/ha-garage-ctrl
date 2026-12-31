@@ -18,11 +18,11 @@ Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Fi
 
 <!-- videos:avant-de-souder:debut (généré, modifier docs/training/videos.yaml) -->
 
-1. [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) (Tom's Basement, FR, ~10 min) : les bases
-2. [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, durée inconnue) : les bords de U1
-3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) (Kaamos Tech, EN, ~19 min) : le dessous de U1
-4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) (nanofix, EN, ~21 min) : retirer un pont
-5. [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk) (Altium Academy, EN, ~10 min) : première mise sous tension
+1. [Comment souder (pour l'électronique) quand on débute ?](https://www.youtube.com/watch?v=V_HkMbssIGE&t=47s) (Tom's Basement, FR, 9:32) : les bases
+2. [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24) : les bords de U1
+3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=137s) (Kaamos Tech, EN, 19:13) : le dessous de U1
+4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=688s) (nanofix, EN, 21:12) : retirer un pont
+5. [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38) : première mise sous tension
 
 <!-- videos:avant-de-souder:fin -->
 

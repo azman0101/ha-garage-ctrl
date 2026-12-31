@@ -20,10 +20,10 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 
 **Vidéos**
 
-- [Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) (Nerdy Exile, EN, ~10 min) : ESP32-C6 en veille et en émission
-- [#386 How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=219s) (Andreas Spiess, EN, ~18 min) : limites du multimètre, puis PPK2
-- [Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, ~3 min) : capturer une chute de tension
-- [Lesson 4: Triggering Part 1](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight Hands-On, EN, ~6 min) : déclenchement de l'oscilloscope
+- [Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?](https://www.youtube.com/watch?v=D_GeCXIrokI&t=279s) (Nerdy Exile, EN, 9:59) : ESP32-C6 en veille et en émission
+- [#386 How to measure low Currents for ESP/Arduino?](https://www.youtube.com/watch?v=LUB8RWzzLWc&t=219s) (Andreas Spiess, EN, 17:35) : limites du multimètre, puis PPK2
+- [Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA) (Louie Earle, EN, 3:10) : capturer une chute de tension
+- [Lesson 4: Triggering Part 1](https://www.youtube.com/watch?v=j2vch6wAddc) (Keysight Hands-On, EN, 6:04) : déclenchement de l'oscilloscope
 
 <!-- videos:alimentation:fin -->
 
@@ -88,12 +88,12 @@ La durée visible va du premier front montant au dernier front descendant : la p
 
 **Vidéos**
 
-- [\[FR\] Flipper zero explication complète du module SubGhz !](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, ~36 min) : mode Read
+- [\[FR\] Flipper zero explication complète du module SubGhz !](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, 35:47) : mode Read
 - [Flipper Zero - Sub GHz - Frequency Analyzer](https://www.youtube.com/watch?v=AMFvhXeDP38) (Low Orbit Flux, EN, ~2 min)
 - À lire : [Flipper Zero : lire un signal](https://docs.flipper.net/sub-ghz/read)
-- [Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, durée inconnue) : mise en service de la x40
-- [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, ~12 min) : signal 433 MHz de prises télécommandées
-- [low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho) (Marcel Post, EN, durée inconnue) : comparer huit antennes 433 MHz
+- [Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, 10:25) : mise en service de la x40
+- [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, 12:05) : signal 433 MHz de prises télécommandées
+- [low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho) (Marcel Post, EN, 11:31) : comparer huit antennes 433 MHz
 - À lire : [Nuand : bladeRF x40](https://www.nuand.com/product/bladerf-x40/), [Analyser un signal OOK 433 MHz avec une bladeRF xA4 et rtl_433 (article)](https://gerboise.fr/blog/analyzing-433-mhz-signals-with-bladerf/)
 
 <!-- videos:radio:fin -->
