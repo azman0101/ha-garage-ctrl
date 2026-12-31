@@ -1,0 +1,47 @@
+{
+  "id": "DJH7VLGJ4fs",
+  "title": "How to Solder Through-Hole Components - Another Teaching Moment | DigiKey Electronics",
+  "channel": "DigiKey",
+  "duration": 227,
+  "upload_date": "20200331",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Required soldering tools",
+      "end_time": 33
+    },
+    {
+      "start_time": 33,
+      "title": "Preparing the workstation",
+      "end_time": 62
+    },
+    {
+      "start_time": 62,
+      "title": "Soldering a component",
+      "end_time": 97
+    },
+    {
+      "start_time": 97,
+      "title": "Analyzing solder joints",
+      "end_time": 132
+    },
+    {
+      "start_time": 132,
+      "title": "Advanced soldering tips",
+      "end_time": 176
+    },
+    {
+      "start_time": 176,
+      "title": "Cleaning and finishing",
+      "end_time": 227
+    }
+  ],
+  "description": "Technicians from Digi-Key Electronics demonstrate how to solder electronic components using common tools and methods.\n\nSafety, preparation and finishing techniques are key takeaways for someone new to soldering. Topics covered today include: tip cleaning & tinning, tip orientation while soldering, making a quality solder joint, and fixing a cold solder joint or solder bridge.\n\nResources: Soldering stations - https://www.digikey.com/short/zjwzv8 Soldering Irons – https://www.digikey.com/short/zjw433 Wire Solder – https://www.digikey.com/short/zjw489 Tip Maintenance - https://www.digikey.com/short/zjw4jw\nFlux/Remover – https://www.digikey.com/short/zjw4cz\nDesoldering Wick/Pumps - https://www.digikey.com/short/zjw47r\nFume Extractors - https://www.digikey.com/short/zjw4zt \n\nLearn more about:\nRead the Maker article: https://www.digikey.com/en/maker/projects/be3bd0a005bd4df9927609d4ff4a7ab6\nDigi-Key’s Blog – TheCircuit https://www.digikey.com/en/blog\nConnect with Digi-Key on Facebook https://www.facebook.com/digikey.electronics/\nAnd follow us on Twitter https://twitter.com/digikey\n\nGlobal Specialties UFO Chasing Light Kit used in video: https://www.digikey.com/product-detail/en/global-specialties/GSK-184/BKGSK-184-ND/5231315\n\nMore Soldering Kits: https://www.digikey.com/short/zjwj05",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

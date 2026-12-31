@@ -1,0 +1,37 @@
+{
+  "id": "IluZezVE9g0",
+  "title": "Cyrob : Utilisation basique des alimentations de labo",
+  "channel": "Philippe Demerliac",
+  "duration": 646,
+  "upload_date": "20180310",
+  "language": "fr",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Début",
+      "end_time": 56
+    },
+    {
+      "start_time": 56,
+      "title": "Alimentation de laboratoire",
+      "end_time": 285
+    },
+    {
+      "start_time": 285,
+      "title": "Réglage de la limitation",
+      "end_time": 600
+    },
+    {
+      "start_time": 600,
+      "title": "Conclusion",
+      "end_time": 646
+    }
+  ],
+  "description": "Visitez mon site: http://www.Cyrob.org\nSur Facebook: Cyrob.org\nDiscord : https://discord.gg/mNMSE53\nMe contacter: info@cyrob.org\nRappel: Je ne vends rien et ne propose aucun service, même payant.\n\nDéontologie de la chaine: \nhttp://philippe.demerliac.free.fr/Articles/Policy/Cyrob_Policy.htm",
+  "transcript": {
+    "track": "fr-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

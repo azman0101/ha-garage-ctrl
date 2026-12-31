@@ -1,0 +1,9 @@
+[0:00] Your first custom circuit boards just arrived. >> [music] >> Board bring up is how you power them for the first time without frying anything and prove every circuit works before an enclosure or a beta depends on them. In
+[0:12] the next 90 seconds, the bring up checklist step [music] by step and the habit that keeps the same bug from shipping twice. It starts before the boards land.
+[0:22] >> [music] >> In the PCB design review, add test points, a debug header, and a written plan. Your rule, nothing gets power [music] until it passes the unpowered checks.
+[0:32] One, label every board and open a log. Two, inspect before power. Three, measure each rail to ground. A dead short is a stop sign.
+[0:43] Four, >> [music] >> first power from a current limited supply. Five, probe the clock and reset. >> [music] >> Six, flash a tiny firmware image and
+[0:53] blink an LED. Seven, [music] bring up one block at a time. Handle every board as ESD sensitive. A static zap can leave a hidden defect that fails later.
+[1:04] >> [music] >> Now the habit. Write down every bodge wire and part swap and carry it into the next revision. Untracked fixes are how the same bug ships twice. And plan for
+[1:15] more than one spin. >> [music] >> At LANPDT in Ruston, Louisiana, schematic, [music] PCB layout, firmware, and bring up
+[1:25] happen in-house. Next step, write your bring up plan first. Full checklist at LANPDT.com/boardbringup.

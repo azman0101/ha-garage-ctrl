@@ -1,0 +1,107 @@
+{
+  "id": "EthBylwEhdI",
+  "title": "Comment savoir si un circuit intégré est MORT (sans datasheet !)",
+  "channel": "TronicsHack",
+  "duration": 786,
+  "upload_date": "20260927",
+  "language": "fr-FR",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Peut-on tester un CI sans l'alimenter ?",
+      "end_time": 35
+    },
+    {
+      "start_time": 35,
+      "title": "Petit rappel sur les testeurs de composants (~20€)",
+      "end_time": 61
+    },
+    {
+      "start_time": 61,
+      "title": "Comment lire le brochage (numérotation des broches)",
+      "end_time": 90
+    },
+    {
+      "start_time": 90,
+      "title": "Repérer l'encoche et la broche 1",
+      "end_time": 114
+    },
+    {
+      "start_time": 114,
+      "title": "Les composants du jour : 555 (bon/HS) et 74LS00",
+      "end_time": 142
+    },
+    {
+      "start_time": 142,
+      "title": "Le principe : comparer un bon et un défectueux",
+      "end_time": 166
+    },
+    {
+      "start_time": 166,
+      "title": "Pourquoi ce test ne vérifie pas le fonctionnement complet",
+      "end_time": 217
+    },
+    {
+      "start_time": 217,
+      "title": "Le nombre de combinaisons possibles (56 pour 8 broches, 182 pour 14)",
+      "end_time": 278
+    },
+    {
+      "start_time": 278,
+      "title": "Configurer son multimètre (V, Ω, continuité, diode)",
+      "end_time": 340
+    },
+    {
+      "start_time": 340,
+      "title": "Différence entre bip \"court-circuit\" et bip \"résistance\"",
+      "end_time": 387
+    },
+    {
+      "start_time": 387,
+      "title": "Masse et alimentation : recherche de court-circuit",
+      "end_time": 447
+    },
+    {
+      "start_time": 447,
+      "title": "Détection du défaut sur le 555 HS",
+      "end_time": 496
+    },
+    {
+      "start_time": 496,
+      "title": "Masse et alimentation",
+      "end_time": 529
+    },
+    {
+      "start_time": 529,
+      "title": "Test entrée/sortie en mode diode",
+      "end_time": 585
+    },
+    {
+      "start_time": 585,
+      "title": "Attention à l'inversion des broches (piège fréquent)",
+      "end_time": 667
+    },
+    {
+      "start_time": 667,
+      "title": "Comparaison des portes logiques une à une",
+      "end_time": 731
+    },
+    {
+      "start_time": 731,
+      "title": "Bilan : comment interpréter vos mesures",
+      "end_time": 771
+    },
+    {
+      "start_time": 771,
+      "title": "Merci d'avoir regardé, abonnez-vous !",
+      "end_time": 786
+    }
+  ],
+  "description": "Dans cette vidéo, je vous montre comment tester des circuits intégrés (555 et 74LS00) avec un simple multimètre, sans datasheet et sans les alimenter. La méthode : comparer un composant bon et un composant défectueux, broche par broche, en utilisant les tensions de seuil des diodes internes.\n\n⏱️ Chapitres\n\n🔹 Introduction & contexte\n0:00 – Peut-on tester un CI sans l'alimenter ?\n0:35 – Petit rappel sur les testeurs de composants (~20€)\n\n🔹 Les bases : lire un circuit intégré\n1:01 – Comment lire le brochage (numérotation des broches)\n1:30 – Repérer l'encoche et la broche 1\n\n🔹 Présentation du test\n1:54 – Les composants du jour : 555 (bon/HS) et 74LS00\n2:22 – Le principe : comparer un bon et un défectueux\n2:46 – Pourquoi ce test ne vérifie pas le fonctionnement complet\n3:37 – Le nombre de combinaisons possibles (56 pour 8 broches, 182 pour 14)\n\n🔹 Réglages du multimètre\n4:38 – Configurer son multimètre (V, Ω, continuité, diode)\n5:40 – Différence entre bip \"court-circuit\" et bip \"résistance\"\n\n🔹 Test du 555 (bon vs défectueux)\n6:27 – Masse et alimentation : recherche de court-circuit\n7:27 – Détection du défaut sur le 555 HS\n\n🔹 Test du circuit logique 74LS00\n8:16 – Masse et alimentation\n8:49 – Test entrée/sortie en mode diode\n9:45 – Attention à l'inversion des broches (piège fréquent)\n11:07 – Comparaison des portes logiques une à une\n\n🔹 Conclusion\n12:11 – Bilan : comment interpréter vos mesures\n12:51 – Merci d'avoir regardé, abonnez-vous !\n\n🔔 Abonnez-vous pour plus de tutoriels sur les tests et réparations en électronique.\n\nDis-moi en commentaire quel composant ou quel test tu veux voir dans la prochaine vidéo\nÀ très bientôt pour une nouvelle vidéo électronique !\n\n#TRONICSHACK #CircuitIntégré\n#Multimètre \n#Électronique \n#TestComposants \n#dépannage\n#electronics \n#electronicsrepair \n#pcb \n#electronique \n#repair",
+  "transcript": {
+    "track": "fr-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

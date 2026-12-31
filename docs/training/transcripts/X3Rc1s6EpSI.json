@@ -1,0 +1,77 @@
+{
+  "id": "X3Rc1s6EpSI",
+  "title": "How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) | Digi-Key Electronics",
+  "channel": "DigiKey",
+  "duration": 809,
+  "upload_date": "20210816",
+  "language": "en",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Introduction to qfn soldering",
+      "end_time": 20
+    },
+    {
+      "start_time": 20,
+      "title": "Understanding qfn components",
+      "end_time": 48
+    },
+    {
+      "start_time": 48,
+      "title": "Reflow profile theory",
+      "end_time": 117
+    },
+    {
+      "start_time": 117,
+      "title": "Cooling process and theory",
+      "end_time": 137
+    },
+    {
+      "start_time": 137,
+      "title": "Setup and preparation",
+      "end_time": 175
+    },
+    {
+      "start_time": 175,
+      "title": "Qfn center pad challenges",
+      "end_time": 232
+    },
+    {
+      "start_time": 232,
+      "title": "Tinning pads and applying flux",
+      "end_time": 370
+    },
+    {
+      "start_time": 370,
+      "title": "Hot air station setup",
+      "end_time": 464
+    },
+    {
+      "start_time": 464,
+      "title": "Component placement and soak",
+      "end_time": 584
+    },
+    {
+      "start_time": 584,
+      "title": "Reflow and cooling",
+      "end_time": 636
+    },
+    {
+      "start_time": 636,
+      "title": "Inspection and troubleshooting",
+      "end_time": 724
+    },
+    {
+      "start_time": 724,
+      "title": "Assembly and testing",
+      "end_time": 809
+    }
+  ],
+  "description": "Soldering some surface mount components, such as QFN and MLF, can be very difficult by hand. These parts do not have leads that extend beyond the component body, which can be nearly impossible to reach with a soldering iron. In this video, we will demonstrate one way to solder a QFN component by hand using a hot air rework station.\n\nA written guide showing these steps can be found here: https://www.digikey.com/en/maker/projects/how-to-solder-a-qfn-component-using-a-hot-air-rework-station/77b9331e7183452f97041c75d946c7c7 \n\nI recommend using no-clean flux and no-clean flux core solder if you do not have access to cleaning equipment that can get under the component. Pre-tin the pads on the PCB using a soldering iron. Try to get the layer of solder to be as even as possible among all pads.\n\nLiberally apply flux to all of the pads and place the part on the footprint, doing your best to carefully line up the part pads with the footprint pads. You might need a microscope or loupe to visually inspect the alignment. You can tape a thermocouple probe near the part to get an idea of ambient temperature.\n\nI set my hot air station to 300°C and 50-60% air flow. You might need to experiment with these numbers to get a good solder reflow without blowing your part off the board.\n\nStart with your hot air nozzle a few inches above the component and draw circles over the PCB to “soak” the board. You want the PCB to reach a temperature of about 150°C over the course of 1-2 minutes.\n\nSlowly lower the nozzle to about ¼-½ inches above the component, and continue to draw circles so that hot air is equally applied to all pads. The solder should reflow in 15-30 seconds, and you should be able to lightly tap the part using some tweezers. The surface tension of the solder should keep the part in place (for the most part).\n\nOnce you are satisfied with the part alignment and believe that all of the pads have made a good solder connection, slowly lift the hot air nozzle away from the part while continuing to draw circles. You want the part to cool to 150°C over 15-30 seconds. From there, you can let the board air cool.\n\nSolder the rest of the components and test your board!\n\nYou can find the KiCad PCB design files for my custom QFN board here: https://github.com/ShawnHymel/ldo-power-board \n\nThis is the QFN part I used in the video: https://www.digikey.com/en/products/detail/analog-devices-inc/ADP322ACPZ-135-R7/2507307 \n\nProduct Links:\nHot‐Air Rework Station 303D - https://www.digikey.com/en/products/detail/sparkfun-electronics/TOL-14557/8125943\nFX-888D Digital Soldering Station - https://www.digikey.com/en/products/detail/american-hakko-products-inc/FX888D-29BY-P/6228839\n\nRelated Videos:\nhttps://youtu.be/kcwvuwetgEQ\n\nRelated Project Links:\nhttps://www.digikey.com/en/maker/projects/hardware-design-with-the-rp2040-part-1-schematic/c4326f0fd813413698d617cf625125ee\nhttps://www.digikey.com/en/maker/projects/hardware-design-with-the-rp2040-part-2-pcb-layout/850cdf59974a4de3b749f94aa318c1f5\nhttps://www.digikey.com/en/maker/projects/hardware-design-with-the-rp2040-part-3-soldering-and-testing/5cc550e86cb24327aeb451f879e18e8d\n\nLearn more:\nMaker.io - https://www.digikey.com/en/maker\nDigi-Key’s Blog – TheCircuit https://www.digikey.com/en/blog\nConnect with Digi-Key on Facebook https://www.facebook.com/digikey.electronics\nAnd follow us on Twitter https://twitter.com/digikey",
+  "transcript": {
+    "track": "en-orig",
+    "source": "automatique"
+  },
+  "fetched_on": "2026-12-31"
+}

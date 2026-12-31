@@ -1,0 +1,87 @@
+{
+  "id": "6O7aJwVFwW0",
+  "title": "Usar Thread en ESPHome con ESP32-C6 o H2",
+  "channel": "La Choza Digital",
+  "duration": 587,
+  "upload_date": "20250831",
+  "language": "es-US",
+  "availability": "public",
+  "chapters": [
+    {
+      "start_time": 0,
+      "title": "Presentation",
+      "end_time": 17
+    },
+    {
+      "start_time": 17,
+      "title": "Models compatible with Zigbee and Thread",
+      "end_time": 37
+    },
+    {
+      "start_time": 37,
+      "title": "EspHome and OpenThread",
+      "end_time": 50
+    },
+    {
+      "start_time": 50,
+      "title": "Same use, different system",
+      "end_time": 77
+    },
+    {
+      "start_time": 77,
+      "title": "Thread does not imply Matter",
+      "end_time": 100
+    },
+    {
+      "start_time": 100,
+      "title": "Necessary material",
+      "end_time": 125
+    },
+    {
+      "start_time": 125,
+      "title": "Configuring OpenThread in ESPHome",
+      "end_time": 320
+    },
+    {
+      "start_time": 320,
+      "title": "Example of use",
+      "end_time": 380
+    },
+    {
+      "start_time": 380,
+      "title": "Thread VS WiFi consumption in EspHome",
+      "end_time": 440
+    },
+    {
+      "start_time": 440,
+      "title": "TOTAL DISAPPOINTMENT",
+      "end_time": 460
+    },
+    {
+      "start_time": 460,
+      "title": "Why does Thread consume more than WiFi?",
+      "end_time": 524
+    },
+    {
+      "start_time": 524,
+      "title": "Power saving mode and latency",
+      "end_time": 548
+    },
+    {
+      "start_time": 548,
+      "title": "And what about Zigbee?",
+      "end_time": 575
+    },
+    {
+      "start_time": 575,
+      "title": "Conclusions",
+      "end_time": 587
+    }
+  ],
+  "description": "En este tutorial veremos como configurar ESPHome para conectar usando la red Thread en vez de WiFi, evitando así depender solo de la red WiFi para todos nuestros dispositivos.\n\nhttps://youtu.be/cXJ6QcCdAmc\n\n*Amazon*\nPlaca desarrollo  ESP32-C6: https://amzn.to/4nAhgK3\nPlaca desarrollo: ESP32-H2: https://amzn.to/47iNsN8\nMedidor de consumo: https://amzn.to/3LjoHb1\n\n*Aliexpress*\nESP32-C6 y ESP32-H2 Mini: https://s.click.aliexpress.com/e/_EGudaJM\nPlaca desarrollo ESP32-C6 https://s.click.aliexpress.com/e/_EycyMUW\nPlaca Desarrollo ESP32-H2 https://s.click.aliexpress.com/e/_EJDWTpc\nMedidor de consumo: https://s.click.aliexpress.com/e/_EQULBeO\n\n*Descuentos Aliexpress*\n\n\n*Capítulos*\n00:00 Presentación\n00:17 Modelos compatibles con Zigbee y Thread\n00:37 EspHome y OpenThread\n00:50 Mismo uso, distinto sistema\n01:17 Thread no implica Matter\n01:40 Material necesario\n02:05 Configurar OpenThread en ESPHome\n05:20 Ejemplo de uso\n06:20 Consumo de Thread VS WiFi en EspHome\n07:20 CHASCO TOTAL\n07:40 ¿Por qué consume más Thread que WiFi?\n08:44 Modo ahorro y latencia\n09:08 ¿Y qué pasa con Zigbee?\n09:35 Conclusiones\n\n#esphome #esp32c6 #thread #esp32",
+  "transcript": {
+    "track": "es-ES",
+    "source": "auteur"
+  },
+  "fetched_on": "2026-12-31"
+}

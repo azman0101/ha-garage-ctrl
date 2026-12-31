@@ -1,0 +1,60 @@
+[0:00] [Musique] ami des alimentations bonjour en ce moment j'ai plein de trucs à faire un petit peu débordé j'ai un petit peu de mal à va fournir donc aujourd'hui j'ai
+[0:11] décidé de faire une vidéo relativement rapide et un vidéo enfin mûr qui s'adresse plutôt aux débutants je suis aperçu que il ya des mutants en refusant
+[0:21] qui débute avec des alimentations de laboratoire et va tout simplement savent pas trop comment les régler comment les utiliser elle veut dire de commander un truc de base et c'est vrai
+[0:32] que j'ai déjà fait pas mal de vidéos sur le sujet mais souvent enfin c'est pareil moi je pars toujours des fois sans frais auprès du fait que les gens qui regardent ils sont quand même au courant
+[0:42] de certaines vannes n'était pas forcément le cas donc voilà aujourd'hui j'ai voulu combler cette lacune et on va faire une vidéo basique sur ba voila l'utilisation le réglage de base d'une alimentation de
+[0:54] labo alors pour illustrer le propos nous allons prendre une alimentation de laboratoire environ ce qui est plus basique comme celles qu'on retrouve le
+[1:05] plus souvent bon celle-là il double mais on va dire pour l'instant on va faire que l'on va s'occuper que de cette partie là et ces alimentations l'a donc généralement quand on va simplement deux
+[1:15] réglages le l'attention et le courant donc maxime on appelle aussi la limitation de courant et éventuellement ici donc de l'aide
+[1:25] wardé fois une seule mère rocky dif et amar justement au mode voltage constants ou courants constant en euros courants constant ça veut dire justement la
+[1:35] charge plus de courant que la limite qu'on a imposé et à ce moment-là l'alimentation va baisser la tension jusqu'à temps que le courant revienne je
+[1:46] vais dire en dessous de la consigne sachant que 6 un court-circuit france généralement bassar a pour effet de baisser la tension au maximum alors bien sûr les alimentations dont on peut les
+[1:57] allumés un interrupteur général première question qu'on pousse souvent est ce que quand on a un montage dessus il faut mieux les allumer ou les éteindre hi-fi ou on va dire changer ici l'attention ou
+[2:09] changée les sites et branché alors les allumer les éteindre ce point ce qu'on fait de mieux surtout que enfin ça dépend des alimentations les abîmes de la bo des fois elles ont des comportements au
+[2:20] démarrage c'est un petit peu plus complexe que l'alimentation sur lequel viendra se mettre le montage final surtout si c'est un montage par pilou c'est comme ça ensuite on peut régler la
+[2:30] tension ici alors spice et pas forcément très réaliste dans la mesure où déjà on la règle pas je veux dire à la bonne la vitesse de mise en route du montage
+[2:40] final et en même temps au risque éventuellement dépasser c'est pas terrible donc là dessus pour moi la bonne façon de faire même si c'est pas ce qu'il y'a mieux c'est de brancher ici
+[2:53] voilà tout bêtement aubron sur des branches on sait pas c'est moins pratique qu'un interrupteur m'enfin on va dire non plus on en meurt pas alors autre question qui est très souvent
+[3:03] poser c'est comment on règle ici la limitation de courant alors pour la règle et il n'y a pas cinquante mille façons de le faire généralement musulmans on va font fait
+[3:14] un court circuit et on règle la le courant de façon à ce qu'il soit à la limite qu'on désire avant on fait ça avec quelle tension alors là il ya plusieurs écoles on va dire soit on se
+[3:26] met avec une tension de tillemont faible ici parce que c'est pas la peine de rajouter 1 et voilà on met ici comme on voit court-circuit et là on voit bien ici que le truc cost en courant s'allume
+[3:37] et on va régler ici la limitation de courant par exemple ici à 1 ampère voilà donc ça on peut le faire maintenant bien que c'est pas censé être le cas il ya des années où la limitation de
+[3:47] courant varie quand même avec l'attention de sorte dans ce cas là c'est pas plus bête non plus de se mettre à l'attention qu'on désire auquel en divers travailler par exemple ici 12 volts est ici de régler on voit ici ça
+[4:00] va ça va rien tout petit peu quand même c'est pas tout à fait pareil donc voilà là dessus on veut dire il ya un petit peu les deux écoles mais c'est comme ça qu'on va
+[4:10] la règle donc voilà on fait alors une autre question qui arrive très souvent c est ce qu il faut relier ou pas la terre bon ça pareil c'est pas le but de la vidéo ici on va dire que dans plein de cas c'est
+[4:22] pas la peine de le relier on va dire ici c'est pas fait pas forcément gênant maintenant le fait de le relier sa apportera aussi de la sécurité
+[4:32] supplémentaires dans certains cas moment je puis dire soit on leur dit pas où comme très souvent la masse et - mais pas toujours je vous conseille de revoir mes vidéos sur le sujet on peut ici les les relie
+[4:44] donc voilà alors on autant la question ici c'est justement on va régler la limitation comment mais à quelle valeur alors revenir là dessus
+[4:55] l'idée c'est de la règle et la valeur minimum qui qui ne gêne pas le fonctionnement du circuit par exemple imaginons que je vais aller monter sur
+[5:05] un circuit où je sais qu'ils consomment pas plus de 100 millions perd donc là l'idée se fera par exemple voilà de la m un petit peu plus 150 milan perd ça c'est on va dire c'est un petit peu le
+[5:15] truc de battre faut pas oublier que c'est quoi l'idée de la limitation de courant vert que si un moment donné qui joue ce qui se passe mal et ben justement le courant soit limitée ce qui est que ça évite d'endommager le quoi
+[5:26] que ce soit alors j'ai vu une fois un bien qui conseillait dire attention l'idéal c'est de mettre toujours à fond dedans ça ne pas emmerder oui rien qu'en pêche de faire ça mais le
+[5:36] fait de le dire je le mets toujours à fond et je suis pas énervé ça veut dire en gros c'est même plus de limitations de cour envahie à ces alimentations qui scelle la donne 2,200 pernac basse et
+[5:48] une à linky est protégée contre les courts-circuits à 2 c'est un petit peu dommage donc ici il faut me le faire maintenant le danger de le mettre trop bas c'est qu'il existe de montage où il
+[5:59] ya un appel de courant par exemple démarrage et le fait qu' on dépasse sa tablette de cours donc la tension baisse est bien des fois ça peut faire des trucs très curieux j'ai eu qu'un mois
+[6:09] sur un avantage ou bien le fait que l'attention s'écroule un petit peu démarrage à c'est une sorte de convertisseurs et va le truc se mettait dans un mode très bizarre mathieu court circuit et ça marchait pas mal
+[6:19] donc voilà ici on va dire on peut prendre un petit peu de marge mais voilà l'idée c'est quand même de la règle et on va dire au plus bas son projet a un
+[6:29] truc que je pense que tous les électroniciens sont fait avoir un jour c'est qu'ils oublient de la changer et call it est quelque chose mais regarde pas forcément l'alimentation est bas il ya mon montage
+[6:41] d'une marche mal et tout pourquoi parce que justement la tension et pub donc ça c'est vrai qu'il faut toujours enfin c'est un peu un réflexe ac en utiliser une alimentation de régler ici
+[6:51] la limitation en courant maintenant ce qu'on peut faire aussi je reconnais que c'est aussi ce que je fais un fou et honnête c'est que j'ai l'habitude mode est réglé par défaut un an perd généralement 1 ampère ça
+[7:02] bousille rien et puis c'est quand même au delà de ce qu'on a l'habitude de faire enfin bon c'est pas forcément quand même la bonne pratique pour moi la bonne pratique c'est à chaque fois qu'on
+[7:12] utilise une alimentation c'est bien de réfléchir à ce qu'on veut faire 2 la règle est rose gardons ici un petit peu la dernière chose on voit ici que le
+[7:22] fait de régler la limitation ici à 0 eh ben ça baisse la tension et ça me met ici en courant constant à ce que ça c'est normal ou pas on va dire oui non
+[7:32] normalement il ya des réglages à l'intérieur des aliments et des petites rumeurs on peut faire que ça ça n'arrive pas que ce soit vraiment pu le zéro maintenant c'est quand même un comportement qui est très très fréquent
+[7:43] dans pas mal d'alimentation voire même enfin je veux dire c'est presque voulu quelque part ça permet de montrer qu'on est vraiment ici aux héros c'est vrai qu'à on voit qu'il ya quand même toute
+[7:53] une plage ici du potentiomètre ou de toute façon le truc il est à zéro c'est pas très très utile encore une fois il ya toujours il ya de la dérive de la
+[8:03] marche mais regardez après dans chaque alimentation vote allemand on peut ajuster sa avec un titre ils meurent de façon à ce que on se pile à la limite enfin voilà quoi ça arrive c'est quand
+[8:14] même pas quelque chose de gênant dernière question pour en finir avec ça parce que but c'était quand même d'être assez rapide et qu'on s'y est ce que ça
+[8:24] des abîmes de marcher ici encore on consent voilà par exemple à suivre en ce sens il en perd encore circulé ce que je peux aller à l'essai longtemps comme ça quelque part oui je veux dire le fait
+[8:35] qu'elle soit comme ça elle fait quoi et 18 500 millions père oncle n'est pas en surcharge au niveau du courant par contre ce qui est sûr c'est qu'au niveau de la dissipation interne du ballast on est au maximum si cette alimentation
+[8:47] ici à ces alimentations linéaire ici qui part de regarder 40 volts est ici par admin ch consomme 1 ampère adacore balle à 40 volt ampère
+[8:58] il ya 40 watts de dissiper ici dans le ballast donc ici ça s'est fait assez fois enfin je veux dire c'est elle est conçue pour donc ça abîme pas spécialement mais c'est vrai que là on
+[9:08] veut dire que le transit sorte sorti la de la ligne il chauffe bains sauf un maximum life regarde donc banon voilà c'est pas non
+[9:18] plus utile de les laisser comme ça longtemps mais encore une fois c'est pas c'est pas très gênant en même temps les limitations courant ça ne sert pas qu'à lutter contre ce circuit il ya des fois
+[9:29] on veut faire marcher réellement les alimentations courant constant ça va être le cas banque en charge des batteries c'est en charge d'une batterie au plomb généralement on réglera la limitation
+[9:39] courant à peu près un dixième de la capacité de la batterie la tension un petit peu plus haute l'attention de fin de charge et va au début quand la batterie jazz
+[9:49] on verra qu'on est en mode courant constant chargé comme ça et au fur et à mesure qu'elle charge le courant va baisser et au bout d'un moment il deviendra ici on tension voilà pour
+[10:00] cette petite vidéo rapide aujourd'hui c'est vrai qu'ils en aient pas malice est en préparation morize issus des comics beaumont riffs que tu as vu qu'il y avait la journée
+[10:11] les rois de la fin mais tu voudrais la journée les droits durant bon rôle en europe cette année droite voilà oui tu veux tendre la main à ses frères oui mais tu peux difficilement attendre
+[10:22] autre chose aussi écoutons va y penser enfin je vous souhaite à tous un bon
+[10:32] week-end c'est possible sans pluie ici c'est mal barré et bien sûr à très bientôt pour de nouvelles vidéos

@@ -1,0 +1,84 @@
+[0:00] in this video I'm gonna show you how to solve our ICS with thermal parts in your DIY projects there are a couple of different options and it depends if you
+[0:10] have designed the PCP yourself or if you're using a ready-made PCP if you have a PCP from somewhere else you probably have just big copper parts or
+[0:24] something maybe maybe thermal vias through but otherwise you really don't have any other option the solar this then we use that hot air con and it
+[0:35] always works the only problem with hot organism even if you use that the smaller tip it still spreads the heat
+[0:45] over quite large area so you actually end up disorder in your decoupling caps and other passives as well if you make
+[0:55] the PCP yourself you of course have some options how to deal with these thermal pads this is how I used to do it in the
+[1:05] past so I omit holes there is one one big IC with a large thermal but here and
+[1:16] then there are two opens here so I just made a big hole pick play this hole in the middle so you can you can actually solar this with solar and iron it is you
+[1:28] just need enough heat and a little bit of steel surface to touch with the tip of the iron but but you can solder this it's not very elegant solution and the
+[1:40] hole still needs to be quite big so soldering this so8 is still fine but like for example this one I have here it's so small that it's it's it's
+[1:50] difficult to make a hole for that it's also you cannot really use reflow with this kind of pour so if you if you wanna
+[2:00] reflow you need to make another port for that and it can be also a bit tricky to check if it's if it is proper solder so but you can do that if you just solder
+[2:11] one one pin and there soldered apart and dryer it's it's not moving what I've done now in new ports so this is my a k4 490 dark test port
+[2:26] here I have used thermal pads with vias then I've extended the opening in the
+[2:37] solder mask a little bit I can actually try to heat it from here from the side if it's enough to the solar the part and then I also have the mask openings in
+[2:48] the bottom side so at least here I should be able to to heat the part from the bottom side it would be better to do this solar in with solar and paste but I
+[2:58] don't have paste so I'm just gonna try it with which is normal solar and a bit of extra flux I have here my my print to
+[3:10] check that I'm holding the right component because I'm not gonna solar everything here so now I'm gonna solver this tiny LT 304 to so that's gonna be
+[3:31] there because now it's it's so smaller I need to be a little bit more careful with the amount of solder I actually
+[3:41] used then flux again this part right
+[3:51] figure out orientation of the tip
+[4:05] and then let's start heating from the bottom side just a little bit of solder to improve the heat transfer and trying
+[4:17] to find the spot okay it's bubbling already so that's quite quick and it's a
+[4:33] little bit off I have the footprint I have for this chip it's not it's quite
+[4:43] tight it's not much space for extra misalignment
+[5:11] one thing with this these approach is a problem now I have these large openings in the mask so the solar is going a
+[5:23] little bit everyone when it actually starts melting but if you if you really have the correct size in the middle of the thermal but I would assume that you it would just align itself when he went
+[5:34] when the solar gets melted so that's something to try next time when I don't need to do these silly large side
+[5:44] openings anymore now I'm gonna solder one ADP seven one one eight old its regulator this one has
+[5:57] the thermal part in the bottom it's not as small as the other one I have here so
+[6:07] I know now the side it doesn't work so I want to just solder it from the bottom side some solder there a little bit of
+[6:24] flux is always good then I prepare the bottom side by and some solder there and also same time my soldering iron tip and
+[6:39] now it's just aligning this approximately there and then start heating from the bottom
+[6:53] side
+[7:08] you can see the solder gets soft quite quickly and then just keep it in place
+[7:19] and remove the solder in our hand everything is is good and then with
+[7:30] thermal paddles part is solar then just solder the pins it's a bit big tip now
+[7:56] I also haven't used that thermal relieves in this one so it's a bit tricky the solar some of the pains no
+[8:12] it's not pretty but it it will work as I said it's not pretty but it will work a little bit of extra solder that where it
+[8:25] shouldn't be so I haven't used thermal reliefs here around this IC and the
+[8:35] bottom side it's just an ugly lump of solder I still need to tidy it a little bit now I'm gonna show you how to a
+[8:45] solar achieve using the hot air con which is the kind of more traditional method to do it here I have my kind of experimental a DC
+[8:57] port for AKM a k5 five seven to a DC it
+[9:07] has so the chip has thermal pads large thermal pad to qfn package so it's not the most dear I have friendly pockets but it's it's quite easy to solder still
+[9:19] I made a mistake on this PCB that I forgot to put copper fail so the idea was that I could solder it is the same
+[9:32] way as I saw I've shown before you it's already from the bottom side but here the solder copper field is missing from the top and bottom layer
+[9:45] but it's a four layer board so the thermal vias are still connected in the middle so the thermal heat conductor should be still okay again I don't have
+[9:59] a solder paste so I'm just gonna use a normal solar this is gonna put first some solar it's
+[10:10] just directly on that thermal pad here and a little bit on that thermal bias
+[10:26] there's some flux
+[10:41] so now the patient's qfn is quite small so you need to get it quite accurately aligned
+[11:04] another problem is that I don't have a soldier pace so I have actually hard corporate there so it's it's of good it's not completely flat on the PCB but
+[11:15] when you think that it's relatively well aligned then just take their hot air gun I have now said it three hundred and
+[11:25] twenty degrees now some of the camera is coming away a little bit but I'm just trying to do it somehow then you just
+[11:36] start heating it I think the deep here could be a little
+[11:46] bit beat girls or no that's one of the things I don't really like the heat or
+[11:56] hot air heating because it's a bit difficult to control you don't know how how much you're heating everything and if it's gonna be overheated and so on
+[12:13] okay now it kind of looks like that it's it's getting soldered yeah and the problem is now that there's no copper so
+[12:25] it is sliding away
+[12:35] you know I need to sneak a little bit to see that it's
+[12:49] yeah it looks good and then when your soul during the rest just put some blocks here on the side
+[13:13] and this kind of called automatically almost
+[13:50] you don't really need much solar here and that's that's good then we can just
+[14:03] clean that flux residuals I have my partner's nail polish remover here to clean the flux for residuals
+[14:18] it's not necessary dude but if you if you make a bit more mess than you can do it after you've sold all the components it's gonna be looking quite messy anyway
+[14:29] but this quick work I would say it looks quite nice and tidy the tip I sold her before filming this I didn't have any problems that it started sliding away so
+[14:41] it was a little bit of a demo effect but the result looks still very good in addition to the ABC I have to opens
+[14:55] here as well with thermal baths so these actually should have been so8 packets the normal oven packets but I accidentally ordered wrong pockets and
+[15:07] these are quite expensive opens so I just kept I changed the footprint on the poor because this is more like a test for anyway so another difference is that
+[15:20] I actually do you have the solder on top layer here but I don't have it in the bottom so again I cannot solar it from that bottom but it should go a little
+[15:31] bit easier now here on top so good at the same just good a little bit of solar here a little bit of flux
+[15:55] and thread then throw the position
+[16:10] and they got the most stable hands today so know what I'm gonna what I'm expecting to happen what I've mentioned
+[16:21] in the beginning of the video is that now when I have the correct size mask opening here it should align itself so
+[16:31] there's no the side opening at this time because when I made this board I knew already that it's not gonna work so let's see what's gonna happen this
+[16:43] should cause a faster it's quite small oh yeah well that's another problem again the airflow
+[16:58] and can rise a little bit so I gotta put straight top I will try
+[17:31] okay yeah it's probably not discipline camera but it kind of did align itself although it's not completely straight
+[17:51] probably not enough looks it's the right another one
+[18:16] yeah is there well again it didn't really war work as
+[18:26] well as the one I did before the video but yeah if you have enough flocks than
+[18:37] or probably if you need if you use a proper solder paste you don't really need to move it at all it just kind of sucks itself in the place but anyway
+[18:47] it's it's quite easy to use the hot air to solder this again when you have a plank for when you have all the passives around what happened I said which is
+[18:58] gonna be solar everything and then because of the air flow the buses are flying around so yeah it's it's a lot easier to do on a plank or

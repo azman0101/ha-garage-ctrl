@@ -1,0 +1,53 @@
+[0:00] bringing a newly assembled circuit board to life can be exciting and nerve-wracking but the proper steps you can minimize the risk of damage during
+[0:10] the initial power-up process I'll take you through my step-by-step approach from measuring resistance with a multimeter to identifying problems with a thermal
+[0:22] camera [Music] I'm Mark Harris one of altium's team of
+[0:33] Industry expert Consultants get ready to learn how to bring up your new circuit board for the first time safely the first step in minimizing the risk of
+[0:46] damage during power up is to measure the resistance from the power rails to the ground with multimeter you must measure your input power
+[0:57] connector and any regulated rails on your board measuring between power and ground will give you a clear picture of the resistance between the power source
+[1:07] and the ground indicating potential power rail faults you should expect to measure near zero resistance between points on the same
+[1:17] net you should expect to read high or infinite resistance if you measure between power rails or different Nets start by setting your multimeter to the
+[1:29] resistance or ohms measurement mode to measure the resistance on your circuit board then with your multimeter set up touch the positive lead
+[1:39] to one of the power rails and the negative lead to ground the reading you get will indicate the resistance between the power Rail and
+[1:51] ground it's important to note that the resistance may not be in the millions of ohms if you use pull up or pull down resistors or voltage dividers on the
+[2:01] power rail understanding the schematic you are measuring will help you know weather resistance in the kilo ohms is reasonable any measurement of hundreds of ohms or
+[2:13] less is likely to be an issue it's good practice to repeat the measurement multiple times a spec especially if
+[2:23] you're getting an over limit reading to verify the reading and ensure that it's accurate if you measure on a solder joint it may
+[2:34] have flux or oxide on the surface preventing the multimeter probe from making good electrical contact if the resistance is consistently reading High
+[2:44] that's a good indication that there is likely no power rail fault however if the resistance reading is low it could indicate a problem and further
+[2:55] inspection is needed check your schematic and PCB layout to look for locations where connections to the voltage Rail and ground are close together especially within the same component and
+[3:08] look for solder Bridging the pins if nothing immediately jumps out at you it's a good time to double check part numbers and their pin out
+[3:18] for example I've accidentally ordered the wrong variant of a component that has multiple pin out variations in the past
+[3:28] after checking the resistance the next step is to use a current limited lab power supply to bring the board up safely a current limited power supply is
+[3:39] essential because it allows you to safely apply power to the circuit board without allowing excessive current to burn out components instantly
+[3:49] when connecting the board to the power supply it's crucial to ensure the power supply output is disabled
+[3:59] this is because the power supply may have substantial output capacitance storing enough energy to fry components on your circuit board before current limiting kick again with
+[4:11] the power supply securely connect to the circuit board it's time to bring it to Life by applying power before you do you must set the current
+[4:22] limit for your lab power supply this will ensure you only give the board enough power to operate not enough to damage it if there is a
+[4:32] fault inrush current is also essential to consider especially if the board has large capacitors or powerful switching power supplies
+[4:43] in these cases the in-rush current can exceed your current limit setting and drive the lab power supply into constant current mode to avoid this problem set the voltage to
+[4:55] the board's typical input voltage set the current limit to about 50 higher than a rough estimate of the
+[5:07] current draw of the circuit remembering to include LEDs an unprogrammed microcontroller's
+[5:17] outputs will typically be high and might turn on every LED on your board a safe starting value for many boards is
+[5:27] around 50 to 100 milliamp though it will depend on your schematic keep an eye on the current limit if the supply changes to constant current mode look at the
+[5:39] output voltage if the voltage is relatively low it could indicate that the board has a short or similar fault on the other hand if voltage is close to
+[5:49] the set point you might have the current limit set a little bit low by increasing the current limit you may get the board online safely my thermal
+[5:59] imaging camera is my most valuable tool when it comes to troubleshooting circuit boards a thermal camera lets you quickly
+[6:09] identify problematic components by detecting slight variations in temperature my camera is a reasonably cheap option that uses a seek thermal core which
+[6:21] offers excellent resolution for the price any thermal camera will be hugely beneficial for debugging if a single component draws most of the current on
+[6:32] the board it will heat up even if the temperature rises less than one degree it will be visible on the camera spotting slight temperature rises allows
+[6:44] you to identify the problematic component quickly using your lab power supply for current limiting will ensure you're not delivering enough current to damage the
+[6:54] component using a thermal imaging camera is faster more precise and more accurate than using your finger to check for a hot
+[7:06] component the finger requires a dramatic temperature rise potentially damaging the Silicon before you find the issue with a thermal camera you can find the
+[7:18] exact component or section of the circuit board causing your problem in seconds my camera has saved me hours of trying
+[7:28] to track down issues a thermal camera can also detect other issues once the board is safely powered up such as poor thermal management or
+[7:39] overheating components having your board power up with a reasonable current draw doesn't mean everything is working correctly
+[7:49] once the lab supply operates in constant voltage mode verifying that any Regulators on your board produce the expected output is vital
+[8:00] grab your multimeter and switch it to the voltage measurement mode to check the output voltages touch the positive lead of the multimeter
+[8:10] to the power Rail and the native lead to ground ensure the voltage is what your schematic shows it should be
+[8:20] too low you might be exceeding the regulator's output current limit or have incorrect feedback resistor values it's essential to check the
+[8:31] voltage on all power rails as well as any other voltage points in the circuit that are crucial to its operation by ensuring that all the voltages are
+[8:41] within the expected range and that there are no problems with the voltage regulation outputs you can be confident that your board is working as designed
+[8:52] testing a new circuit board during the initial power-up process is crucial to ensure it's operating correctly in this video I covered my step-by-step
+[9:03] process for bringing up a board for the first time but I'm sure you have your own suggestions and ideas so why not share them in the comments so we can all be more successful at
+[9:14] bringing our projects to life if you found this video helpful please hit the like button and if you still need to do so remember to subscribe to
+[9:26] our Channel I have many more topics on electronics and projects coming up that you will want to watch thanks for watching
