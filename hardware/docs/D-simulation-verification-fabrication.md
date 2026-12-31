@@ -102,10 +102,10 @@ Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `g
 **Vidéos**
 
 - [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) : commande, pièces non montées et rotations
-- [Avoid Fatal Production Flaws with JLCPCB and KiCad](https://www.youtube.com/watch?v=ml03PUSPxDk) (Signal Drift, EN, 10:16) : reconnaître une rotation fausse
+- [Avoid Fatal Production Flaws with JLCPCB and KiCad](https://www.youtube.com/watch?v=ml03PUSPxDk&t=69s) (Signal Drift, EN, 10:16) : reconnaître une rotation fausse
 - À lire : [JLCPCB : BOM et placement depuis KiCad (novembre 2026)](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad)
 
-*Vidéos non visionnées. Transcription lue : 0 sur 2. Les autres passages viennent des chapitres YouTube.*
+*Vidéos non visionnées. Transcription lue : 2 sur 2. Les autres passages viennent des chapitres YouTube.*
 
 <!-- videos:jlcpcb:fin -->
 
@@ -132,7 +132,7 @@ Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa 
 - [PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) (Simon Gelo, EN, 4:45) : le rôle de chaque fichier
 - À lire : [Seeed Fusion : guide du service](https://wiki.seeedstudio.com/Service_for_Fusion_PCB/), [Seeed Fusion : préparer la BOM](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders) (lien non vérifié)
 
-*Vidéos non visionnées. Transcription lue : 1 sur 2. Les autres passages viennent des chapitres YouTube.*
+*Vidéos non visionnées. Transcription lue : 2 sur 2. Les autres passages viennent des chapitres YouTube.*
 
 <!-- videos:seeed:fin -->
 

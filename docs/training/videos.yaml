@@ -88,7 +88,7 @@ steps:
     doc: {label: "assemblage partiel par Seeed Fusion", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion"}
     coverage: partial
     videos: ["Azo8prJpH_Q", "V2rnSN_lwjM"]
-    gap: "aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Envoi du CPL, rotations et pièces non montées non constatés."
+    gap: "aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Aucune des deux ne montre le CPL dans ce formulaire, les rotations ou les pièces non montées."
     queries: ["Seeed Fusion PCBA order BOM CPL upload 2026", "Seeed Studio Fusion PCB assembly DNP rotation"]
     references: [seeed_fusion, seeed_bom]
     warning: "utiliser le CPL Seeed, jamais celui de JLCPCB."
@@ -546,11 +546,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : relais Gevako, puis écran d'ajout dans Home Assistant."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : relais Gevako, puis écran d'ajout dans Home Assistant."
     note: "récupérer le code TLV et ajouter l'appareil"
-    summary: "Ajout d'un relais ESPHome sur Thread : récupération du code TLV dans Home Assistant, puis ajout de l'appareil."
-    limits: "Produit d'un fabricant, configuré par son outil web : ne garder que la partie Home Assistant. Chez nous, le code TLV va dans `secrets.yaml`."
+    summary: "Copier le code TLV du réseau Thread dans Home Assistant, puis ajouter un relais ESPHome sur Thread."
+    limits: "Produit du commerce, configuré par l'outil web du fabricant : ne jamais y coller notre code TLV, qui va dans `secrets.yaml`."
+    segments:
+      - {start: 22, end: 43, source: transcript, label: "copier le code TLV"}
+      - {start: 78, end: 103, source: transcript, label: "ajouter l'appareil"}
   "b5C9SPVlU4U":
     title: "Using Inexpensive 433 MHz RF Modules with Arduino"
     channel: "DroneBot Workshop"
@@ -560,13 +563,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : montage émetteur sur plaque d'essai."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : montage émetteur sur plaque d'essai."
     note: "câblage du FS1000A et antenne"
-    summary: "Modules 433 MHz bon marché, longueur d'antenne et modulation d'amplitude."
-    limits: "Arduino et bibliothèque générique : garder nos broches et notre firmware."
+    summary: "Broches du module émetteur 433 MHz, fil quart d'onde d'environ 17,3 cm et principe de la modulation par tout ou rien."
+    limits: "Arduino et bibliothèque RadioHead : garder nos broches et notre firmware. **Garder le fil droit** : l'auteur le dit aussi efficace enroulé, mais les antennes hélicoïdales courtes sont parmi les dernières du comparatif de l'étape A3."
     segments:
-      - {start: 235, end: 658, source: author_chapters, label: "modules, antenne et modulation"}
+      - {start: 237, end: 402, source: transcript, label: "broches et antenne"}
+      - {start: 403, end: 510, source: transcript, label: "modulation par tout ou rien"}
   "D6_dkgZsyyA":
     title: "[FR] Flipper zero explication complète du module SubGhz !"
     channel: "Kanjian"
@@ -576,14 +580,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : écran du Flipper Zero réglé sur 433,92 MHz, AM650."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : écran du Flipper Zero réglé sur 433,92 MHz, AM650."
     note: "mode Read"
-    summary: "Tour complet du menu Sub-GHz : analyseur de fréquence, Read et Read RAW."
-    limits: "À n'utiliser que sur son propre matériel. Ne pas publier de capture : le code est une clé."
+    summary: "Sub-GHz du Flipper Zero : analyseur de fréquence, seuil de réception pour ignorer les voisins, puis Read."
+    limits: "Firmware modifié et antenne externe ; notre lecture n'en a pas besoin. À 24:52, l'auteur se trompe : **TE est une durée en microsecondes**. S'arrêter à 27:15 : la suite enregistre et réémet des signaux. Ne pas publier de capture : le code est une clé."
     segments:
-      - {start: 986, end: 1640, source: author_chapters, label: "lire un signal connu (Read)"}
-      - {start: 319, end: 715, source: author_chapters, label: "analyseur de fréquence"}
+      - {start: 319, end: 602, source: transcript, label: "analyseur de fréquence et seuil"}
+      - {start: 985, end: 1235, source: transcript, label: "lire un signal connu (Read)"}
   "AMFvhXeDP38":
     title: "Flipper Zero - Sub GHz - Frequency Analyzer"
     channel: "Low Orbit Flux"
@@ -594,10 +598,10 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : écran « Frequency Analyzer » du Flipper Zero."
-    summary: "Analyseur de fréquence du Flipper Zero, pour vérifier la fréquence d'émission."
-    limits: "Vidéo verticale, sans description ; ne montre pas le mode Read d'après les images."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : écran « Frequency Analyzer » du Flipper Zero."
+    summary: "L'analyseur de fréquence affiche les trois derniers signaux captés, sans les enregistrer."
+    limits: "Vidéo verticale, sans description. Donne la fréquence, pas le code : utiliser ensuite Read."
   "A5-FEQfUw44":
     title: "Simple Electronic Enclosure in FreeCAD"
     channel: "CAD CAM Lessons"
@@ -607,11 +611,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : volume creusé puis fond et couvercle dans FreeCAD."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : volume creusé puis fond et couvercle dans FreeCAD."
     note: "fond et couvercle"
-    summary: "Boîtier en deux parties dans FreeCAD."
-    limits: "Boîtier générique : appliquer nos cotes et zones sans métal. Découpe USB-C et plots non constatés."
+    summary: "Boîtier en deux parties dans FreeCAD : volume creusé, plots, puis feuillure pour emboîter le couvercle."
+    limits: "Boîtier générique. L'auteur reconnaît que ses plots sont mal placés : les dessiner **après** la feuillure. Ni ouverture USB-C ni zones sans métal : appliquer nos cotes."
+    segments:
+      - {start: 0, end: 121, source: transcript, label: "volume creusé"}
+      - {start: 299, end: 430, source: transcript, label: "feuillure"}
   "7ax-VmkeHrE":
     title: "3D Model Perfect PCB Project Boxes in Minutes! | Fusion360 Tutorial"
     short_title: "3D Model Perfect PCB Project Boxes in Minutes!"
@@ -622,13 +629,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur seulement."
     note: "Fusion, à partir du modèle 3D de la carte"
-    summary: "Boîtier dessiné autour d'une carte importée dans Fusion, puis modélisé à ses dimensions."
-    limits: "Fusion demande un compte. Nos jeux et nos zones radio priment."
+    summary: "Exporter la carte en STEP depuis KiCad, puis dessiner le boîtier autour : jeu, plots, trous de vis et couvercle."
+    limits: "Fusion demande un compte. **Ne pas copier ses vis dans les quatre coins** : chez nous, aucune vis ni métal près des antennes. Pas d'ouverture USB-C. Projet parrainé par PCBWay."
     segments:
-      - {start: 43, end: 1682, source: author_chapters, label: "export STEP et boîtier dans Fusion"}
+      - {start: 87, end: 173, source: transcript, label: "export STEP depuis KiCad"}
+      - {start: 220, end: 790, source: transcript, label: "fond, parois et plots"}
+      - {start: 785, end: 1170, source: transcript, label: "couvercle et vis"}
   "TEAD8yKPEkc":
     title: "3d Printing PETG For Beginners! Great For Functional Parts"
     channel: "ModBot"
@@ -638,12 +647,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur seulement."
     note: "PETG"
-    summary: "Propriétés du PETG, matériel et réglages du trancheur."
-    limits: "Pas de réglage des jeux d'assemblage d'après ses chapitres."
+    summary: "PETG à 240-245 °C, plateau vers 70 °C, ventilation à 50 % ; sécher la bobine à 65 °C pendant 2 h ou plus."
+    limits: "**Colle en bâton sur PEI lisse**, sinon la pièce peut arracher le revêtement. Rien sur les jeux d'assemblage."
     segments:
+      - {start: 514, end: 579, source: transcript, label: "plateau et colle"}
+      - {start: 591, end: 667, source: transcript, label: "séchage"}
       - {start: 668, end: null, source: auto_chapters, label: "réglages du trancheur"}
   "HpgkXJZ2MtI":
     title: "POURQUOI ET COMMENT imprimer de l'ASA ? #filament 3D"
@@ -655,13 +666,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Une image toutes les 10 s, de 9:00 à 21:00 : présentateur, quelques plans d'impressions qui se décollent."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Une image toutes les 10 s, de 9:00 à 21:00 : présentateur, quelques plans d'impressions qui se décollent."
     note: "ASA"
-    summary: "Caractéristiques de l'ASA et réglages d'impression."
-    limits: "L'ASA demande un caisson et une bonne aération. Chaîne d'un vendeur de filament."
+    summary: "Propriétés de l'ASA, préchauffage, colle, radeau et ventilation coupée pour limiter le décollement des pièces."
+    limits: "Imprimante fermée et pièce aérée : le styrène sent et a une toxicité. Sa grande pièce s'est décollée avec le plateau. Pour un boîtier en intérieur, le PETG est plus simple. Chaîne d'un vendeur de filament."
     segments:
-      - {start: 560, end: 1200, source: author_chapters, label: "réglages de l'ASA"}
+      - {start: 602, end: 690, source: transcript, label: "préchauffage et colle"}
+      - {start: 1050, end: 1230, source: transcript, label: "radeau, ventilation et plateau"}
   "LUB8RWzzLWc":
     title: "#386 How to measure low Currents for ESP/Arduino? Power Profiler, Otii, µCurrent Gold, Joulescope"
     short_title: "#386 How to measure low Currents for ESP/Arduino?"
@@ -672,14 +684,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : comparaison µCurrent et CurrentRanger, appareils de mesure."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : comparaison µCurrent et CurrentRanger, appareils de mesure."
     note: "limites du multimètre, puis PPK2"
-    summary: "Pourquoi un multimètre ne suffit pas toujours, et comparaison d'outils de mesure."
-    limits: "Cartes ESP32 d'origine. Le chapitre sur l'émulation de batterie remplace la batterie : ne jamais brancher les deux."
+    summary: "Un multimètre en gamme mA fait chuter la tension : son ESP32 redémarre à chaque pic. Le PPK2 évite ce défaut, en série ou en source."
+    limits: "ESP32 d'origine en Wi-Fi. Si la carte redémarre pendant la mesure, passer en gamme A avant de l'accuser. En mode source, ne jamais laisser la batterie branchée."
     segments:
-      - {start: 219, end: 331, source: auto_chapters, label: "limites du multimètre et veille"}
-      - {start: 405, end: 623, source: auto_chapters, label: "Power Profiler Kit II"}
+      - {start: 105, end: 336, source: transcript, label: "défauts du multimètre"}
+      - {start: 480, end: 602, source: transcript, label: "PPK2 en série, puis en source"}
   "D_GeCXIrokI":
     title: "Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?"
     channel: "Nerdy Exile"
@@ -689,13 +701,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : courant de veille affiché, module XIAO ESP32-C6."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : courant de veille affiché, module XIAO ESP32-C6."
     note: "ESP32-C6 en veille et en émission"
-    summary: "Mesure d'un ESP32-C6 au PPK2 en mode source, USB débranché, puis estimation d'autonomie."
-    limits: "Wi-Fi et ESP-NOW, pas Thread. **PPK2 à la place de la batterie, jamais en plus**, USB débranché."
+    summary: "ESP32-C6 au PPK2 en mode source, USB débranché : câblage, lecture d'une courbe, veille à 13 µA, puis estimation d'autonomie."
+    limits: "Wi-Fi et ESP-NOW, pas Thread : ses valeurs ne valent pas pour notre carte. **PPK2 à la place de la batterie, jamais en plus.**"
     segments:
-      - {start: 279, end: 577, source: author_chapters, label: "sécurité, câblage et mesures"}
+      - {start: 281, end: 325, source: transcript, label: "sécurité et câblage"}
+      - {start: 402, end: 435, source: transcript, label: "lire le courant de veille"}
   "j2vch6wAddc":
     title: "Lesson 4: Triggering Part 1 - What the heck is triggering?"
     short_title: "Lesson 4: Triggering Part 1"
@@ -706,11 +719,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur devant deux oscilloscopes."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur devant deux oscilloscopes."
     note: "déclenchement de l'oscilloscope"
-    summary: "Principe du déclenchement d'un oscilloscope, d'après le titre."
+    summary: "Pourquoi l'image défile sans déclenchement, rôle du niveau, de la source et du front."
     limits: "Général ; pas de chute de tension ni de trame radio."
+    segments:
+      - {start: 94, end: 205, source: transcript, label: "rôle du niveau"}
+      - {start: 241, end: 311, source: transcript, label: "source et front"}
   "tSFLTRMYXEA":
     title: "Using Rigol Oscilloscope Trigger to detect voltage drop"
     channel: "Louie Earle"
@@ -720,11 +736,13 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : réglages en façade d'un oscilloscope Rigol."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : réglages en façade d'un oscilloscope Rigol."
     note: "capturer une chute de tension"
-    summary: "Réglage du déclenchement d'un Rigol pour attraper une chute de tension."
-    limits: "Menus propres à Rigol. Pour nous : seuil à 3,0 V sur C5, masse de sonde courte."
+    summary: "Rigol : source, front descendant, seuil, puis « Single » pour attraper une seule chute de tension."
+    limits: "Seuil de 2,6 V dans la vidéo ; pour nous, 3,0 V sur C5, avec une masse de sonde courte."
+    segments:
+      - {start: 98, end: 172, source: transcript, label: "régler et capturer"}
   "4KMBHha5y0I":
     title: "Calibration du NanoVNA pour une mesure S11"
     channel: "S. P."
@@ -734,10 +752,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : éléments d'étalonnage vissés sur le NanoVNA."
-    summary: "Étalonnage ouvert, court-circuit, charge du NanoVNA pour mesurer le S11."
-    limits: "Étalonnage à la prise de l'appareil ; chez nous, il se fait **au bout du coax soudé**."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : éléments d'étalonnage vissés sur le NanoVNA."
+    note: "étalonnage, en français"
+    summary: "Plage de fréquence, étalonnage ouvert, court-circuit et charge, sauvegarde, puis contrôle des trois points sur l'abaque de Smith."
+    limits: "Étalonnage à la prise de l'appareil, de 300 à 600 MHz ; chez nous, il se fait **au bout du coax soudé**. La mesure d'antenne est dans une autre vidéo."
+    segments:
+      - {start: 22, end: 118, source: transcript, label: "plage et étalonnage"}
+      - {start: 118, end: 171, source: transcript, label: "contrôler l'étalonnage"}
   "hLPNOp0RXD8":
     title: "NanoVNA - Overview and antenna measurements with S11"
     channel: "MegawattKS"
@@ -747,13 +769,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Une image toutes les 5 s, sur toute la durée : réglage de la plage, courbe S11 et lecture du creux."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Une image toutes les 5 s, sur toute la durée : réglage de la plage, courbe S11 et lecture du creux."
     note: "lire une courbe S11"
-    summary: "Lecture du S11 d'une antenne et réglage de la plage de fréquence."
-    limits: "Antenne HF verticale, pas 433 MHz."
+    summary: "Lire le creux de S11, resserrer la plage pour le voir correctement et estimer la perte du câble."
+    limits: "Antenne de 3 à 23 MHz. **L'auteur se passe d'étalonnage** : chez nous il est obligatoire, au bout du coax."
     segments:
-      - {start: 168, end: 365, source: auto_chapters, label: "mesurer une antenne"}
+      - {start: 170, end: 267, source: transcript, label: "lire la courbe"}
+      - {start: 299, end: 354, source: transcript, label: "resserrer la plage"}
   "rbXq0ZwjETo":
     title: "019 Inverted-F PCB Antenna: How to tune PCB circuits using a NanoVNA"
     channel: "HB9BLA Wireless"
@@ -763,13 +786,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : antenne imprimée reliée par coax à un NanoVNA."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : antenne imprimée reliée par coax à un NanoVNA."
     note: "même démarche, sur une antenne imprimée"
-    summary: "Étalonnage, mesure puis accord par raccourcissement d'une antenne imprimée."
-    limits: "Antenne en F pour 868-915 MHz. Chez nous on ne coupe que si la fréquence est trop basse, 1 mm à la fois."
+    summary: "Coax soudé à la place du module, mesure puis raccourcissement d'une antenne imprimée ; montre que la main, la table et la batterie décalent la fréquence."
+    limits: "Antenne en F pour 868 MHz. Il étalonne à la prise puis compense le câble par un retard électrique ; nous étalonnons au bout du coax. On ne coupe que si la fréquence est trop basse, 1 mm à la fois."
     segments:
-      - {start: 303, end: 534, source: auto_chapters, label: "étalonnage, mesure et accord"}
+      - {start: 287, end: 437, source: transcript, label: "étalonnage et point de mesure"}
+      - {start: 437, end: 534, source: transcript, label: "mesure et raccourcissement"}
   "x1m8G8MAeUQ":
     title: "PCB Antenna - How To Design, Measure And Tune"
     channel: "Robert Feranec"
@@ -779,13 +803,15 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentation, puis routage d'antenne dans un logiciel de CAO."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentation, puis routage d'antenne dans un logiciel de CAO."
     note: "coax et réseau d'accord"
-    summary: "Étalonnage du câble, mesure de l'antenne, choix d'un composant d'accord et ajustement de la longueur."
-    limits: "À 2,4 GHz, avec du matériel de laboratoire : valeurs non transposables à 433 MHz."
+    summary: "Chez Nordic : compenser le câble, mesurer l'antenne, choisir un condensateur sur l'abaque de Smith, puis raccourcir l'antenne. Régler avec le boîtier et la batterie en place."
+    limits: "À 2,4 GHz, avec du matériel de laboratoire : ni ses valeurs ni ses coupes de 0,5 à 0,8 mm ne se transposent à 433 MHz."
     segments:
-      - {start: 4184, end: 5272, source: author_chapters, label: "câble, mesure, accord et longueur"}
+      - {start: 3961, end: 3994, source: transcript, label: "pourquoi garder boîtier et batterie"}
+      - {start: 4096, end: 4320, source: transcript, label: "compenser le câble"}
+      - {start: 4615, end: 5310, source: transcript, label: "condensateur puis longueur"}
   "sbqMqb6FVMY":
     title: "Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs"
     channel: "hubmartin"
@@ -795,13 +821,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : impulsions OOK et bits dans Universal Radio Hacker."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : impulsions OOK et bits dans Universal Radio Hacker."
     note: "signal 433 MHz de prises télécommandées"
-    summary: "Capture et décodage d'une télécommande 433 MHz dans Universal Radio Hacker."
-    limits: "Autre récepteur que la bladeRF, d'après la recherche initiale. **S'arrêter à 8:06** : la suite programme un émetteur. Ne pas réémettre une trame de porte."
+    summary: "Universal Radio Hacker : trouver la fréquence, se décaler un peu du centre, enregistrer, puis mesurer la durée d'un bit et comparer les trames."
+    limits: "Récepteur RTL-SDR, pas bladeRF. **S'arrêter à 7:44** : la suite programme un émetteur qui rejoue la trame. Ne pas le faire avec une porte."
     segments:
-      - {start: 204, end: 486, source: auto_chapters, label: "réception, démodulation et analyse"}
+      - {start: 201, end: 310, source: transcript, label: "fréquence et enregistrement"}
+      - {start: 320, end: 455, source: transcript, label: "durée des bits et trames"}
   "aodZfsLw3Ho":
     title: "low-cost 433MHz antenna shootout (eight of 'em)"
     channel: "Marcel Post"
@@ -811,11 +838,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : essai sur un terrain, antennes filaires sur un petit module radio."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : essai sur un terrain, antennes filaires sur un petit module radio."
     note: "comparer huit antennes 433 MHz"
-    summary: "Essai en extérieur de huit antennes 433 MHz bon marché, dont un simple fil."
-    limits: "Modules Moteino, pas de bladeRF : reprendre l'idée, une seule variable à la fois, pas ses résultats."
+    summary: "Huit antennes 433 MHz comparées à pied, une seule changée à la fois, avec un atténuateur de 30 dB pour réduire la distance d'essai. Les hélicoïdales courtes sont parmi les dernières."
+    limits: "Modules Moteino, un seul essai par antenne. Le résultat du simple fil n'est pas dans la transcription. Reprendre la méthode, pas le classement."
+    segments:
+      - {start: 386, end: 439, source: transcript, label: "méthode et atténuateur"}
+      - {start: 503, end: 688, source: transcript, label: "résultats"}
   "0RzE770XXYA":
     title: "Designing a PCB in KiCad for JLCPCB Assembly"
     channel: "Signal Drift"
@@ -825,13 +855,13 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Une image toutes les 10 s, de 22:30 à 30:00 : envoi des fichiers, message sur les pièces non sélectionnées, U1 tournée dans l'aperçu, prix."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Une image toutes les 10 s, de 22:30 à 30:00 : envoi des fichiers, message sur les pièces non sélectionnées, U1 tournée dans l'aperçu, prix."
     note: "commande, pièces non montées et rotations"
-    summary: "Commande d'assemblage chez JLCPCB : envoi des Gerbers, de la BOM et du CPL, confirmation des pièces non montées, puis rotation de U1 dans l'aperçu."
+    summary: "Envoi des Gerbers, de la BOM et du CPL chez JLCPCB, pièces sans référence laissées non montées, puis contrôle des rotations : l'auteur les dit parfois très fausses et les corrige avec la barre d'espace."
     limits: "Le début crée la carte et ses fichiers : inutile ici, les nôtres sont prêts. Frais et droits de douane pour les États-Unis."
     segments:
-      - {start: 1441, end: 1724, source: auto_chapters, label: "commande chez JLCPCB"}
+      - {start: 1441, end: 1724, source: transcript, label: "envoi des fichiers, pièces et rotations"}
   "ml03PUSPxDk":
     title: "Avoid Fatal Production Flaws with JLCPCB and KiCad"
     channel: "Signal Drift"
@@ -841,13 +871,13 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur seulement."
     note: "reconnaître une rotation fausse"
-    summary: "Erreurs de rotation et de décalage entre KiCad et l'aperçu JLCPCB, et leur correction par l'extension Fabrication Toolkit."
+    summary: "Trois pièces mal placées dans l'aperçu JLCPCB : les reconnaître à la broche 1 et les corriger. **Modifier la BOM efface les corrections faites à la main.**"
     limits: "Notre CPL JLCPCB est déjà corrigé : s'en servir pour reconnaître une erreur, sans appliquer la méthode à nos fichiers."
     segments:
-      - {start: 0, end: 155, source: auto_chapters, label: "reconnaître une erreur de placement"}
+      - {start: 69, end: 221, source: transcript, label: "reconnaître et corriger une rotation"}
   "Azo8prJpH_Q":
     title: "Get a Quotation in Seconds with Seeed Fusion PCB Assembly Service"
     channel: "Seeed Studio"
@@ -857,11 +887,11 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : formulaire Seeed avec la légende « Upload Seeed BOM file », cartons-titres."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : formulaire Seeed avec la légende « Upload Seeed BOM file », cartons-titres."
     note: "le formulaire d'assemblage de Seeed"
-    summary: "Demande de devis d'assemblage dans le formulaire de Seeed, avec envoi de la BOM."
-    limits: "De 2021, par Seeed : l'interface a pu changer. Envoi du CPL, rotations et pièces non montées non constatés."
+    summary: "Demande de devis chez Seeed Fusion : Gerbers, paramètres de la carte, onglet d'assemblage, BOM, puis devis."
+    limits: "De 2021, par Seeed : l'interface a pu changer. 78 secondes ; ni CPL, ni rotations, ni pièces non montées."
   "2XSAcWZh4DQ":
     title: "Two Protocols, One Device, Zero Add-ons"
     channel: "Using the Wrong Words On Porpoise"
@@ -871,13 +901,13 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : appareil SMLIGHT, Home Assistant avec une prise Matter."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : appareil SMLIGHT, Home Assistant avec une prise Matter."
     note: "mode routeur de bordure intégré"
-    summary: "Routeur de bordure Thread intégré à un SMLIGHT, sans module complémentaire, puis ajout dans Home Assistant ; Zigbee et Thread sur le même appareil."
-    limits: "SLZB-MR3U, de la même série que le MR4U. Ignorer l'ajout Matter, à partir de 5:10."
+    summary: "Installer sur un SMLIGHT le firmware qui contient le routeur de bordure, l'activer, puis ajouter l'intégration Open Thread Border Router dans Home Assistant."
+    limits: "SLZB-MR3U, de la même série que le MR4U ; fonction en version bêta dans la vidéo. S'arrêter à 3:54 : la suite concerne Matter."
     segments:
-      - {start: 176, end: 310, source: author_chapters, label: "relier Home Assistant au routeur de bordure"}
+      - {start: 78, end: 234, source: transcript, label: "installer, activer et relier à Home Assistant"}
   "voR4B7To82s":
     title: "SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo, Zigbee y Matter over Thread"
     short_title: "SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo"
@@ -888,14 +918,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : présentateur seulement."
     note: "SLZB-MR4U, en espagnol"
-    summary: "Installation du SLZB-MR4U : réseau, réglage des deux radios, Zigbee2MQTT, puis Thread dans Home Assistant."
-    limits: "En espagnol (activer les sous-titres traduits). Liens d'achat affiliés. Ne pas suivre le mode Zigbee Hub ni la migration Zigbee."
+    summary: "Réglage des deux radios, puis routeur de bordure Thread **installé dans Home Assistant** et relié à l'appareil par le réseau. Le mode intégré est seulement évoqué, à 14:38."
+    limits: "En espagnol, sous-titres de l'auteur. **Ne pas suivre la migration Zigbee** (de 6:38 à 9:31) ni changer de réseau Thread préféré sans raison. La suite, dès 11:48, concerne Matter."
     segments:
-      - {start: 217, end: 242, source: author_chapters, label: "réglage des radios Zigbee et Thread"}
-      - {start: 594, end: 715, source: author_chapters, label: "Thread dans Home Assistant"}
+      - {start: 362, end: 398, source: transcript, label: "choisir le mode Thread"}
+      - {start: 594, end: 696, source: transcript, label: "Thread dans Home Assistant"}
   "_cw5LgqeF0E":
     title: "Présentation du firmware SMLight SLZB-OS avec le dongle multiprotocole slzb-mr4u double puces zigbee"
     short_title: "Présentation du firmware SMLight SLZB-OS"
@@ -906,11 +936,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : interface web du SLZB-MR4U."
+    evidence: [metadata, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : interface web du SLZB-MR4U."
     note: "menus du SLZB-MR4U"
-    summary: "Présentation du firmware SLZB-OS sur un SLZB-MR4U."
-    limits: "Tour d'horizon ; réglage de Thread non constaté."
+    summary: "Menus de SLZB-OS sur un SLZB-MR4U : une radio en Thread, l'autre en Zigbee, mises à jour et découverte par Home Assistant."
+    limits: "La liaison du routeur de bordure avec Home Assistant n'est pas montrée. Appareil fourni par SMLIGHT. L'auteur a bloqué le sien avec un script."
+    segments:
+      - {start: 92, end: 118, source: transcript, label: "mode de chaque radio"}
+      - {start: 459, end: 504, source: transcript, label: "dans Home Assistant"}
   "wGWbYtNTPkU":
     title: "The Hitchhiker's Guide to Hacking Connected Cars (Part 1: Setting up your BladeRF)"
     short_title: "Setting up your BladeRF"
@@ -921,13 +954,14 @@ videos:
     status: active
     availability: available
     checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : bureau d'ordinateur, présentatrice."
+    evidence: [metadata, chapters, transcript, visual_sample]
+    evidence_note: "Transcription lue. Trois images fixes : bureau d'ordinateur, présentatrice."
     note: "mise en service de la x40"
-    summary: "Installation des outils et mise à jour du firmware d'une bladeRF x40."
-    limits: "De 2017 : suivre Nuand pour les commandes actuelles. Ni 433 MHz ni OOK. La suite de la série porte sur l'attaque de réseaux mobiles : s'arrêter à cette vidéo."
+    summary: "Installation des outils par dépôt PPA sur Linux Mint et mise à jour du firmware d'une bladeRF x40 avec `bladeRF-cli`, puis débranchement."
+    limits: "De 2017 : suivre Nuand pour les commandes et le fichier actuels. Ni 433 MHz ni OOK. La série prépare ensuite une attaque de réseau mobile : s'arrêter à cette vidéo."
     segments:
-      - {start: 255, end: null, source: auto_chapters, label: "préparation et mise à jour du firmware"}
+      - {start: 302, end: 440, source: transcript, label: "installer les outils"}
+      - {start: 511, end: 612, source: transcript, label: "mettre à jour le firmware"}
   "V_HkMbssIGE":
     title: "Comment souder (pour l'électronique) quand on débute ? TUTO"
     channel: "Tom's Basement"
