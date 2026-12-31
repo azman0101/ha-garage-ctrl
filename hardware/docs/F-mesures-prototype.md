@@ -90,7 +90,8 @@ La durée visible va du premier front montant au dernier front descendant : la p
 
 - [\[FR\] Flipper zero explication complète du module SubGhz !](https://www.youtube.com/watch?v=D6_dkgZsyyA&t=986s) (Kanjian, FR, ~36 min) : mode Read
 - [Flipper Zero - Sub GHz - Frequency Analyzer](https://www.youtube.com/watch?v=AMFvhXeDP38) (Low Orbit Flux, EN, ~2 min)
-- [BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18](https://www.youtube.com/watch?v=6Dtp06-uI38&t=300s) (Crazy Danish Hacker, EN, durée inconnue) : premiers essais de bladeRF-cli
+- À lire : [Flipper Zero : lire un signal](https://docs.flipper.net/sub-ghz/read)
+- [Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, durée inconnue) : mise en service de la x40
 - [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, ~12 min) : signal 433 MHz de prises télécommandées
 - [low-cost 433MHz antenna shootout (eight of 'em)](https://www.youtube.com/watch?v=aodZfsLw3Ho) (Marcel Post, EN, durée inconnue) : comparer huit antennes 433 MHz
 - À lire : [Nuand : bladeRF x40](https://www.nuand.com/product/bladerf-x40/), [Analyser un signal OOK 433 MHz avec une bladeRF xA4 et rtl_433 (article)](https://gerboise.fr/blog/analyzing-433-mhz-signals-with-bladerf/)

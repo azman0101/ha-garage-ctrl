@@ -26,6 +26,7 @@ ESP32-H2-DevKitM-1 et module FS1000A **433,92 MHz** :
 **Vidéos**
 
 - [Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=235s) (DroneBot Workshop, EN, ~30 min) : câblage du FS1000A et antenne
+- À lire : [DroneBot Workshop : modules 433 MHz (article)](https://dronebotworkshop.com/433mhz-rf-modules-arduino/)
 
 <!-- videos:montage:fin -->
 
@@ -39,8 +40,9 @@ Il faut un routeur de bordure Thread dans Home Assistant.
 
 **Vidéos**
 
-- [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0&t=139s) (Glooob Domo, FR, ~8 min) : modèle proche du SLZB-MR4U
-- [Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU&t=102s) (Tinker Tut, EN, ~9 min) : routeur de bordure OpenThread
+- [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, durée inconnue) : mode routeur de bordure intégré
+- [SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo](https://www.youtube.com/watch?v=voR4B7To82s&t=217s) (HectorziN \| Domótica y Home Assistant, ES, durée inconnue) : SLZB-MR4U, en espagnol
+- [Présentation du firmware SMLight SLZB-OS](https://www.youtube.com/watch?v=_cw5LgqeF0E) (Haade, FR, durée inconnue) : menus du SLZB-MR4U
 - À lire : [SMLIGHT : Thread Border Router](https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router), [Home Assistant : Thread](https://www.home-assistant.io/integrations/thread/)
 - [Usar Thread en ESPHome con ESP32-C6 o H2](https://www.youtube.com/watch?v=6O7aJwVFwW0&t=77s) (La Choza Digital, ES, durée inconnue) : configurer OpenThread, en espagnol
 - [How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug) (Gevako, EN, durée inconnue) : récupérer le code TLV et ajouter l'appareil
