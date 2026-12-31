@@ -208,7 +208,7 @@ def reference(d, r):
 def contenu(d, l):
     s = d["steps"][l["step"]]
     out = [ligne(d, i) for i in s.get("videos") or []]
-    if s["coverage"] != "covered":
+    if s.get("references"):
         out.append(f"À lire : {', '.join(reference(d, r) for r in s['references'])}")
     return out
 
@@ -255,7 +255,7 @@ def rendre_guide(d):
     o += style_priorites(d, b) + ["", "## Lire les fiches", "",
           "**Aucune vidéo n'a été visionnée en entier.**" if not any("full_review" in x["evidence"] for x in v.values())
           else "Les vidéos visionnées en entier portent la mention « visionnage complet ».", "",
-          "- **Contrôlé** : ce qui a servi à vérifier la vidéo. « Quelques images » : trois images fixes extraites par YouTube.",
+          "- **Contrôlé** : ce qui a servi à vérifier la vidéo. « Quelques images » : images fixes extraites par YouTube, le plus souvent trois.",
           "- **~10 min** : durée annoncée, non confirmée. **9:47** : durée confirmée.",
           "- **Passage non confirmé** : repère issu de la recherche initiale, à ajuster.", ""]
     for p, titre in d["phases"].items():

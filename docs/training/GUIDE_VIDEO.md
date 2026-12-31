@@ -16,7 +16,7 @@ Vidéos d'apprentissage, classées par phase du projet. **En cas de différence,
 
 **Aucune vidéo n'a été visionnée en entier.**
 
-- **Contrôlé** : ce qui a servi à vérifier la vidéo. « Quelques images » : trois images fixes extraites par YouTube.
+- **Contrôlé** : ce qui a servi à vérifier la vidéo. « Quelques images » : images fixes extraites par YouTube, le plus souvent trois.
 - **~10 min** : durée annoncée, non confirmée. **9:47** : durée confirmée.
 - **Passage non confirmé** : repère issu de la recherche initiale, à ajuster.
 
@@ -166,26 +166,22 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardwar
 
 ### C1 – Commander l'assemblage chez JLCPCB
 
-Couverture : **partielle**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-jlcpcb).
+Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-jlcpcb).
 
 **Attention :** envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos.
 
-- **[KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM&t=516s) (Neumi, EN, 15:48)**
-  - Export KiCad, puis commande et vérification de l'assemblage dans l'aperçu JLCPCB.
-  - Limites : De 2023 : menus et écrans ont changé. Sauter la création des fichiers, au début. Vidéo parrainée.
-  - Passage : [8:36–13:07](https://www.youtube.com/watch?v=v9FglN80EMM&t=516s) commande et contrôle du placement (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2023-03-14.
-- **[Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc&t=63s) (Playduino, EN, ~14 min)**
-  - Préparation KiCad et commande d'assemblage chez JLCPCB, d'après le titre et la recherche initiale.
-  - Limites : Sélection de pièces par une extension KiCad, inutile ici : nos fichiers sont prêts.
-  - Passage : [1:03–13:03](https://www.youtube.com/watch?v=OnsE6SVHsNc&t=63s) export et commande (non confirmé)
-  - Contrôlé : titre et chaîne, quelques images. Publiée : date inconnue.
-
-**Manque :** aucune vidéo confirmée de moins de deux ans sur le contrôle des rotations. Celle de 2023 est gardée car ses images montrent l'aperçu de placement ; les écrans actuels sont dans le guide JLCPCB.
+- **[Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41)**
+  - Commande d'assemblage chez JLCPCB : envoi des Gerbers, de la BOM et du CPL, confirmation des pièces non montées, puis rotation de U1 dans l'aperçu.
+  - Limites : Le début crée la carte et ses fichiers : inutile ici, les nôtres sont prêts. Frais et droits de douane pour les États-Unis.
+  - Passage : [24:01–28:44](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) commande chez JLCPCB (chapitres automatiques de YouTube)
+  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-07-15.
+- **[Avoid Fatal Production Flaws with JLCPCB and KiCad](https://www.youtube.com/watch?v=ml03PUSPxDk) (Signal Drift, EN, durée inconnue)**
+  - Erreurs de rotation et de décalage entre KiCad et l'aperçu JLCPCB, et leur correction par l'extension Fabrication Toolkit.
+  - Limites : Notre CPL JLCPCB est déjà corrigé : s'en servir pour reconnaître une erreur, sans appliquer la méthode à nos fichiers.
+  - Passage : [0:00–2:35](https://www.youtube.com/watch?v=ml03PUSPxDk) reconnaître une erreur de placement (chapitres automatiques de YouTube)
+  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2025-11-09.
 
 À lire : [JLCPCB : BOM et placement depuis KiCad (novembre 2026)](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad).
-
-À chercher sur YouTube : `JLCPCB PCBA order 2026 KiCad placement preview rotation`, `JLCPCB assembly do not place U1 confirm parts placement`.
 
 ### C2 – Commander l'assemblage chez Seeed Fusion
 
@@ -193,13 +189,17 @@ Couverture : **partielle**. Dans le projet : [assemblage partiel par Seeed Fusio
 
 **Attention :** utiliser le CPL Seeed, jamais celui de JLCPCB.
 
+- **[Get a Quotation in Seconds with Seeed Fusion PCB Assembly Service](https://www.youtube.com/watch?v=Azo8prJpH_Q) (Seeed Studio, EN, durée inconnue)**
+  - Demande de devis d'assemblage dans le formulaire de Seeed, avec envoi de la BOM.
+  - Limites : De 2021, par Seeed : l'interface a pu changer. Envoi du CPL, rotations et pièces non montées non constatés.
+  - Contrôlé : titre et chaîne, quelques images. Publiée : 2021-08-19.
 - **[PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) (Simon Gelo, EN, durée inconnue)**
   - Rôle des Gerbers, des perçages, du fichier de placement et de la BOM, sur un exemple KiCad.
   - Limites : Ne montre pas le site de Seeed, ni les rotations et pièces non montées d'après ses chapitres.
   - Passage : [0:28–4:31](https://www.youtube.com/watch?v=V2rnSN_lwjM&t=28s) les fichiers et un exemple (chapitres de l'auteur)
   - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-04-17.
 
-**Manque :** aucune vidéo ne montre l'envoi des fichiers sur le site de Seeed, les rotations ni les pièces non montées.
+**Manque :** aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Envoi du CPL, rotations et pièces non montées non constatés.
 
 À lire : [Seeed Fusion : guide du service](https://wiki.seeedstudio.com/Service_for_Fusion_PCB/), [Seeed Fusion : préparer la BOM](https://support.seeed.cc/portal/en/kb/articles/how-do-i-prepare-the-bill-of-materials-bom-file-for-seeed-fusion-pcba-orders) (lien non vérifié).
 
@@ -231,26 +231,27 @@ Couverture : **partielle**. Dans le projet : [installer le firmware](../../firmw
 
 ### E2 – Routeur de bordure Thread avec SMLIGHT
 
-Couverture : **partielle**. Dans le projet : [valider Thread sans émetteur](../../hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur).
+Couverture : **couverte**. Dans le projet : [valider Thread sans émetteur](../../hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur).
 
 **Attention :** ne pas changer le mode de la radio qui gère Zigbee. D'après SMLIGHT, le mode routeur de bordure coupe le pont Wi-Fi et le Zigbee Hub intégré ; l'autre radio continue de fonctionner.
 
-- **[Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0&t=139s) (Glooob Domo, FR, ~8 min)**
-  - Installation en réseau d'un SMLIGHT à deux radios, avec Zigbee sur une puce et Thread sur l'autre.
-  - Limites : SLZB-MR5U, pas MR4U. L'article de l'auteur utilise le mode « Thread to remote OTBR » ; SMLIGHT décrit un mode plus simple, intégré à l'appareil. Ignorer la fin sur Matter.
-  - Passage : [2:19–3:49](https://www.youtube.com/watch?v=v0v6ea7o3A0&t=139s) installation par le réseau (chapitres de l'auteur)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-08-02.
-- **[Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU&t=102s) (Tinker Tut, EN, ~9 min)**
-  - Activation de Thread sur un SMLIGHT et routeur de bordure dans Home Assistant, d'après la recherche initiale.
-  - Limites : SLZB-MRW10, pas MR4U. Les images de la seconde moitié traitent de l'ajout Matter, à ignorer.
-  - Passage : [1:42–5:36](https://www.youtube.com/watch?v=6NqeShjuBuU&t=102s) Thread et routeur de bordure (non confirmé)
-  - Contrôlé : titre et chaîne, quelques images. Publiée : date inconnue.
-
-**Manque :** aucune vidéo trouvée sur le SLZB-MR4U même, ni constatée sur son mode intégré « Thread Border Router ».
+- **[Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, durée inconnue)**
+  - Routeur de bordure Thread intégré à un SMLIGHT, sans module complémentaire, puis ajout dans Home Assistant ; Zigbee et Thread sur le même appareil.
+  - Limites : SLZB-MR3U, de la même série que le MR4U. Ignorer l'ajout Matter, à partir de 5:10.
+  - Passage : [2:56–5:10](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) relier Home Assistant au routeur de bordure (chapitres de l'auteur)
+  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-03-26.
+- **[SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo](https://www.youtube.com/watch?v=voR4B7To82s&t=217s) (HectorziN \| Domótica y Home Assistant, ES, durée inconnue)**
+  - Installation du SLZB-MR4U : réseau, réglage des deux radios, Zigbee2MQTT, puis Thread dans Home Assistant.
+  - Limites : En espagnol (activer les sous-titres traduits). Liens d'achat affiliés. Ne pas suivre le mode Zigbee Hub ni la migration Zigbee.
+  - Passage : [3:37–4:02](https://www.youtube.com/watch?v=voR4B7To82s&t=217s) réglage des radios Zigbee et Thread (chapitres de l'auteur)
+  - Passage : [9:54–11:55](https://www.youtube.com/watch?v=voR4B7To82s&t=594s) Thread dans Home Assistant (chapitres de l'auteur)
+  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2026-06-13.
+- **[Présentation du firmware SMLight SLZB-OS](https://www.youtube.com/watch?v=_cw5LgqeF0E) (Haade, FR, durée inconnue)**
+  - Présentation du firmware SLZB-OS sur un SLZB-MR4U.
+  - Limites : Tour d'horizon ; réglage de Thread non constaté.
+  - Contrôlé : titre et chaîne, quelques images. Publiée : 2026-03-12.
 
 À lire : [SMLIGHT : Thread Border Router](https://smlight.tech/support/manuals/books/slzb-os/page/thread-border-router), [Home Assistant : Thread](https://www.home-assistant.io/integrations/thread/).
-
-À chercher sur YouTube : `SMLIGHT SLZB-MR4U Thread Border Router Home Assistant`, `SLZB-OS 3.5 Thread Border Router mode`.
 
 ### E3 – Câbler le FS1000A et son antenne
 
@@ -387,11 +388,11 @@ Couverture : **partielle**. Dans le projet : [observer la trame](../../hardware/
 
 **Attention :** réception par antenne seulement. Ne jamais relier l'émetteur à l'entrée RX.
 
-- **[BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18](https://www.youtube.com/watch?v=6Dtp06-uI38&t=300s) (Crazy Danish Hacker, EN, durée inconnue)**
-  - Installation d'une bladeRF, chargement du FPGA et usage de base de bladeRF-cli.
-  - Limites : De 2016, sous Kali : commandes d'installation périmées, suivre Nuand. Modèle exact non précisé ; ni 433 MHz ni OOK dans les chapitres.
-  - Passage : [5:00–7:46](https://www.youtube.com/watch?v=6Dtp06-uI38&t=300s) bladeRF-cli et chargement du FPGA (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2016-08-20.
+- **[Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, durée inconnue)**
+  - Installation des outils et mise à jour du firmware d'une bladeRF x40.
+  - Limites : De 2017 : suivre Nuand pour les commandes actuelles. Ni 433 MHz ni OOK. La suite de la série porte sur l'attaque de réseaux mobiles : s'arrêter à cette vidéo.
+  - Passage : [4:15](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) préparation et mise à jour du firmware (chapitres automatiques de YouTube)
+  - Contrôlé : titre et chaîne, chapitres, quelques images. Publiée : 2017-11-02.
 - **[Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, ~12 min)**
   - Capture et décodage d'une télécommande 433 MHz dans Universal Radio Hacker.
   - Limites : Autre récepteur que la bladeRF, d'après la recherche initiale. **S'arrêter à 8:06** : la suite programme un émetteur. Ne pas réémettre une trame de porte.
@@ -412,6 +413,11 @@ Couverture : **partielle**. Dans le projet : [observer la trame](../../hardware/
 
 | Vidéo | Raison | Remplacée par |
 |---|---|---|
+| [Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM) (Neumi, EN, 15:48) | De 2023 : la remplaçante montre des écrans de 2025, les pièces non montées et la rotation de U1. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
+| [Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc) (Playduino, EN, ~14 min) | Contenu non confirmé : images limitées au présentateur, chapitres non lus. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
+| [Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U](https://www.youtube.com/watch?v=v0v6ea7o3A0) (Glooob Domo, FR, ~8 min) | Montre un SLZB-MR5U et une méthode plus complexe, avec un routeur de bordure extérieur à l'appareil. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, durée inconnue) |
+| [Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant](https://www.youtube.com/watch?v=6NqeShjuBuU) (Tinker Tut, EN, ~9 min) | SLZB-MRW10, contenu Thread non confirmé, seconde moitié sur Matter. | [Two Protocols, One Device, Zero Add-ons](https://www.youtube.com/watch?v=2XSAcWZh4DQ&t=176s) (Using the Wrong Words On Porpoise, EN, durée inconnue) |
+| [BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18](https://www.youtube.com/watch?v=6Dtp06-uI38) (Crazy Danish Hacker, EN, durée inconnue) | De 2016, modèle de bladeRF non précisé ; la remplaçante porte sur la x40. | [Setting up your BladeRF](https://www.youtube.com/watch?v=wGWbYtNTPkU&t=255s) (Brier & Thorn, EN, durée inconnue) |
 | [How to solder the castellated/edge-plated ESP32 module on a PCB](https://www.youtube.com/watch?v=OCP7BdmnL2I) (Elektor TV, EN, ~2 min) | Annoncée comme une soudure au fer ; les images montrent de la pâte à la seringue et un passage au four, impossible avec U1 à poser sur une carte déjà assemblée. | [Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, durée inconnue) |
 | [FASTEST Way to Detect Shorts on Motherboards \| laptop motherboard short circuit repair 2](https://www.youtube.com/watch?v=o7OqvwqNCbo) (Electronics Repair Basics_ERB, EN, ~9 min) | Cartes mères de PC portables, trop éloignées d'une carte neuve à deux couches. | [Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, durée inconnue) |
 | [Universal Radio Hacker - A beginners guide to decoding SDR digital signals](https://www.youtube.com/watch?v=MTzFFOBYyZA) (Darwinius Maximus, EN, ~16 min) | Part d'une capture déjà enregistrée, et l'image centrale montre une sinusoïde, pas de l'OOK ; la remplaçante montre un vrai signal 433 MHz. | [Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs](https://www.youtube.com/watch?v=sbqMqb6FVMY&t=204s) (hubmartin, EN, ~12 min) |

@@ -78,10 +78,8 @@ steps:
     title: "Commander l'assemblage chez JLCPCB"
     phase: commande
     doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-jlcpcb"}
-    coverage: partial
-    videos: ["v9FglN80EMM", "OnsE6SVHsNc"]
-    gap: "aucune vidéo confirmée de moins de deux ans sur le contrôle des rotations. Celle de 2023 est gardée car ses images montrent l'aperçu de placement ; les écrans actuels sont dans le guide JLCPCB."
-    queries: ["JLCPCB PCBA order 2026 KiCad placement preview rotation", "JLCPCB assembly do not place U1 confirm parts placement"]
+    coverage: covered
+    videos: ["0RzE770XXYA", "ml03PUSPxDk"]
     references: [jlcpcb_bom]
     warning: "envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos."
   C2:
@@ -89,8 +87,8 @@ steps:
     phase: commande
     doc: {label: "assemblage partiel par Seeed Fusion", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion"}
     coverage: partial
-    videos: ["V2rnSN_lwjM"]
-    gap: "aucune vidéo ne montre l'envoi des fichiers sur le site de Seeed, les rotations ni les pièces non montées."
+    videos: ["Azo8prJpH_Q", "V2rnSN_lwjM"]
+    gap: "aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Envoi du CPL, rotations et pièces non montées non constatés."
     queries: ["Seeed Fusion PCBA order BOM CPL upload 2026", "Seeed Studio Fusion PCB assembly DNP rotation"]
     references: [seeed_fusion, seeed_bom]
     warning: "utiliser le CPL Seeed, jamais celui de JLCPCB."
@@ -108,10 +106,8 @@ steps:
     title: "Routeur de bordure Thread avec SMLIGHT"
     phase: essai
     doc: {label: "valider Thread sans émetteur", path: "../../hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur"}
-    coverage: partial
-    videos: ["v0v6ea7o3A0", "6NqeShjuBuU"]
-    gap: "aucune vidéo trouvée sur le SLZB-MR4U même, ni constatée sur son mode intégré « Thread Border Router »."
-    queries: ["SMLIGHT SLZB-MR4U Thread Border Router Home Assistant", "SLZB-OS 3.5 Thread Border Router mode"]
+    coverage: covered
+    videos: ["2XSAcWZh4DQ", "voR4B7To82s", "_cw5LgqeF0E"]
     references: [smlight_otbr, ha_thread]
     warning: "ne pas changer le mode de la radio qui gère Zigbee. D'après SMLIGHT, le mode routeur de bordure coupe le pont Wi-Fi et le Zigbee Hub intégré ; l'autre radio continue de fonctionner."
   E3:
@@ -173,7 +169,7 @@ steps:
     phase: antenne
     doc: {label: "observer la trame", path: "../../hardware/docs/F-mesures-prototype.md#2-observer-la-trame-du-prototype"}
     coverage: partial
-    videos: ["6Dtp06-uI38", "sbqMqb6FVMY", "aodZfsLw3Ho"]
+    videos: ["wGWbYtNTPkU", "sbqMqb6FVMY", "aodZfsLw3Ho"]
     gap: "aucune vidéo trouvée sur la réception OOK à 433 MHz avec une bladeRF, la mesure des durées ou la comparaison d'antennes avec ce récepteur. La fiche F décrit ces mesures et leurs limites."
     queries: ["bladeRF x40 433 MHz OOK receive GNU Radio", "bladeRF rtl_433 SoapySDR capture 433.92 MHz"]
     references: [nuand_x40, gerboise_ook]
@@ -281,7 +277,7 @@ videos:
     availability: available
     checked_on: 2026-12-31
     evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur, câble avec petit connecteur."
+    evidence_note: "Une image toutes les 10 s, sur toute la durée : étamage, erreurs, fils, barrettes, carte sur carte, contrôle au multimètre."
     summary: "Principes, erreurs courantes, traversant, fils, soudure sur pastilles et carte sur carte."
     limits: "Peu de composants de surface ; tresse et module radio non traités dans les chapitres."
     segments:
@@ -515,40 +511,6 @@ videos:
     limits: "Autre circuit, avec sortie 5 V. **Ne pas le reproduire** : notre carte a son chargeur et la batterie doit avoir sa propre protection. Vidéo parrainée."
     segments:
       - {start: 166, end: 270, source: auto_chapters, label: "partie charge et protection"}
-  "OnsE6SVHsNc":
-    title: "Save Money on PCB Assembly: KiCad Tips for JLC PCB"
-    channel: "Playduino"
-    language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 825
-    status: active
-    availability: available
-    checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
-    note: "le parcours de commande"
-    summary: "Préparation KiCad et commande d'assemblage chez JLCPCB, d'après le titre et la recherche initiale."
-    limits: "Sélection de pièces par une extension KiCad, inutile ici : nos fichiers sont prêts."
-    segments:
-      - {start: 63, end: 783, source: initial_research, label: "export et commande"}
-  "v9FglN80EMM":
-    title: "Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly"
-    short_title: "KiCAD export to JLCPCB PCB manufacturing and SMT assembly"
-    channel: "Neumi"
-    language: en
-    published: 2023-03-14
-    duration_s: 948
-    status: active
-    availability: available
-    checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : carte dans KiCad, puis aperçu de placement JLCPCB avec LED et repères."
-    note: "la vérification du placement"
-    summary: "Export KiCad, puis commande et vérification de l'assemblage dans l'aperçu JLCPCB."
-    limits: "De 2023 : menus et écrans ont changé. Sauter la création des fichiers, au début. Vidéo parrainée."
-    segments:
-      - {start: 516, end: 787, source: auto_chapters, label: "commande et contrôle du placement"}
   "V2rnSN_lwjM":
     title: "PCB Assembly Checklist: Gerbers, BOM & Pick and Place Explained (KiCad Example)"
     channel: "Simon Gelo"
@@ -595,40 +557,6 @@ videos:
     note: "récupérer le code TLV et ajouter l'appareil"
     summary: "Ajout d'un relais ESPHome sur Thread : récupération du code TLV dans Home Assistant, puis ajout de l'appareil."
     limits: "Produit d'un fabricant, configuré par son outil web : ne garder que la partie Home Assistant. Chez nous, le code TLV va dans `secrets.yaml`."
-  "v0v6ea7o3A0":
-    title: "Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U"
-    channel: "Glooob Domo"
-    language: fr
-    published: 2026-08-02
-    duration_s: null
-    claimed_duration_s: 482
-    status: active
-    availability: available
-    checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : dongle à deux antennes tenu en main."
-    note: "modèle proche du SLZB-MR4U"
-    summary: "Installation en réseau d'un SMLIGHT à deux radios, avec Zigbee sur une puce et Thread sur l'autre."
-    limits: "SLZB-MR5U, pas MR4U. L'article de l'auteur utilise le mode « Thread to remote OTBR » ; SMLIGHT décrit un mode plus simple, intégré à l'appareil. Ignorer la fin sur Matter."
-    segments:
-      - {start: 139, end: 229, source: author_chapters, label: "installation par le réseau"}
-  "6NqeShjuBuU":
-    title: "Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant"
-    channel: "Tinker Tut"
-    language: en
-    published: null
-    duration_s: null
-    claimed_duration_s: 535
-    status: active
-    availability: available
-    checked_on: 2026-12-31
-    evidence: [metadata, visual_sample]
-    evidence_note: "Trois images fixes : carton-titre SMLIGHT, puis cartons « Matter commissioning »."
-    note: "routeur de bordure OpenThread"
-    summary: "Activation de Thread sur un SMLIGHT et routeur de bordure dans Home Assistant, d'après la recherche initiale."
-    limits: "SLZB-MRW10, pas MR4U. Les images de la seconde moitié traitent de l'ajout Matter, à ignorer."
-    segments:
-      - {start: 102, end: 336, source: initial_research, label: "Thread et routeur de bordure"}
   "b5C9SPVlU4U":
     title: "Using Inexpensive 433 MHz RF Modules with Arduino"
     channel: "DroneBot Workshop"
@@ -739,7 +667,7 @@ videos:
     availability: available
     checked_on: 2026-12-31
     evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : présentateur seulement."
+    evidence_note: "Une image toutes les 10 s, de 9:00 à 21:00 : présentateur, quelques plans d'impressions qui se décollent."
     note: "ASA"
     summary: "Caractéristiques de l'ASA et réglages d'impression."
     limits: "L'ASA demande un caisson et une bonne aération. Chaîne d'un vendeur de filament."
@@ -836,7 +764,7 @@ videos:
     availability: available
     checked_on: 2026-12-31
     evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : courbe S11 sur l'écran du NanoVNA."
+    evidence_note: "Une image toutes les 5 s, sur toute la durée : réglage de la plage, courbe S11 et lecture du creux."
     note: "lire une courbe S11"
     summary: "Lecture du S11 d'une antenne et réglage de la plage de fréquence."
     limits: "Antenne HF verticale, pas 433 MHz."
@@ -874,22 +802,6 @@ videos:
     limits: "À 2,4 GHz, avec du matériel de laboratoire : valeurs non transposables à 433 MHz."
     segments:
       - {start: 4184, end: 5272, source: author_chapters, label: "câble, mesure, accord et longueur"}
-  "6Dtp06-uI38":
-    title: "BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18"
-    channel: "Crazy Danish Hacker"
-    language: en
-    published: 2016-08-20
-    duration_s: null
-    status: active
-    availability: available
-    checked_on: 2026-12-31
-    evidence: [metadata, chapters, visual_sample]
-    evidence_note: "Trois images fixes : bureau Kali Linux."
-    note: "premiers essais de bladeRF-cli"
-    summary: "Installation d'une bladeRF, chargement du FPGA et usage de base de bladeRF-cli."
-    limits: "De 2016, sous Kali : commandes d'installation périmées, suivre Nuand. Modèle exact non précisé ; ni 433 MHz ni OOK dans les chapitres."
-    segments:
-      - {start: 300, end: 466, source: auto_chapters, label: "bladeRF-cli et chargement du FPGA"}
   "sbqMqb6FVMY":
     title: "Universal Radio Hacker SDR Tutorial on 433 MHz radio plugs"
     channel: "hubmartin"
@@ -921,6 +833,196 @@ videos:
     note: "comparer huit antennes 433 MHz"
     summary: "Essai en extérieur de huit antennes 433 MHz bon marché, d'après le titre."
     limits: "Module émetteur différent et pas de bladeRF : reprendre l'idée, une seule variable à la fois, pas ses résultats."
+  "0RzE770XXYA":
+    title: "Designing a PCB in KiCad for JLCPCB Assembly"
+    channel: "Signal Drift"
+    language: en
+    published: 2025-07-15
+    duration_s: 1901
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Une image toutes les 10 s, de 22:30 à 30:00 : envoi des fichiers, message sur les pièces non sélectionnées, U1 tournée dans l'aperçu, prix."
+    note: "commande, pièces non montées et rotations"
+    summary: "Commande d'assemblage chez JLCPCB : envoi des Gerbers, de la BOM et du CPL, confirmation des pièces non montées, puis rotation de U1 dans l'aperçu."
+    limits: "Le début crée la carte et ses fichiers : inutile ici, les nôtres sont prêts. Frais et droits de douane pour les États-Unis."
+    segments:
+      - {start: 1441, end: 1724, source: auto_chapters, label: "commande chez JLCPCB"}
+  "ml03PUSPxDk":
+    title: "Avoid Fatal Production Flaws with JLCPCB and KiCad"
+    channel: "Signal Drift"
+    language: en
+    published: 2025-11-09
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "reconnaître une rotation fausse"
+    summary: "Erreurs de rotation et de décalage entre KiCad et l'aperçu JLCPCB, et leur correction par l'extension Fabrication Toolkit."
+    limits: "Notre CPL JLCPCB est déjà corrigé : s'en servir pour reconnaître une erreur, sans appliquer la méthode à nos fichiers."
+    segments:
+      - {start: 0, end: 155, source: auto_chapters, label: "reconnaître une erreur de placement"}
+  "Azo8prJpH_Q":
+    title: "Get a Quotation in Seconds with Seeed Fusion PCB Assembly Service"
+    channel: "Seeed Studio"
+    language: en
+    published: 2021-08-19
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : formulaire Seeed avec la légende « Upload Seeed BOM file », cartons-titres."
+    note: "le formulaire d'assemblage de Seeed"
+    summary: "Demande de devis d'assemblage dans le formulaire de Seeed, avec envoi de la BOM."
+    limits: "De 2021, par Seeed : l'interface a pu changer. Envoi du CPL, rotations et pièces non montées non constatés."
+  "2XSAcWZh4DQ":
+    title: "Two Protocols, One Device, Zero Add-ons"
+    channel: "Using the Wrong Words On Porpoise"
+    language: en
+    published: 2026-03-26
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : appareil SMLIGHT, Home Assistant avec une prise Matter."
+    note: "mode routeur de bordure intégré"
+    summary: "Routeur de bordure Thread intégré à un SMLIGHT, sans module complémentaire, puis ajout dans Home Assistant ; Zigbee et Thread sur le même appareil."
+    limits: "SLZB-MR3U, de la même série que le MR4U. Ignorer l'ajout Matter, à partir de 5:10."
+    segments:
+      - {start: 176, end: 310, source: author_chapters, label: "relier Home Assistant au routeur de bordure"}
+  "voR4B7To82s":
+    title: "SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo, Zigbee y Matter over Thread"
+    short_title: "SLZB-MR4U Por fin un coordinador para Home Assistant que lo hace todo"
+    channel: "HectorziN | Domótica y Home Assistant"
+    language: es
+    published: 2026-06-13
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    note: "SLZB-MR4U, en espagnol"
+    summary: "Installation du SLZB-MR4U : réseau, réglage des deux radios, Zigbee2MQTT, puis Thread dans Home Assistant."
+    limits: "En espagnol (activer les sous-titres traduits). Liens d'achat affiliés. Ne pas suivre le mode Zigbee Hub ni la migration Zigbee."
+    segments:
+      - {start: 217, end: 242, source: author_chapters, label: "réglage des radios Zigbee et Thread"}
+      - {start: 594, end: 715, source: author_chapters, label: "Thread dans Home Assistant"}
+  "_cw5LgqeF0E":
+    title: "Présentation du firmware SMLight SLZB-OS avec le dongle multiprotocole slzb-mr4u double puces zigbee"
+    short_title: "Présentation du firmware SMLight SLZB-OS"
+    channel: "Haade"
+    language: fr
+    published: 2026-03-12
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : interface web du SLZB-MR4U."
+    note: "menus du SLZB-MR4U"
+    summary: "Présentation du firmware SLZB-OS sur un SLZB-MR4U."
+    limits: "Tour d'horizon ; réglage de Thread non constaté."
+  "wGWbYtNTPkU":
+    title: "The Hitchhiker's Guide to Hacking Connected Cars (Part 1: Setting up your BladeRF)"
+    short_title: "Setting up your BladeRF"
+    channel: "Brier & Thorn"
+    language: en
+    published: 2017-11-02
+    duration_s: null
+    status: active
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : bureau d'ordinateur, présentatrice."
+    note: "mise en service de la x40"
+    summary: "Installation des outils et mise à jour du firmware d'une bladeRF x40."
+    limits: "De 2017 : suivre Nuand pour les commandes actuelles. Ni 433 MHz ni OOK. La suite de la série porte sur l'attaque de réseaux mobiles : s'arrêter à cette vidéo."
+    segments:
+      - {start: 255, end: null, source: auto_chapters, label: "préparation et mise à jour du firmware"}
+  "v9FglN80EMM":
+    title: "Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly"
+    channel: "Neumi"
+    language: en
+    published: 2023-03-14
+    duration_s: 948
+    status: replaced
+    replaced_by: "0RzE770XXYA"
+    reason: "De 2023 : la remplaçante montre des écrans de 2025, les pièces non montées et la rotation de U1."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Une image toutes les 10 s, de 7:30 à 13:30 : envoi des fichiers, liste des pièces, rotation d'une pièce dans l'aperçu."
+    summary: "Export KiCad puis commande chez JLCPCB, avec rotation d'une pièce vers 11:30."
+    limits: "Écrans anciens."
+  "OnsE6SVHsNc":
+    title: "Save Money on PCB Assembly: KiCad Tips for JLC PCB"
+    channel: "Playduino"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 825
+    status: replaced
+    replaced_by: "0RzE770XXYA"
+    reason: "Contenu non confirmé : images limitées au présentateur, chapitres non lus."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : présentateur seulement."
+    summary: "Commande chez JLCPCB, d'après le titre."
+    limits: "Contenu non constaté."
+  "v0v6ea7o3A0":
+    title: "Guide Ultime Matter & Thread sur Home Assistant ! Installer le SMLIGHT MR5U"
+    channel: "Glooob Domo"
+    language: fr
+    published: 2026-08-02
+    duration_s: null
+    claimed_duration_s: 482
+    status: replaced
+    replaced_by: "2XSAcWZh4DQ"
+    reason: "Montre un SLZB-MR5U et une méthode plus complexe, avec un routeur de bordure extérieur à l'appareil."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : SMLIGHT et interface Home Assistant."
+    summary: "Installation d'un SMLIGHT à deux radios."
+    limits: "Autre modèle et autre mode."
+  "6NqeShjuBuU":
+    title: "Episode 3 – SMLIGHT SLZB-MRW10 with Matter over Thread in Home Assistant"
+    channel: "Tinker Tut"
+    language: en
+    published: null
+    duration_s: null
+    claimed_duration_s: 535
+    status: replaced
+    replaced_by: "2XSAcWZh4DQ"
+    reason: "SLZB-MRW10, contenu Thread non confirmé, seconde moitié sur Matter."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, visual_sample]
+    evidence_note: "Trois images fixes : carton-titre SMLIGHT, puis cartons « Matter commissioning »."
+    summary: "Thread sur un SMLIGHT, d'après la recherche initiale."
+    limits: "Autre modèle."
+  "6Dtp06-uI38":
+    title: "BladeRF + Latest GQRX on Kali Linux 2016.1 - Software Defined Radio Series #18"
+    channel: "Crazy Danish Hacker"
+    language: en
+    published: 2016-08-20
+    duration_s: null
+    status: replaced
+    replaced_by: "wGWbYtNTPkU"
+    reason: "De 2016, modèle de bladeRF non précisé ; la remplaçante porte sur la x40."
+    availability: available
+    checked_on: 2026-12-31
+    evidence: [metadata, chapters, visual_sample]
+    evidence_note: "Trois images fixes : bureau Kali Linux."
+    summary: "Installation d'une bladeRF sous Kali."
+    limits: "Commandes périmées."
   "OCP7BdmnL2I":
     title: "How to solder the castellated/edge-plated ESP32 module on a PCB"
     channel: "Elektor TV"
