@@ -12,3 +12,9 @@ secrets.yaml
 
 # Cookies de navigateur (scripts/fetch_videos.py)
 *cookies*.txt
+
+# Captures radio : elles contiennent le code de la porte
+*.sc16q11
+*.cs16
+*.iq
+*.sub
