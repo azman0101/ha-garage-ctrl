@@ -73,8 +73,9 @@ for c in GLOSSAIRE:
 gl=''.join(f'<div id="g-{slug(c)}"><dt>{c}</dt><dd>{(d[1] or d[0])}</dd></div>' for c,d in sorted(GLOSSAIRE.items(),key=lambda x:slug(x[0])))
 gl=re.sub(r'\{\{([^{}:]+\|[^{}]*)\}\}',chiffre,gl)
 ph=''.join(f'<tr><td data-l="Photo"><b>{x["titre"]}</b><br><code>{x["nom"]}.jpg</code></td><td data-l="Moment">{x["moment"]}</td><td data-l="Cadrage">{x["cadrage"]}</td><td data-l="Éclairage">{x["lumiere"]}</td></tr>' for x in PHOTOS)
-tl=json.load(open(P+'/media/timelapse.json'))
-s=(corps+sep+script).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',''.join(f'<button type="button" data-t="{t}">{html.escape(n)} <small>{int(t)//60}:{int(t)%60:02d}</small></button>' for t,n in tl['reperes'])).replace('@@DUREE@@',str(round(tl['duree']))).replace('<!--SCRIPT-->','')
+tl=json.load(open(P+'/media/timelapse.json')); TX=tl.get('phrases') or []
+tx='<details id="transcription" open><summary>Transcription de la voix off</summary><p>Touche une phrase pour l’entendre.</p><div>'+' '.join(f'<button type="button" data-t="{t}">{html.escape(p)}</button>' for t,p in TX)+'</div></details>' if TX else ''
+s=(corps+sep+script).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',''.join(f'<button type="button" data-t="{t}">{html.escape(n)} <small>{int(t)//60}:{int(t)%60:02d}</small></button>' for t,n in tl['reperes'])).replace('@@TRANSCRIPTION@@',tx).replace('@@SON@@','avec une voix de synthèse (Gemini)' if TX else 'sans son').replace('@@DUREE@@',str(round(tl['duree']))).replace('<!--SCRIPT-->','')
 # liens @SOURCE#ancre
 s=re.sub(r'href="@(\w+(?:#[^"]*)?)"',lambda m:f'href="{url(m[1])}"',s)
 s=re.sub(r'href="@/([^"]+)"',lambda m:(os.path.exists(f'{R}/{m[1]}') or E.append('fichier absent : '+m[1])) and f'href="{GH}blob/main/{m[1]}"' or '',s)

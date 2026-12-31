@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Monte media/timelapse.mp4 : reconstitution, vrai historique git, puis animation d'assemblage.
 Usage : timelapse.py geo.json dossier_rendus_kicad dossier_animation sortie.mp4   (demande Pillow et ffmpeg)
+Si la voix off existe (voix/voiceover.wav et timings.json, voir voix.py), chaque partie du film prend la duree de sa scene.
 dossier_rendus_kicad : <commit>.png et <commit>-b.png, produits par construire.sh."""
 import json,os,subprocess as sp,sys
 from datetime import datetime
@@ -14,12 +15,24 @@ def F(t,g=400,_c={}):
 JOURS=lambda iso:(d:=datetime.fromisoformat(iso).astimezone(ZoneInfo('Europe/Paris'))) and f"{d.day} décembre 2026, {d:%H:%M}"
 log=[l.split('\t') for l in sp.run(['git','log','--reverse','--no-merges','--author-date-order','--format=%h\t%aI\t%s','a162014'],cwd=ICI,capture_output=True,text=True,check=True).stdout.splitlines()]
 C={h[:7]:(JOURS(d),m) for h,d,m in log}
-ff=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','slow','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','-map_metadata','-1',OUT],stdin=sp.PIPE)
-n=0; REPERES=[]
+VX=os.environ.get('VOIX') or ICI+'/../voix'; TV=json.load(open(VX+'/timings.json')) if os.path.exists(VX+'/voiceover.wav') else []
+SCENES=[('titre',3),('pieces',14.8),('pistes',9.3),('historique',17),('reste',8.55),('assemblage',9.42),('fin',3)]   # durees sans voix
+assert not TV or [s['scene'] for s in TV]==[s for s,_ in SCENES],'scenes de la voix et parties du film differentes'
+MUET=OUT+'.muet.mp4' if TV else OUT
+ff=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','slow','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','-map_metadata','-1',MUET],stdin=sp.PIPE)
+n=0; REPERES=[]; PH=[]; temps=0; facteur=1
 def image(im,s=1/FPS):
-    global n
-    for _ in range(max(1,round(s*FPS))): ff.stdin.write(im.tobytes()); n+=1
-def repere(t): REPERES.append((round(n/FPS,1),t))
+    global n,temps
+    temps+=s*facteur
+    while n<round(temps*FPS): ff.stdin.write(im.tobytes()); n+=1
+def repere(t):
+    global temps,facteur
+    i=len(REPERES)
+    if TV:
+        vrai=sum(s['duree'] for s in TV[:i]); assert abs(temps-vrai)<.15,(t,temps,vrai); temps=vrai
+        if i<len(TV): facteur=TV[i]['duree']/SCENES[i][1]; PH.extend((round(vrai+d,2),p) for d,p in TV[i]['phrases'])
+    else: attendu=sum(d for _,d in SCENES[:i]); assert abs(temps-attendu)<.15,(t,temps,attendu)
+    if t: REPERES.append((round(temps,1),t))
 def cadre(badge,coul,date,titre,sous=''):
     im=Image.new('RGB',(W,H),FOND); d=ImageDraw.Draw(im); w=d.textlength(badge,F(22,600))
     d.rounded_rectangle((36,26,36+w+32,68),8,fill=coul); d.text((52,47),badge,BLANC,F(22,600),'lm'); d.text((W-36,47),date,ENCRE,F(22,500),'rm')
@@ -103,5 +116,6 @@ for i,f in enumerate(fs):
     a=Image.new('RGB',(W,H),FOND); a.paste(Image.open(f'{ANI}/{f}').convert('RGB').resize((920,518),Image.LANCZOS),(180,86)); d=ImageDraw.Draw(a); t='IMAGE DE SYNTHÈSE'; w=d.textlength(t,F(22,600)); d.rounded_rectangle((36,26,68+w,68),8,fill=ENCRE); d.text((52,47),t,BLANC,F(22,600),'lm'); d.text((W-36,47),'Date à venir',ENCRE,F(22,500),'rm')
     d.text((36,640),'Et ensuite : la vraie carte',ENCRE,F(30,600),'lm'); d.text((36,682),'Aucune carte n’est encore fabriquée. U1 et J2 seront soudés à la main.',DOUX,F(22,400),'lm'); image(a,2/FPS if i<83 else 2.5)
 repere('Fin'); plein('À toi de jouer','Rien n’est encore fabriqué ni mesuré.\nPremière étape : tester sur un montage d’essai.',VERT,3)
-ff.stdin.close(); assert ff.wait()==0
-json.dump({'duree':round(n/FPS,1),'reperes':REPERES},open(os.path.splitext(OUT)[0]+'.json','w'),ensure_ascii=False); print(n/FPS,REPERES)
+repere(None); ff.stdin.close(); assert ff.wait()==0
+if TV: sp.run(['ffmpeg','-y','-loglevel','error','-i',MUET,'-i',VX+'/voiceover.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5','-ar','48000','-c:a','aac','-b:a','96k','-movflags','+faststart','-map_metadata','-1',OUT],check=True); os.remove(MUET)
+json.dump({'duree':round(n/FPS,1),'reperes':REPERES,'phrases':PH},open(os.path.splitext(OUT)[0]+'.json','w'),ensure_ascii=False); print(n/FPS,REPERES)

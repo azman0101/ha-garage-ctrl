@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reconstruit la presentation. Sans argument : la page seule (quelques secondes). Avec « tout » : images, film et page (~45 min sans carte graphique).
+# Reconstruit la presentation. Sans argument : la page seule (quelques secondes). Avec « tout » : images, voix, film et page (~45 min sans carte graphique).
 # Interrompu ? Relancer avec T=<dossier de travail affiche> : les images deja rendues sont gardees.
 # Demande : KiCad 9 et ses modeles 3D (kicad-packages3d), ffmpeg, puis Python 3.13 avec : pip install bpy==5.3.1 pillow
 set -euo pipefail
@@ -18,7 +18,10 @@ if [ "${1:-}" = tout ]; then
   "$PY" rendus_blender.py "$T/carte.glb" "$T/images"
   "$PY" rendus_blender.py "$T/carte.glb" "$T/anim" --anim
   "$PY" images.py "$T/images"
+fi
+if [ "${1:-}" = tout ] || [ "${1:-}" = film ]; then   # film : remonte seulement, avec T=<dossier de travail>
+  if [ -n "${GEMINI_API_KEY:-}" ] || ls ../voix/*.flac >/dev/null 2>&1; then "$PY" voix.py; fi   # sinon, film muet
   "$PY" timelapse.py "$T/geo.json" "$T/h" "$T/anim" ../media/timelapse.mp4
-  ffmpeg -y -loglevel error -ss 26.5 -i ../media/timelapse.mp4 -frames:v 1 -quality 82 -map_metadata -1 ../media/timelapse.webp
+  ffmpeg -y -loglevel error -ss "$("$PY" -c "import json; print(json.load(open('../media/timelapse.json'))['reperes'][3][0]-.7)")" -i ../media/timelapse.mp4 -frames:v 1 -quality 82 -map_metadata -1 ../media/timelapse.webp
 fi
 "$PY" construire_page.py "${@:2}"

@@ -27,7 +27,7 @@ figcaption{font-size:14px;color:var(--doux);padding-top:8px}code{overflow-wrap:a
 .accueil{background:var(--vert);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(620px,82vh)}
 .accueil>div{padding:clamp(32px,5vw,72px) max(5vw,18px);align-self:center}.accueil p{font-size:19px;margin-top:18px}
 .accueil figure{position:relative;min-height:300px}.accueil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.accueil figcaption{position:absolute;right:12px;bottom:12px;background:var(--encre);color:#fff;padding:4px 10px;border-radius:6px}.accueil .b{background:var(--or);color:var(--encre)}
+#transcription{margin-top:22px}#transcription summary{font-weight:600;cursor:pointer;padding:10px 0}#transcription button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:6px;margin:0;text-align:left;cursor:pointer}#transcription button:hover{text-decoration:underline}#transcription [aria-current]{background:var(--encre);color:#fff}.accueil figcaption{position:absolute;right:12px;bottom:12px;background:var(--encre);color:#fff;padding:4px 10px;border-radius:6px}.accueil .b{background:var(--or);color:var(--encre)}
 .etat{background:var(--vert2);color:#fff}.etat .bande{padding-block:26px}.etat ul{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}.etat b{display:block;font-size:20px;font-weight:600}.etat li{margin:0;font-size:15px}
 /* progression : sept pastilles a souder */
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait);padding:8px max(5vw,12px)}
@@ -280,6 +280,9 @@ const ZO=[['Antenne',17,25,'L\'antenne des portes',`Un ruban de cuivre de <a cla
 $('#carte').insertAdjacentHTML('beforeend',ZO.map((z,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${z[0]} : ${z[3].replace(/"/g,'')}" style="left:${(z[1]+4)/108*100}%;top:${(z[2]+2)/54*100}%">${z[0]}</button>`).join(''));
 const zone=i=>{$$('#carte button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#fiche').innerHTML=`<h3>${ZO[i][3]}</h3><p>${ZO[i][4]}</p>`};$('#carte').onclick=e=>{const b=e.target.closest('button');if(b)zone(+b.dataset.i)};zone(5);
 /* film */
+const tx=[...document.querySelectorAll('#transcription button')];if(tx.length){const f=$('#film'),pi=f.addTextTrack('captions','Français','fr');pi.mode='hidden';
+ tx.forEach((b,i)=>{pi.addCue(new VTTCue(+b.dataset.t,i+1<tx.length?+tx[i+1].dataset.t:9999,b.textContent));b.onclick=()=>{f.currentTime=+b.dataset.t+.02;f.play().catch(()=>{})}});
+ f.ontimeupdate=()=>{let k=-1;tx.forEach((b,i)=>{if(f.currentTime>=+b.dataset.t)k=i});tx.forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}}
 $('#reperes').onclick=e=>{const b=e.target.closest('button');if(b){const f=$('#film');f.currentTime=+b.dataset.t+.05;f.play().catch(()=>{})}};
 /* cases a cocher et verdict */
 const BES={t1:'le montage d\'essai',t2:'Thread sans émetteur',t3:'le message au Flipper',t4:'les durées à la bladeRF',t5a:'la porte 1',t5b:'la porte 2',u1:'le module U1 en main',ech:'la carte imprimée à l\'échelle'};
