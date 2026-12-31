@@ -9,9 +9,10 @@
   uv run scripts/fetch_videos.py --cookies-from-browser firefox   # si YouTube bloque
 
 Sans uv : pip install "yt-dlp[default]" pyyaml, puis python3 scripts/fetch_videos.py
-Relancer reprend là où le script s'est arrêté. Les cookies ne sont ni copiés ni commités.
+Tout arrêt (blocage, erreur, Ctrl+C) commit et pousse ce qui est déjà récupéré ; relancer reprend la suite.
+Les cookies ne sont ni copiés ni commités.
 """
-import argparse, json, subprocess, sys, tempfile, time
+import argparse, json, os, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 
 import yaml
@@ -22,6 +23,8 @@ SORTIE = RACINE / "docs/training/transcripts"
 BRANCHE = "docs/videos-apprentissage"
 CHAMPS = ("id", "title", "channel", "duration", "upload_date", "language", "availability", "chapters", "description")
 BLOCAGE = ("not a bot", "Sign in to confirm", "HTTP Error 429", "Too Many Requests")
+
+ATTENTES = (60, 180, 300)  # secondes avant de réessayer une vidéo quand YouTube limite le débit
 
 
 def git(*a, capture=False):
@@ -48,6 +51,18 @@ def choisir_piste(info, langue):
     return next(((k, "automatique") for k in autos if k.endswith("-orig")), (None, None))
 
 
+def ecrire(chemin, contenu):
+    """Écriture en une fois : une interruption ne laisse pas de fichier tronqué."""
+    tmp = chemin.with_suffix(chemin.suffix + ".tmp")
+    tmp.write_text(contenu, encoding="utf-8")
+    os.replace(tmp, chemin)
+
+
+def terminee(i):
+    f = SORTIE / f"{i}.json"
+    return f.exists() and not json.loads(f.read_text(encoding="utf-8")).get("transcript_pending")
+
+
 def horodatage(s):
     h, m, s = s // 3600, s // 60 % 60, s % 60
     return f"{h}:{m:02}:{s:02}" if h else f"{m}:{s:02}"
@@ -72,7 +87,10 @@ def texte(json3, pas=10):
 
 
 def recuperer(i, langue, cookies):
-    """Écrit ID.json et ID.txt. Renvoie (état, détail) ; état : ok, sans, bloque, erreur."""
+    """Écrit ID.json et ID.txt. Renvoie (état, détail) ; état : ok, sans, bloque, erreur.
+
+    Si seule la transcription échoue, les métadonnées sont gardées avec transcript_pending.
+    """
     def echec(r):
         lignes = [x for x in r.stderr.splitlines() if x.startswith("ERROR") or "429" in x] or r.stderr.splitlines() or ["erreur inconnue"]
         return ("bloque" if any(b in r.stderr for b in BLOCAGE) else "erreur"), lignes[-1][:200]
@@ -84,31 +102,74 @@ def recuperer(i, langue, cookies):
         info = None
     if r.returncode or not info or not info.get("duration"):
         return echec(r)
-    piste, origine = choisir_piste(info, langue)
-    # yt-dlp peut réduire un blocage à un avertissement : ne pas conclure « aucun sous-titre ».
-    if not piste and any(b in r.stderr for b in (*BLOCAGE, "missing subtitles")):
-        return echec(r)
-    contenu = ""
-    if piste:
-        with tempfile.TemporaryDirectory() as tmp:
-            brut = Path(tmp) / "info.json"
-            brut.write_text(r.stdout, encoding="utf-8")
-            r = yt_dlp(["--load-info-json", str(brut), "--write-subs" if origine == "auteur" else "--write-auto-subs",
-                        "--sub-langs", piste, "--sub-format", "json3", "-o", f"{tmp}/sub.%(ext)s"], cookies)
-            f = next(Path(tmp).glob("sub.*.json3"), None)
-            if r.returncode or not f:
-                return echec(r)
-            contenu = texte(json.loads(f.read_text(encoding="utf-8")))
-            if not contenu:
-                return "erreur", "sous-titres vides"
     # Champs choisis un par un : la réponse brute contient des liens signés avec l'adresse IP.
     meta = {k: info.get(k) for k in CHAMPS}
-    meta["transcript"] = {"track": piste, "source": origine} if piste else None
     meta["fetched_on"] = time.strftime("%Y-%m-%d")
-    if contenu:
-        (SORTIE / f"{i}.txt").write_text(contenu, encoding="utf-8")
-    (SORTIE / f"{i}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return ("ok", f"{piste}, {origine}") if piste else ("sans", "aucun sous-titre")
+
+    def enregistrer(**champs):
+        ecrire(SORTIE / f"{i}.json", json.dumps({**meta, **champs}, ensure_ascii=False, indent=2) + "\n")
+
+    piste, origine = choisir_piste(info, langue)
+    if not piste:
+        # yt-dlp peut réduire un blocage à un avertissement : ne pas conclure « aucun sous-titre ».
+        if any(b in r.stderr for b in (*BLOCAGE, "missing subtitles")):
+            enregistrer(transcript=None, transcript_pending=True)
+            return echec(r)
+        enregistrer(transcript=None)
+        return "sans", "aucun sous-titre"
+    enregistrer(transcript=None, transcript_pending=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        brut = Path(tmp) / "info.json"
+        # Sans webpage_url, yt-dlp ne refait pas toute la demande après un refus.
+        brut.write_text(json.dumps({k: x for k, x in info.items() if k != "webpage_url"}), encoding="utf-8")
+        r = yt_dlp(["--load-info-json", str(brut), "--write-subs" if origine == "auteur" else "--write-auto-subs",
+                    "--sub-langs", piste, "--sub-format", "json3", "-o", f"{tmp}/sub.%(ext)s"], cookies)
+        f = next(Path(tmp).glob("sub.*.json3"), None)
+        if r.returncode or not f:
+            return echec(r)
+        contenu = texte(json.loads(f.read_text(encoding="utf-8")))
+    if not contenu:
+        return "erreur", "sous-titres vides"
+    ecrire(SORTIE / f"{i}.txt", contenu)
+    enregistrer(transcript={"track": piste, "source": origine})
+    return "ok", f"{piste}, {origine}"
+
+
+def recuperer_tout(videos, cookies, pause):
+    for n, (i, v) in enumerate(videos.items(), 1):
+        if terminee(i):
+            continue
+        for attente in (*ATTENTES, None):
+            try:
+                etat, detail = recuperer(i, v["language"], cookies)
+            except Exception as e:  # une vidéo illisible ne doit pas arrêter les autres
+                etat, detail = "erreur", f"{type(e).__name__} : {e}"[:200]
+            print(f"[{n}/{len(videos)}] {etat:7} {i} {v['title'][:50]} ({detail})", flush=True)
+            if etat != "bloque":
+                break
+            if attente is None:
+                print("\nYouTube bloque toujours. Relancer plus tard, ou avec --cookies-from-browser firefox (chrome, edge, safari).")
+                return
+            print(f"    YouTube limite le débit : nouvel essai dans {attente} s (Ctrl+C : arrêter et envoyer l'acquis)", flush=True)
+            time.sleep(attente)
+        time.sleep(pause)
+
+
+def publier(faits, total):
+    """Commit puis push de l'acquis. Un push raté laisse le commit en local, envoyé au prochain lancement."""
+    chemin = str(SORTIE.relative_to(RACINE))
+    try:
+        if any(SORTIE.glob("*.json")):
+            git("add", "--", f"{chemin}/*.json", *([f"{chemin}/*.txt"] if any(SORTIE.glob("*.txt")) else []))
+            if git("diff", "--cached", "--name-only", "--", chemin, capture=True):
+                git("commit", "-q", "-m", f"Ajoute les transcriptions et metadonnees video ({faits}/{total})", "--", chemin)
+        if git("log", "--oneline", f"origin/{BRANCHE}..HEAD", "--", chemin, capture=True):
+            git("push", "origin", BRANCHE)
+            print("Envoyé sur la PR 16.")
+        return True
+    except subprocess.CalledProcessError as e:
+        print(f"\nÉchec de git {e.cmd[3]}. Rien n'est perdu : les fichiers sont dans {chemin}. Corriger puis relancer.")
+        return False
 
 
 def main():
@@ -126,37 +187,32 @@ def main():
     if not a.no_push:
         if git("branch", "--show-current", capture=True) != BRANCHE:
             sys.exit(f"Se placer d'abord sur la branche de la PR 16 : git switch {BRANCHE}")
-        git("pull", "--ff-only", "origin", BRANCHE)
+        try:
+            git("pull", "--ff-only", "origin", BRANCHE)
+        except subprocess.CalledProcessError:
+            print("Mise à jour de la branche impossible ; la récupération continue.")
 
     videos = {i: v for i, v in yaml.safe_load(SOURCE.read_text(encoding="utf-8"))["videos"].items() if v["status"] == "active"}
     SORTIE.mkdir(exist_ok=True)
-    bilan, blocages, arret = {"ok": 0, "sans": 0, "bloque": 0, "erreur": 0}, 0, False
-    for n, (i, v) in enumerate(videos.items(), 1):
-        if (SORTIE / f"{i}.json").exists():
-            continue
-        etat, detail = recuperer(i, v["language"], cookies)
-        bilan[etat] += 1
-        print(f"[{n}/{len(videos)}] {etat:7} {i} {v['title'][:50]} ({detail})", flush=True)
-        blocages = blocages + 1 if etat == "bloque" else 0
-        if blocages == 3:
-            arret = True
-            print("\nYouTube bloque. Relancer avec : --cookies-from-browser firefox (ou chrome, edge, safari)")
-            break
-        time.sleep(a.pause)
-
-    faits = sum((SORTIE / f"{i}.json").exists() for i in videos)
-    print(f"\n{faits}/{len(videos)} vidéos récupérées, dont {len(list(SORTIE.glob('*.txt')))} transcriptions.")
-    if not a.no_push:
-        chemin = str(SORTIE.relative_to(RACINE))
-        if faits:
-            git("add", "--", chemin)
-        if faits and git("status", "--porcelain", "--", chemin, capture=True):
-            git("commit", "-m", f"Ajoute les transcriptions et metadonnees video ({faits}/{len(videos)})", "--", chemin)
-        # Pousse aussi un commit resté local après un push raté.
-        if git("log", "--oneline", f"origin/{BRANCHE}..HEAD", "--", chemin, capture=True):
-            git("push", "origin", BRANCHE)
-            print("Envoyé sur la PR 16.")
-    return 1 if arret or faits < len(videos) else 0
+    def stop(*_):
+        raise KeyboardInterrupt
+    for nom in ("SIGTERM", "SIGHUP"):  # arrêt du processus, fermeture du terminal
+        if hasattr(signal, nom):
+            signal.signal(getattr(signal, nom), stop)
+    publie = True
+    try:
+        recuperer_tout(videos, cookies, a.pause)
+    except KeyboardInterrupt:
+        print("\nInterrompu.")
+    finally:
+        for nom in ("SIGINT", "SIGTERM", "SIGHUP"):  # ne pas couper le commit
+            if hasattr(signal, nom):
+                signal.signal(getattr(signal, nom), signal.SIG_IGN)
+        faits = sum(map(terminee, videos))
+        print(f"\n{faits}/{len(videos)} vidéos terminées, dont {len(list(SORTIE.glob('*.txt')))} transcriptions.", flush=True)
+        if not a.no_push:
+            publie = publier(faits, len(videos))
+    return 0 if publie and faits == len(videos) else 1
 
 
 if __name__ == "__main__":
