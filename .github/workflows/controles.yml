@@ -1,6 +1,7 @@
 name: Contrôles
 on:
   pull_request:
+  workflow_dispatch: # lance tous les contrôles
   push:
     branches: [main]
 permissions:
@@ -10,8 +11,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Chaque contrôle ne tourne que si ses fichiers changent : la compilation coûte la plupart des minutes.
+  changements:
+    name: Fichiers modifiés
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      trames: ${{ steps.tri.outputs.trames }}
+      test_radio: ${{ steps.tri.outputs.test_radio }}
+      passerelle: ${{ steps.tri.outputs.passerelle }}
+      simulations: ${{ steps.tri.outputs.simulations }}
+      fabrication: ${{ steps.tri.outputs.fabrication }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false, fetch-depth: 0}
+      - id: tri
+        env:
+          # PR : toute la PR (HEAD est sa fusion avec la base). Push sur main : les commits poussés.
+          AVANT: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          # Point de départ inconnu (lancement manuel, historique réécrit) : tout contrôler.
+          if git rev-parse -q --verify "$AVANT^{commit}" >/dev/null; then
+            git diff --name-only --no-renames "$AVANT" HEAD > "$RUNNER_TEMP/f"
+          else
+            echo .github/workflows/controles.yml > "$RUNNER_TEMP/f"
+          fi
+          cat "$RUNNER_TEMP/f"
+          # Aucun de ces contrôles ne lit les .md.
+          grep -vE '\.md$' "$RUNNER_TEMP/f" > "$RUNNER_TEMP/g" || true
+          tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
+          tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
+          tri test_radio 'firmware/came-test/[^/]+$'
+          tri passerelle 'firmware/(gateway/[^/]+$|came-test/came\.h$)'
+          tri simulations 'hardware/sim/'
+          tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
+
   trames:
     name: Trames CAME
+    needs: changements
+    if: needs.changements.outputs.trames == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -36,6 +74,8 @@ jobs:
 
   test-radio:
     name: Test radio ${{ matrix.cible }}
+    needs: changements
+    if: needs.changements.outputs.test_radio == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -55,6 +95,8 @@ jobs:
 
   passerelle:
     name: Passerelle ${{ matrix.config }}
+    needs: changements
+    if: needs.changements.outputs.passerelle == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -80,6 +122,8 @@ jobs:
 
   simulations:
     name: Simulations
+    needs: changements
+    if: needs.changements.outputs.simulations == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -92,6 +136,8 @@ jobs:
 
   fabrication:
     name: Fabrication
+    needs: changements
+    if: needs.changements.outputs.fabrication == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container:
