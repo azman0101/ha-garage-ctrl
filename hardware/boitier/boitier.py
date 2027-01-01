@@ -35,7 +35,8 @@ LED_H = .8                     # hauteur d'une LED 0805
 VIS = 2.8                      # passage M2.5
 ECROU, ECROU_H = 5.5, 2.1      # ecrou M2.5 nylon : 5 sur plats, avec jeu
 USB = (13, 7)                  # ouverture : laisse passer le corps du cable
-POCHE = (54, 71, 10.5)          # devant J2 : x debut, x fin, profondeur en plus de MARGE (15 mm libres en tout)
+POCHE = (42, 71, 10.5)         # range les fils devant J2 : x debut, x fin, profondeur en plus de MARGE (15 mm libres en tout)
+PASSAGE = (55, 70)             # encoche du plateau : les fils y montent de la batterie a J2
 Z_PLATEAU = -POTEAU - PLATEAU
 Z_SOL = Z_PLATEAU - JEU_GONFLEMENT - BATTERIE['epaisseur']
 X_BAT = 67.5                   # centre de la batterie, entre x = 45 et x = 90
@@ -85,7 +86,7 @@ def logement():
 
 APPUIS_GAUCHE = [(-6, -2), (-48, -44)]     # y des deux appuis simples, hors du cuivre de l'antenne (x > 2)
 CROCHETS = [(20, 40), (76, 92)]            # x des bourrelets de fermeture, sur les deux grands cotes
-CROCHETS_BAS = [(20, 40)]                  # cote USB : le second generait l'ouverture
+CROCHETS_BAS = [(9, 29)]                   # cote USB : le second generait l'ouverture
 JAMBES = [(47, 1), (92, 1), (47, -1), (92, -1)]
 
 
@@ -119,7 +120,7 @@ def plateau():
     p = contour(JEU, Z_PLATEAU, -POTEAU, poche=False).intersect(pave(HORS_ANTENNE, LX + MARGE, -LY - MARGE, MARGE, -50, 50)
                                                                     .union(pave(38, HORS_ANTENNE, TROUS[0][1] - 4.5, MARGE, -50, 50)))
     p = p.cut(pave(91.5, LX + MARGE + 1, -41, -9, -50, 50))                           # sous l'antenne Thread
-    p = p.cut(pave(POCHE[0] + 1, POCHE[1] - 1, -LY - MARGE - 1, -LY - .5, -50, 50))   # passage des fils
+    p = p.cut(pave(*PASSAGE, -LY - MARGE - 1, -LY - .5, -50, 50))   # passage des fils
     for x, y in TROUS:
         p = p.union(cyl(x, y, 6, -POTEAU, 0))
     for x, y in TROUS:

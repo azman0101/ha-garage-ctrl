@@ -163,7 +163,7 @@ v = [commun(t, o) for o in obstacles]
 dit(max(v) < .5, f'fils de {L} mm rangés : rayon {essais[L][0]:.1f} mm, aucune pièce traversée ({max(v):.2f} mm3)')
 balaye = [commun(t, couvercle.translate((0, 0, float(z)))) for z in np.arange(0, 6, 1)]
 dit(max(balaye) < .01, 'fils : jamais pincés par le couvercle pendant sa descente')
-encoche = pave(b.POCHE[0] + 1, b.POCHE[1] - 1, -LY - MARGE - b.POCHE[2], -LY - .5, b.Z_PLATEAU - 1, 0)
+encoche = pave(*b.PASSAGE, -LY - MARGE - b.POCHE[2], -LY - .5, b.Z_PLATEAU - 1, 0)
 passage = encoche.cut(plateau).val().BoundingBox()
 dit(passage.xlen >= 10 and commun(plateau, encoche) < .01, f'encoche du plateau : {passage.xlen:.0f} mm de large, ouverte vers l’extérieur')
 DOIGT = 16
