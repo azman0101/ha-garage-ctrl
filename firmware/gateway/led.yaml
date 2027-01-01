@@ -1,0 +1,101 @@
+# LED de statut et bouton BOOT. Commun a la carte, au montage d'essai et au test sur PC (test/host.yaml).
+# Eteinte en usage normal. Elle parle au demarrage, en cas de panne et apres un appui sur BOOT.
+substitutions:
+  led_search_s: "120"  # duree d'affichage au demarrage et apres une perte du reseau
+
+esphome:
+  includes:
+    - led.h
+  on_boot:
+    - priority: -100
+      then:
+        - script.execute: {id: led_show, seconds: "${led_search_s}"}
+
+globals:
+  - {id: battery_low, type: bool, initial_value: "false"}  # ecrit par la mesure de batterie
+  - {id: led_i, type: int, initial_value: "0"}
+  - {id: led_motif, type: int, initial_value: "0"}
+  - {id: led_end, type: uint32_t, initial_value: "0"}
+
+script:
+  - id: led_play  # un motif, une fois
+    mode: restart
+    parameters:
+      motif: int
+    then:
+      - lambda: id(led_i) = 0;
+      - while:
+          condition:
+            lambda: return led_step(motif, id(led_i)) > 0;
+          then:
+            - lambda: "if (id(led_i) % 2) id(led)->turn_off(); else id(led)->turn_on();"
+            - delay: !lambda return led_step(motif, id(led_i));
+            - lambda: id(led_i)++;
+      - output.turn_off: led
+  - id: led_show  # l'etat, jusqu'a « connecte » ou la fin du delai
+    mode: restart
+    parameters:
+      seconds: int
+    then:
+      - lambda: id(led_end) = millis() + seconds * 1000; id(led_motif) = LED_SEARCH;
+      - while:
+          condition:
+            lambda: return id(led_motif) != LED_OK && (int32_t) (id(led_end) - millis()) > 0;
+          then:
+            - lambda: id(led_motif) = led_status(id(update_mode).state, id(battery_low), id(thread_link).state);
+            - script.execute: {id: led_play, motif: !lambda "return id(led_motif);"}
+            - script.wait: led_play
+  - id: led_once  # un evenement, puis retour a l'affichage de la mise a jour
+    mode: restart
+    parameters:
+      motif: int
+    then:
+      - script.stop: led_show
+      - script.execute: {id: led_play, motif: !lambda "return motif;"}
+      - script.wait: led_play
+      - if:
+          condition:
+            switch.is_on: update_mode
+          then:
+            - script.execute: {id: led_show, seconds: 900}
+  - id: press  # appui sur BOOT : allumee pendant l'emission
+    parameters:
+      door: int
+    then:
+      - script.stop: led_show
+      - script.stop: led_play
+      - output.turn_on: led
+      - lambda: id(rf_ok) = false;
+      - script.execute: {id: pulse, door: !lambda "return door;"}
+      - output.turn_off: led
+      - if:
+          condition:
+            lambda: return !id(rf_ok);
+          then:
+            - script.execute: {id: led_once, motif: !lambda "return id(battery_low) ? LED_BATTERY : LED_REFUSED;"}
+
+interval:
+  - interval: 30s
+    then:
+      - if:
+          condition:
+            lambda: return id(battery_low) && !id(led_show)->is_running() && !id(led_play)->is_running();
+          then:
+            - script.execute: {id: led_play, motif: !lambda "return LED_BATTERY;"}
+
+binary_sensor:
+  - id: !extend thread_link
+    on_state:
+      - script.execute: {id: led_show, seconds: "${led_search_s}"}
+  # 1 appui = porte 1, 2 appuis = porte 2, 2 s ou plus = afficher l'etat. Tout autre rythme est ignore.
+  - id: !extend boot_button
+    on_multi_click:
+      - timing: [ON for 50ms to 1s, OFF for at least 1s]
+        then:
+          - script.execute: {id: press, door: 1}
+      - timing: [ON for 50ms to 1s, OFF for 50ms to 900ms, ON for 50ms to 1s, OFF for at least 1s]
+        then:
+          - script.execute: {id: press, door: 2}
+      - timing: [ON for at least 2s]
+        then:
+          - script.execute: {id: led_show, seconds: 10}

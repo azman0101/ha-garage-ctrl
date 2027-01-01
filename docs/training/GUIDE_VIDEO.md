@@ -238,7 +238,7 @@ Couverture : **partielle**. Dans le projet : [installer le firmware](../../firmw
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-08-31.
 - **[How to Add a Thread Relay to Home Assistant (100% Local Control)](https://www.youtube.com/watch?v=JO584nduPug&t=22s) (Gevako, EN, 2:19)**
   - Copier le code TLV du réseau Thread dans Home Assistant, puis ajouter un relais ESPHome sur Thread.
-  - Limites : Produit du commerce, configuré par l'outil web du fabricant : ne jamais y coller notre code TLV, qui va dans `secrets.yaml`.
+  - Limites : Produit du commerce, configuré par l'outil web du fabricant : ne jamais y coller notre code TLV, qui va dans `reseau.py`.
   - Passage : [0:22–0:43](https://www.youtube.com/watch?v=JO584nduPug&t=22s) copier le code TLV (transcription)
   - Passage : [1:18–1:43](https://www.youtube.com/watch?v=JO584nduPug&t=78s) ajouter l'appareil (transcription)
   - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2026-04-16.

@@ -7,7 +7,7 @@
 - ESP32-H2-DevKitM-1-**N4S**
 - Émetteur FS1000A marqué 433,92 MHz, antenne soudée : fil droit de 17,3 cm
 - 3 fils femelle-femelle, câble USB-C **avec données**, multimètre
-- Ordinateur avec ESPHome, et les paramètres Thread de Home Assistant
+- Ordinateur avec ESPHome, et le code du réseau Thread de Home Assistant
 
 ## Étapes
 
@@ -25,7 +25,7 @@
 
 ## Résultat attendu
 
-Le journal défile sans redémarrage. La tension est proche de 5 V.
+Le journal défile sans redémarrage. La tension est proche de 5 V. `reseau.py` affiche « Terminé ».
 
 | Date | Version d'ESPHome | Tension J1-14 / J1-13 | Redémarrages en 5 min | Réussi ? |
 |---|---|---|---|---|
