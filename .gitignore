@@ -3,9 +3,9 @@ __pycache__/
 *-backups/
 fp-info-cache
 ~*.lck
-.pio/
 
 hardware/fab/garage-gateway-fabrication.zip
+hardware/fab/*.rpt
 
 .esphome/
 secrets.yaml

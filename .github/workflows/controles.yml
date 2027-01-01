@@ -7,7 +7,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: controles-${{ github.ref }}
+  # main : un groupe par commit, sinon une fusion annule les controles de la precedente
+  group: controles-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -22,11 +23,12 @@ jobs:
       utilisation: ${{ steps.tri.outputs.utilisation }}
       appairage: ${{ steps.tri.outputs.appairage }}
       trames: ${{ steps.tri.outputs.trames }}
-      test_radio: ${{ steps.tri.outputs.test_radio }}
       passerelle: ${{ steps.tri.outputs.passerelle }}
       simulations: ${{ steps.tri.outputs.simulations }}
       fabrication: ${{ steps.tri.outputs.fabrication }}
       boitier: ${{ steps.tri.outputs.boitier }}
+      resistance: ${{ steps.tri.outputs.resistance }}
+      ordres: ${{ steps.tri.outputs.ordres }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false, fetch-depth: 0}
@@ -44,19 +46,20 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/docs/)'      # la page cite ces docs
+          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/gateway/README\.md$|docs/essais/5-portes\.md$|README\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
-          dossier simulations 'hardware/(sim/|docs/[AH]-)'      # autonomie.py lit ces deux docs
+          dossier simulations 'hardware/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
           # Aucun des contrôles suivants ne lit les .md.
           grep -vE '\.md$' "$RUNNER_TEMP/f" > "$RUNNER_TEMP/g" || true
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
-          tri test_radio 'firmware/came-test/[^/]+$'
-          tri passerelle '(home-assistant/|firmware/(gateway/([^/]+$|components/)|came-test/came\.h$))'
+          tri trames 'firmware/gateway/(came(_tx)?\.h|test/[^/]+$)'
+          tri passerelle 'firmware/gateway/([^/]+\.(yaml|h)$|components/)'
+          tri ordres '(home-assistant/|firmware/gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$))'
           tri appairage 'firmware/gateway/(components/|reseau\.py|test/thread/)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
+          tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
 
   trames:
     name: Trames CAME
@@ -68,7 +71,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false}
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends rtl-433=23.11-1build1
-      - run: python3 firmware/came-test/test/check.py
+      - run: python3 firmware/gateway/test/check_came.py
       - run: python3 firmware/gateway/test/check.py
 
   videos:
@@ -87,7 +90,7 @@ jobs:
   ordres:
     name: Ordres en retard, LED et BOOT
     needs: changements
-    if: needs.changements.outputs.passerelle == 'true' || needs.changements.outputs.trames == 'true'
+    if: needs.changements.outputs.ordres == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -121,27 +124,6 @@ jobs:
           git -C "$RUNNER_TEMP/ot" submodule update -q --init --recursive --depth 1 third_party/mbedtls/repo
       - run: cmake -GNinja -S firmware/gateway/test/thread -B "$RUNNER_TEMP/b" -DOPENTHREAD="$RUNNER_TEMP/ot" && ninja -C "$RUNNER_TEMP/b" carte routeur
       - run: python3 firmware/gateway/test/thread/test_appairage.py "$RUNNER_TEMP/b"
-
-  test-radio:
-    name: Test radio ${{ matrix.cible }}
-    needs: changements
-    if: needs.changements.outputs.test_radio == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        cible: [esp32, esp32s3, esp32c3, esp32h2]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with: {python-version: "3.13"}
-      - name: Libérer le disque (la chaîne H2 occupe plus de 10 Go)
-        if: matrix.cible == 'esp32h2'
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc && df -h /
-      - run: pip install -q platformio==6.2.0
-      - run: pio run -d firmware/came-test -e ${{ matrix.cible }}
 
   passerelle:
     name: Passerelle ${{ matrix.config }}
@@ -210,7 +192,7 @@ jobs:
   resistance:
     name: Résistance du boîtier ${{ matrix.forme }}
     needs: changements
-    if: needs.changements.outputs.boitier == 'true'
+    if: needs.changements.outputs.resistance == 'true'
     strategy:
       fail-fast: false
       matrix: {forme: [actuel, galet]}

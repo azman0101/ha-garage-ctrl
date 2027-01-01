@@ -8,9 +8,11 @@ Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
 |---|---|
 | `devkit-h2.yaml` | Montage d'essai, avant de commander la carte |
 | `garage-gateway.yaml` | Carte définitive : ajoute batterie et détection USB |
-| `common.yaml`, `came_tx.h`, [`came.h`](../came-test/came.h) | Partie commune |
+| `common.yaml`, `came_tx.h`, `came.h` | Partie commune |
 | `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
 | `led.yaml`, `led.h` | LED de statut et bouton BOOT |
+| `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus après 5 s |
+| `board.h` | Veille et port USB de la carte |
 
 Usage, LED, changement de réseau : [utiliser la passerelle](../../docs/utilisation/README.md).
 
@@ -85,7 +87,7 @@ homeassistant:
 
 ## Apprendre aux moteurs
 
-Suivre [l'essai sur la ZL56](../came-test/README.md#essai-sur-la-zl56) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
+Suivre l'[essai 5](../../docs/essais/5-portes.md) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
 
 Actions dans Home Assistant (Outils de développement) :
 
@@ -105,6 +107,7 @@ Actions dans Home Assistant (Outils de développement) :
 ## Vérifier sur PC
 
 ```bash
+python3 test/check_came.py    # trames relues par rtl_433, un outil indépendant (demande gcc et rtl_433)
 python3 test/check.py         # émission radio (demande g++)
 python3 test/test_order.py    # âge et usage unique des ordres (demande g++)
 esphome compile test/host.yaml && python3 test/test_led.py   # motifs, BOOT et coût de la LED (Python d'ESPHome)

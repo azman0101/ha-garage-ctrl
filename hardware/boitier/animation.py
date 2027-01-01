@@ -10,7 +10,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from ouverture import PIVOT, ouverture
+from ouverture import PIVOT, doux, ouverture
 
 SRC, IMG = sys.argv[1:3]
 BORNES = [int(x) for x in sys.argv[3:5]] or None
@@ -37,12 +37,6 @@ for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fo
 m = bpy.data.materials.new('encre'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
 em = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = (.02, .03, .05, 1); so = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], so.inputs[0])
 txt.materials.append(m); txt.size = .031; txt.align_x = 'CENTER'; TITRE.parent = cam; TITRE.location = (0, -.215, -1); TITRE.visible_shadow = False
-
-
-def doux(t, a, b):
-    """0 avant a, 1 apres b, sans a-coup."""
-    u = min(1, max(0, (t - a) / (b - a)))
-    return u * u * (3 - 2 * u)
 
 
 TITRES = [(0, '1. Poser la batterie dans le fond, fils vers l’encoche'), (3, '2. Tenir la carte au-dessus : 75 mm de fil au moins'),

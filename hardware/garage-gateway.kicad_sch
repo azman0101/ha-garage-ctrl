@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "ha_garage_gen") (generator_version "8.0") (uuid "df672c0f-9cad-5d04-ba99-75c55c95213a") (paper "A3")
-(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "B.1") (comment 1 "Genere par scripts/gen_schematic.py"))
+(title_block (title "Passerelle Thread - CAME 433,92 MHz") (rev "B.1") (comment 1 "Genere par scripts/gen_schematic.py"))
 (lib_symbols (symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 		(pin_names
 			(offset 1.016)

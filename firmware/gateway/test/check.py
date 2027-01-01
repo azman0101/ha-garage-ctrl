@@ -38,7 +38,7 @@ inline int rmt_del_channel(int *) { F("delch"); }
 inline int rmt_del_encoder(int *) { F("delenc"); }
 ''')
 open(T + '/m.cpp', 'w').write('#include "came_tx.h"\nint main(int c,char**v){return came_transmit(came_pack(strtoul(v[1],0,16),atoi(v[2])),10,11)?0:1;}')
-sp.run(['g++', '-std=c++20', '-Wall', '-Werror', '-I', T, '-I', H, '-I', H + '/../came-test', T + '/m.cpp', '-o', T + '/m'], check=True)
+sp.run(['g++', '-std=c++20', '-Wall', '-Werror', '-I', T, '-I', H, T + '/m.cpp', '-o', T + '/m'], check=True)
 
 def run(code, bits, fail=''):
     r = sp.run([T + '/m', code, str(bits)], capture_output=True, text=True, env={'FAIL': fail})

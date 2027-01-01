@@ -46,15 +46,13 @@ Entre trous de **pastilles**, la règle monte à 0,45 mm, limite publiée par [J
 
 ## Contrôles automatiques
 
-[`.github/workflows/controles.yml`](../../.github/workflows/controles.yml) les relance sur chaque PR et sur `main`, sans rien publier :
+[`.github/workflows/controles.yml`](../../.github/workflows/controles.yml) les lance sur chaque PR et sur `main`, sans rien publier. Un contrôle ne tourne que si ses fichiers ont changé. Chaque étape y est une commande à relancer telle quelle en local. Pour la carte :
 
-| Tâche | Échoue si | En local |
-|---|---|---|
-| Trames CAME | une durée émise ou l'ordre d'alimentation change | `python3 firmware/came-test/test/check.py` et `firmware/gateway/test/check.py` |
-| Guide vidéo | la source, le guide et les sections vidéo ne concordent plus, ou un lien interne est mort | `python3 -m unittest discover -s scripts/tests && python3 scripts/verify_videos.py check` |
-| Compilation | une des 4 cibles du test radio ou des 2 configurations ESPHome ne compile plus | `pio run -e esp32h2`, `esphome compile devkit-h2.yaml` |
-| Simulations | une mesure manque ou sort de sa plage | `python3 hardware/sim/check_sims.py` |
-| Fabrication | ERC/DRC en erreur, avertissement nouveau, ou fichier publié différent de la carte | `./hardware/scripts/archive_fab.sh && /usr/bin/python3 hardware/scripts/check_fab.py` |
+```bash
+./hardware/scripts/archive_fab.sh && /usr/bin/python3 hardware/scripts/check_fab.py
+```
+
+Échec si l'ERC ou le DRC signale une erreur ou un avertissement nouveau, ou si un fichier publié ne correspond plus à la carte.
 
 Restent manuels : stock de U1, polarité de J2, empreintes imprimées à l'échelle 1:1.
 
@@ -73,7 +71,7 @@ Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pât
 | `garage-gateway-gerbers.zip` | Carte nue et pochoir, montage à la main | Toutes les pastilles CMS |
 | `garage-gateway-gerbers-assemblage.zip` | **Assemblage partiel** par le fabricant | Sans U1 ni R18, qu'il ne pose pas |
 
-Une carte déjà commandée nue n'est pas concernée. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
+**Assemblage partiel : ne pas envoyer le premier ZIP.** La pâte refondue sur U1 gênerait la pose du module.
 
 ## Commande
 
@@ -95,12 +93,12 @@ Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#exp
 | Demi-trous (castellated) | Non : ils sont sur le module, pas sur la carte |
 | Vias borgnes ou bouchés, bords métallisés | Non |
 | Vias | Recouverts (tented) |
-| Pochoir | Acier inox, **face avant seule**, 0,12 mm, sans cadre |
-| Assemblage | Non, ou partiel (voir plus bas) |
+| Assemblage | Partiel (voir plus bas) |
+| Pochoir | Aucun. Pour une carte nue seulement : acier inox, **face avant seule**, 0,12 mm, sans cadre |
 
 **Livraison en France** : l'envoi part de Chine. Choisir de préférence une livraison **DDP**, où taxes et frais sont réglés à la commande. Sinon s'ajoutent la TVA (20 %), 3 € par code douanier, 2 € par ligne de déclaration et l'avance de frais du transporteur (15 € ou plus chez DHL et FedEx).
 
-### Option : assemblage partiel par JLCPCB
+### Assemblage partiel par JLCPCB
 
 Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 

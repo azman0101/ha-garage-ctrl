@@ -30,7 +30,7 @@
 
 | Problème | Essayer |
 |---|---|
-| La lumière ne devient pas fixe | Se tenir à 1–3 m, vérifier DATA et l'antenne. Sinon, [code 12 bits](../../firmware/came-test/README.md#essai-sur-la-zl56) |
+| La lumière ne devient pas fixe | Se tenir à 1–3 m, vérifier DATA et l'antenne. Sinon, dans Home Assistant : action `esphome.garage_gateway_set_code`, `door: 1`, `code` de 3 chiffres hexa (12 bits), puis réapprendre |
 | Appris, mais portée faible | Fil d'antenne droit de 17,3 cm, 5 V présent. La carte finale aura une autre antenne |
 | Une ancienne télécommande ne marche plus | Arrêter. La réapprendre avec la notice du moteur |
 | La porte bouge sans ordre | **Débrancher la carte.** Noter l'heure et le journal |

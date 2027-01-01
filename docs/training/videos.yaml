@@ -77,7 +77,7 @@ steps:
   C1:
     title: "Commander l'assemblage chez JLCPCB"
     phase: commande
-    doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-jlcpcb"}
+    doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb"}
     coverage: covered
     videos: ["0RzE770XXYA", "ml03PUSPxDk"]
     references: [jlcpcb_bom]

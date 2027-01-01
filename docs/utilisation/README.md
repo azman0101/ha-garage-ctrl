@@ -55,17 +55,7 @@ La commande part 1 s après le dernier relâchement. La LED est allumée pendant
 
 `reseau.py --effacer` oublie le réseau, mais d'anciennes données peuvent rester lisibles dans la mémoire flash. D'où `erase_flash` avant de donner la carte.
 
-## Ce qui a changé
-
-| | Avant | Maintenant |
-|---|---|---|
-| Code du réseau Thread | Écrit dans un fichier, puis compilé dans le firmware | Envoyé par USB, sans fichier |
-| Changer de réseau | 4 étapes : modifier `secrets.yaml`, ajouter `force_dataset`, compiler, charger. Sans `force_dataset`, [ESPHome garde l'ancien réseau](https://github.com/esphome/esphome/blob/2026.12.3/esphome/components/openthread/openthread_esp.cpp) et ne le dit que dans le journal | 1 commande |
-| Situations signalées par la LED | 1 : émission | 5 états, plus l'émission au bouton BOOT |
-| Savoir si la carte est connectée | Journal par USB | Tenir BOOT 2 s |
-| Ordre refusé | Message dans Home Assistant | Idem, et la LED scintille |
-
-**Points encore gênants**
+## Points encore gênants
 
 - L'installation demande un ordinateur, une ligne de commande et un redémarrage de Home Assistant. Cela se fait une fois.
 - La LED ne distingue pas « aucun réseau » de « réseau introuvable » : un motif de plus serait difficile à retenir.
@@ -90,4 +80,4 @@ Protections, toutes essayées sur PC :
 
 ## Coût de la LED
 
-Calculé, pour 1,4 mA dans la LED : environ **6 mAh par an, soit 0,4 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 9 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.
+Calculé, pour 1,5 mA dans la LED : environ **6 mAh par an, soit 0,4 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 10 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.

@@ -183,7 +183,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardwar
 
 ### C1 – Commander l'assemblage chez JLCPCB
 
-Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-jlcpcb).
+Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb).
 
 **Attention :** envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos.
 

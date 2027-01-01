@@ -8,8 +8,8 @@ mkdir -p "$O" docs/img
 kicad-cli sch erc $N.kicad_sch --severity-error --exit-code-violations -o fab/erc.rpt
 kicad-cli pcb drc $N.kicad_pcb --severity-error --schematic-parity --exit-code-violations -o fab/drc.rpt
 kicad-cli pcb export gerbers $N.kicad_pcb -o "$T/" --layers F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts --subtract-soldermask --no-x2
-kicad-cli pcb export drill $N.kicad_pcb -o "$T/" --format excellon --excellon-units mm --excellon-zeros-format decimal --excellon-separate-th --generate-map --map-format gerberx2
-rm -f "$O/$N-gerbers.zip"; (cd "$T" && python3 -m zipfile -c out.zip $(ls *.g* *.drl | grep -v drl_map | grep -v gbrjob)) ; cp "$T/out.zip" "$O/$N-gerbers.zip"
+kicad-cli pcb export drill $N.kicad_pcb -o "$T/" --format excellon --excellon-units mm --excellon-zeros-format decimal --excellon-separate-th
+rm -f "$O/$N-gerbers.zip"; (cd "$T" && python3 -m zipfile -c out.zip $(ls *.g* *.drl | grep -v gbrjob)) ; cp "$T/out.zip" "$O/$N-gerbers.zip"
 # Meme dossier, mais sans pate sur les pieces que le fabricant ne pose pas (U1, R18)
 mkdir "$T/a"; PYTHONPATH=scripts ${KIPY:-/usr/bin/python3} scripts/gen_pate.py "$T/a/$N.kicad_pcb"
 kicad-cli pcb export gerbers "$T/a/$N.kicad_pcb" -o "$T/a/" --layers F.Paste --subtract-soldermask --no-x2
@@ -22,7 +22,6 @@ with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst,'w') as b:
 PY
 PYTHONPATH=scripts ${KIPY:-/usr/bin/python3} scripts/gen_assemblage.py
 kicad-cli sch export pdf $N.kicad_sch -o docs/schema.pdf
-kicad-cli sch export netlist $N.kicad_sch -o fab/$N.net
 kicad-cli pcb export pdf $N.kicad_pcb -o docs/implantation.pdf --layers F.Fab,F.Mask,F.Silkscreen,Edge.Cuts --mode-single --black-and-white
 for s in top bottom; do kicad-cli pcb render $N.kicad_pcb -o docs/img/$s.png --side $s -w 2400 --height 1300 --zoom 1.6 --quality basic; done
 python3 -m zipfile -l "$O/$N-gerbers.zip"

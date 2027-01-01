@@ -3,16 +3,16 @@
 # requires-python = ">=3.10"
 # dependencies = ["yt-dlp[default]", "pyyaml"]
 # ///
-"""Récupère métadonnées et transcriptions des vidéos du guide, puis commit et push.
+"""Récupère métadonnées et transcriptions des vidéos du guide.
 
   uv run scripts/fetch_videos.py
   uv run scripts/fetch_videos.py --cookies-from-browser firefox   # si YouTube demande de se connecter
 
 Sans uv : pip install "yt-dlp[default]" pyyaml, puis python3 scripts/fetch_videos.py
-Tout arrêt (blocage, erreur, Ctrl+C) commit et pousse ce qui est déjà récupéré ; relancer reprend la suite.
-Les cookies ne sont ni copiés ni commités.
+Ce qui est récupéré reste dans docs/training/transcripts ; après un arrêt, relancer reprend la suite.
+Rien n'est envoyé sur GitHub. Les cookies ne sont pas copiés.
 """
-import argparse, json, os, signal, subprocess, sys, tempfile, time
+import argparse, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 
 import yaml
@@ -20,17 +20,11 @@ import yaml
 RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs/training/videos.yaml"
 SORTIE = RACINE / "docs/training/transcripts"
-BRANCHE = "docs/videos-apprentissage"
 CHAMPS = ("id", "title", "channel", "duration", "upload_date", "language", "availability", "chapters", "description")
 BLOCAGE = ("not a bot", "Sign in to confirm", "HTTP Error 429", "Too Many Requests")
 
 ATTENTES = (60,)  # secondes avant de réessayer une vidéo refusée
 BLOCAGES_MAX = 3  # vidéos refusées de suite avant l'arrêt : une seule ne doit pas bloquer les autres
-
-
-def git(*a, capture=False):
-    r = subprocess.run(["git", "-C", str(RACINE), *a], check=True, text=True, stdout=subprocess.PIPE if capture else None)
-    return r.stdout.strip() if capture else None
 
 
 def yt_dlp(args, cookies):
@@ -152,7 +146,7 @@ def recuperer_tout(videos, cookies, pause):
             print(f"[{n}/{len(videos)}] {etat:7} {i} {v['title'][:50]} ({detail})", flush=True)
             if etat != "bloque" or attente is None:
                 break
-            print(f"    Refus de YouTube : nouvel essai dans {attente} s (Ctrl+C : arrêter et envoyer l'acquis)", flush=True)
+            print(f"    Refus de YouTube : nouvel essai dans {attente} s (Ctrl+C : arrêter)", flush=True)
             time.sleep(attente)
         refus = refus + 1 if etat == "bloque" else 0
         if refus == BLOCAGES_MAX:
@@ -161,67 +155,28 @@ def recuperer_tout(videos, cookies, pause):
         time.sleep(pause)
 
 
-def publier(faits, total):
-    """Commit puis push de l'acquis. Un push raté laisse le commit en local, envoyé au prochain lancement."""
-    chemin = str(SORTIE.relative_to(RACINE))
-    try:
-        if any(SORTIE.glob("*.json")):
-            git("add", "--", f"{chemin}/*.json", *([f"{chemin}/*.txt"] if any(SORTIE.glob("*.txt")) else []))
-            if git("diff", "--cached", "--name-only", "--", chemin, capture=True):
-                git("commit", "-q", "-m", f"Ajoute les transcriptions et metadonnees video ({faits}/{total})", "--", chemin)
-        if git("log", "--oneline", f"origin/{BRANCHE}..HEAD", "--", chemin, capture=True):
-            git("push", "origin", BRANCHE)
-            print("Envoyé sur la PR 16.")
-        return True
-    except subprocess.CalledProcessError as e:
-        print(f"\nÉchec de git {e.cmd[3]}. Rien n'est perdu : les fichiers sont dans {chemin}. Corriger puis relancer.")
-        return False
-
-
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     c = p.add_mutually_exclusive_group()
     c.add_argument("--cookies-from-browser", metavar="NAVIGATEUR", help="firefox, chrome, edge, safari…")
     c.add_argument("--cookies", metavar="FICHIER", help="fichier cookies.txt")
     p.add_argument("--pause", type=float, default=5, help="secondes entre deux vidéos (5)")
-    p.add_argument("--no-push", action="store_true", help="ni commit ni push")
     a = p.parse_args()
     sys.stdout.reconfigure(errors="replace")
     cookies = (["--cookies-from-browser", a.cookies_from_browser] if a.cookies_from_browser else
                ["--cookies", str(Path(a.cookies).expanduser().resolve())] if a.cookies else [])
 
-    if not a.no_push:
-        if git("branch", "--show-current", capture=True) != BRANCHE:
-            sys.exit(f"Se placer d'abord sur la branche de la PR 16 : git switch {BRANCHE}")
-        try:
-            git("pull", "--ff-only", "origin", BRANCHE)
-        except subprocess.CalledProcessError:
-            print("Mise à jour de la branche impossible ; la récupération continue.")
-
     videos = {i: v for i, v in yaml.safe_load(SOURCE.read_text(encoding="utf-8"))["videos"].items() if v["status"] == "active"}
     SORTIE.mkdir(exist_ok=True)
-    def stop(*_):
-        raise KeyboardInterrupt
-    for nom in ("SIGTERM", "SIGHUP"):  # arrêt du processus, fermeture du terminal
-        if hasattr(signal, nom):
-            signal.signal(getattr(signal, nom), stop)
-    publie = True
     try:
         recuperer_tout(videos, cookies, a.pause)
     except KeyboardInterrupt:
         print("\nInterrompu.")
-    finally:
-        for nom in ("SIGINT", "SIGTERM", "SIGHUP"):  # ne pas couper le commit
-            if hasattr(signal, nom):
-                signal.signal(getattr(signal, nom), signal.SIG_IGN)
-        faits = sum(map(terminee, videos))
-        reste = [i for i in videos if not terminee(i)]
-        if reste:
-            print(f"\nReste à récupérer : {', '.join(reste)}")
-        print(f"\n{faits}/{len(videos)} vidéos terminées, dont {len(list(SORTIE.glob('*.txt')))} transcriptions.", flush=True)
-        if not a.no_push:
-            publie = publier(faits, len(videos))
-    return 0 if publie and faits == len(videos) else 1
+    reste = [i for i in videos if not terminee(i)]
+    if reste:
+        print(f"\nReste à récupérer : {', '.join(reste)}")
+    print(f"\n{len(videos) - len(reste)}/{len(videos)} vidéos terminées, dont {len(list(SORTIE.glob('*.txt')))} transcriptions.")
+    return 1 if reste else 0
 
 
 if __name__ == "__main__":

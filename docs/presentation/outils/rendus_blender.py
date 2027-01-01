@@ -196,8 +196,6 @@ T=set(PIECES); RECU=T-{'U1','J2'}; SANS=T-{'U1'}; U1S=('haut','bas','cote')   # 
 def v_dessus():   # vue droite de 108 x 54 mm, pour la carte cliquable
     montrer(T,(*U1S,'j2')); viser(P(50,25),150,-90,90); cam.rotation_euler=(0,0,0); cam.data.type='ORTHO'; cam.data.ortho_scale=108; cam.data.dof.aperture_fstop=99; sc.render.resolution_x,sc.render.resolution_y=1600,800
 def v_recue():   montrer(RECU); viser(P(50,27),182,-70,50)
-def v_eclatee():
-    montrer(T); lever('U1',26); lever('J2',18); viser(P(56,24,9),178,-66,32)
 def v_finale():  montrer(T,('bat_branchee','j2',*U1S)); viser(P(54,40),205,-66,46)
 def v_u1_aligner(): montrer(T,('j2',)); lever('U1',5.5); viser(P(88,24,4),58,-152,34)
 def v_u1_coins(): montrer(T,('j2','coins','fer_coin','etain_coin')); viser(P(88.5,17,2),44,118,44)

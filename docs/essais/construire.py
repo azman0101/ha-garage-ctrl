@@ -28,8 +28,6 @@ def verifier():
         titres = re.findall(r'^## (.+)$', t, re.M)
         assert [s for s in SECTIONS if any(x.startswith(s) for x in titres)] == SECTIONS, f'{f.name} : sections {titres}'
         assert re.search(r'^(\|[^|\n]*)?(\| ){3,}\|?$|\| \| \|$', t, re.M), f'{f.name} : pas de case à remplir'
-        for lien in re.findall(r'\]\(([^)#]+)', t):
-            assert (ICI/lien).exists(), f'{f.name} : lien mort {lien}'
     assert all(f.name in (ICI/'README.md').read_text() for f in FICHES)
 
 

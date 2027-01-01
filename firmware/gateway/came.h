@@ -4,6 +4,7 @@
 #include <stdint.h>
 
 #define CAME_TE_US 320
+#define CAME_REPEATS 20  // ~1 s en 24 bits
 #define CAME_MAX_SEG 50  // 2 (synchro + depart) + 2 * 24 bits
 
 typedef struct { uint8_t level; uint32_t us; } came_seg_t;
