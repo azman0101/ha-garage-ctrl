@@ -32,7 +32,7 @@ python3 hardware/boitier/verifier.py    # collisions, ouvertures, zones radio, b
 
 - **PETG**, 4 périmètres et remplissage à 100 % : [pourquoi](#matériau-et-résistance).
 - Impression dans l'orientation des fichiers, sans support. Le couvercle est à l'envers, face extérieure sur le plateau.
-- 4 vis M2.5 × 8 et 4 écrous M2.5, **en nylon**. Les écrous se logent sous le plateau. Le plafond de leur logement s'imprime sur 1,6 mm dans le vide : repasser un foret de 2,8 mm si la vis force.
+- 4 vis M2.5 × 8 et 4 écrous M2.5, **en nylon**. Les écrous se logent sous le plateau. Le plafond de leur logement s'imprime dans le vide autour du trou : repasser un foret de 2,8 mm si la vis force.
 - **Couvercle clair** (blanc ou gris clair), sinon les LED ne se voient pas : [pourquoi](#led-à-travers-la-paroi).
 - Ordre : écrous et carte sur le plateau, batterie dans le fond, **fiche dans J2 pendant que la carte est tenue au-dessus**, plateau dans le fond, couvercle. Une fois la carte en place, il n'y a plus la place pour les doigts.
 - Caler la batterie avec un peu de mousse, sans la serrer.
@@ -117,11 +117,11 @@ Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://w
 |---|---|---|
 | Fermer ou ouvrir, paroi du fond | × 3,3 / **× 1,9** | × 3,3 / **× 1,9** |
 | Fermer ou ouvrir, lèvre du couvercle | × 3,9 / × 2,3 | × 3,7 / × 2,1 |
-| **Pousser 40 N sur la prise USB : pied des poteaux** | **environ × 1 / moins de 1** | **idem** |
+| Pousser 40 N sur la prise USB : pied des poteaux | × 7 / × 4 | × 7 / × 4 |
 | Appuyer 30 N au milieu du couvercle | × 3,6 / × 3,2 | × 7 / × 6 |
 | Appuyer sur BOOT | × 9 / × 7 | × 9 / × 7 |
 
-- **Point faible : le pied des quatre poteaux.** Le logement d'écrou (2,1 mm) traverse toute l'épaisseur du plateau (2 mm) : le poteau ne tient que par un anneau d'environ 0,25 mm. Vis serrées, l'écrou aide sans doute, mais ce n'est pas calculé. **Tenir la carte en branchant l'USB, sans forcer.**
+- **Les poteaux de la carte ont une collerette** de 9 mm de diamètre et 1,5 mm de haut : le logement d'écrou traverse le plateau, et c'est elle qui relie le poteau au reste. Près de la vis H1, elle est rognée pour rester à 5 mm du cuivre de l'antenne.
 - **En ASA, ouvrir le boîtier rarement** : la marge des crochets passe sous 2.
 - **Le couvercle actuel est souple** : 30 N au milieu le creusent de 1,3 mm en PETG, contre 0,4 mm pour le galet. Le poussoir touche BOOT dès 12 N et le déclenche vers 90 N, soit la force de fermeture. Pour le galet : 37 N, puis plus de 200 N.
 - **Rien ne force en permanence sur les crochets** : une fois le boîtier fermé, il reste 0,25 mm de jeu autour d'eux. Le plastique n'a donc pas de raison de se détendre à cet endroit.
@@ -130,7 +130,7 @@ Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://w
 
 - Pièces supposées pleines, sans défaut, à température ambiante. Une impression creuse ou mal collée tient moins.
 - Calcul linéaire : les 90 N et 200 N sont des ordres de grandeur.
-- Un maillage plus fin change peu la marge des crochets (moins de 5 %). Celle des poteaux baisse encore (de 2,0 à 1,2 en PETG) : ne retenir que l'ordre de grandeur.
+- Un maillage plus fin change de moins de 10 % les marges des crochets et des poteaux.
 - **Pas simulé** : chute, vieillissement, échauffement pendant la charge, gonflement de la batterie. Les formes bloc et technique n'ont pas été calculées.
 
 ## Trois allures

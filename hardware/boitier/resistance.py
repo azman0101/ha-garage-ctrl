@@ -148,15 +148,14 @@ class Piece:
         return vm.max(), max(zz.max(), 0)
 
 
-def bilan(nom, vm, zz, par_force, connu=False):
-    """Marge de chaque matiere ; seul le PETG, retenu, doit atteindre MARGE_MIN. `connu` : point faible documente, signale sans bloquer. Force imposee : contrainte independante de E. Deplacement impose : proportionnelle a E."""
+def bilan(nom, vm, zz, par_force):
+    """Marge de chaque matiere ; seul le PETG, retenu, doit atteindre MARGE_MIN. Force imposee : contrainte independante de E. Deplacement impose : proportionnelle a E."""
     t = []
     for m, (e, plat, couche, *_) in MATIERES.items():
         k = 1 if par_force else e
         t.append((m, vm * k, zz * k, min(plat / (vm * k), couche / max(zz * k, 1e-9))))
     for m, v, z, marge in t: print(f'       {m:5} {v:5.1f} MPa, {z:4.1f} MPa entre couches : marge × {marge:.1f}')
     petg = next(marge for m, *_, marge in t if m == 'PETG')
-    if connu: print(f'FAIBLE {nom} : point faible connu, voir la doc G'); return
     dit(petg >= MARGE_MIN, f'{nom} : le PETG garde une marge de {MARGE_MIN} ou plus')
 
 
@@ -249,7 +248,7 @@ def prise():
     vm, zz = p.contraintes([(x - 4, x + 4, y - 4, y + 4, -.8, 1) for x, y in b.TROUS])
     k = 40 / p.r[p.ddl[tetes, 1]].sum()
     print(f'     poteaux : pire point {p.pire[1].round(1)}')
-    bilan('poteaux de la carte, 40 N sur la prise USB', vm * k, zz * k, True, connu=True)
+    bilan('poteaux de la carte, 40 N sur la prise USB', vm * k, zz * k, True)
 
 
 if __name__ == '__main__':

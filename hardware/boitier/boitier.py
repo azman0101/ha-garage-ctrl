@@ -38,6 +38,7 @@ LANGUETTE = (6, 19, .8)        # BOOT : largeur, longueur, fente
 LED_H = .8                     # hauteur d'une LED 0805
 VIS = 2.8                      # passage M2.5
 ECROU, ECROU_H = 5.5, 2.1      # ecrou M2.5 nylon : 5 sur plats, avec jeu
+COLLERETTE = (9, 1.5)          # pied des poteaux : diametre, hauteur. Le logement d'ecrou traverse le plateau : sans elle, le poteau ne tient plus
 USB = (13, 7)                  # ouverture : laisse passer le corps du cable
 POCHE = (54, 71, 10.5)          # devant J2 : x debut, x fin, profondeur en plus de MARGE (15 mm libres en tout)
 Z_PLATEAU = -POTEAU - PLATEAU
@@ -189,6 +190,7 @@ def plateau():
     p = p.cut(pave(POCHE[0] + 1, POCHE[1] - 1, -LY - MARGE - 1, -LY - .5, -50, 50))   # passage des fils
     for x, y in TROUS:
         p = p.union(cyl(x, y, 6, -POTEAU, 0))
+        p = p.union(cyl(x, y, COLLERETTE[0], Z_PLATEAU, -POTEAU + COLLERETTE[1]).intersect(pave(40.1, 150, -99, 50, -50, 50)))      # rognee pres de H1 : a 5 mm du cuivre de l'antenne
     for x, y in TROUS:
         p = p.cut(cyl(x, y, VIS, -50, 1))
         p = p.cut(cq.Workplane('XY', origin=(x, y, Z_PLATEAU)).polygon(6, ECROU / .8660254).extrude(ECROU_H))
