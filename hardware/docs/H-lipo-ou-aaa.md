@@ -38,7 +38,7 @@ Pour tenir 6 mois, la carte doit consommer au plus **180 µA** avec la LiPo de 1
 | Recharge | Câble USB, sans ouvrir | Ouvrir, sortir les piles | Ouvrir, sortir les piles | Ouvrir, sortir les piles |
 | Peut rester branchée | Oui, sur chargeur | Non | Non | Non |
 | Risque | Feu si percée, écrasée ou surchargée. Protégée | Court-circuit : chaleur. Pas de feu de lithium | Comme 2 AAA | Comme 2 AAA |
-| Épaisseur du logement | 6,5 mm, plus 2 mm pour le gonflement | 12 mm | 12 mm | 12 mm |
+| Épaisseur du logement | 6,5 mm, plus 1,5 mm pour le gonflement | 12 mm | 12 mm | 12 mm |
 
 - **Tensions limites** : l'ESP32-H2 demande 3,0 V au moins, le MICRF113 1,8 V. C'est donc le H2 qui décide. Au pire moment, quand les deux radios émettent sur des piles presque vides, il reste 3,05 V avec 3 AAA : ça passe de peu.
 - **4 AAA sur la carte actuelle** : juste chargées, elles montent à 5,8 V, pour un maximum de 6 V au régulateur. Trop juste.
