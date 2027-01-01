@@ -125,7 +125,7 @@ for k,(a,b,c_,d) in FR.items():
     out.append(f'(rectangle (start {a} {b}) (end {c_} {d}) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid {q(U("fr"+k))}))'); text(K.BLOCKS[k],a+3,b+5)
 for c in K.P: place(c,*POS[c['ref']])
 sch=f'''(kicad_sch (version 20231120) (generator "ha_garage_gen") (generator_version "8.0") (uuid {q(ROOT)}) (paper "A3")
-(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "B") (comment 1 "Genere par scripts/gen_schematic.py"))
+(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "B.1") (comment 1 "Genere par scripts/gen_schematic.py"))
 (lib_symbols {chr(10).join(libs.values())})
 {chr(10).join(out)}
 (sheet_instances (path "/" (page "1"))))'''

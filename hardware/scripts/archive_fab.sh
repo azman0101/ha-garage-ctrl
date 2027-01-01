@@ -7,7 +7,7 @@ rm -f "$A"   # en cas d'echec, pas d'ancienne archive qui passerait pour la nouv
 LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
 ./scripts/export_fab.sh >"$LOG" 2>&1 || { cat "$LOG"; echo "ECHEC de l'export : aucune archive creee (voir fab/erc.rpt et fab/drc.rpt)" >&2; exit 1; }
 python3 - "$A" <<'PY'
-import csv,hashlib,io,subprocess,sys,zipfile
+import csv,hashlib,io,re,subprocess,sys,zipfile
 N='garage-gateway'; G=f'fab/jlcpcb/{N}-gerbers.zip'
 GA=f'fab/jlcpcb/{N}-gerbers-assemblage.zip'
 F={f'{N}-gerbers.zip':G,f'{N}-gerbers-assemblage.zip':GA,f'seeed/{N}-assembly-drawing.pdf':'docs/implantation.pdf'}
@@ -28,7 +28,8 @@ git=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True).stdout.s
 src=['garage-gateway.kicad_pcb','garage-gateway.kicad_sch','garage-gateway.kicad_pro','garage-gateway.kicad_dru','scripts','lib']
 v=(git('rev-parse','--short','HEAD') or 'inconnue')+(' + modifications non enregistrees' if git('status','--porcelain','--',*src) else '')
 D={k:open(p,'rb').read() for k,p in F.items()}
-m=f'''Archive de fabrication garage-gateway
+rev=re.search(r'gateway - (rev [\w.]+)"',open('garage-gateway.kicad_pcb').read())[1]   # texte du dos de la carte
+m=f'''Archive de fabrication garage-gateway, {rev}
 Version git : {v}
 {len(refs[0])} pieces a assembler. A souder a la main : U1 et J2.
 

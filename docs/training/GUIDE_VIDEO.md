@@ -43,7 +43,7 @@ Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/docs/D-s
 
 ### S2 – Souder les bords de U1
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 2](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 - **[SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32)**
   - Demi-trous d'un module radio : étamer une pastille, aligner et fixer le module, souder le reste, nettoyer, puis retirer un pont à la tresse.
@@ -61,7 +61,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 2](../../hardwar
 
 ### S3 – Souder la pastille centrale de U1
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 2](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai.
 
@@ -81,7 +81,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 2](../../hardwar
 
 ### S4 – Souder le connecteur de batterie J2
 
-Couverture : **partielle**. Dans le projet : [assemblage, étape 3](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **partielle**. Dans le projet : [assemblage, étape 2](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** souder J2 sans batterie branchée.
 
@@ -106,7 +106,7 @@ Couverture : **partielle**. Dans le projet : [assemblage, étape 3](../../hardwa
 
 ### S5 – Inspecter et retirer un pont
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 - **[Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12)**
   - Couper un petit morceau de tresse, ajouter du flux, garder la panne étamée et assez large, ne jamais tirer sur une tresse collée.
@@ -123,7 +123,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardwar
 
 ### S6 – Chercher un court-circuit
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** carte hors tension, sans batterie ni USB.
 
@@ -141,7 +141,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardwar
 
 ### S7 – Première mise sous tension
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** 3,7 V et 50 mA sur J2, USB débranché.
 

@@ -25,21 +25,21 @@ steps:
   S2:
     title: "Souder les bords de U1"
     phase: soudure
-    doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["rGvvwXrv310", "h9_0Os9QEY8"]
     references: [sparkfun_castellated]
   S3:
     title: "Souder la pastille centrale de U1"
     phase: soudure
-    doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["ADrIWwEWF44", "X3Rc1s6EpSI"]
     warning: "les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai."
   S4:
     title: "Souder le connecteur de batterie J2"
     phase: soudure
-    doc: {label: "assemblage, étape 3", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: partial
     videos: ["DJH7VLGJ4fs", "vAx89WhpZ3k"]
     gap: "aucune vidéo trouvée sur un JST-PH coudé ; le geste traversant est le même."
@@ -49,20 +49,20 @@ steps:
   S5:
     title: "Inspecter et retirer un pont"
     phase: soudure
-    doc: {label: "assemblage, étape 3", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["IjOh5ShVX_w", "L_zFn8HLNys"]
   S6:
     title: "Chercher un court-circuit"
     phase: soudure
-    doc: {label: "assemblage, étape 4", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 3", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["uUMINoNyQPQ", "EthBylwEhdI"]
     warning: "carte hors tension, sans batterie ni USB."
   S7:
     title: "Première mise sous tension"
     phase: soudure
-    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 4", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["M1B4t4Ukrwk", "IluZezVE9g0"]
     references: [altium_powerup]
@@ -229,12 +229,12 @@ blocks:
     style: table
     rows:
       - {step: S1, label: "Avant de commencer"}
-      - {step: S2, label: "2 – bords de U1"}
-      - {step: S3, label: "2 – pastille centrale de U1"}
-      - {step: S4, label: "3 – J2"}
-      - {step: S5, label: "3 – retirer un pont"}
-      - {step: S6, label: "4 – courts-circuits"}
-      - {step: S7, label: "5 – mise sous tension"}
+      - {step: S4, label: "2 – J2"}
+      - {step: S6, label: "3 – courts-circuits"}
+      - {step: S7, label: "4 – mise sous tension"}
+      - {step: S2, label: "5 – bords de U1"}
+      - {step: S3, label: "5 – pastille centrale de U1"}
+      - {step: S5, label: "5 – retirer un pont"}
       - {step: S8, label: "6 – batterie"}
   alimentation:
     file: hardware/docs/F-mesures-prototype.md

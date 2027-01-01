@@ -192,11 +192,11 @@ def txt(s,x,y,sz=1,a=0,l=p.F_SilkS,j=None):
     t=p.PCB_TEXT(b); t.SetText(s); t.SetPosition(V(x,y)); t.SetTextSize(V(sz,sz)); t.SetTextThickness(MM(max(.12,sz*.15))); t.SetTextAngleDegrees(a); t.SetLayer(l)
     if l==p.B_SilkS: t.SetMirrored(True)
     b.Add(t)
-for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.9,1.6,.8),('+',57.3,42.6,1.4),('-',65.9,42.6,1.4),('LiPo 1S',61.6,39.9),('USB-C',83,46.5,1),('R17: PCB   R18: WIRE',53,1.6,.8),('WIRE 17.3cm/GND',XC+1.4,YL+9.8,.8),('3V3 GND TX RX 13 14',48.5,43.9,.8)): txt(*a)
+for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.9,1.6,.8),('+',57.3,42.6,1.4),('-',65.9,42.6,1.4),('LiPo 1S',61.6,39.9),('USB-C',83,46.5,1),('R17: PCB   R18: WIRE',53,1.6,.8),('WIRE 17.3cm/GND',XC+1.4,YL+9.8,.8),('3V3 GND TX RX 13 14',48.5,43.9,.8),('K',71.4,49,.8),('K',72,25.6,.8)): txt(*a)
 _xt=G.GX-G.FINAL['u1']-(G.FINAL['rows']-1)*G.FINAL['pitch']
 for k in range(1,7): line(p.F_SilkS,.15,_xt+.3,49-2*k,_xt+1.3,49-2*k)
 txt('CUT HERE: +1 MHz/mm',_xt+2.3,37.5,.8,90)
-txt('CAME 433.92 MHz / Thread gateway - rev B',63,25,1.2,0,p.B_SilkS); txt('PROTECTED LiPo (PCM) ONLY - CHECK POLARITY + / -',66,29,1,0,p.B_SilkS); txt('NO COPPER UNDER ANTENNAS',18,25,1,90,p.B_SilkS)
+txt('CAME 433.92 MHz / Thread gateway - rev B.1',63,25,1.2,0,p.B_SilkS); txt('PROTECTED LiPo (PCM) ONLY - CHECK POLARITY + / -',66,29,1,0,p.B_SilkS); txt('NO COPPER UNDER ANTENNAS',18,25,1,90,p.B_SilkS)
 for f in b.GetFootprints(): f.Reference().SetTextSize(V(.8,.8)); f.Reference().SetTextThickness(MM(.12))
 import silk; silk.place(b,p)
 p.SaveBoard(OUT,b); b2=p.LoadBoard(OUT); p.ZONE_FILLER(b2).Fill(b2.Zones()); p.SaveBoard(OUT,b2)
