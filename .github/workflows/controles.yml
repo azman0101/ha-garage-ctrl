@@ -19,6 +19,8 @@ jobs:
     outputs:
       presentation: ${{ steps.tri.outputs.presentation }}
       essais: ${{ steps.tri.outputs.essais }}
+      utilisation: ${{ steps.tri.outputs.utilisation }}
+      appairage: ${{ steps.tri.outputs.appairage }}
       trames: ${{ steps.tri.outputs.trames }}
       test_radio: ${{ steps.tri.outputs.test_radio }}
       passerelle: ${{ steps.tri.outputs.passerelle }}
@@ -44,12 +46,14 @@ jobs:
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
           dossier presentation 'docs/presentation/'
           dossier essais 'docs/essais/'
+          dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
           # Aucun des contrôles suivants ne lit les .md.
           grep -vE '\.md$' "$RUNNER_TEMP/f" > "$RUNNER_TEMP/g" || true
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
           tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
           tri test_radio 'firmware/came-test/[^/]+$'
-          tri passerelle '(home-assistant/|firmware/(gateway/[^/]+$|came-test/came\.h$))'
+          tri passerelle '(home-assistant/|firmware/(gateway/([^/]+$|components/)|came-test/came\.h$))'
+          tri appairage 'firmware/gateway/(components/|reseau\.py|test/thread/)'
           tri simulations 'hardware/sim/'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
@@ -81,7 +85,7 @@ jobs:
       - run: python3 scripts/verify_videos.py check
 
   ordres:
-    name: Ordres en retard
+    name: Ordres en retard, LED et BOOT
     needs: changements
     if: needs.changements.outputs.passerelle == 'true' || needs.changements.outputs.trames == 'true'
     runs-on: ubuntu-24.04
@@ -94,7 +98,28 @@ jobs:
       - run: python3 firmware/gateway/test/test_order.py
       # Deux environnements : ESPHome et Home Assistant n'ont pas les memes versions de leurs dependances.
       - run: python3 -m venv es && es/bin/pip install -q esphome==2026.12.3 && es/bin/esphome compile firmware/gateway/test/host.yaml
+      - run: es/bin/python firmware/gateway/test/test_led.py
       - run: python3 -m venv ha && ha/bin/pip install -q homeassistant==2026.12.4 uv && PATH="$PWD/ha/bin:$PATH" ha/bin/python firmware/gateway/test/e2e.py
+
+  appairage:
+    name: Appairage Thread par USB
+    needs: changements
+    if: needs.changements.outputs.appairage == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q pyserial==3.5 && sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ninja-build
+      - name: OpenThread, version d'ESP-IDF 6.1.1
+        run: |
+          git init -q "$RUNNER_TEMP/ot"
+          git -C "$RUNNER_TEMP/ot" fetch -q --depth 1 https://github.com/espressif/openthread 43cc05a9bcf780bd758bad53d897e2d88cf8cb75
+          git -C "$RUNNER_TEMP/ot" checkout -q FETCH_HEAD
+      - run: cmake -GNinja -S firmware/gateway/test/thread -B "$RUNNER_TEMP/b" -DOPENTHREAD="$RUNNER_TEMP/ot" && ninja -C "$RUNNER_TEMP/b" carte routeur
+      - run: python3 firmware/gateway/test/thread/test_appairage.py "$RUNNER_TEMP/b"
 
   test-radio:
     name: Test radio ${{ matrix.cible }}
@@ -137,7 +162,6 @@ jobs:
         working-directory: firmware/gateway
         run: |
           {
-            echo 'thread_tlv: "0e080000000000010000000300001035060004001fffe00208e227ac6a7f24052f0708fdb753eb517cb4d3051062b2442a928d9ea3b947a1618fc4085a030f4f70656e5468726561642d393837330102987304105330d857354330133c05e1fd7ae81a910c0402a0f7f8"'
             echo "api_key: \"$(openssl rand -base64 32)\""
             echo "ota_password: \"$(openssl rand -hex 16)\""
           } > secrets.yaml
@@ -225,3 +249,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false}
       - run: python3 docs/essais/construire.py --verifier
+
+  utilisation:
+    name: Aide-mémoire
+    needs: changements
+    if: needs.changements.outputs.utilisation == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - run: python3 docs/utilisation/construire.py --verifier

@@ -4,6 +4,8 @@ Passerelle Thread → CAME 433,92 MHz pour deux portes de garage.
 
 Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Firmware ESPHome : [`firmware/gateway/`](firmware/gateway/README.md), compilé mais pas encore essayé sur une carte.
 
+Au quotidien : [utiliser la passerelle](docs/utilisation/README.md) et son [aide-mémoire](docs/utilisation/aide-memoire.pdf).
+
 Pour débuter : [présentation du projet en sept niveaux](docs/presentation/README.md), avec film, quiz et images d'assemblage.
 
 ## Étapes

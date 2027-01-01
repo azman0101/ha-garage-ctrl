@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Aide-memoire d'une page, avec les motifs de LED lus dans led.h. Avec --verifier : controle seulement.
+
+    python3 docs/utilisation/construire.py     # ecrit aide-memoire.html et .pdf (demande Node et Playwright)
+"""
+import pathlib
+import re
+import subprocess as sp
+import sys
+import tempfile
+
+ICI = pathlib.Path(__file__).resolve().parent
+LED = ICI.parents[1]/'firmware/gateway/led.h'
+LIGNES = [  # motif, ce qu'on voit, sens, action
+    ('LED_OK', 'Allumée 2 s', 'Connectée', 'Rien à faire.'),
+    ('LED_SEARCH', 'Un éclat par seconde', 'Cherche le réseau Thread, ou n’en a pas', 'Vérifier le routeur Thread. Sinon : <b>reseau.py</b>'),
+    ('LED_REFUSED', 'Scintille 2 s', 'Ordre refusé', 'Regarder la porte, puis réessayer.'),
+    ('LED_BATTERY', 'Deux éclats, pause', 'Batterie faible', 'Brancher l’USB.'),
+    ('LED_UPDATE', 'Allumée, brefs creux', 'Mise à jour possible (15 min)', 'Rien à faire.'),
+]
+CSS = """@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:10.8pt/1.35 "DejaVu Sans",Arial,sans-serif;color:#111;margin:0}
+h1{font-size:21pt;margin:0 0 4pt;border-bottom:2.5pt solid #0b6b45;padding-bottom:4pt}h2{font-size:14pt;margin:11pt 0 4pt;color:#0b6b45}p{margin:4pt 0}
+table{border-collapse:collapse;width:100%}td,th{border:.7pt solid #777;padding:4.5pt 6pt;text-align:left;vertical-align:middle}th{background:#e7f0eb}svg{display:block;width:100%;height:auto}
+.b td:first-child{font-weight:bold;width:34%}.n{font-size:10pt;color:#444}@media screen{body{max-width:46em;margin:1em auto;padding:0 1em}}"""
+
+
+def durees(nom):
+    """Execute led_step pour ce motif."""
+    src = f'#include <cstdio>\n#include "led.h"\nint main(){{for(int i=0;led_step({nom},i);i++)printf("%d ",led_step({nom},i));}}'
+    with tempfile.TemporaryDirectory() as t:
+        sp.run(['g++', '-std=c++20', '-x', 'c++', '-', '-I', str(LED.parent), '-o', t + '/m'], input=src, text=True, check=True)
+        r = sp.run([t + '/m'], capture_output=True, text=True, check=True).stdout
+    return list(map(int, r.split()))
+
+
+def frise(nom, total=4000, l=400):
+    """Quatre secondes de LED : blocs pleins = allumee."""
+    d, t, blocs = durees(nom), 0, []
+    boucle = nom not in ('LED_OK', 'LED_REFUSED')
+    i = 0
+    while t < total and (boucle or i < len(d)):
+        x = min(d[i % len(d)], total - t)
+        if i % len(d) % 2 == 0: blocs.append(f'<rect x="{t * l / total:.1f}" y="2" width="{x * l / total:.1f}" height="26" fill="#c62828"/>')
+        t += x
+        i += 1
+    grad = ''.join(f'<path d="M{k * l / 4:.0f} 28v6" stroke="#555"/>' for k in range(1, 4))
+    return f'<svg viewBox="0 0 {l} 36" role="img" aria-label="rythme sur 4 secondes"><rect width="{l}" height="30" fill="#ececec" stroke="#777"/>{"".join(blocs)}{grad}</svg>'
+
+
+def page():
+    noms = re.findall(r'LED_[A-Z]+', re.search(r'enum LedMotif[^{]*{([^}]*)}', LED.read_text())[1])
+    assert set(noms) - {'LED_COUNT'} == {l[0] for l in LIGNES}, 'un motif de led.h manque dans l’aide-memoire'
+    motifs = ''.join(f'<tr><td style="width:31%">{frise(n)}</td><td><b>{v}</b></td><td>{s}</td><td>{a}</td></tr>' for n, v, s, a in LIGNES)
+    return f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Aide-mémoire de la passerelle</title><style>{CSS}</style>
+<h1>Passerelle de garage : aide-mémoire</h1>
+<h2>Bouton BOOT</h2><table class="b"><tr><td>1 appui court</td><td>Porte 1. Part 1 s après</td></tr><tr><td>2 appuis courts</td><td>Porte 2. Part 1 s après</td></tr>
+<tr><td>Tenir 2 s ou plus</td><td>Affiche l’état sur la LED. Ne commande aucune porte</td></tr></table>
+<h2>LED de statut</h2><p>Éteinte en usage normal : tenir BOOT 2 s pour l’interroger. Les frises montrent 4 secondes, en rouge quand elle est allumée.</p>
+<table><tr><th>Rythme</th><th>On voit</th><th>Sens</th><th>À faire</th></tr>{motifs}</table><p class="n">L’autre LED, près de la fiche de batterie, reste allumée pendant la charge. Pendant un appui court sur BOOT, la LED de statut s’allume le temps de l’émission.</p>
+<h2>Changer de réseau Thread</h2><p>Brancher la carte à un ordinateur, prise USB native, puis lancer <b>python3 reseau.py</b> dans <b>firmware/gateway</b>. Coller le code donné par Home Assistant : Paramètres, Appareils et services, Thread. Les codes des portes sont gardés.</p>
+<h2>Rien ne répond</h2><table class="b"><tr><td>Aucune lumière en tenant BOOT</td><td>Batterie vide : brancher l’USB, attendre 10 min</td></tr>
+<tr><td>Connectée, mais boutons grisés</td><td>Vérifier Home Assistant</td></tr><tr><td>Ordre parti, porte immobile</td><td>Regarder le moteur et la portée. La carte ne sait pas si la porte a bougé</td></tr></table>
+"""
+
+
+if __name__ == '__main__':
+    h, f = page(), ICI/'aide-memoire.html'
+    if '--verifier' in sys.argv:
+        assert f.read_text() == h, 'aide-memoire.html n’est plus à jour avec led.h : relancer construire.py'
+        for lien in re.findall(r'\]\(([^)#:]+)(?:#[^)]*)?\)', (ICI/'README.md').read_text()): assert (ICI/lien).exists(), f'lien mort {lien}'
+        print('aide-mémoire à jour')
+        sys.exit()
+    f.write_text(h)
+    js = "const {chromium}=require('playwright');(async()=>{const n=await chromium.launch(),p=await n.newPage();await p.goto('file://'+process.argv[1]);await p.pdf({path:process.argv[2],preferCSSPageSize:true,printBackground:true});await n.close()})()"
+    sp.run(['node', '-e', js, str(f), str(ICI/'aide-memoire.pdf')], check=True)
+    n = len(re.findall(rb'/Type\s*/Page\b', (ICI/'aide-memoire.pdf').read_bytes()))
+    assert n == 1, f'{n} pages au lieu d’une'
+    print('aide-memoire.pdf : 1 page')
