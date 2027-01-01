@@ -115,6 +115,7 @@ Appairage complet, avec le code d'OpenThread et un routeur simulé (demande CMak
 
 ```bash
 git init -q /tmp/ot && git -C /tmp/ot fetch -q --depth 1 https://github.com/espressif/openthread 43cc05a9bcf780bd758bad53d897e2d88cf8cb75 && git -C /tmp/ot checkout -q FETCH_HEAD
+git -C /tmp/ot submodule update -q --init --recursive --depth 1 third_party/mbedtls/repo
 cmake -GNinja -S test/thread -B /tmp/ot-build -DOPENTHREAD=/tmp/ot && ninja -C /tmp/ot-build carte routeur
 python3 test/thread/test_appairage.py /tmp/ot-build
 ```

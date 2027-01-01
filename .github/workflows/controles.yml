@@ -118,6 +118,7 @@ jobs:
           git init -q "$RUNNER_TEMP/ot"
           git -C "$RUNNER_TEMP/ot" fetch -q --depth 1 https://github.com/espressif/openthread 43cc05a9bcf780bd758bad53d897e2d88cf8cb75
           git -C "$RUNNER_TEMP/ot" checkout -q FETCH_HEAD
+          git -C "$RUNNER_TEMP/ot" submodule update -q --init --recursive --depth 1 third_party/mbedtls/repo
       - run: cmake -GNinja -S firmware/gateway/test/thread -B "$RUNNER_TEMP/b" -DOPENTHREAD="$RUNNER_TEMP/ot" && ninja -C "$RUNNER_TEMP/b" carte routeur
       - run: python3 firmware/gateway/test/thread/test_appairage.py "$RUNNER_TEMP/b"
 
