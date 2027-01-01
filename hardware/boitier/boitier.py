@@ -7,6 +7,7 @@ Repere en mm : x vers la droite, y vers le haut (y = -y de KiCad), z = 0 sous la
 Les positions des trous, boutons, LED et connecteurs sont lues dans le fichier KiCad.
 """
 import pathlib
+import os
 import re
 
 import cadquery as cq
@@ -18,6 +19,7 @@ CARTE = ICI.parent/'garage-gateway.kicad_pcb'
 BATTERIE = dict(largeur=35, longueur=53, epaisseur=6.5)
 JEU_BATTERIE = 1.0             # de chaque cote
 JEU_GONFLEMENT = 1.5           # au-dessus : une LiPo gonfle en vieillissant
+GUIDE = os.environ.get('GUIDE') == '1'      # couvercle fonce : tiges translucides au-dessus des LED (voir lumiere.py)
 TROU_FIL = 0                   # variante antenne filaire : diametre du trou au-dessus de J3, par exemple 2.5
 
 # ---- Choix du dessin
@@ -27,6 +29,9 @@ MUR, SOL, TOIT = 2, 2, 2
 HAUT = EP + 8                  # face interieure du couvercle
 POTEAU, PLATEAU = 4.5, 2       # sous la carte : place pour les pattes de J1 et J2 ; vis M2.5 x 8 au ras
 JEU = .4                       # entre pieces imprimees
+FENETRE = .6                   # paroi restante au-dessus des LED, couvercle clair
+LANGUETTE = (6, 19, .8)        # BOOT : largeur, longueur, fente
+LED_H = .8                     # hauteur d'une LED 0805
 VIS = 2.8                      # passage M2.5
 ECROU, ECROU_H = 5.5, 2.1      # ecrou M2.5 nylon : 5 sur plats, avec jeu
 USB = (13, 7)                  # ouverture : laisse passer le corps du cable
@@ -104,8 +109,8 @@ def fond():
     # gorges des bourrelets et encoches d'ouverture
     for cotes, y0, y1 in ((CROCHETS, MARGE - .1, MARGE + .6), (CROCHETS_BAS, -LY - MARGE - .6, -LY - MARGE + .1)):
         for x0, x1 in cotes: f = f.cut(pave(x0 - .5, x1 + .5, y0, y1, HAUT - 3.6, HAUT - 2))
-    for x in (-MARGE - MUR - 1, LX + MARGE + MUR - .8):
-        f = f.cut(pave(x, x + 1.8, -LY / 2 - 6, -LY / 2 + 6, HAUT - 1.2, HAUT + 1))
+    for x in (-MARGE - MUR - 1, LX + MARGE + MUR - 1.6):                         # 1,6 mm de prise pour une lame
+        f = f.cut(pave(x, x + 2.6, -LY / 2 - 6, -LY / 2 + 6, HAUT - 1.2, HAUT + 1))
     return f
 
 
@@ -143,7 +148,7 @@ def couvercle():
         c = c.union(pave(-2.5, 1.5, y0, y1, EP + .3, HAUT))
     # BOOT : languette souple, articulee vers l'interieur, avec poussoir
     x, y = P['SW2']
-    l, L, f = 6, 19, .8
+    l, L, f = LANGUETTE
     c = c.cut(pave(x - l / 2 - f, x + l / 2 + f, y - L, y + 3 + f, HAUT - 1, HAUT + TOIT + 1)
               .cut(pave(x - l / 2, x + l / 2, y - L - 1, y + 3, HAUT - 2, HAUT + TOIT + 2)))
     c = c.cut(pave(x - l / 2, x + l / 2, y - L, y - 2, HAUT - .01, HAUT + .6))                    # languette amincie a 1,4 mm
@@ -151,9 +156,12 @@ def couvercle():
     # RESET : petit trou guide
     x, y = P['SW1']
     c = c.union(cyl(x, y, 5, EP + 1.5 + 1.5, HAUT)).cut(cyl(x, y, 2.2, 0, HAUT + TOIT + 1))
-    # LED : paroi amincie a 0,6 mm
+    # LED : paroi amincie, ou guide de lumiere
     for r in ('D1', 'D2'):
-        c = c.cut(cyl(*P[r], 5, HAUT - .01, HAUT + TOIT - .6))
+        if GUIDE:                                                                # tige enfoncee par dessus, arretee par sa tete
+            c = c.union(cyl(*P[r], 7.6, HAUT - 3, HAUT)).cut(cyl(*P[r], 5, 0, 50)).cut(cyl(*P[r], 7, HAUT + TOIT - 1, 50))
+        else:
+            c = c.cut(cyl(*P[r], 5, HAUT - .01, HAUT + TOIT - FENETRE))
     # aeration au-dessus de U2
     x, y = P['U2']
     for i in range(-2, 3):
@@ -163,27 +171,35 @@ def couvercle():
     return c
 
 
+def guide(r):
+    """Tige en PETG naturel, a 0,8 mm de la LED. A imprimer seulement si GUIDE."""
+    return cyl(*P[r], 4.85, EP + LED_H + .8, HAUT + TOIT).union(cyl(*P[r], 6.8, HAUT + TOIT - 1, HAUT + TOIT))
+
+
 def gabarit():
     """Plaque a imprimer d'abord : quatre trous et l'ouverture USB, pour controler la carte reelle."""
     g = pave(35, LX, -LY - MARGE - MUR, 0, -2, 0)
     for x, y in TROUS: g = g.cut(cyl(x, y, VIS, -5, 5))
     g = g.cut(pave(76, 90, -49.5, -40, -5, 5)).cut(pave(58, 65, -47, -39, -5, 5))                 # pattes de J1 et J2
+    for i, e in enumerate((.4, .6, .8, 1.)):                                                     # essai des LED : tenir chaque fenetre a 9 mm d'une LED
+        g = g.cut(cyl(70, -8 - 8 * i, 5, -2 + e, 1))
     x0, x1, y = J1X - 10, J1X + 10, -LY - MARGE - MUR
     mur = pave(x0, x1, y, y + MUR, -2, HAUT)
     return g.union(mur).cut(pave(J1X - USB[0] / 2, J1X + USB[0] / 2, y - 1, y + MUR + 1, USB_Z - USB[1] / 2, USB_Z + USB[1] / 2))
 
 
-PIECES = dict(fond=fond, plateau=plateau, couvercle=couvercle, gabarit=gabarit)
+PIECES = dict(fond=fond, plateau=plateau, couvercle=couvercle, gabarit=gabarit, guide=lambda: guide('D2'))
+A_PART = ('gabarit', 'guide')
 
 if __name__ == '__main__':
     a = cq.Assembly(name='boitier')
     for nom, f in PIECES.items():
         p = f()
-        if nom == 'couvercle': posee = p.rotate((0, 0, 0), (1, 0, 0), 180)   # face exterieure sur le plateau de l'imprimante
+        if nom in ('couvercle', 'guide'): posee = p.rotate((0, 0, 0), (1, 0, 0), 180)   # face exterieure sur le plateau de l'imprimante
         else: posee = p
         z = posee.val().BoundingBox().zmin
         cq.exporters.export(posee.translate((0, 0, -z)), str(ICI/f'{nom}.stl'), tolerance=.02, angularTolerance=.2)
-        if nom != 'gabarit': a.add(p, name=nom)
+        if nom not in A_PART: a.add(p, name=nom)
         b = p.val().BoundingBox()
         print(f'{nom:10} {b.xlen:.1f} x {b.ylen:.1f} x {b.zlen:.1f} mm, {p.val().Volume() / 1000:.1f} cm3')
     a.export(str(ICI/'boitier.step'))

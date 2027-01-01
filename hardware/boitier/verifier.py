@@ -33,7 +33,7 @@ def corps(dx, dy, h, ref, cx=0, cy=0, z=EP):
     return pave(x - dx / 2, x + dx / 2, y - dy / 2, y + dy / 2, z, z + h)
 
 
-pieces = {n: f() for n, f in b.PIECES.items() if n != 'gabarit'}
+pieces = {n: f() for n, f in b.PIECES.items() if n not in b.A_PART}
 fond, plateau, couvercle = pieces.values()
 
 # --- La carte. KiCad n'a pas de modele 3D pour U1, J1, SW1, SW2 et Y1 : volumes d'apres les fiches techniques.
@@ -91,8 +91,13 @@ dit(len(bord) == 1 and abs(bord[0].BoundingBox().xlen - 6) < .01, 'BOOT : langue
 x, y = P['SW1']
 dit(commun(couvercle, cyl(x, y, 2, EP + 1.5, 50)) == 0, 'RESET : un trombone de 2 mm atteint le bouton')
 for r in ('D1', 'D2'):
-    v = couvercle.intersect(cyl(*P[r], 3, EP + 1, 50)).val().BoundingBox().zlen
-    dit(abs(v - .6) < .05, f'{r} : paroi de {v:.1f} mm au-dessus de la LED')
+    if b.GUIDE:
+        g = b.guide(r)
+        dit(commun(couvercle, g) < .01 and abs(g.val().BoundingBox().zmin - EP - b.LED_H - .8) < .01, f'{r} : guide de lumière enfoncé, à 0,8 mm de la LED')
+        dit(all(commun(g, c) == 0 for c in carte.values()), f'{r} : guide sans contact avec la carte')
+    else:
+        v = couvercle.intersect(cyl(*P[r], 3, EP + 1, 50)).val().BoundingBox().zlen
+        dit(abs(v - b.FENETRE) < .05, f'{r} : paroi de {v:.1f} mm au-dessus de la LED')
 x, y = P['U2']
 dit(commun(couvercle, cyl(x, y, 1, b.HAUT - 1, 50)) == 0, 'aération ouverte au-dessus de U2')
 dit(min(ecart(fond, cable), ecart(fond, fiche)) > 0, 'J2 : 15 mm libres devant la carte')

@@ -70,7 +70,7 @@ Pas besoin de pochoir : le fabricant s'en charge.
 
 ### Boîtier à imprimer en 3D
 
-☐ **Modèle prêt, jamais imprimé** : [fichiers, réglages et montage](hardware/docs/G-boitier.md). Choisir la batterie d'abord : ses dimensions fixent l'épaisseur.
+☐ **Modèle prêt, jamais imprimé** : [fichiers, réglages et montage](hardware/docs/G-boitier.md). Prévu pour une batterie de 35 × 53 × 6,5 mm, avec 75 à 140 mm de fil. Couvercle **clair**, pour voir les LED.
 
 | | Pièce | Remarque |
 |---|---|---|
