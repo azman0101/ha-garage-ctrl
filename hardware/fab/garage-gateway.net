@@ -1,11 +1,11 @@
 (export (version "E")
   (design
     (source "/home/user/ha-garage-ctrl/hardware/garage-gateway.kicad_sch")
-    (date "2027-01-01T09:08:24+0000")
+    (date "2027-01-01T13:59:20+0000")
     (tool "Eeschema 9.0.9-9.0.9~ubuntu24.04.1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
-        (title "Passerelle Matter/Thread - CAME 433,92 MHz")
+        (title "Passerelle Thread - CAME 433,92 MHz")
         (company)
         (rev "B.1")
         (date)

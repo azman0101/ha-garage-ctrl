@@ -12,7 +12,7 @@ URL='https://generativelanguage.googleapis.com/v1beta/interactions'
 MODELE,SECOURS='gemini-3.8-flash-tts',('gemini-3.8-flash-lite-tts','gemini-3.1-flash-tts-preview')
 VOIX,TAUX,SILENCE,MAX,DEBIT='Charon',24000,.6,4000,16
 STYLE='formateur francophone, ton clair, posé et chaleureux, débit naturel ; termes techniques anglais prononcés à l’anglaise'
-ESSAI="Kubernetes compare en permanence le desired state avec l'état réel. Quand la liveness probe échoue, le kubelet envoie SIGTERM au container, attend le grace period, puis envoie SIGKILL. Vérifie avec kubectl get pods sur chaque Node, et regarde le ReplicaSet créé par ton Deployment."
+ESSAI="La passerelle reçoit l'ordre par Thread. L'ESP32-H2 réveille alors le MICRF113, qui émet à 433,92 mégahertz. Avant la première mise sous tension, contrôle chaque via sous le module : la révision B.1 les écarte à 0,50 millimètre. Branche ensuite l'USB-C."
 DOSSIER=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','voix')
 class Erreur(Exception): pass
 class Indisponible(Erreur): "Le modele ne repond plus : un brouillon peut passer au modele de secours."

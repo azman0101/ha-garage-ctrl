@@ -10,9 +10,9 @@ Une seule carte rev B.1 est équipée et mise en service. Les autres attendent c
 |---|---|---|
 | 3,3 V sur C5, J2 à 3,4 V, USB débranché, Thread et 433 MHz en même temps | Minimum **> 3,0 V**, aucun redémarrage | Revoir U3 ou le chemin d'alimentation |
 | Batterie seule, au repos | **≤ 180 µA** en moyenne sur 10 min | Revoir la veille du firmware, puis les fuites de la carte |
-| Radio | [S11 < −10 dB après réglage, 20 réussites sur 20 par porte](#radio-43392-mhz) | Reprendre le réglage, puis essayer le fil (R18) |
+| Radio | [20 réussites sur 20 par porte ; avec un VNA, S11 < −10 dB après réglage](#radio-43392-mhz) | Reprendre le réglage, puis essayer le fil (R18) |
 
-180 µA correspond à 6 mois avec 1000 mAh (calcul de la [PR 28](https://github.com/azman0101/ha-garage-ctrl/pull/28)).
+180 µA correspond à 6 mois avec 1000 mAh ([calcul](H-lipo-ou-aaa.md#autonomie)).
 
 **Point ouvert : U3 garantit 250 mA, Espressif en conseille 350.** La simulation passe, mais elle ne tranche pas : la première mesure le fera.
 
@@ -23,7 +23,7 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 | Essai | À relever | Attendu |
 |---|---|---|
 | J2 à 3,4 V, USB débranché, émission 433 MHz et Thread en même temps | Minimum du 3,3 V à l'oscilloscope, sur C5 | > 3,0 V, aucun redémarrage |
-| Batterie seule, au repos, 10 min | Courant moyen | ≤ 180 µA (~0,2 mA) |
+| Batterie seule, au repos, 10 min | Courant moyen | ≤ 180 µA |
 | Batterie, USB sur chargeur | Courant de la cellule, température de U2 | ~196 mA, U2 stable |
 | Fin de charge, USB sur chargeur puis sur ordinateur | LED, tension et courant de la cellule | 4,20 V, LED éteinte sur chargeur |
 | Branchement et retrait de l'USB pendant une émission | Minimum du 3,3 V, redémarrages | Aucun redémarrage |
@@ -69,7 +69,7 @@ Home Assistant (API ESPHome) → réseau local IPv6 → routeur de bordure Threa
 ### 1. Valider Thread sans émetteur
 
 - Sur le [SMLIGHT SLZB-MR4U](https://smlight.tech/products/slzb-mr4u), relever le rôle des deux radios et la version de SLZB-OS. Conserver le coordinateur Zigbee existant. Si le CC2674P10 gère Zigbee et que l’EFR32MG26 est libre, ce dernier peut servir à Thread. Vérifier où tourne le service de routeur de bordure (OTBR) avant toute reconfiguration.
-- Dans [Home Assistant → Thread](https://www.home-assistant.io/integrations/thread/), identifier le réseau utilisé par le routeur de bordure. Vérifier IPv6 et la découverte mDNS. Utiliser le jeu de paramètres actif de ce réseau pour `thread_tlv`. L’intégration ESPHome utilise sa propre clé API.
+- Dans [Home Assistant → Thread](https://www.home-assistant.io/integrations/thread/), identifier le réseau utilisé par le routeur de bordure. Vérifier IPv6 et la découverte mDNS. Copier le code TLV du réseau actif et l'envoyer à la carte avec [`python3 reseau.py`](../../docs/utilisation/README.md). L’intégration ESPHome utilise sa propre clé API.
 - Laisser le FS1000A débranché. Suivre le [guide du montage H2](../../firmware/gateway/README.md) avec `devkit-h2.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Couper la liaison, appuyer, la rétablir après 10 s : l’appui doit être refusé (« ordre trop ancien »). Relever aussi la durée d’un appui normal, attendue sous 5 s. Terminer ces essais avant de raccorder l’émetteur.
 
 ### 2. Observer la trame du prototype
@@ -144,7 +144,7 @@ Conserver localement les captures IQ, les codes, les journaux sensibles et les s
 - Pour chaque orientation, comparer la médiane des niveaux en dBFS pendant les impulsions hautes sur plusieurs séquences. Relever le bruit hors émission. Refaire la mesure à plusieurs positions pour repérer les effets des réflexions.
 - La x40 seule ne mesure ni le S11 ni l’impédance. Sans VNA, conserver le brin intact et noter « S11 non mesuré ». Une variation du niveau reçu ne donne pas le sens de la découpe.
 - Examiner séparément 867,84 et 1 301,76 MHz en réaccordant la réception. Vérifier le bruit et les effets de saturation. Sans étalonnage de la chaîne et de l’antenne à chaque fréquence, ces observations ne permettent de conclure ni sur la puissance absolue ni sur la conformité.
-- Après les essais de banc, suivre les [consignes d’apprentissage et de sécurité](../../firmware/came-test/README.md#essai-sur-la-zl56). Surveiller la zone, tester une porte à la fois et vérifier la position avant chaque nouvelle commande. Respecter les temps de repos du moteur. Consigner séparément réception radio et mouvement.
+- Après les essais de banc, suivre les [consignes d’apprentissage et de sécurité](../../docs/essais/5-portes.md). Surveiller la zone, tester une porte à la fois et vérifier la position avant chaque nouvelle commande. Respecter les temps de repos du moteur. Consigner séparément réception radio et mouvement.
 
 ### Fiche de relevé à dupliquer par configuration
 

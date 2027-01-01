@@ -90,4 +90,4 @@ Protections, toutes essayées sur PC :
 
 ## Coût de la LED
 
-Calculé, pour 1,4 mA dans la LED : environ **6 mAh par an, soit 0,4 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 9 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.
+Calculé, pour 1,5 mA dans la LED : environ **6 mAh par an, soit 0,4 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 10 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.

@@ -8,8 +8,6 @@
 #include "came.h"
 #include <bootloader_random.h>
 
-#define CAME_REPEATS 20  // ~1 s en 24 bits
-
 // Un code et sa longueur tiennent dans un seul mot : la sauvegarde ne peut pas melanger les deux.
 static inline uint32_t came_pack(uint32_t code, int bits) { return ((uint32_t)bits << 24) | code; }
 

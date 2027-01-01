@@ -38,7 +38,7 @@ La porte peut bouger : personne ni véhicule dessous. Le 230 V est présent sous
 3. Sans relâcher, appuyer une fois sur BOOT (ou envoyer `1`). LED fixe = mémorisé. Relâcher.
 4. Appuyer de nouveau sur BOOT : la porte doit démarrer.
 5. Vérifier que l'ancienne télécommande marche toujours.
-6. Refaire sur l'autre moteur avec **2 appuis** (ou `2`).
+6. Autre moteur : suivre d'abord **sa** notice, l'étape 1 ne vaut que pour la ZL56. Puis 2 appuis (ou `2`).
 7. Se placer à l'endroit prévu pour la passerelle et réessayer.
 
 | Problème | À vérifier |

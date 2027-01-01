@@ -11,6 +11,8 @@ Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
 | `common.yaml`, `came_tx.h`, [`came.h`](../came-test/came.h) | Partie commune |
 | `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
 | `led.yaml`, `led.h` | LED de statut et bouton BOOT |
+| `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus après 5 s |
+| `board.h` | Veille et port USB de la carte |
 
 Usage, LED, changement de réseau : [utiliser la passerelle](../../docs/utilisation/README.md).
 
@@ -85,7 +87,7 @@ homeassistant:
 
 ## Apprendre aux moteurs
 
-Suivre [l'essai sur la ZL56](../came-test/README.md#essai-sur-la-zl56) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
+Suivre l'[essai 5](../../docs/essais/5-portes.md) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
 
 Actions dans Home Assistant (Outils de développement) :
 

@@ -6,7 +6,6 @@
 #include "came.h"
 #include "pins.h"
 
-#define REPEATS 20  // ~1 s en 24 bits
 
 struct Door { uint32_t code; uint8_t bits; };
 static Door door[2];
@@ -42,7 +41,7 @@ static void send(int d) {
   Serial.flush();
   // Echeances absolues : les retards d'interruption ne s'accumulent pas.
   int64_t t = esp_timer_get_time();
-  for (int r = 0; r < REPEATS; r++)
+  for (int r = 0; r < CAME_REPEATS; r++)
     for (size_t i = 0; i < n; i++) {
       digitalWrite(TX_PIN, s[i].level);
       t += s[i].us;

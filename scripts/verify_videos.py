@@ -333,8 +333,8 @@ def controler(racine=RACINE):
             err.append(f"{f} : pas à jour, lancer « generate »")
     if err:
         return err
-    err += liens(racine, attendu)
     suivis = [p for p in racine.rglob("*.md") if not any(x.startswith(".") or x == "node_modules" for x in p.relative_to(racine).parts)]
+    err += liens(racine, [str(p.relative_to(racine)) for p in suivis])
     for p in suivis:   # une vidéo ajoutée à la main échapperait à la maintenance
         f, texte = str(p.relative_to(racine)), p.read_text("utf-8")
         hors = BALISE.sub("", texte) if f != GUIDE else ""

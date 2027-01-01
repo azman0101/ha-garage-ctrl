@@ -22,9 +22,9 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 
 ## Deux portes indépendantes
 
-- Mémoire non volatile : `door1` et `door2` = {code, 12 ou 24 bits, durée d'impulsion}.
+- Mémoire non volatile : `door1` et `door2` = {code, 12 ou 24 bits}.
 - Au premier démarrage, un code aléatoire **différent** pour chaque porte.
-- ESPHome : **deux boutons** dans Home Assistant (« Porte 1 », « Porte 2 »), sans état, donc rien à rejouer après un redémarrage.
+- **Deux boutons** dans Home Assistant (« Porte 1 », « Porte 2 »), définis dans [`home-assistant/garage.yaml`](../../home-assistant/garage.yaml). Chaque appui porte un ticket à usage unique, refusé au-delà de 5 s : un ordre bloqué par une coupure ne part pas plus tard.
 - Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau. Tenu 2 s : affiche l'état sur la LED, sans commander de porte.
 - Réseau Thread reçu par USB, gardé en mémoire, jamais affiché : [parcours et LED](../../docs/utilisation/README.md).
 
@@ -35,7 +35,7 @@ Les deux portes ont une carte radio CAME **AF43S** ; porte 1 : V900E (2008), car
 - La ZL56 mémorise **jusqu'à 24 émetteurs à codes différents** : la passerelle s'ajoute aux télécommandes.
 - AF43S **sans cavalier = 24 bits (TAM)**, avec cavalier = 12 bits (TOP). Le firmware émet en 24 bits.
 - Ordre d'émission : IO11 à l'état bas (alimente U5), attendre 5 ms, puis moduler IO10. Avant de couper U5, remettre IO10 à l'état bas : la fiche du MICRF113 interdit un signal ASK sans alimentation.
-- Apprentissage : même procédure que le [test radio](../../firmware/came-test/README.md#essai-sur-la-zl56).
+- Apprentissage : [essai 5](../../docs/essais/5-portes.md).
 
 ## Côté Home Assistant
 

@@ -12,7 +12,7 @@ import tempfile
 ICI = pathlib.Path(__file__).resolve().parent
 PROGRAMME = ICI/'.esphome/build/garage-gateway/.pioenvs/garage-gateway/program'
 NOMS = ['recherche', 'connecté', 'refusé', 'batterie faible', 'mise à jour']
-COURANT = (3.3 - 1.9) / 1000       # A : R13 = 1 kohm, LED rouge ~1,9 V
+COURANT = (3.3 - 1.8) / 1000       # A : R13 = 1 kohm, LED rouge ~1,8 V a ce courant, comme hardware/boitier/lumiere.py
 REPOS = 180e-6                     # A : milieu du budget de la doc A
 echecs = 0
 
@@ -182,7 +182,7 @@ an = {'deux redémarrages par mois, 2 min de recherche': mah(0, 24 * 120), 'une 
       'un état demandé par jour': mah(1, 365), '20 ordres refusés par mois': mah(2, 240), 'une mise à jour par mois, 15 min': mah(4, 12 * 900)}
 total = sum(an.values())
 part = total / (REPOS * 1000 * 8760)
-print('\nCoût calculé sur un an (LED seule, 1,4 mA) :')
+print('\nCoût calculé sur un an (LED seule, 1,5 mA) :')
 for n, x in an.items(): print(f'  {x:5.1f} mAh  {n}')
 print(f'  {total:5.1f} mAh  total, soit {100 * part:.1f} % de la consommation au repos')
 print(f'  rappel « batterie faible » : {sum(M[3][::2]) / 30000 * COURANT * 1e6:.0f} µA en moyenne tant qu’elle est faible')

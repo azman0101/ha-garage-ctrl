@@ -11,6 +11,7 @@ PIVOT = (-9 if os.environ.get('FORME') == 'galet' else -7, 0, 9.6)   # arete ext
 
 
 def doux(t, a, b):
+    """0 avant a, 1 apres b, sans a-coup."""
     u = min(1, max(0, (t - a) / (b - a)))
     return u * u * (3 - 2 * u)
 
@@ -33,7 +34,7 @@ if __name__ == '__main__':
               'module U1': pave(80.05, 100.05, -32.65, -14.65, EP, EP + 3.2), 'USB J1': pave(b.J1X - 4.47, b.J1X + 4.47, P['J1'][1] - 3.68, P['J1'][1] + 3.68, EP, EP + 3.26),
               'quartz Y1': pave(P['Y1'][0] - 2.35, P['Y1'][0] + 2.35, P['Y1'][1] - 6.5, P['Y1'][1] + 6.5, EP, EP + 4.5),
               'fiche de J2': pave(b.J2X - 3, b.J2X + 3, -LY - 7.5, -48.9, EP + .2, EP + 4.8),
-              'batterie': pave(b.X_BAT - 17.5, b.X_BAT + 17.5, -LY / 2 - 26.5, -LY / 2 + 26.5, b.Z_SOL, b.Z_SOL + B['epaisseur'])} | \
+              'batterie': pave(b.X_BAT - B['largeur'] / 2, b.X_BAT + B['largeur'] / 2, -LY / 2 - B['longueur'] / 2, -LY / 2 + B['longueur'] / 2, b.Z_SOL, b.Z_SOL + B['epaisseur'])} | \
         {f'bouton {n}': pave(P[n][0] - 2.55, P[n][0] + 2.55, P[n][1] - 2.55, P[n][1] + 2.55, EP, EP + 1.5) for n in ('SW1', 'SW2')} | \
         {f'vis {i}': cyl(x, y, 5, EP, EP + 2) for i, (x, y) in enumerate(b.TROUS, 1)}
     # les bourrelets de fermeture frottent contre la paroi en sortant : c'est le clic, pas une collision

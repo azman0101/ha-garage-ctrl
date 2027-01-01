@@ -7,7 +7,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: controles-${{ github.ref }}
+  # main : un groupe par commit, sinon une fusion annule les controles de la precedente
+  group: controles-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -27,6 +28,8 @@ jobs:
       simulations: ${{ steps.tri.outputs.simulations }}
       fabrication: ${{ steps.tri.outputs.fabrication }}
       boitier: ${{ steps.tri.outputs.boitier }}
+      resistance: ${{ steps.tri.outputs.resistance }}
+      ordres: ${{ steps.tri.outputs.ordres }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false, fetch-depth: 0}
@@ -44,19 +47,21 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/docs/)'      # la page cite ces docs
+          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/(gateway|came-test)/README\.md$|README\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
-          dossier simulations 'hardware/(sim/|docs/[AH]-)'      # autonomie.py lit ces deux docs
+          dossier simulations 'hardware/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
           # Aucun des contrôles suivants ne lit les .md.
           grep -vE '\.md$' "$RUNNER_TEMP/f" > "$RUNNER_TEMP/g" || true
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
+          tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/[^/]+$))'
           tri test_radio 'firmware/came-test/[^/]+$'
-          tri passerelle '(home-assistant/|firmware/(gateway/([^/]+$|components/)|came-test/came\.h$))'
+          tri passerelle 'firmware/(gateway/([^/]+\.(yaml|h)$|components/)|came-test/came\.h$)'
+          tri ordres '(home-assistant/|firmware/(gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$)|came-test/came\.h$))'
           tri appairage 'firmware/gateway/(components/|reseau\.py|test/thread/)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
+          tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
 
   trames:
     name: Trames CAME
@@ -87,7 +92,7 @@ jobs:
   ordres:
     name: Ordres en retard, LED et BOOT
     needs: changements
-    if: needs.changements.outputs.passerelle == 'true' || needs.changements.outputs.trames == 'true'
+    if: needs.changements.outputs.ordres == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -139,7 +144,7 @@ jobs:
         with: {python-version: "3.13"}
       - name: Libérer le disque (la chaîne H2 occupe plus de 10 Go)
         if: matrix.cible == 'esp32h2'
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc && df -h /
+        run: df -h / && { [ "$(df --output=avail -BG / | tail -1 | tr -dc 0-9)" -ge 25 ] || sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc; }
       - run: pip install -q platformio==6.2.0
       - run: pio run -d firmware/came-test -e ${{ matrix.cible }}
 
@@ -210,7 +215,7 @@ jobs:
   resistance:
     name: Résistance du boîtier ${{ matrix.forme }}
     needs: changements
-    if: needs.changements.outputs.boitier == 'true'
+    if: needs.changements.outputs.resistance == 'true'
     strategy:
       fail-fast: false
       matrix: {forme: [actuel, galet]}
