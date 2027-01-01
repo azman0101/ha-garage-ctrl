@@ -13,7 +13,7 @@
 
 À garder près du boîtier : [aide-mémoire d'une page](aide-memoire.pdf).
 
-- **Commander une porte** : bouton « Porte 1 » ou « Porte 2 » dans Home Assistant. La LED reste éteinte. En cas de refus, Home Assistant affiche un message et la LED scintille.
+- **Commander une porte** : bouton « Porte 1 » ou « Porte 2 » dans Home Assistant. La LED reste éteinte. **En cas d'échec, c'est le message de Home Assistant qui compte** : la LED scintille seulement si l'ordre arrive trop tard, et reste éteinte si l'émission échoue.
 - **Recharger** : brancher l'USB tous les 2 à 4 mois (estimation). D1 est allumée pendant la charge.
 
 ### Le bouton BOOT
@@ -26,7 +26,10 @@
 
 Appuyer franchement : un appui de moins de 0,06 s peut être ignoré. La commande part 1 s après le dernier relâchement. La LED est allumée pendant l'émission radio, environ 1 s : **elle ne dit pas si la porte a bougé**.
 
-**En cas de doute, ne pas appuyer de nouveau tout de suite.** Pendant la seconde d'attente, un second appui commande la porte 2. Attendre 3 s, vérifier de ses yeux **les deux portes**, puis refaire le geste une seule fois.
+**En cas de doute, ne pas appuyer de nouveau tout de suite.** Pendant la seconde d'attente, un second appui commande la porte 2. Attendre au moins 3 s après le dernier relâchement, puis regarder **les deux portes** :
+
+- **Une porte a bougé, ou le doute persiste** : ne pas réappuyer. Une nouvelle impulsion peut l'arrêter ou inverser son mouvement.
+- **Aucune n'a bougé et la zone est libre** : refaire le geste, une seule fois.
 
 Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED éteinte. Appuyer de nouveau sur RESET pour en sortir.
 
@@ -38,7 +41,7 @@ Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED �
 |---|---|---|
 | Allumée 2 s, puis éteinte | Connectée | Rien |
 | Un éclat par seconde | Ne trouve pas le réseau Thread | Vérifier que le routeur Thread est allumé, attendre 2 min. Sinon, appeler l'installateur |
-| Scintille 2 s | Ordre refusé : trop ancien, ou émission impossible | Vérifier les deux portes, puis réessayer une fois |
+| Scintille 2 s | Ordre de Home Assistant arrivé trop tard, ou émission impossible après un appui sur BOOT | Regarder les deux portes. Réessayer une fois, seulement si aucune n'a bougé |
 | Deux éclats, pause | Batterie faible (moins de 3,5 V) | Brancher l'USB |
 | Allumée, brefs creux | Mode mise à jour | Rien : il s'arrête seul après 15 min |
 
@@ -61,7 +64,7 @@ Les motifs diffèrent par leur rythme, pas par la couleur. Si plusieurs états s
 |---|---|---|
 | 1 | [Installer ESPHome](../../firmware/gateway/README.md#installer), récupérer le dépôt | |
 | 2 | Copier `secrets.example.yaml` en `secrets.yaml`, remplir les deux valeurs | |
-| 3 | Brancher la carte, `esphome run garage-gateway.yaml` | Un éclat par seconde, pendant 2 min |
+| 3 | Brancher la carte, `esphome run garage-gateway.yaml --no-logs` : sans cette option, le journal garde le port USB et bloque l'étape 4 | Un éclat par seconde, pendant 2 min |
 | 4 | `python3 reseau.py`, coller le code du réseau Thread, puis Entrée. **Le code ne s'affiche pas, c'est normal** | « Terminé » à l'écran, LED allumée 2 s |
 | 5 | Ajouter « Garage » dans Home Assistant | L'appareil devient disponible |
 | 6 | [Copier `garage.yaml`](../../firmware/gateway/README.md#installer), redémarrer Home Assistant | « Porte 1 » et « Porte 2 » apparaissent |
@@ -87,7 +90,7 @@ Le code de l'étape 4 se trouve dans Home Assistant : Paramètres > Appareils et
 
 1. Brancher la carte sur un chargeur USB : la radio reste allumée pendant la mise à jour.
 2. Dans Home Assistant, activer « Mode mise à jour » sur l'appareil Garage. La LED reste allumée, avec de brefs creux.
-3. Aussitôt, sur l'ordinateur de l'installation : récupérer la nouvelle version du dépôt, puis `esphome run garage-gateway.yaml`. Choisir l'envoi par le réseau.
+3. Aussitôt, sur l'ordinateur de l'installation : récupérer la nouvelle version du dépôt, puis `esphome run garage-gateway.yaml --no-logs`. Choisir l'envoi par le réseau.
 4. La carte redémarre. Vérifier la LED (allumée 2 s), puis chaque porte, en la regardant.
 
 Le mode s'arrête seul après 15 min. Le réseau Thread et les codes des portes sont gardés.

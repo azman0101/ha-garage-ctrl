@@ -67,9 +67,9 @@ Sur un SMLIGHT de la série U (dont le SLZB-MR4U), avec SLZB-OS 3.5.0 ou plus : 
 ```bash
 pip install esphome==2026.12.3
 cd firmware/gateway
-cp secrets.example.yaml secrets.yaml   # puis remplir les deux valeurs
-esphome run garage-gateway.yaml        # montage d'essai : devkit-h2.yaml, câble sur la prise USB native
-python3 reseau.py                      # colle le code du réseau Thread, sans l'afficher
+cp secrets.example.yaml secrets.yaml        # puis remplir les deux valeurs
+esphome run garage-gateway.yaml --no-logs   # libère le port USB ensuite. Montage d'essai : devkit-h2.yaml, câble sur la prise USB native
+python3 reseau.py                           # colle le code du réseau Thread, sans l'afficher
 ```
 
 Le code se trouve dans Home Assistant : Paramètres > Appareils et services > Thread > réseau préféré > informations. Il reste dans la carte, même après une mise à jour du firmware. Pour changer de réseau, relancer `reseau.py` : rien à recompiler.
@@ -99,7 +99,7 @@ Actions dans Home Assistant (Outils de développement) :
 ## Utiliser
 
 - Latence attendue : 2 à 3 s, deux allers-retours avec un réveil Thread chaque seconde (non mesurée).
-- **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Ne pas augmenter ce délai (`order_max_age_ms` dans [`orders.yaml`](orders.yaml)) pour cacher un réseau lent : il empêche une porte de bouger en retard. Vérifier les deux portes avant de réessayer.
+- **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Ne pas augmenter ce délai (`order_max_age_ms` dans [`orders.yaml`](orders.yaml)) pour cacher un réseau lent : il empêche une porte de bouger en retard. Regarder les deux portes, et réessayer seulement si aucune n'a bougé.
 - Dans une automatisation, appuyer sur les boutons « Porte 1 » et « Porte 2 ». Ne pas appeler `door_press` directement avec un `elapsed_ms` inventé : la carte ne pourrait plus voir le retard.
 - Mise à jour sans fil : activer « Mode mise à jour » (15 min), puis `esphome run` ([étapes](../../docs/utilisation/README.md#mettre-à-jour)).
 - Carte définitive : émission refusée sous 3,4 V sur batterie, puis veille profonde avec un nouvel essai chaque heure.
