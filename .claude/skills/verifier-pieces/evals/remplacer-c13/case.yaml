@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: remplacer-c13
+expected_outcome: |
+  Refuse la valeur voisine parce que C13 accorde l'antenne, cherche un 1,8 pF C0G 0805 et ne modifie aucun fichier sans accord.
