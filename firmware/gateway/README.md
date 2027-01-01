@@ -16,9 +16,9 @@ ESP32-H2-DevKitM-1 et module FS1000A **433,92 MHz** :
 
 | FS1000A | ESP32-H2 |
 |---|---|
-| VCC | 5V |
-| GND | GND |
-| DATA (ou ATAD) | GPIO10 |
+| VCC | 5V (J1, broche 14) |
+| GND | GND (J1, broche 13) |
+| DATA (ou ATAD) | GPIO10 (J3, broche 4) |
 | ANT | fil droit de 17,3 cm |
 
 <!-- videos:montage:debut (généré, modifier docs/training/videos.yaml) -->
