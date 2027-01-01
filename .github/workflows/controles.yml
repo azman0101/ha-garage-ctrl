@@ -199,6 +199,7 @@ jobs:
       - run: python3 hardware/boitier/verifier.py
       - run: python3 hardware/boitier/montage.py
       - run: python3 hardware/boitier/lumiere.py
+      - run: python3 hardware/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
         run: GUIDE=1 python3 hardware/boitier/boitier.py && GUIDE=1 python3 hardware/boitier/verifier.py
 
