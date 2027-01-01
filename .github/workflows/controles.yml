@@ -52,7 +52,8 @@ jobs:
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
           tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
           tri test_radio 'firmware/came-test/[^/]+$'
-          tri passerelle '(home-assistant/|firmware/(gateway/[^/]+$|came-test/came\.h$))'
+          tri passerelle '(home-assistant/|firmware/(gateway/([^/]+$|components/)|came-test/came\.h$))'
+          tri appairage 'firmware/gateway/(components/|reseau\.py|test/thread/)'
           tri simulations 'hardware/(sim/|docs/[AH]-)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'

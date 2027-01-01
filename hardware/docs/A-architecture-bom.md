@@ -46,9 +46,8 @@ La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans 
 | Réveils Thread, un par seconde | ~125 µA |
 | MCP1700 + fuites | ~2–3 µA |
 | Émetteur, pont de mesure | ≈ 0 (coupés) |
-| **Total** | **~150–210 µA**, soit 6 à 9 mois sur 1000 mAh, ou **5 à 7 mois** avec les pertes de la batterie ([calcul](H-lipo-ou-aaa.md)) |
 | LED de statut, éteinte au repos | < 1 µA |
-| **Total** | **~150–210 µA**, soit 6 à 9 mois sur 1000 mAh |
+| **Total** | **~150–210 µA**, soit **5 à 7 mois** sur 1000 mAh, pertes de la batterie comprises ([calcul](H-lipo-ou-aaa.md)) |
 
 La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. Intervalle de réveil de 1 s : ~1 s de latence ; 3 s multiplient l'autonomie par 1,6 à 2.
 

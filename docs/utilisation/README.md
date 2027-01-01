@@ -47,7 +47,7 @@ La commande part 1 s après le dernier relâchement. La LED est allumée pendant
 | Situation | À faire | Retour |
 |---|---|---|
 | Commander une porte | Bouton dans Home Assistant | La LED reste éteinte. En cas de refus : message dans Home Assistant, et elle scintille |
-| Recharger | Brancher l'USB, tous les 6 à 9 mois (estimation) | D1 allumée pendant la charge |
+| Recharger | Brancher l'USB, tous les 5 à 7 mois (estimation) | D1 allumée pendant la charge |
 | **Changer de réseau Thread** | `python3 reseau.py` avec le nouveau code | « Terminé », LED allumée 2 s. Les codes des portes sont gardés |
 | Perte du réseau | Vérifier le routeur de bordure. La carte réessaie seule | Un éclat par seconde pendant 2 min, puis en tenant BOOT |
 | Batterie vide (moins de 3,4 V) | Recharger | Deux éclats trois fois, une fois par heure. Aucune porte ne répond |
