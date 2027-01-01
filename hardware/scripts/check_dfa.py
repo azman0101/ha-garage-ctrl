@@ -24,6 +24,12 @@ require(board.GetCopperLayerCount()==4, 'quatre couches requises')
 for layer,name in [(k.In1_Cu,'GND'), (k.In2_Cu,'+3V3')]:
     zones = [z for z in board.Zones() if not z.GetIsRuleArea() and z.GetLayer()==layer]
     require(len(zones)==1 and net(zones[0])==name and zones[0].IsFilled(), 'plan '+name)
+    require(zones[0].GetFilledPolysList(layer).OutlineCount()==1, 'plan fragmenté '+name)
+for name in ['ANT_2G4_KEEPOUT','ANT_433_KEEPOUT']:
+    keep = [z for z in board.Zones() if z.GetIsRuleArea() and z.GetZoneName()==name]
+    require(len(keep)==1 and len(list(keep[0].GetLayerSet().CuStack()))==4
+            and keep[0].GetDoNotAllowCopperPour() and keep[0].GetDoNotAllowTracks()
+            and keep[0].GetDoNotAllowVias(), 'exclusion incomplète '+name)
 for f in board.GetFootprints():
     r=f.GetReference()
     require(f.GetLayer()==k.F_Cu, r+' hors face avant')

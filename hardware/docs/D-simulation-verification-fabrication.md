@@ -59,7 +59,7 @@ Restent manuels : stock de U1, polarité de J2, empreintes imprimées à l'éche
 
 `./scripts/export_fab.sh` bloque sur toute erreur ERC/DRC puis produit `fab/jlcpcb/garage-gateway-gerbers.zip`. À la main dans KiCad :
 
-1. **Fichier → Fabrication → Gerbers** : F.Cu, B.Cu, F.Mask, B.Mask, F.Paste, F.Silkscreen, B.Silkscreen, Edge.Cuts. Cocher « Soustraire le masque de la sérigraphie », décocher X2.
+1. **Fichier → Fabrication → Gerbers** : F.Cu, In1.Cu, In2.Cu, B.Cu, F.Mask, B.Mask, F.Paste, F.Silkscreen, B.Silkscreen, Edge.Cuts. Cocher « Soustraire le masque de la sérigraphie », décocher X2.
 2. **Générer les fichiers de perçage** : Excellon, millimètres, format décimal, trous métallisés et non métallisés séparés.
 3. Zipper le tout. `F.Paste` (`.gtp`) sert au pochoir.
 
@@ -67,7 +67,7 @@ Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pât
 
 | ZIP | Usage | Pâte |
 |---|---|---|
-| `garage-gateway-gerbers.zip` | Carte nue et pochoir, montage à la main | Toutes les pastilles CMS |
+| `garage-gateway-gerbers.zip` | Carte nue et pochoir complet, J1 à confier à l’usine | Toutes les pastilles CMS |
 | `garage-gateway-gerbers-assemblage.zip` | **Assemblage partiel** par le fabricant | Sans U1 ni R18, qu'il ne pose pas |
 
 Les fichiers de la révision B ne sont pas interchangeables avec ceux de la révision C. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
