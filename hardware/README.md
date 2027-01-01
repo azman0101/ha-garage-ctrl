@@ -1,6 +1,6 @@
 # Passerelle garage : Thread → CAME 433,92 MHz
 
-Projet KiCad (format 8, vérifié avec 9.0.9), 100 × 50 mm, 2 couches, soudable à la main.
+Projet KiCad 9, 100 × 50 mm, quatre couches. **Rév. C en revue.** J1 réservé à la pose usine. Voir [changements et première mise en route](docs/DFA-rev-C.md).
 
 **État : prototype jamais fabriqué ni mesuré.** ERC et DRC sans erreur, simulations faites, antenne à accorder, firmware [compilé mais non essayé](../firmware/gateway/README.md).
 
@@ -18,7 +18,7 @@ Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 | [F – Mesures sur prototype](docs/F-mesures-prototype.md) | Alimentation, charge, radio |
 | [G – Boîtier](docs/G-boitier.md) | Cahier des charges pour l'impression 3D |
 
-À envoyer au fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage en option : `garage-gateway-gerbers-assemblage.zip`, BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
+Pour revue seulement, après contrôle du fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage de J1 en usine : `garage-gateway-gerbers-assemblage.zip`, BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
 
 **Tout en une archive :** `./scripts/archive_fab.sh` (ou `/archive-fabrication` dans Claude Code) crée `fab/garage-gateway-fabrication.zip`, après contrôle ERC/DRC et vérification BOM/CPL. Demande KiCad 9.
 
@@ -35,4 +35,4 @@ python3 scripts/gen_docs.py && python3 scripts/gen_pcb.py   # ~2 min
 
 - `gen_pcb.py` et `gen_assemblage.py` demandent le Python qui possède le module `pcbnew` (sous Linux : `/usr/bin/python3`), avec les paquets `pip` ci-dessus.
 - Bibliothèques KiCad ailleurs que dans `/usr/share/kicad` : définir `KICAD9_SYMBOL_DIR` et `KICAD9_FOOTPRINT_DIR`.
-- `ESSAIS=10` limite le nombre de tentatives de routage (14 par défaut).
+- Le routage s’arrête au premier échec. `TRACE=1` affiche le dernier réseau traité. Utiliser les bibliothèques KiCad 9.0.9.

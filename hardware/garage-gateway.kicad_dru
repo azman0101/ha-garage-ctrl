@@ -7,3 +7,10 @@
 (rule "RF sans via"
   (constraint disallow via)
   (condition "A.NetClass == 'RF50'"))
+
+(rule "Power 0.50-0.80"
+  (condition "A.NetClass == 'Power' && A.NetName != 'GND'")
+  (constraint track_width (min 0.5mm) (opt 0.5mm) (max 0.8mm)))
+(rule "Plans internes sans pistes"
+  (condition "A.Layer == 'In1.Cu' || A.Layer == 'In2.Cu'")
+  (constraint disallow track))

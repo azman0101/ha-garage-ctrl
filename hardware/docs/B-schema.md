@@ -17,8 +17,8 @@
 | IO0 | VBAT_EN | 1 = pont de mesure actif |
 | IO3 | VBUS_DET | 1 = USB présent (3,0 V) |
 | IO26 / IO27 | USB_DM / USB_DP | USB série/JTAG intégré |
-| IO24 / IO23 | TXD0 / RXD0 | UART de secours (J4) |
-| IO13 / IO14 | – | Libres, sur J4 |
+| IO24 / IO23 | TXD0 / RXD0 | J4 au pas de 2,54 mm, TX / RX / GND / 3V3 (référence uniquement) |
+| IO13 / IO14 | – | Libres, non raccordées |
 
 ## Valeurs clés
 

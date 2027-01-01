@@ -8,9 +8,8 @@ R10,0805W8F1503T5E,1,https://www.lcsc.com/product-detail/C17470.html
 U2,MCP73831T-2ACI/OT,1,https://www.lcsc.com/product-detail/C424093.html
 "R4,R13",0805W8F1001T5E,2,https://www.lcsc.com/product-detail/C17513.html
 "D1,D2",NCD0805R1,2,https://www.lcsc.com/product-detail/C84256.html
-U3,MCP1700T-3302E/TT,1,https://www.lcsc.com/product-detail/C39051.html
-C3,CL21B105KBFNNNE,1,https://www.lcsc.com/product-detail/C28323.html
-"C4,C5",CL21A106KAYNNNE,2,https://www.lcsc.com/product-detail/C15850.html
+U3,AP2112K-3.3TRG1,1,https://www.lcsc.com/product-detail/C51118.html
+"C3,C4,C5,C8",CL21A106KAYNNNE,4,https://www.lcsc.com/product-detail/C15850.html
 "Q1,Q3",AO3401A,2,https://www.lcsc.com/product-detail/C15127.html
 Q2,BSS138,1,https://www.lcsc.com/product-detail/C7420339.html
 "R5,R6",0805W8F1004T5E,2,https://www.lcsc.com/product-detail/C17514.html
@@ -18,6 +17,7 @@ Q2,BSS138,1,https://www.lcsc.com/product-detail/C7420339.html
 "C7,C6,C9",CC0805KRX7R9BB104,3,https://www.lcsc.com/product-detail/C49678.html
 "R11,R12,R19",0805W8F1002T5E,3,https://www.lcsc.com/product-detail/C17414.html
 "SW1,SW2",TS-1187A-B-A-B,2,https://www.lcsc.com/product-detail/C318884.html
+R20,0805W8F100JT5E,1,https://www.lcsc.com/product-detail/C17415.html
 C10,CL21C101JBANNNC,1,https://www.lcsc.com/product-detail/C1790.html
 U5,MICRF113YM6-TR,1,https://www.lcsc.com/product-detail/C481380.html
 Y1,HY13560M49SBSMDOB1R30,1,https://www.lcsc.com/product-detail/C5265806.html

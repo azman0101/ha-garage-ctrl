@@ -10,17 +10,17 @@ def head(n,d,attr,ry,vy): return f'''(footprint "{n}" (version 20240108) (genera
  (attr {attr})\n'''
 ln=lambda l,w,*p:f' (fp_line (start {p[0]} {p[1]}) (end {p[2]} {p[3]}) (stroke (width {w}) (type solid)) (layer "{l}"))\n'
 def box(l,w,a,b,c,d): return ln(l,w,a,b,c,b)+ln(l,w,c,b,c,d)+ln(l,w,c,d,a,d)+ln(l,w,a,d,a,b)
-# --- module : plan Espressif fig. 7 ; pastilles 1.5 -> 2.2 mm vers l'exterieur pour la panne
-s=head('ESP32-H2-WROOM-02C_HandSolder','ESP32-H2-WROOM-02C, demi-trous 1.5 mm, pastilles allongees de 0.7 mm vers l exterieur','smd',0,8)
+# --- module : plan Espressif fig. 7 ; pastilles 1.5 -> 2.0 mm vers l'exterieur pour la panne
+s=head('ESP32-H2-WROOM-02C_HandSolder','ESP32-H2-WROOM-02C, demi-trous 1.5 mm, pastilles allongees de 0.5 mm vers l exterieur','smd',0,8)
 P=lambda n,x,y,w,h:f' (pad "{n}" smd rect (at {x:g} {y:g}) (size {w:g} {h:g}) (layers "F.Cu" "F.Paste" "F.Mask"))\n'
-for i in range(9): s+=P(i+1,-9.1,-2.9+1.5*i,2.2,.9); s+=P(28-i,9.1,-2.9+1.5*i,2.2,.9)
-for i in range(10): s+=P(10+i,-6.75+1.5*i,10.1,.9,2.2)
+for i in range(9): s+=P(i+1,-9.0,-2.9+1.5*i,2.0,.9); s+=P(28-i,9.0,-2.9+1.5*i,2.0,.9)
+for i in range(10): s+=P(10+i,-6.75+1.5*i,10.0,.9,2.0)
 s+=P(29,-.47,3.73,2.8,1.6)+P(29,-.47,2.01,2.8,.55)
-for x in(-1.37,-.47,.43): s+=f' (pad "29" thru_hole circle (at {x:g} 3.73) (size 0.9 0.9) (drill 0.5) (layers "*.Cu" "*.Mask"))\n'
+for x in(-1.47,-.47,.53): s+=f' (pad "29" thru_hole circle (at {x:g} 3.73) (size 0.9 0.9) (drill 0.5) (layers "*.Cu" "*.Mask"))\n'
 s+=box('F.Fab',.1,-9,-10,9,10)+box('F.CrtYd',.05,-10.45,-10.25,10.45,11.45)+ln('F.SilkS',.12,-9,-9.6,-9,-3.7)+ln('F.SilkS',.12,9,-9.6,9,-3.7)
 s+=ln('F.SilkS',.3,-10.6,-3.3,-10.6,-2.5)
-s+=''' (zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (name "ANT_2G4_KEEPOUT") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25)
-  (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5))
+s+=''' (zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") (name "ANT_2G4_KEEPOUT") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25)
+  (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5))
   (polygon (pts (xy -9 -10) (xy 9 -10) (xy 9 -3.7) (xy -9 -3.7))))\n)'''
 open(D+'ESP32-H2-WROOM-02C_HandSolder.kicad_mod','w').write(s)
 # --- antenne : origine = coin haut gauche de la carte

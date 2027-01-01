@@ -35,6 +35,8 @@
 
 ## Modifier la carte
 
+- La rév. C utilise quatre couches, JP1 ouvert et J1 en usine. Vérifier les deux plans internes dans chaque ZIP.
+
 - `hardware/scripts/gen_pcb.py` réécrit toute la carte. Pour une retouche limitée (texte), modifier `garage-gateway.kicad_pcb` **et** le script de la même façon.
 - `B2-table-connexions.md`, `fab/BOM.csv`, les BOM/CPL et les empreintes de `lib/` sont générés : modifier le script, pas le fichier.
 - Exporter avec `hardware/scripts/export_fab.sh`, et vérifier son code de retour : si l'ERC ou le DRC échoue, il s'arrête et laisse **l'ancien ZIP** en place.

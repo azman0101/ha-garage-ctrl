@@ -1,5 +1,5 @@
 (kicad_sch (version 20231120) (generator "ha_garage_gen") (generator_version "8.0") (uuid "df672c0f-9cad-5d04-ba99-75c55c95213a") (paper "A3")
-(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "B") (comment 1 "Genere par scripts/gen_schematic.py"))
+(title_block (title "Passerelle ESPHome/Thread - CAME 433,92 MHz") (rev "C") (comment 1 "Genere par scripts/gen_schematic.py"))
 (lib_symbols (symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 		(pin_names
 			(offset 1.016)
@@ -2131,7 +2131,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Regulator_Linear:MCP1700x-330xxTT"
+(symbol "Regulator_Linear:AP2112K-3.3"
 		(pin_names
 			(offset 0.254)
 		)
@@ -2139,15 +2139,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at -3.81 3.175 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MCP1700x-330xxTT"
-			(at 0 3.175 0)
+			(at -5.08 5.715 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2155,16 +2147,34 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Value" "AP2112K-3.3"
 			(at 0 5.715 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 0 8.255 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://ww1.microchip.com/downloads/en/DeviceDoc/20001826D.pdf"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2173,7 +2183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "250mA Low Quiscent Current LDO, 3.3V output, SOT-23"
+		(property "ki_keywords" "linear regulator ldo fixed positive"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2182,7 +2192,7 @@
 				(hide yes)
 			)
 		)
-		(property "ki_keywords" "regulator linear ldo"
+		(property "ki_fp_filters" "SOT?23?5*"
 			(at 0 0 0)
 			(effects
 				(font
@@ -2191,18 +2201,9 @@
 				(hide yes)
 			)
 		)
-		(property "ki_fp_filters" "SOT?23*"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "MCP1700x-330xxTT_0_1"
+		(symbol "AP2112K-3.3_0_1"
 			(rectangle
-				(start -5.08 1.905)
+				(start -5.08 4.445)
 				(end 5.08 -5.08)
 				(stroke
 					(width 0.254)
@@ -2213,11 +2214,29 @@
 				)
 			)
 		)
-		(symbol "MCP1700x-330xxTT_1_1"
+		(symbol "AP2112K-3.3_1_1"
 			(pin power_in line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
 				(at -7.62 0 0)
 				(length 2.54)
-				(name "VI"
+				(name "EN"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2242,7 +2261,26 @@
 						)
 					)
 				)
-				(number "1"
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 0 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2251,9 +2289,195 @@
 				)
 			)
 			(pin power_out line
-				(at 7.62 0 180)
+				(at 7.62 2.54 180)
 				(length 2.54)
-				(name "VO"
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Jumper:SolderJumper_2_Open"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "JP"
+			(at 0 2.032 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "solder jumper SPST"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SolderJumper*Open*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SolderJumper_2_Open_0_1"
+			(polyline
+				(pts
+					(xy -0.254 1.016) (xy -0.254 -1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -0.254 -1.016)
+				(mid -1.2656 0)
+				(end -0.254 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -0.254 -1.016)
+				(mid -1.2656 0)
+				(end -0.254 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(arc
+				(start 0.254 1.016)
+				(mid 1.2656 0)
+				(end 0.254 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0.254 1.016)
+				(mid 1.2656 0)
+				(end 0.254 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 1.016) (xy 0.254 -1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SolderJumper_2_Open_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "B"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2379,6 +2603,113 @@
 				(at 0 0 90)
 				(length 0)
 				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3138,7 +3469,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Connector:Conn_01x06_Pin"
+(symbol "Connector:Conn_01x04_Pin"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -3147,15 +3478,15 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "J"
-			(at 0 7.62 0)
+			(at 0 5.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "Conn_01x06_Pin"
-			(at 0 -10.16 0)
+		(property "Value" "Conn_01x04_Pin"
+			(at 0 -7.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3180,7 +3511,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x06, script generated"
+		(property "Description" "Generic connector, single row, 01x04, script generated"
 			(at 0 0 0)
 			(effects
 				(font
@@ -3215,18 +3546,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "Conn_01x06_Pin_1_1"
-			(rectangle
-				(start 0.8636 5.207)
-				(end 0 4.953)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
+		(symbol "Conn_01x04_Pin_1_1"
 			(rectangle
 				(start 0.8636 2.667)
 				(end 0 2.413)
@@ -3269,29 +3589,6 @@
 				)
 				(fill
 					(type outline)
-				)
-			)
-			(rectangle
-				(start 0.8636 -7.493)
-				(end 0 -7.747)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type outline)
-				)
-			)
-			(polyline
-				(pts
-					(xy 1.27 5.08) (xy 0.8636 5.08)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
 				)
 			)
 			(polyline
@@ -3342,20 +3639,8 @@
 					(type none)
 				)
 			)
-			(polyline
-				(pts
-					(xy 1.27 -7.62) (xy 0.8636 -7.62)
-				)
-				(stroke
-					(width 0.1524)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
 			(pin passive line
-				(at 5.08 5.08 180)
+				(at 5.08 2.54 180)
 				(length 3.81)
 				(name "Pin_1"
 					(effects
@@ -3373,7 +3658,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 2.54 180)
+				(at 5.08 0 180)
 				(length 3.81)
 				(name "Pin_2"
 					(effects
@@ -3391,7 +3676,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 0 180)
+				(at 5.08 -2.54 180)
 				(length 3.81)
 				(name "Pin_3"
 					(effects
@@ -3409,7 +3694,7 @@
 				)
 			)
 			(pin passive line
-				(at 5.08 -2.54 180)
+				(at 5.08 -5.08 180)
 				(length 3.81)
 				(name "Pin_4"
 					(effects
@@ -3419,42 +3704,6 @@
 					)
 				)
 				(number "4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 5.08 -5.08 180)
-				(length 3.81)
-				(name "Pin_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 5.08 -7.62 180)
-				(length 3.81)
-				(name "Pin_6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3812,7 +4061,7 @@
 (text "USB-C, CC, ESD, DETECTION VBUS" (exclude_from_sim no) (at 18 25 0) (effects (font (size 2 2) (bold yes)) (justify left)) (uuid "9913460d-363f-5462-8c9d-035ed3c1a5f2"))
 (rectangle (start 108 20) (end 206 118) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "21c2e3e5-a4f3-5bce-9609-ba6bd1341aaa"))
 (text "CHARGE LiPo 1S - 196 mA" (exclude_from_sim no) (at 111 25 0) (effects (font (size 2 2) (bold yes)) (justify left)) (uuid "c2a4a954-c548-55dc-8401-dbc61f187910"))
-(rectangle (start 210 20) (end 276 90) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "c353fa1d-d6cf-5999-a422-09ba50eb096b"))
+(rectangle (start 210 20) (end 276 122) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "c353fa1d-d6cf-5999-a422-09ba50eb096b"))
 (text "LDO 3V3" (exclude_from_sim no) (at 213 25 0) (effects (font (size 2 2) (bold yes)) (justify left)) (uuid "43481b99-898f-58cd-888f-180c4328977b"))
 (rectangle (start 280 20) (end 390 122) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "a7b76b62-a2c9-5ebd-ad64-32e229fdc480"))
 (text "MESURE BATTERIE (fuite nulle au repos)" (exclude_from_sim no) (at 283 25 0) (effects (font (size 2 2) (bold yes)) (justify left)) (uuid "b1773d9b-1051-5408-aa68-479be89de8da"))
@@ -3997,47 +4246,95 @@
  (property "Reference" "#PWR011" (at 195.58 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 200.58 104.14 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 195.58 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 195.58 104.14 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 195.58 104.14 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "7766e9f5-09df-5382-83db-2093e754a178"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR011") (unit 1)))))
-(symbol (lib_id "Regulator_Linear:MCP1700x-330xxTT") (at 234.95 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7385233-ed27-582c-a1a7-92026f9437bb")
- (property "Reference" "U3" (at 234.95 45.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "MCP1700T-3302E/TT" (at 234.95 48.26 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "MCP1700T-3302E/TT" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C39051" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "LDO 3,3 V 250 mA, Iq 1,6 uA" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "3" (uuid "56573ff9-6a8f-56a3-beef-8c7f6caf53d2")) (pin "1" (uuid "144b1317-5538-5dee-820a-c058cba356bb")) (pin "2" (uuid "00306103-f36b-5729-842a-f8a40353952b"))
+(symbol (lib_id "Regulator_Linear:AP2112K-3.3") (at 234.95 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7385233-ed27-582c-a1a7-92026f9437bb")
+ (property "Reference" "U3" (at 234.95 45.72 0) (effects (font (size 1.27 1.27)))) (property "Value" "AP2112K-3.3TRG1" (at 234.95 48.26 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5_HandSoldering" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AP2112K-3.3TRG1" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C51118" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "600 mA, EN sur VIN, broche 4 libre" (at 234.95 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "144b1317-5538-5dee-820a-c058cba356bb")) (pin "3" (uuid "56573ff9-6a8f-56a3-beef-8c7f6caf53d2")) (pin "2" (uuid "00306103-f36b-5729-842a-f8a40353952b")) (pin "4" (uuid "f29da826-9c7d-5f48-960e-744d56cfd338")) (pin "5" (uuid "cbf0254b-7f88-52cd-a42b-d408d866f8e2"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "U3") (unit 1)))))
+(wire (pts (xy 227.33 52.07) (xy 224.79 52.07)) (stroke (width 0) (type default)) (uuid "9d2738ec-3f44-5fd1-8717-f17fb22bb53e"))
+(label "VBAT" (at 224.79 52.07 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9c710295-dc09-5527-8dad-7901986e721f"))
 (wire (pts (xy 227.33 54.61) (xy 224.79 54.61)) (stroke (width 0) (type default)) (uuid "1639b0cb-8480-5c1e-b034-2db1ffc7114d"))
 (label "VBAT" (at 224.79 54.61 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0602aad3-b2a7-565d-98cd-dab73b0714f9"))
 (wire (pts (xy 234.95 62.23) (xy 234.95 64.77)) (stroke (width 0) (type default)) (uuid "ba294a2e-35c8-559d-9ba0-c8d5501a9d99"))
-(symbol (lib_id "power:GND") (at 234.95 64.77 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "860bf568-303c-5c92-957c-94bcf252198a")
+(symbol (lib_id "power:GND") (at 234.95 64.77 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "743e6797-bad2-584a-b8d2-c58a6c763015")
  (property "Reference" "#PWR012" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 234.95 68.58 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "eab43fac-f809-571f-bee2-78b0672d26af"))
+ (property "Footprint" "" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 234.95 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "c77352ee-9f23-58c6-a367-1db33b5b9dd4"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR012") (unit 1)))))
-(wire (pts (xy 242.57 54.61) (xy 245.11 54.61)) (stroke (width 0) (type default)) (uuid "9e0d6526-9ec4-5d07-9bcb-831ae2699026"))
-(symbol (lib_id "power:+3V3") (at 245.11 54.61 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "743e6797-bad2-584a-b8d2-c58a6c763015")
- (property "Reference" "#PWR013" (at 245.11 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 245.11 50.8 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 245.11 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 245.11 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 245.11 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "c77352ee-9f23-58c6-a367-1db33b5b9dd4"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR013") (unit 1)))))
+(no_connect (at 240.03 54.61) (uuid "b2fe7b73-a900-545e-a63b-f07cd1419a43"))
+(wire (pts (xy 242.57 52.07) (xy 245.11 52.07)) (stroke (width 0) (type default)) (uuid "c7ab0bd8-5040-5340-831c-53d9dd660c34"))
+(label "REG_3V3" (at 245.11 52.07 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "60c48a69-7356-50ca-bc04-72bb87dfe42f"))
 (symbol (lib_id "Device:C") (at 223.52 74.93 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a35e4019-cc93-57c3-a546-1d1b4faaadf2")
- (property "Reference" "C3" (at 223.52 69.85 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF" (at 223.52 80.01 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21B105KBFNNNE" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C28323" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Entree LDO" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "15a495f8-7521-5fce-9b09-8ee5c80373f4")) (pin "2" (uuid "9bfb58c4-829f-52ce-86af-b2fe5fd342b8"))
+ (property "Reference" "C3" (at 223.52 69.85 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 223.52 80.01 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21A106KAYNNNE" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15850" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Entree LDO" (at 223.52 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "15a495f8-7521-5fce-9b09-8ee5c80373f4")) (pin "2" (uuid "9bfb58c4-829f-52ce-86af-b2fe5fd342b8"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "C3") (unit 1)))))
 (wire (pts (xy 219.71 74.93) (xy 217.17 74.93)) (stroke (width 0) (type default)) (uuid "cea96667-2dbf-5877-9a9c-432cc8e4f767"))
 (label "VBAT" (at 217.17 74.93 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5782ab18-9146-5b4d-a3a2-0c1784128388"))
 (wire (pts (xy 227.33 74.93) (xy 229.87 74.93)) (stroke (width 0) (type default)) (uuid "1d35deed-1da7-5506-84fd-dd31e84fe751"))
 (symbol (lib_id "power:GND") (at 229.87 74.93 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9e8ae051-5f7d-5a43-aedf-7ea2717a2c96")
- (property "Reference" "#PWR014" (at 229.87 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 229.87 78.74 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR013" (at 229.87 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 229.87 78.74 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 229.87 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 229.87 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 229.87 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "a3c1eeff-6a76-569e-ba25-d0ab1eb18845"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR014") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR013") (unit 1)))))
 (symbol (lib_id "Device:C") (at 254.0 74.93 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cd5e4359-cfc9-52c5-963f-084aae2d4b3a")
  (property "Reference" "C4" (at 254.0 69.85 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 254.0 80.01 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21A106KAYNNNE" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15850" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Sortie LDO" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e8e515d7-9dd7-599e-bab4-8a8703e581a5")) (pin "2" (uuid "dfe5a578-2a0d-5885-81f8-60cdebf62be7"))
+ (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21A106KAYNNNE" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15850" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Sortie LDO avant JP1" (at 254.0 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e8e515d7-9dd7-599e-bab4-8a8703e581a5")) (pin "2" (uuid "dfe5a578-2a0d-5885-81f8-60cdebf62be7"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "C4") (unit 1)))))
 (wire (pts (xy 250.19 74.93) (xy 247.65 74.93)) (stroke (width 0) (type default)) (uuid "a123bef5-111c-5174-93b5-76aff4a54163"))
-(symbol (lib_id "power:+3V3") (at 247.65 74.93 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "042ae2f7-c4f5-5eca-8436-f8264a8e5bae")
- (property "Reference" "#PWR015" (at 247.65 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 247.65 71.12 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 247.65 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 247.65 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 247.65 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "3baa5f16-b337-5d35-9d62-c8611d147195"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR015") (unit 1)))))
+(label "REG_3V3" (at 247.65 74.93 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6fe377df-a5d5-5d3b-9280-0c937e8fa3a0"))
 (wire (pts (xy 257.81 74.93) (xy 260.35 74.93)) (stroke (width 0) (type default)) (uuid "902bdaed-a70d-55eb-a01f-6983169937a9"))
 (symbol (lib_id "power:GND") (at 260.35 74.93 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "36196906-c303-5302-ad2a-2529926a5d18")
- (property "Reference" "#PWR016" (at 260.35 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 260.35 78.74 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR014" (at 260.35 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 260.35 78.74 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 260.35 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 260.35 74.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 260.35 74.93 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "beaf4934-f9ff-5f87-9d40-e6f2b54556d8"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR014") (unit 1)))))
+(symbol (lib_id "Jumper:SolderJumper_2_Open") (at 242.57 91.44 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "73bd283b-6a64-56fe-839c-b4ed287f5372")
+ (property "Reference" "JP1" (at 242.57 82.55 0) (effects (font (size 1.27 1.27)))) (property "Value" "OPEN" (at 242.57 85.09 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm" (at 242.57 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 242.57 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 242.57 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 242.57 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 242.57 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Fermer hors tension apres essai a vide" (at 242.57 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "85e05d27-1254-57f7-b275-cf21d945b891")) (pin "2" (uuid "2dad13c6-3ec8-5db7-9315-451112b335b8"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "JP1") (unit 1)))))
+(wire (pts (xy 238.76 91.44) (xy 236.22 91.44)) (stroke (width 0) (type default)) (uuid "f3fd64e1-4c9e-529a-b08f-ee7c9cfba2c9"))
+(label "REG_3V3" (at 236.22 91.44 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "54a2a89f-3f50-53c5-a7f8-4ac052d9ce87"))
+(wire (pts (xy 246.38 91.44) (xy 248.92 91.44)) (stroke (width 0) (type default)) (uuid "ec31ec25-b7c2-5691-a477-7f6fbb0110c1"))
+(symbol (lib_id "power:+3V3") (at 248.92 91.44 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "4151ac10-e5a2-5c82-9ba3-6c17b05fdabf")
+ (property "Reference" "#PWR015" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 248.92 87.63 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "547afaab-18f6-5f98-aefc-2cfff35d4045"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR015") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 248.92 91.44 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "08888bea-14f1-5f34-9183-0c27806585cd")
+ (property "Reference" "#FLG03" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 248.92 87.63 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (property "Footprint" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 248.92 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "a97d929f-ed90-5123-9efd-f85dfb4084b9"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#FLG03") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 215.9 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "520e5fca-f16e-5255-bb16-31be515777e1")
+ (property "Reference" "TP1" (at 215.9 104.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "VBUS" (at 215.9 106.68 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 215.9 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 215.9 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 215.9 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 215.9 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 215.9 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Cuivre nu" (at 215.9 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1d5c1593-2236-5e24-bfe1-835eb84d9203"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "TP1") (unit 1)))))
+(wire (pts (xy 215.9 113.03) (xy 215.9 115.57)) (stroke (width 0) (type default)) (uuid "4c39e0d2-8108-5aad-a8ca-f26d03944aa0"))
+(label "VBUS" (at 215.9 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2c6b7397-db82-5224-9fdf-0ced17c7dfd9"))
+(symbol (lib_id "Connector:TestPoint") (at 229.87 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "3fcb9620-8ae1-5658-b596-faa89ea1dff1")
+ (property "Reference" "TP2" (at 229.87 104.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "VBAT" (at 229.87 106.68 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 229.87 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 229.87 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 229.87 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 229.87 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 229.87 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Cuivre nu" (at 229.87 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6cd45353-f18d-58c4-8bc0-126ef2ea3585"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "TP2") (unit 1)))))
+(wire (pts (xy 229.87 113.03) (xy 229.87 115.57)) (stroke (width 0) (type default)) (uuid "48d6f4b0-d6e5-59a4-9497-72d0f0d674f9"))
+(label "VBAT" (at 229.87 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "57704359-6d4d-5b07-98d5-952c32425c2a"))
+(symbol (lib_id "Connector:TestPoint") (at 243.84 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "1eeaef0f-037d-52bc-8d4b-a330277cd5ee")
+ (property "Reference" "TP3" (at 243.84 104.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "REG_3V3" (at 243.84 106.68 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 243.84 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 243.84 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 243.84 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 243.84 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 243.84 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Cuivre nu" (at 243.84 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cbd590f0-4546-54ea-848d-4b8ecb26b60d"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "TP3") (unit 1)))))
+(wire (pts (xy 243.84 113.03) (xy 243.84 115.57)) (stroke (width 0) (type default)) (uuid "de6163ff-4ecc-5990-9e0a-1da3209c3738"))
+(label "REG_3V3" (at 243.84 115.57 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1d0d7468-0d4c-5e66-be58-dd12d6fb4f80"))
+(symbol (lib_id "Connector:TestPoint") (at 257.81 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "2666c201-48ad-5a32-8d8f-d2fd4b6b0eae")
+ (property "Reference" "TP4" (at 257.81 104.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 257.81 106.68 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 257.81 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 257.81 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 257.81 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 257.81 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 257.81 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Cuivre nu" (at 257.81 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "fe94e996-33b4-5945-8d6b-fc7cee945b7a"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "TP4") (unit 1)))))
+(wire (pts (xy 257.81 113.03) (xy 257.81 115.57)) (stroke (width 0) (type default)) (uuid "6fe1bcbd-9069-5b4f-9daa-61ff78f44194"))
+(symbol (lib_id "power:GND") (at 257.81 115.57 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "888a39fb-6fdd-5d10-9f46-b7e6a02c4521")
+ (property "Reference" "#PWR016" (at 257.81 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 257.81 119.38 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 257.81 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 257.81 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 257.81 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "640484c6-74cc-57f6-8f5e-9c9509235a6f"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR016") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 270.51 113.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes) (uuid "e25eb02c-766e-5b28-b49c-85bc72cce0ab")
+ (property "Reference" "TP5" (at 270.51 104.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 270.51 106.68 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 270.51 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 270.51 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 270.51 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 270.51 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 270.51 113.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Cuivre nu" (at 270.51 113.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f8920d52-468c-534c-afa4-b6fb5d36b10f"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "TP5") (unit 1)))))
+(wire (pts (xy 270.51 113.03) (xy 270.51 115.57)) (stroke (width 0) (type default)) (uuid "88dbf9f2-4bdf-599a-83b7-a807c3264489"))
+(symbol (lib_id "power:+3V3") (at 270.51 115.57 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "682a5940-6855-5caa-b7cc-8a5655b50753")
+ (property "Reference" "#PWR017" (at 270.51 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 270.51 111.76 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 270.51 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 270.51 115.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 270.51 115.57 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "17167b6d-6aa2-5c88-ad66-f5f0db873a35"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR017") (unit 1)))))
 (symbol (lib_id "Transistor_FET:AO3401A") (at 309.88 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "484f278a-538b-591a-940d-cc7a654bf025")
  (property "Reference" "Q1" (at 322.58 59.69 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 322.58 62.23 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering" (at 309.88 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 309.88 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 309.88 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AO3401A" (at 309.88 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15127" (at 309.88 54.61 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Interrupteur haut du pont" (at 309.88 54.61 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "642e7149-ab3a-574d-8271-7716eb347a55")) (pin "3" (uuid "2b96941d-1f21-5dd1-8455-4f64d0c2167f")) (pin "2" (uuid "42454f5d-6f5f-5ea2-b9b9-be44909c1ab8"))
@@ -4058,9 +4355,9 @@
 (label "VSENSE_G" (at 353.06 46.99 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ef1873a1-14a5-5e63-8525-02679f0cd25a"))
 (wire (pts (xy 353.06 59.69) (xy 353.06 62.23)) (stroke (width 0) (type default)) (uuid "8fde6dd4-cfe5-5e2d-99a3-adf56d07d2cc"))
 (symbol (lib_id "power:GND") (at 353.06 62.23 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "77fccdb3-2c2d-5048-a123-f0a673996dd3")
- (property "Reference" "#PWR017" (at 353.06 62.23 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 353.06 66.04 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR018" (at 353.06 62.23 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 353.06 66.04 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 353.06 62.23 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 353.06 62.23 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 353.06 62.23 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "e0872ef6-32f9-5b5f-bbdb-0c3aacfb6f2c"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR017") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR018") (unit 1)))))
 (symbol (lib_id "Device:R") (at 309.88 80.01 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75a7fbfd-373a-55c3-a4bc-0ac57918cbed")
  (property "Reference" "R5" (at 309.88 76.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "1M" (at 309.88 83.82 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 309.88 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 309.88 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 309.88 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F1004T5E" (at 309.88 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17514" (at 309.88 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Pull-up de grille Q1 (bloque au repos)" (at 309.88 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6d8ae2e6-e092-5b0b-add1-1a39c99373fc")) (pin "2" (uuid "e751f2ca-f55c-5a18-94c9-36b31838b73c"))
@@ -4077,9 +4374,9 @@
 (label "VBAT_EN" (at 344.17 80.01 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "94414a9b-6842-521c-b5d5-a6f0dd11fb0c"))
 (wire (pts (xy 354.33 80.01) (xy 356.87 80.01)) (stroke (width 0) (type default)) (uuid "a47a3bdf-7d7e-5c00-a6e6-62cd4bcdf67a"))
 (symbol (lib_id "power:GND") (at 356.87 80.01 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "96190b39-3f3c-5c7d-97e5-eaa4265d14e4")
- (property "Reference" "#PWR018" (at 356.87 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 356.87 83.82 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR019" (at 356.87 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 356.87 83.82 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 356.87 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 356.87 80.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 356.87 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "d68b82a0-8c7f-5146-99de-28b08fd11243"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR018") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR019") (unit 1)))))
 (symbol (lib_id "Device:R") (at 309.88 95.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4192f3cc-a138-5b82-aab8-ffa4e4ba43b7")
  (property "Reference" "R7" (at 309.88 91.44 0) (effects (font (size 1.27 1.27)))) (property "Value" "220k" (at 309.88 99.06 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 309.88 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 309.88 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 309.88 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F2203T5E" (at 309.88 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17556" (at 309.88 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Pont 1:2 (haut)" (at 309.88 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "70a743aa-3ade-5df0-bf03-bf88815d90b5")) (pin "2" (uuid "430ee927-9a6b-510f-aae4-810ad9680f47"))
@@ -4096,9 +4393,9 @@
 (label "VBAT_ADC" (at 344.17 95.25 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "40eafc22-31ee-5a4c-a402-540fb74c4884"))
 (wire (pts (xy 354.33 95.25) (xy 356.87 95.25)) (stroke (width 0) (type default)) (uuid "1f742379-cfbc-50d4-b5d7-31c86e9b267c"))
 (symbol (lib_id "power:GND") (at 356.87 95.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "0a5e86fd-1f9a-57a9-82a4-4886e1271059")
- (property "Reference" "#PWR019" (at 356.87 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 356.87 99.06 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR020" (at 356.87 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 356.87 99.06 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 356.87 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 356.87 95.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 356.87 95.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "a06c8b43-e810-5c89-9a33-70f0cc48a18d"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR019") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR020") (unit 1)))))
 (symbol (lib_id "Device:C") (at 309.88 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8d5cef5f-c9ec-564b-bd4a-7376189d7d86")
  (property "Reference" "C7" (at 309.88 105.41 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 309.88 115.57 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 309.88 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 309.88 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 309.88 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CC0805KRX7R9BB104" (at 309.88 110.49 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C49678" (at 309.88 110.49 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Reservoir ADC" (at 309.88 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f7476118-9dbf-5f18-a3d6-1c372f7ec801")) (pin "2" (uuid "9888ebbe-e46e-57d6-8502-dd9e7279fbed"))
@@ -4107,18 +4404,18 @@
 (label "VBAT_ADC" (at 303.53 110.49 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "aafeef70-5cc4-5fc7-8461-baf7a7de27d6"))
 (wire (pts (xy 313.69 110.49) (xy 316.23 110.49)) (stroke (width 0) (type default)) (uuid "86373932-1b58-509f-b5d4-aa1f02490f81"))
 (symbol (lib_id "power:GND") (at 316.23 110.49 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bff8a59e-93f7-5cbc-8ec8-241f15615f75")
- (property "Reference" "#PWR020" (at 316.23 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 316.23 114.3 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR021" (at 316.23 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 316.23 114.3 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 316.23 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 316.23 110.49 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 316.23 110.49 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "9b259f5d-08ba-535a-ac56-b0b5236b4c26"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR020") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR021") (unit 1)))))
 (symbol (lib_id "garage:ESP32-H2-WROOM-02C") (at 95.25 185.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20d284f7-2dec-5a92-aa1a-6a8ab6593c5d")
  (property "Reference" "U1" (at 95.25 161.29 0) (effects (font (size 1.27 1.27)))) (property "Value" "ESP32-H2-WROOM-02C-H4S" (at 95.25 163.83 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "garage:ESP32-H2-WROOM-02C_HandSolder" (at 95.25 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 95.25 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 95.25 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "ESP32-H2-WROOM-02C-H4S" (at 95.25 185.42 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 95.25 185.42 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Module Thread/BLE a demi-trous, flash 4 Mo" (at 95.25 185.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "22d450bf-fae0-5fe2-bff5-dcae0d8dacf4")) (pin "2" (uuid "0b0706be-f07d-5bdf-ac64-705ca349ab97")) (pin "3" (uuid "14caf493-d9d3-5f56-9444-2c1be5969e55")) (pin "4" (uuid "7bbd5f25-ad2d-5927-9db5-1e5df94bd643")) (pin "5" (uuid "b5bff963-cc79-5335-8429-52950fd25592")) (pin "6" (uuid "9fc5583a-46e6-5594-86f3-29202c5868ae")) (pin "7" (uuid "ebfd9aaf-697c-5e99-a9f0-c410d628f532")) (pin "8" (uuid "488183ff-6d49-57e7-bf3b-83c46ae0a597")) (pin "9" (uuid "837b7498-1b7b-5472-8575-827342ca638e")) (pin "10" (uuid "e5385025-eeb9-5fb2-8bbe-15f89e9a589a")) (pin "11" (uuid "fcb34cea-7293-56c1-aa20-6c9f76d57216")) (pin "12" (uuid "9d6d154e-362d-51a6-831d-ec21de693e03")) (pin "13" (uuid "91a79c14-c898-541a-abc4-b33b086cb671")) (pin "14" (uuid "acccabbd-fc2a-5253-be23-cb47b9399872")) (pin "28" (uuid "7a161fb4-93f2-5979-922c-66fbab362d11")) (pin "27" (uuid "e5763c63-b54f-53ca-bad3-494667271a9f")) (pin "26" (uuid "b0734958-c95d-5726-ba90-eae36b73ec2b")) (pin "25" (uuid "cbb79230-067f-52b2-a74e-b5ed1bac4545")) (pin "24" (uuid "214c0be5-2156-5399-bb4f-2febd34b7efe")) (pin "23" (uuid "b3e4683e-8a0b-5801-9fa6-9f2d8ab281b8")) (pin "22" (uuid "534ac961-beee-56ff-93c5-2367b62e6050")) (pin "21" (uuid "a9a81a65-1386-5947-bd22-eeb7467c53ec")) (pin "20" (uuid "680953cb-e0ad-5be0-b966-ba9a90142db9")) (pin "15" (uuid "218281ff-964f-5fc6-8065-f04e64f46136")) (pin "16" (uuid "955af279-967d-5841-8606-d0ae0fdb77c9")) (pin "17" (uuid "add4a1a3-30a1-55a7-97b3-ff9ffad46ec7")) (pin "18" (uuid "123786b6-b90a-5c7a-b556-8f26f41c13c1")) (pin "19" (uuid "6a0a25d9-754d-5364-94ea-cf5370bbd549")) (pin "29" (uuid "db377222-213b-5483-bf1d-b3cf656563c5"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "U1") (unit 1)))))
 (wire (pts (xy 74.93 167.64) (xy 72.39 167.64)) (stroke (width 0) (type default)) (uuid "43939dc1-abfa-5d78-bba5-9e5eb068fb78"))
 (symbol (lib_id "power:+3V3") (at 72.39 167.64 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "59dcbabc-e79c-5c76-911b-b82a6411b085")
- (property "Reference" "#PWR021" (at 72.39 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 72.39 163.83 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR022" (at 72.39 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 72.39 163.83 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 72.39 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 72.39 167.64 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 72.39 167.64 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "4cd60016-267f-527f-beca-e6f959aac5dc"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR021") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR022") (unit 1)))))
 (wire (pts (xy 74.93 170.18) (xy 72.39 170.18)) (stroke (width 0) (type default)) (uuid "014a5dd6-55c2-576a-9a1c-988f0c211c19"))
 (label "EN" (at 72.39 170.18 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "fa3b64b7-ab12-51a5-8486-8473557c03dd"))
 (no_connect (at 74.93 172.72) (uuid "fbf66e79-213f-52d0-973d-18b1a75dc075"))
@@ -4133,20 +4430,18 @@
 (label "BOOT" (at 72.39 185.42 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3bf75716-2819-57e8-9166-3b990e53d0fc"))
 (wire (pts (xy 74.93 187.96) (xy 72.39 187.96)) (stroke (width 0) (type default)) (uuid "918cca3d-8623-582b-ad0e-d154a5e88da3"))
 (symbol (lib_id "power:GND") (at 72.39 187.96 270) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "1425453e-26e4-599f-9d4b-7bd749b1217f")
- (property "Reference" "#PWR022" (at 72.39 187.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 67.39 187.96 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR023" (at 72.39 187.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 67.39 187.96 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 72.39 187.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 72.39 187.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 72.39 187.96 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "b9e427be-9ab2-53d0-b83b-520b722e1f47"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR022") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR023") (unit 1)))))
 (wire (pts (xy 74.93 190.5) (xy 72.39 190.5)) (stroke (width 0) (type default)) (uuid "ddd69300-c1d5-50e6-beea-b865453f1530"))
 (label "LED_STAT" (at 72.39 190.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c2bed20b-5325-5d6c-b107-7792bb0a4e79"))
-(wire (pts (xy 74.93 193.04) (xy 72.39 193.04)) (stroke (width 0) (type default)) (uuid "3e07a65f-62ad-531b-8fd2-e44282ca412a"))
-(label "IO13" (at 72.39 193.04 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8c1f96a4-1d66-598d-8522-8aa33564caf5"))
-(wire (pts (xy 74.93 195.58) (xy 72.39 195.58)) (stroke (width 0) (type default)) (uuid "7bcf4329-ec38-55cb-a169-8096a46e85dc"))
-(label "IO14" (at 72.39 195.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1f6b9ae3-6533-575a-ae34-438a268bd2a3"))
+(no_connect (at 74.93 193.04) (uuid "9b094f12-9582-5031-9b4e-bd01055c871d"))
+(no_connect (at 74.93 195.58) (uuid "7f825774-b094-5275-ba30-3a0bb4fea62f"))
 (wire (pts (xy 74.93 198.12) (xy 72.39 198.12)) (stroke (width 0) (type default)) (uuid "bdc5219b-3943-58bb-b037-188a38273f7d"))
 (symbol (lib_id "power:GND") (at 72.39 198.12 270) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e5687ff8-4f75-5b68-9b5c-76b270b57654")
- (property "Reference" "#PWR023" (at 72.39 198.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 67.39 198.12 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR024" (at 72.39 198.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 67.39 198.12 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 72.39 198.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 72.39 198.12 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 72.39 198.12 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "ebfc710f-a2a1-54ed-88e0-bd70c639e1ff"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR023") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR024") (unit 1)))))
 (no_connect (at 74.93 200.66) (uuid "8d239b59-5895-595b-adcf-1af6e8d7afa1"))
 (wire (pts (xy 115.57 167.64) (xy 118.11 167.64)) (stroke (width 0) (type default)) (uuid "8e929269-5feb-5e2a-8de8-e5b66344a2ac"))
 (label "VBAT_EN" (at 118.11 167.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "90d3c968-3f92-5cbf-b302-57e785f4043d"))
@@ -4172,46 +4467,46 @@
 (no_connect (at 115.57 200.66) (uuid "d2bebcc7-679d-53d0-b479-807a0007eed4"))
 (wire (pts (xy 115.57 203.2) (xy 118.11 203.2)) (stroke (width 0) (type default)) (uuid "5bfc8eb9-c38e-5b14-9ea3-621690bde4d5"))
 (symbol (lib_id "power:GND") (at 118.11 203.2 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "0566a080-d282-5ae1-aee9-02a18dddeaf6")
- (property "Reference" "#PWR024" (at 118.11 203.2 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 123.11 203.2 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR025" (at 118.11 203.2 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 123.11 203.2 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 118.11 203.2 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 118.11 203.2 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 118.11 203.2 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "b07fc6e4-55cd-59e7-8d56-85286b244bbf"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR024") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR025") (unit 1)))))
 (symbol (lib_id "Device:C") (at 35.56 222.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6a6f3945-8fc5-54c3-a657-23e5120da99a")
  (property "Reference" "C5" (at 35.56 217.17 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 35.56 227.33 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 35.56 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 35.56 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 35.56 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21A106KAYNNNE" (at 35.56 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15850" (at 35.56 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Reserve locale module" (at 35.56 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "8ba1dd97-75fe-5aca-9ad3-cdb07ccb7b23")) (pin "2" (uuid "819a1a25-3a10-5ffe-bd16-17375aeb857c"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "C5") (unit 1)))))
 (wire (pts (xy 31.75 222.25) (xy 29.21 222.25)) (stroke (width 0) (type default)) (uuid "0e990ce7-c993-539e-b9fd-67375e963377"))
 (symbol (lib_id "power:+3V3") (at 29.21 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8ff95939-2a3e-52ac-8d71-c4ff7f6cac13")
- (property "Reference" "#PWR025" (at 29.21 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 29.21 218.44 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR026" (at 29.21 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 29.21 218.44 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 29.21 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 29.21 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 29.21 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "5ac4509d-fa20-503c-861a-7c359b7a06c2"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR025") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR026") (unit 1)))))
 (wire (pts (xy 39.37 222.25) (xy 41.91 222.25)) (stroke (width 0) (type default)) (uuid "c2350b78-95b2-5e70-8146-a136417ae4f5"))
 (symbol (lib_id "power:GND") (at 41.91 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "e6b67af5-4585-59a2-a06f-7c7b604fd7ca")
- (property "Reference" "#PWR026" (at 41.91 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 41.91 226.06 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR027" (at 41.91 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 41.91 226.06 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 41.91 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 41.91 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 41.91 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "9ea2fe6c-88e0-5514-9e4b-3649e1ad847a"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR026") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR027") (unit 1)))))
 (symbol (lib_id "Device:C") (at 64.77 222.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5b18215a-adf8-543e-99b5-e2fc80cdbea2")
  (property "Reference" "C6" (at 64.77 217.17 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 64.77 227.33 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 64.77 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 64.77 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 64.77 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CC0805KRX7R9BB104" (at 64.77 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C49678" (at 64.77 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Decouplage module" (at 64.77 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "8b252718-cb6b-5220-9626-7de77d728334")) (pin "2" (uuid "c3e8752b-d1af-5261-8c64-4efb28a1ccbd"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "C6") (unit 1)))))
 (wire (pts (xy 60.96 222.25) (xy 58.42 222.25)) (stroke (width 0) (type default)) (uuid "b0246a99-49c1-5047-a0b4-035a0dacb8f7"))
 (symbol (lib_id "power:+3V3") (at 58.42 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "215276ee-d3c9-5b80-8ade-ecfc1b7a4179")
- (property "Reference" "#PWR027" (at 58.42 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 58.42 218.44 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR028" (at 58.42 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 58.42 218.44 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 58.42 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 58.42 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 58.42 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "9771f77c-6734-5cdf-8887-35afef051c1f"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR027") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR028") (unit 1)))))
 (wire (pts (xy 68.58 222.25) (xy 71.12 222.25)) (stroke (width 0) (type default)) (uuid "290ab2cd-28b4-53da-a31b-a6039e771fce"))
 (symbol (lib_id "power:GND") (at 71.12 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "5a76c41e-eda9-5d47-a81e-9353029f33fa")
- (property "Reference" "#PWR028" (at 71.12 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 71.12 226.06 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR029" (at 71.12 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 71.12 226.06 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 71.12 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 71.12 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 71.12 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "3f3e9ef1-da52-5c08-b397-6f22878a8862"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR028") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR029") (unit 1)))))
 (symbol (lib_id "Device:R") (at 95.25 222.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1998b6b5-22a9-5b49-b760-6e6397a467cb")
  (property "Reference" "R11" (at 95.25 218.44 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 95.25 226.06 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 95.25 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 95.25 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 95.25 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F1002T5E" (at 95.25 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17414" (at 95.25 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Strapping IO8 = 1 (mode telechargement)" (at 95.25 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6a5ea611-5379-54d0-9bb8-0e17953002f6")) (pin "2" (uuid "c044af82-ac0a-5471-89a7-0106a85bdbad"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "R11") (unit 1)))))
 (wire (pts (xy 91.44 222.25) (xy 88.9 222.25)) (stroke (width 0) (type default)) (uuid "ee67f28d-058b-521b-93e0-e8f40d707e17"))
 (symbol (lib_id "power:+3V3") (at 88.9 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "59ff2e3f-5d04-589f-b4a2-18b47a9d1fb9")
- (property "Reference" "#PWR029" (at 88.9 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 88.9 218.44 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR030" (at 88.9 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 88.9 218.44 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 88.9 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 88.9 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 88.9 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "ccbe97f8-af9d-5a2a-8121-c126f5337bf1"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR029") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR030") (unit 1)))))
 (wire (pts (xy 99.06 222.25) (xy 101.6 222.25)) (stroke (width 0) (type default)) (uuid "bec4f962-0992-56d2-bbbe-7a4e10dc1aa4"))
 (label "IO8" (at 101.6 222.25 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0f1a2e5a-7264-5341-97c9-2fa7467479e2"))
 (symbol (lib_id "Device:R") (at 124.46 222.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2c57567a-a0c1-5663-bd31-7b1c99a63f50")
@@ -4220,9 +4515,9 @@
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "R12") (unit 1)))))
 (wire (pts (xy 120.65 222.25) (xy 118.11 222.25)) (stroke (width 0) (type default)) (uuid "729541ee-0bab-5ee6-b828-e706c09e12f3"))
 (symbol (lib_id "power:+3V3") (at 118.11 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "18fb9598-aaf2-5d52-b6ce-3ad1c84240e8")
- (property "Reference" "#PWR030" (at 118.11 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 118.11 218.44 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR031" (at 118.11 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 118.11 218.44 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 118.11 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 118.11 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 118.11 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "7d73f6c6-9fc3-5a04-b53a-fc3d7dcfff0f"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR030") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR031") (unit 1)))))
 (wire (pts (xy 128.27 222.25) (xy 130.81 222.25)) (stroke (width 0) (type default)) (uuid "807701ce-e563-5288-a824-838901f46f50"))
 (label "BOOT" (at 130.81 222.25 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5074ea95-b8ea-5cff-9439-ccc1b12259bc"))
 (symbol (lib_id "Device:R") (at 154.94 222.25 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d8b9264a-eed9-5c40-9226-fdfdddf497ce")
@@ -4233,9 +4528,9 @@
 (label "IO25" (at 148.59 222.25 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5713f798-deb8-5064-9610-61b41cf7908f"))
 (wire (pts (xy 158.75 222.25) (xy 161.29 222.25)) (stroke (width 0) (type default)) (uuid "f8ad7d2a-e149-522c-ad9e-2171bcd3ef98"))
 (symbol (lib_id "power:GND") (at 161.29 222.25 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "2dcf9bf3-4253-5ba7-a125-f85ef846dc88")
- (property "Reference" "#PWR031" (at 161.29 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 161.29 226.06 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR032" (at 161.29 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 161.29 226.06 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 161.29 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 161.29 222.25 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 161.29 222.25 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "aebf7678-3450-516e-ab44-e6183c01a8ab"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR031") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR032") (unit 1)))))
 (symbol (lib_id "Switch:SW_Push") (at 95.25 240.03 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c71dbf4b-915c-5e91-a615-f2b2df5b168e")
  (property "Reference" "SW1" (at 95.25 231.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "RESET" (at 95.25 233.68 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A" (at 95.25 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 95.25 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 95.25 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "TS-1187A-B-A-B" (at 95.25 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C318884" (at 95.25 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Reset (RC 10k/1uF interne au module)" (at 95.25 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0bc2a3eb-c366-5815-bb43-56a2e8d1d848")) (pin "2" (uuid "1369d682-d008-5bda-bd5d-267cb54918b4"))
@@ -4244,9 +4539,9 @@
 (label "EN" (at 87.63 240.03 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c1e0d54e-13f1-569e-b407-3952a8f16b2f"))
 (wire (pts (xy 100.33 240.03) (xy 102.87 240.03)) (stroke (width 0) (type default)) (uuid "7b6f3847-d5d7-5fbe-9e6b-d993e6bdd7b7"))
 (symbol (lib_id "power:GND") (at 102.87 240.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "0a89a6a1-6c4b-5e2c-91d3-9a32a97286fa")
- (property "Reference" "#PWR032" (at 102.87 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 102.87 243.84 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR033" (at 102.87 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 102.87 243.84 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 102.87 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 102.87 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 102.87 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "ae5a9a20-4d23-5d05-9fff-633cbd72c6e6"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR032") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR033") (unit 1)))))
 (symbol (lib_id "Switch:SW_Push") (at 129.54 240.03 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a4874366-59e0-5716-b491-6f39e005a070")
  (property "Reference" "SW2" (at 129.54 231.14 0) (effects (font (size 1.27 1.27)))) (property "Value" "BOOT" (at 129.54 233.68 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A" (at 129.54 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 129.54 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 129.54 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "TS-1187A-B-A-B" (at 129.54 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C318884" (at 129.54 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Boot / bouton utilisateur (reveil LP GPIO9)" (at 129.54 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "5884913f-16f4-5b10-9ce9-437c0477bd32")) (pin "2" (uuid "2b20c3f9-c52b-5687-a893-d5c97deef50e"))
@@ -4255,9 +4550,9 @@
 (label "BOOT" (at 121.92 240.03 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a8c75f1c-38e5-575f-a19b-7605460da155"))
 (wire (pts (xy 134.62 240.03) (xy 137.16 240.03)) (stroke (width 0) (type default)) (uuid "38edab1a-7260-51a4-b587-80e89829fd7c"))
 (symbol (lib_id "power:GND") (at 137.16 240.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "2ae5b1dd-4f4e-5e1f-adc6-ce7d7565af1e")
- (property "Reference" "#PWR033" (at 137.16 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 137.16 243.84 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR034" (at 137.16 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 137.16 243.84 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 137.16 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 137.16 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 137.16 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "d2fd849e-d3cf-5661-8a3e-dd90ebeac5eb"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR033") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR034") (unit 1)))))
 (symbol (lib_id "Device:R") (at 35.56 240.03 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b92ee6fd-92fb-5803-8864-d81d14a7a3e8")
  (property "Reference" "R13" (at 35.56 236.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k" (at 35.56 243.84 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 35.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 35.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 35.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F1001T5E" (at 35.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17513" (at 35.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Limitation LED statut" (at 35.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e0cdbc1c-9c75-5692-98ed-27d8b188f632")) (pin "2" (uuid "9907f1b7-f0f4-50ef-82c5-d3315698f9ce"))
@@ -4272,33 +4567,52 @@
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "D2") (unit 1)))))
 (wire (pts (xy 60.96 240.03) (xy 58.42 240.03)) (stroke (width 0) (type default)) (uuid "7b768b63-0332-5c24-ae0a-60c9725b1410"))
 (symbol (lib_id "power:GND") (at 58.42 240.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8f3e7fa3-5261-56a7-8805-40b9fc5c34a4")
- (property "Reference" "#PWR034" (at 58.42 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 58.42 243.84 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR035" (at 58.42 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 58.42 243.84 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 58.42 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 58.42 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 58.42 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "868ac322-cfbd-5f1f-84d8-27183ae2388a"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR034") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR035") (unit 1)))))
 (wire (pts (xy 68.58 240.03) (xy 71.12 240.03)) (stroke (width 0) (type default)) (uuid "e0019281-4ddb-57e4-8090-af61c852f7b8"))
 (label "LED_A" (at 71.12 240.03 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d8f053f8-3400-5549-9bb7-67476722b449"))
-(symbol (lib_id "Connector:Conn_01x06_Pin") (at 154.94 245.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "4fb75ddb-6908-578f-be81-88f27bb5c77b")
- (property "Reference" "J4" (at 154.94 233.68 0) (effects (font (size 1.27 1.27)))) (property "Value" "UART / 32k" (at 154.94 236.22 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "PZ254V-11-06P" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C492405" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "UART de secours + IO13/IO14" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "edc1c1a6-d7f8-587b-bfd1-89b1aec0e15b")) (pin "2" (uuid "702066f0-dc70-5e43-ab40-afa53a172ecf")) (pin "3" (uuid "c513ff2c-c124-5a57-9c46-bef45eaf796f")) (pin "4" (uuid "d33b375e-bc22-560b-9dd2-fd9c046acea5")) (pin "5" (uuid "35c416e5-7e8f-5d5a-afab-870019526008")) (pin "6" (uuid "ca557f93-a892-5593-8a69-5051f152ad3f"))
+(symbol (lib_id "Connector:Conn_01x04_Pin") (at 154.94 245.11 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "4fb75ddb-6908-578f-be81-88f27bb5c77b")
+ (property "Reference" "J4" (at 154.94 236.22 0) (effects (font (size 1.27 1.27)))) (property "Value" "UART 3V3" (at 154.94 238.76 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "UART secours 3V3 reference seule" (at 154.94 245.11 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "edc1c1a6-d7f8-587b-bfd1-89b1aec0e15b")) (pin "2" (uuid "702066f0-dc70-5e43-ab40-afa53a172ecf")) (pin "3" (uuid "c513ff2c-c124-5a57-9c46-bef45eaf796f")) (pin "4" (uuid "d33b375e-bc22-560b-9dd2-fd9c046acea5"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "J4") (unit 1)))))
-(wire (pts (xy 160.02 240.03) (xy 162.56 240.03)) (stroke (width 0) (type default)) (uuid "9ec8b659-a0e1-540a-beb5-e3846e02502f"))
-(symbol (lib_id "power:+3V3") (at 162.56 240.03 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3b16fa5f-6905-5ae5-9eac-a1b109c31399")
- (property "Reference" "#PWR035" (at 162.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 162.56 236.22 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 162.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 162.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 162.56 240.03 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "f4059e91-c6e1-5db9-9079-47338b4f41f2"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR035") (unit 1)))))
 (wire (pts (xy 160.02 242.57) (xy 162.56 242.57)) (stroke (width 0) (type default)) (uuid "8f59bebd-f6c0-56e1-9be3-0933305e5474"))
-(symbol (lib_id "power:GND") (at 162.56 242.57 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "b1024eae-b43e-553b-a970-a2c672dd3627")
- (property "Reference" "#PWR036" (at 162.56 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.56 242.57 0) (effects (font (size 1.27 1.27))))
- (property "Footprint" "" (at 162.56 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 162.56 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 162.56 242.57 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "4ed92dfc-5d95-5270-843a-28d4e1ca9d51"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR036") (unit 1)))))
+(label "TXD0" (at 162.56 242.57 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1665ce5a-0038-5dd2-96b0-3388bb9a0448"))
 (wire (pts (xy 160.02 245.11) (xy 162.56 245.11)) (stroke (width 0) (type default)) (uuid "cf9f211d-a99c-5859-8cb2-dc1dec872fdd"))
-(label "TXD0" (at 162.56 245.11 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d639dd4f-7282-5f44-9945-843a4fb22d7f"))
+(label "RXD0" (at 162.56 245.11 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "464c184b-fff4-573e-987b-ddee0740bebf"))
 (wire (pts (xy 160.02 247.65) (xy 162.56 247.65)) (stroke (width 0) (type default)) (uuid "7f05f893-1b05-5dd5-af72-6951fa6151ca"))
-(label "RXD0" (at 162.56 247.65 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "498b3b69-40ce-5ac7-990c-2eb39d51e060"))
+(symbol (lib_id "power:GND") (at 162.56 247.65 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "41973ead-e2e2-5248-9b59-929a20a6e58f")
+ (property "Reference" "#PWR036" (at 162.56 247.65 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.56 247.65 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 162.56 247.65 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 162.56 247.65 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 162.56 247.65 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "f2172a89-52eb-5612-bafa-7fc4200199f2"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR036") (unit 1)))))
 (wire (pts (xy 160.02 250.19) (xy 162.56 250.19)) (stroke (width 0) (type default)) (uuid "43dd23a9-9f57-5d48-afdb-d18f71b71ea9"))
-(label "IO13" (at 162.56 250.19 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c78ad7a3-ab98-5f38-a18d-cef39d8302e0"))
-(wire (pts (xy 160.02 252.73) (xy 162.56 252.73)) (stroke (width 0) (type default)) (uuid "3679515c-4113-57bd-852f-8ae64d80cc25"))
-(label "IO14" (at 162.56 252.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "370db028-eaf3-5831-89c8-636ab7358076"))
+(symbol (lib_id "power:+3V3") (at 162.56 250.19 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "46b0f149-8149-5078-b25c-8b503a912d02")
+ (property "Reference" "#PWR037" (at 162.56 250.19 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 162.56 246.38 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 162.56 250.19 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 162.56 250.19 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 162.56 250.19 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "9c8f6ef7-f2ad-5b8a-9eef-80bb2775f9f4"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR037") (unit 1)))))
+(symbol (lib_id "Device:R") (at 251.46 186.69 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5851204a-dec7-5ba5-be2b-384c18d81eb8")
+ (property "Reference" "R20" (at 251.46 182.88 0) (effects (font (size 1.27 1.27)))) (property "Value" "10R" (at 251.46 190.5 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 251.46 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 251.46 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 251.46 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F100JT5E" (at 251.46 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17415" (at 251.46 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Limite le courant de charge C8 a la commutation de Q3" (at 251.46 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "987b0587-d2a8-5498-97b6-52206883f990")) (pin "2" (uuid "7cff3a78-2f65-59c8-a4f5-5bd6c15406dc"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "R20") (unit 1)))))
+(wire (pts (xy 247.65 186.69) (xy 245.11 186.69)) (stroke (width 0) (type default)) (uuid "7d47b87a-7f33-56f1-90e3-b9fd020fc0d1"))
+(label "RF_SW" (at 245.11 186.69 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2c860811-d783-5273-85fd-3494edbca19f"))
+(wire (pts (xy 255.27 186.69) (xy 257.81 186.69)) (stroke (width 0) (type default)) (uuid "89ce337e-91f9-52f5-a38d-718ecbcc8f07"))
+(label "VDD_RF" (at 257.81 186.69 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0cff6565-4bc8-51c0-a2a5-d50f45e07e8b"))
+(symbol (lib_id "power:PWR_FLAG") (at 257.81 186.69 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9f55bb0d-52d8-5acc-956b-cf60782af92d")
+ (property "Reference" "#FLG04" (at 257.81 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 257.81 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (property "Footprint" "" (at 257.81 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 257.81 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 257.81 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "6dc65b4d-d11f-5df3-ab70-c4b6c91a507b"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#FLG04") (unit 1)))))
+(symbol (lib_id "Device:C") (at 251.46 207.01 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "75c584af-b528-507d-b1db-140603d90773")
+ (property "Reference" "C8" (at 251.46 201.93 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 251.46 212.09 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 251.46 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 251.46 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 251.46 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21A106KAYNNNE" (at 251.46 207.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15850" (at 251.46 207.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Reserve locale U5" (at 251.46 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2086e813-5412-53b3-9184-61fbfee934aa")) (pin "2" (uuid "0379c172-0cb4-5bd3-beaa-2bb35adb7212"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "C8") (unit 1)))))
+(wire (pts (xy 247.65 207.01) (xy 245.11 207.01)) (stroke (width 0) (type default)) (uuid "24aba945-bb0d-5641-b69b-e17dd4c36359"))
+(label "VDD_RF" (at 245.11 207.01 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cbdd1f6b-b2d5-5ebc-bb89-f4fa75484c98"))
+(wire (pts (xy 255.27 207.01) (xy 257.81 207.01)) (stroke (width 0) (type default)) (uuid "72ffa140-212e-515d-9814-7d8d64227bd7"))
+(symbol (lib_id "power:GND") (at 257.81 207.01 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "aa9dd04e-8873-5876-b551-06364b671b98")
+ (property "Reference" "#PWR038" (at 257.81 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 257.81 210.82 0) (effects (font (size 1.27 1.27))))
+ (property "Footprint" "" (at 257.81 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 257.81 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 257.81 207.01 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "d42ff45c-9992-5f22-b06b-deddf7c4720a"))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR038") (unit 1)))))
 (symbol (lib_id "Transistor_FET:AO3401A") (at 224.79 147.32 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d97d6038-01a5-5331-840c-6ff0130cefe2")
  (property "Reference" "Q3" (at 237.49 152.4 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 237.49 154.94 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering" (at 224.79 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 224.79 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 224.79 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AO3401A" (at 224.79 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C15127" (at 224.79 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Coupure alimentation emetteur (2 mA sinon)" (at 224.79 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "38a287e8-0955-541f-ada7-1277a4b3cd5b")) (pin "3" (uuid "b7d61e69-7f9b-521d-9b59-93c3d4ec7ff7")) (pin "2" (uuid "753cd8b6-1080-53ea-8bc2-4142816c7969"))
@@ -4306,21 +4620,21 @@
 (wire (pts (xy 219.71 147.32) (xy 217.17 147.32)) (stroke (width 0) (type default)) (uuid "11dd5e6e-0765-5353-a102-691eeecd529c"))
 (label "RF_PWR_N" (at 217.17 147.32 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ebff6c4b-1a80-50cf-b3ae-c0d8409a7641"))
 (wire (pts (xy 227.33 142.24) (xy 227.33 139.7)) (stroke (width 0) (type default)) (uuid "f72e2522-73eb-58c3-9956-b527d6bd5cef"))
-(label "VDD_RF" (at 227.33 139.7 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7ce2d3e9-1387-5d5e-b1af-b44dd2a7ca87"))
+(label "RF_SW" (at 227.33 139.7 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7ce2d3e9-1387-5d5e-b1af-b44dd2a7ca87"))
 (wire (pts (xy 227.33 152.4) (xy 227.33 154.94)) (stroke (width 0) (type default)) (uuid "7e16b83b-e518-53f4-8f3b-2d037fbebff4"))
 (symbol (lib_id "power:+3V3") (at 227.33 154.94 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "deff384c-80b5-5d84-aafe-5317c420b065")
- (property "Reference" "#PWR037" (at 227.33 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 227.33 151.13 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR039" (at 227.33 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 227.33 151.13 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 227.33 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 227.33 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 227.33 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "5952eb21-ca50-5276-9d71-c4c54a5e74e0"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR037") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR039") (unit 1)))))
 (symbol (lib_id "Device:R") (at 224.79 166.37 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6da0348e-7f5e-5da7-b7e7-a80aebf3e7c5")
  (property "Reference" "R14" (at 224.79 162.56 0) (effects (font (size 1.27 1.27)))) (property "Value" "100k" (at 224.79 170.18 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 224.79 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 224.79 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 224.79 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F1003T5E" (at 224.79 166.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C149504" (at 224.79 166.37 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Pull-up de grille Q3 (RF coupee en veille)" (at 224.79 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ab194865-c503-5011-ad39-241e2ed9abff")) (pin "2" (uuid "e7a986fb-c3ef-5f2c-ac65-3b3160c45143"))
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "R14") (unit 1)))))
 (wire (pts (xy 220.98 166.37) (xy 218.44 166.37)) (stroke (width 0) (type default)) (uuid "fd9c0d3f-057f-5e5d-b8d7-a590d7b387bb"))
 (symbol (lib_id "power:+3V3") (at 218.44 166.37 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9f03f63a-d8a6-5c9e-af15-1e09775e99be")
- (property "Reference" "#PWR038" (at 218.44 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 218.44 162.56 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR040" (at 218.44 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+3V3" (at 218.44 162.56 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 218.44 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 218.44 166.37 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 218.44 166.37 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "e22d95e7-41b0-57c4-9c46-42979fdf5354"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR038") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR040") (unit 1)))))
 (wire (pts (xy 228.6 166.37) (xy 231.14 166.37)) (stroke (width 0) (type default)) (uuid "6738755c-d2d8-5c23-8a91-3fb7de6a4ef1"))
 (label "RF_PWR_N" (at 231.14 166.37 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0320732d-cc3f-5b44-a8fb-5c956ae5176b"))
 (symbol (lib_id "Device:C") (at 224.79 186.69 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "be3ca458-aae5-5a46-9232-fee8ccfd84a4")
@@ -4329,15 +4643,11 @@
  (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "C9") (unit 1)))))
 (wire (pts (xy 220.98 186.69) (xy 218.44 186.69)) (stroke (width 0) (type default)) (uuid "cf226cf1-852e-5c4c-8801-37ed877d942e"))
 (label "VDD_RF" (at 218.44 186.69 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "dd971039-ad89-5105-8e48-70b9fccbef76"))
-(symbol (lib_id "power:PWR_FLAG") (at 218.44 186.69 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9f55bb0d-52d8-5acc-956b-cf60782af92d")
- (property "Reference" "#FLG03" (at 218.44 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 218.44 182.88 0) (effects (font (size 1.27 1.27)) (hide yes)))
- (property "Footprint" "" (at 218.44 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 218.44 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 218.44 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "6dc65b4d-d11f-5df3-ab70-c4b6c91a507b"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#FLG03") (unit 1)))))
 (wire (pts (xy 228.6 186.69) (xy 231.14 186.69)) (stroke (width 0) (type default)) (uuid "3d7cc57a-9bb4-5200-b698-978abcb68c3b"))
 (symbol (lib_id "power:GND") (at 231.14 186.69 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "7f8f5703-7c6e-5546-80e8-1c526a43465c")
- (property "Reference" "#PWR039" (at 231.14 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 231.14 190.5 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR041" (at 231.14 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 231.14 190.5 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 231.14 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 231.14 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 231.14 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "266cc370-f9c9-5674-89c4-00d8f4fdc3d0"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR039") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR041") (unit 1)))))
 (symbol (lib_id "Device:C") (at 224.79 207.01 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "900f422a-ff23-5605-af28-04ad4319144a")
  (property "Reference" "C10" (at 224.79 201.93 0) (effects (font (size 1.27 1.27)))) (property "Value" "100pF" (at 224.79 212.09 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 224.79 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 224.79 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 224.79 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CL21C101JBANNNC" (at 224.79 207.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C1790" (at 224.79 207.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Decouplage RF" (at 224.79 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6ccc8e05-942e-52cb-b427-b29fef0e8792")) (pin "2" (uuid "438622b5-1daa-509f-996d-c1dbb994a223"))
@@ -4346,9 +4656,9 @@
 (label "VDD_RF" (at 218.44 207.01 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6027b0e3-ea15-5014-ade8-5ccdb0a450e6"))
 (wire (pts (xy 228.6 207.01) (xy 231.14 207.01)) (stroke (width 0) (type default)) (uuid "2dc0c1bf-6db6-5c30-92cb-1226f04f75c8"))
 (symbol (lib_id "power:GND") (at 231.14 207.01 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ecadab77-12e9-5058-b8cb-f9bbc593cb8b")
- (property "Reference" "#PWR040" (at 231.14 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 231.14 210.82 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR042" (at 231.14 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 231.14 210.82 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 231.14 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 231.14 207.01 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 231.14 207.01 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "b69f4167-b142-52ea-9427-7a2ea996d2b2"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR040") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR042") (unit 1)))))
 (symbol (lib_id "garage:MICRF113") (at 275.59 152.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "07035d36-0f38-5fe8-beda-7b18cec589fd")
  (property "Reference" "U5" (at 275.59 143.51 0) (effects (font (size 1.27 1.27)))) (property "Value" "MICRF113YM6-TR" (at 275.59 146.05 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6_Handsoldering" (at 275.59 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 275.59 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 275.59 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "MICRF113YM6-TR" (at 275.59 152.4 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C481380" (at 275.59 152.4 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Emetteur OOK 433,92 MHz +10 dBm (compatible SYN115/F115)" (at 275.59 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "086a0fa0-20d9-50f1-ad22-945461dc6f76")) (pin "2" (uuid "4d6f1ffe-d7f3-5696-9f94-74dc3a4d963c")) (pin "3" (uuid "dbf4e5cf-2e74-5375-84f5-a873a7648073")) (pin "4" (uuid "a3ed5f9d-59ef-5bab-b799-51a82138146f")) (pin "5" (uuid "00ad230c-b90f-528b-b112-7360b69a1b6d")) (pin "6" (uuid "32b27d70-82db-51ad-a29a-2e3fcaf87f94"))
@@ -4357,9 +4667,9 @@
 (label "PA_OUT" (at 288.29 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a61255ad-a50c-5e72-ab3c-db67f66d7090"))
 (wire (pts (xy 285.75 154.94) (xy 288.29 154.94)) (stroke (width 0) (type default)) (uuid "bf03f8c0-859a-52c3-b2ef-05e9611de65d"))
 (symbol (lib_id "power:GND") (at 288.29 154.94 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8faac5e6-4ddc-51aa-8d26-ac700f69ec6a")
- (property "Reference" "#PWR041" (at 288.29 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 293.29 154.94 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR043" (at 288.29 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 293.29 154.94 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 288.29 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 288.29 154.94 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 288.29 154.94 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "ab41a4d7-1ec7-5a4e-b9be-43074951441f"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR041") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR043") (unit 1)))))
 (wire (pts (xy 285.75 152.4) (xy 288.29 152.4)) (stroke (width 0) (type default)) (uuid "23dd1bdd-1b4b-556d-94c0-e30175bf5747"))
 (label "VDD_RF" (at 288.29 152.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2778d447-eddd-5976-b048-1d82ebc099ca"))
 (wire (pts (xy 265.43 154.94) (xy 262.89 154.94)) (stroke (width 0) (type default)) (uuid "75f08703-e381-5f03-b772-8979bb59ef94"))
@@ -4376,9 +4686,9 @@
 (label "RF_ASK" (at 269.24 171.45 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8613f208-f947-50c3-9daa-61d53d67444f"))
 (wire (pts (xy 279.4 171.45) (xy 281.94 171.45)) (stroke (width 0) (type default)) (uuid "4279ff38-9b26-523d-8b59-b1efd7029dfc"))
 (symbol (lib_id "power:GND") (at 281.94 171.45 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "f635f823-732f-5665-a5b3-d0dfca77e71b")
- (property "Reference" "#PWR042" (at 281.94 171.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 281.94 175.26 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR044" (at 281.94 171.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 281.94 175.26 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 281.94 171.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 281.94 171.45 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 281.94 171.45 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "b68c4443-7330-5d42-a70d-632c8c29da9c"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR042") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR044") (unit 1)))))
 (symbol (lib_id "Device:Crystal") (at 275.59 186.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7cb9ee56-89b2-5656-9ae4-ed29015127fd")
  (property "Reference" "Y1" (at 275.59 177.8 0) (effects (font (size 1.27 1.27)))) (property "Value" "13.56MHz" (at 275.59 180.34 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "garage:Crystal_49SB-SMD_7.0x4.1mm_HandSolder" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "HY13560M49SBSMDOB1R30" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C5265806" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF" (at 275.59 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "22b30d8c-56a7-534d-9b62-ec14824c346a")) (pin "2" (uuid "e7fc562e-6a6c-59b1-9eea-20c6380d8cbf"))
@@ -4395,9 +4705,9 @@
 (label "XIN" (at 269.24 201.93 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "30d3d272-bddf-58b2-85cf-e88b9a28a1ab"))
 (wire (pts (xy 279.4 201.93) (xy 281.94 201.93)) (stroke (width 0) (type default)) (uuid "c68d316f-99f6-5fef-9a25-75973d3baa93"))
 (symbol (lib_id "power:GND") (at 281.94 201.93 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a8724a69-3db5-5160-9079-f59a4568ff5e")
- (property "Reference" "#PWR043" (at 281.94 201.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 281.94 205.74 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR045" (at 281.94 201.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 281.94 205.74 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 281.94 201.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 281.94 201.93 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 281.94 201.93 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "2507bb05-d077-5cec-8f7c-9445f6491781"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR043") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR045") (unit 1)))))
 (symbol (lib_id "Device:C") (at 275.59 214.63 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c7987518-9c7f-5543-b5d7-c34e2edad8e1")
  (property "Reference" "C12" (at 275.59 209.55 0) (effects (font (size 1.27 1.27)))) (property "Value" "33pF" (at 275.59 219.71 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" (at 275.59 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 275.59 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 275.59 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "CC0805JRNPO9BN330" (at 275.59 214.63 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C107115" (at 275.59 214.63 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Charge quartz (CL 20 pF)" (at 275.59 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2f6981b3-1a93-5a66-ad54-203a13cfb944")) (pin "2" (uuid "2de15fee-4768-5081-ab06-aa49ee2f9d7a"))
@@ -4406,9 +4716,9 @@
 (label "XOUT" (at 269.24 214.63 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "70050339-eb3d-57f3-bd75-8bef337cb76c"))
 (wire (pts (xy 279.4 214.63) (xy 281.94 214.63)) (stroke (width 0) (type default)) (uuid "504f2030-9fbc-5509-aff7-8476dc7c04af"))
 (symbol (lib_id "power:GND") (at 281.94 214.63 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3ea38341-44e7-57b4-a149-63940f906bc4")
- (property "Reference" "#PWR044" (at 281.94 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 281.94 218.44 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR046" (at 281.94 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 281.94 218.44 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 281.94 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 281.94 214.63 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 281.94 214.63 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "6feed5c2-949f-5346-b947-c86d5d9a0fdc"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR044") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR046") (unit 1)))))
 (symbol (lib_id "Device:R") (at 325.12 147.32 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "67342adc-da7b-5900-b2a9-11717fef3409")
  (property "Reference" "R16" (at 325.12 143.51 0) (effects (font (size 1.27 1.27)))) (property "Value" "0R" (at 325.12 151.13 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 325.12 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 325.12 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 325.12 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F0000T5E" (at 325.12 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17477" (at 325.12 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Reglage puissance (0R=+10 ; 100R=+8,6 ; 1k=-3 dBm)" (at 325.12 147.32 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b3f451af-6a0c-5e5f-be49-2c27a9bea08b")) (pin "2" (uuid "bedcc7bc-2360-53d9-855e-fea9f24a1f9e"))
@@ -4449,9 +4759,9 @@
 (label "RF50" (at 318.77 186.69 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a0112af3-07e7-5a2c-80da-82423dc9cb25"))
 (wire (pts (xy 328.93 186.69) (xy 331.47 186.69)) (stroke (width 0) (type default)) (uuid "9eaca13d-bd25-525c-a835-11c70a5921ab"))
 (symbol (lib_id "power:GND") (at 331.47 186.69 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "1d6f86f5-512d-598e-8222-7600651f2047")
- (property "Reference" "#PWR045" (at 331.47 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 331.47 190.5 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR047" (at 331.47 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 331.47 190.5 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 331.47 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 331.47 186.69 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 331.47 186.69 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "8a0988e2-4ae2-5808-9e21-b3e4f6443692"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR045") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR047") (unit 1)))))
 (symbol (lib_id "Device:R") (at 214.63 242.57 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9d87a471-d28a-5a47-976f-1c4e4adb5e59")
  (property "Reference" "R17" (at 214.63 238.76 0) (effects (font (size 1.27 1.27)))) (property "Value" "0R" (at 214.63 246.38 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 214.63 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 214.63 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 214.63 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0805W8F0000T5E" (at 214.63 242.57 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C17477" (at 214.63 242.57 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Selection antenne PCB (monte par defaut)" (at 214.63 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f63d24a4-fd4f-5512-b2ed-e2f3e46d7fcb")) (pin "2" (uuid "a560241c-8a23-58f9-a5c8-aca691ae0928"))
@@ -4476,9 +4786,9 @@
 (label "PI_IN" (at 238.76 242.57 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2ea6454a-1ca8-50c6-aaac-28ec0862d0b4"))
 (wire (pts (xy 248.92 242.57) (xy 251.46 242.57)) (stroke (width 0) (type default)) (uuid "a668d306-69bc-5a8f-924d-85de737bb6b9"))
 (symbol (lib_id "power:GND") (at 251.46 242.57 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "ca9c5541-4ff2-53cd-a764-21175b85ddf4")
- (property "Reference" "#PWR046" (at 251.46 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 251.46 246.38 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR048" (at 251.46 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 251.46 246.38 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 251.46 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 251.46 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 251.46 242.57 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "e884dadd-5232-589c-8cbc-c8c71febfca9"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR046") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR048") (unit 1)))))
 (symbol (lib_id "Device:L") (at 275.59 242.57 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d74dec85-84d5-536a-a9bf-7791680b6091")
  (property "Reference" "L3" (at 275.59 237.49 0) (effects (font (size 1.27 1.27)))) (property "Value" "15nH" (at 275.59 247.65 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder" (at 275.59 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 275.59 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 275.59 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AHW2012C-15NJTF" (at 275.59 242.57 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "C6808028" (at 275.59 242.57 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Pi passe-bas / accord antenne, serie" (at 275.59 242.57 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b64137e2-fc86-5546-a56c-c675b0615b56")) (pin "2" (uuid "e02564ca-233a-5c79-8cff-77e506f730c1"))
@@ -4495,9 +4805,9 @@
 (label "ANT_FEED" (at 238.76 260.35 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4da58302-12bc-5f90-aa6e-5aa39ab69e22"))
 (wire (pts (xy 248.92 260.35) (xy 251.46 260.35)) (stroke (width 0) (type default)) (uuid "bc10883e-f238-567d-bcaf-8930b54e46bd"))
 (symbol (lib_id "power:GND") (at 251.46 260.35 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "fcc3b8ef-a39f-5be5-a522-3c728cbc1355")
- (property "Reference" "#PWR047" (at 251.46 260.35 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 251.46 264.16 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR049" (at 251.46 260.35 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 251.46 264.16 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 251.46 260.35 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 251.46 260.35 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 251.46 260.35 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "c3b412d9-3493-5eb3-aeea-4c0b6254abe1"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR047") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR049") (unit 1)))))
 (symbol (lib_id "garage:ANT_IFA_433") (at 276.86 265.43 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "704dc08d-fb0b-5ec9-8326-a372487854af")
  (property "Reference" "AE1" (at 276.86 256.54 0) (effects (font (size 1.27 1.27)))) (property "Value" "IFA meandre 433,92" (at 276.86 259.08 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "garage:ANT_IFA_Meander_433MHz" (at 276.86 265.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 276.86 265.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 276.86 265.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "(imprimee)" (at 276.86 265.43 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 276.86 265.43 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Antenne imprimee" (at 276.86 265.43 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2e4b9091-39f4-5f24-97e1-fc6707a8fd48")) (pin "2" (uuid "18917e0d-47fe-5939-bd13-5d2673bbfe9b"))
@@ -4506,9 +4816,9 @@
 (label "ANT_FEED" (at 276.86 270.51 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9fc81c5a-f636-54fb-94a8-586137917d12"))
 (wire (pts (xy 274.32 267.97) (xy 274.32 270.51)) (stroke (width 0) (type default)) (uuid "d074760c-9c20-5b3b-9428-d3af9e417dc8"))
 (symbol (lib_id "power:GND") (at 274.32 270.51 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "360dc997-d390-5d76-8568-fc4e4a46abc3")
- (property "Reference" "#PWR048" (at 274.32 270.51 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 274.32 274.32 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR050" (at 274.32 270.51 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 274.32 274.32 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 274.32 270.51 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 270.51 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 274.32 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "18d42115-375a-5e8b-bd18-848dcbff4e9e"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR048") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR050") (unit 1)))))
 (symbol (lib_id "Connector:Conn_01x02_Pin") (at 214.63 275.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "2a2b2849-4c1b-5ee0-9500-6b63e116450a")
  (property "Reference" "J3" (at 214.63 266.7 0) (effects (font (size 1.27 1.27)))) (property "Value" "FIL 17,3 cm" (at 214.63 269.24 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "garage:WirePad_1x02_GND" (at 214.63 275.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 214.63 275.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 214.63 275.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "(fil cuivre 0,8-1 mm)" (at 214.63 275.59 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "LCSC" "" (at 214.63 275.59 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Role" "Antenne filaire quart d onde / coax de mesure" (at 214.63 275.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "446f9987-8765-51f5-898b-c17a08c843c0")) (pin "2" (uuid "3234f04c-3b52-532d-a7d5-697ccf2352d1"))
@@ -4517,7 +4827,7 @@
 (label "ANT_WIRE" (at 222.25 275.59 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9ebb9aae-9e09-563c-881a-33f55621a0d4"))
 (wire (pts (xy 219.71 278.13) (xy 222.25 278.13)) (stroke (width 0) (type default)) (uuid "f4c274a3-8b73-59d2-9df9-c9637d170a70"))
 (symbol (lib_id "power:GND") (at 222.25 278.13 90) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "1a43fe26-2902-5c13-9a26-2898d8f5fcba")
- (property "Reference" "#PWR049" (at 222.25 278.13 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 227.25 278.13 0) (effects (font (size 1.27 1.27))))
+ (property "Reference" "#PWR051" (at 222.25 278.13 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 227.25 278.13 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "" (at 222.25 278.13 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 222.25 278.13 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 222.25 278.13 0) (effects (font (size 1.27 1.27)) (hide yes)))  (pin "1" (uuid "ad637888-29c0-59a6-a076-b2cf3cd0b2e4"))
- (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR049") (unit 1)))))
+ (instances (project "garage-gateway" (path "/df672c0f-9cad-5d04-ba99-75c55c95213a" (reference "#PWR051") (unit 1)))))
 (sheet_instances (path "/" (page "1"))))

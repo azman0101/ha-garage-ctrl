@@ -26,8 +26,9 @@ POS.update(AE1=(0,0,0),U1=(90,23.6,270),R18=(XC,YL+2.9,270),J3=(XC,YL+7.4,0),
  C1=(73.7,45.5,90),U2=(70.4,39.0,0),R3=(74.6,39.0,90),R4=(70.4,43.6,180),D1=(70.4,47.4,180),C2=(66.2,39.0,90),
  J2=(60.6,42.6,0),U3=(63.6,31.6,180),C3=(67.6,31.6,270),C4=(59.2,31.6,90),
  Q1=(47.0,30.0,0),Q2=(47.0,36.0,180),R5=(42.6,33.0,90),R6=(51.4,36.0,90),R7=(51.4,30.0,90),R8=(71.4,31.6,90),C7=(74.4,31.6,90),
- J4=(42.0,46.5,90))
-b=p.CreateEmptyBoard(); ds=b.GetDesignSettings(); b.SetCopperLayerCount(2); ds.SetBoardThickness(MM(1.6))
+ J4=(42.0,46.5,90),R20=(55.5,21.6,180),C8=(65.38,15.9,270),JP1=(59.2,27.3,180),
+ TP1=(73.8,35.6,0),TP2=(64,35.5,0),TP3=(55.5,31.6,0),TP4=(43,39.6,0),TP5=(54.5,27.3,0))
+b=p.CreateEmptyBoard(); ds=b.GetDesignSettings(); b.SetCopperLayerCount(4); ds.SetBoardThickness(MM(1.6))
 nets={}
 import subprocess,tempfile,xml.etree.ElementTree as ET
 _t=tempfile.mktemp('.xml'); subprocess.run(['kicad-cli','sch','export','netlist','--format','kicadxml','-o',_t,HW+'/garage-gateway.kicad_sch'],check=True,stdout=subprocess.DEVNULL)
@@ -47,7 +48,7 @@ for c in K.P:
     for q in f.Pads():
         v=NC.get((c['ref'],q.GetNumber()))
         if v: q.SetNet(nets[v])
-    f.Value().SetVisible(False); b.Add(f); fps[c['ref']]=f
+    f.Value().SetVisible(False); f.SetLocked(True); b.Add(f); fps[c['ref']]=f
 def line(l,w,*q):
     s=p.PCB_SHAPE(b,p.SHAPE_T_SEGMENT); s.SetStart(V(*q[:2])); s.SetEnd(V(*q[2:])); s.SetLayer(l); s.SetWidth(MM(w)); b.Add(s)
 for q in((0,0,W,0),(W,0,W,H),(W,H,0,H),(0,H,0,0)): line(p.Edge_Cuts,.1,*q)
@@ -75,17 +76,20 @@ holes=[(42,4.2),(55.4,36.4),(97,3.4),(97,46.6)]
 for i,(x,y) in enumerate(holes):
     f=p.FootprintLoad(FPD+'/MountingHole.pretty','MountingHole_2.7mm_M2.5'); f.SetReference(f'H{i+1}'); f.Reference().SetVisible(False); f.Value().SetVisible(False); f.SetPosition(V(x,y)); f.SetAttributes(f.GetAttributes()|p.FP_BOARD_ONLY|p.FP_EXCLUDE_FROM_BOM|p.FP_EXCLUDE_FROM_POS_FILES); b.Add(f)
 addpads()
+# Majorer les obstacles mécaniques avant de calculer les distances sur grille.
+for x,y in holes: g.items.append((-1,"NPTH",circ(x,y,1.50),True))
 def seg(net,l,w,x1,y1,x2,y2):
     if (x1,y1)==(x2,y2): return
     t=p.PCB_TRACK(b); t.SetStart(V(x1,y1)); t.SetEnd(V(x2,y2)); t.SetWidth(MM(w)); t.SetLayer((p.F_Cu,p.B_Cu)[l]); t.SetNet(nets[net]); b.Add(t)
+    t.SetLocked(net in ('USB_DM','USB_DP','RF50','PI_IN','ANT_FEED','PA_OUT','MATCH','ANT_WIRE','VBUS','VBAT','REG_3V3','+3V3','VDD_RF','XIN','XOUT'))
     g.items.append((l,net,capsule(x1,y1,x2,y2,w),False))
 def via(net,x,y,d=.6,dr=.3):
-    v=p.PCB_VIA(b); v.SetPosition(V(x,y)); v.SetWidth(MM(d)); v.SetDrill(MM(dr)); v.SetNet(nets[net]); v.SetLayerPair(p.F_Cu,p.B_Cu); b.Add(v); g.items.append((-1,net,circ(x,y,d/2),False))
+    v=p.PCB_VIA(b); v.SetPosition(V(x,y)); v.SetWidth(p.F_Cu,MM(d)); v.SetDrill(MM(dr)); v.SetNet(nets[net]); v.SetLayerPair(p.F_Cu,p.B_Cu); b.Add(v); g.items.append((-1,net,circ(x,y,d/2),False))
 def pad(ref,num): 
     q=[z for z in fps[ref].Pads() if z.GetNumber()==num][0].GetPosition(); return p.ToMM(q.x),p.ToMM(q.y)
-# ---------- lignes RF tracees a la main (CPWG W=1.4 G=0.25) ----------
-RW=1.4
-for net,a,z in(('ANT_FEED',GX-.8,pad('L3','2')[0]),('PI_IN',pad('L3','1')[0],pad('R17','2')[0]),('RF50',pad('R17','1')[0],pad('L2','2')[0])): seg(net,0,RW if net!='ANT_FEED' else 1.0,a,YL,z,YL)
+# ---------- lignes RF tracees a la main (CPWG provisoire, confirmer avec le fabricant) ----------
+RW=.35
+for net,a,z in(('ANT_FEED',GX-.8,pad('L3','2')[0]),('PI_IN',pad('L3','1')[0],pad('R17','2')[0]),('RF50',pad('R17','1')[0],pad('L2','2')[0])): seg(net,0,RW,a,YL,z,YL)
 for r in('C16','C15','C14'): x,y=pad(r,'1'); seg([c for c in K.P if c['ref']==r][0]['pins']['1'],0,1.2,x,YL,x,y)
 x,y=pad('R18','1'); seg('RF50',0,1.2,x,YL,x,y)
 seg('MATCH',0,1.0,pad('L2','1')[0],YL,pad('C13','2')[0],YL); seg('PA_OUT',0,.6,pad('C13','1')[0],YL,pad('U5','1')[0],YL)
@@ -119,11 +123,24 @@ def gnd_vias():
             if not done: miss.append(f.GetReference()+'.'+q.GetNumber())
     return miss
 _x,_y=pad('U4','2'); seg('GND',0,.4,_x,_y,83.05,37.1); via('GND',83.05,37.1)
+# J1 réversible : ponts de part et d'autre des contacts, traversée de U4
+# en ligne. Réserver ces sorties avant les alimentations et les signaux lents.
+def usb(net,*points,layer=0):
+    for a,z in zip(points,points[1:]): seg(net,layer,.2,*a,*z)
+usb('USB_DM',(83.3,42.3),(83.3,43.1),(83,43.4),(82.6,43.4),(82.3,43.1),
+    (82.3,39.7),(82.1,39.5),(82.1,34.4))
+via('USB_DM',82.1,34.4)
+usb('USB_DM',(82.1,34.4),(82.1,33.7),(84.8,31),(85.4,31),layer=1)
+via('USB_DM',85.4,31)
+usb('USB_DM',(85.4,31),(85.4,32.6))
+usb('USB_DP',(82.8,42.3),(82.8,41.4),(83.1,41.1),(83.5,41.1),(83.8,41.4),(83.8,42.3))
+usb('USB_DP',(83.8,41.4),(83.8,39.7),(84,39.5),(84,34.9),(84.55,34.35),
+    (86.15,34.35),(86.9,33.6),(86.9,32.6))
 print('sans via propre (relies par le plan):',gnd_vias())
 # ---------- autoroutage ----------
-WID={'VBUS':.5,'VBAT':.5,'+3V3':.5,'VDD_RF':.5,'VPA':.5}
-SKIP={'GND','ANT_FEED','PI_IN','RF50','MATCH','PA_OUT','ANT_WIRE'}
-PRI=['XIN','XOUT','USB_DP','USB_DM','VPA','VDD_RF','CC1','CC2','VBUS','VBAT','CHG_PROG','CHG_LED','CHG_STAT','+3V3']
+WID={'RF_SW':.5,'REG_3V3':.5,'VBUS':.5,'VBAT':.5,'+3V3':.5,'VDD_RF':.5,'VPA':.5}
+SKIP={'USB_DP','USB_DM','GND','ANT_FEED','PI_IN','RF50','MATCH','PA_OUT','ANT_WIRE'}
+PRI=['XIN','XOUT','CC1','CC2','VBUS','REG_3V3','VBAT','+3V3','VDD_RF','RF_SW','VPA']
 order=PRI+[n for n in K.nets() if n not in PRI and n not in SKIP]
 base=list(g.items)
 # aucun via dans (ou au ras d') une pastille CMS : l'etain y serait aspire
@@ -131,13 +148,14 @@ NOV=R.edt(~g.raster([o for f in b.GetFootprints() for q in f.Pads() if not q.Has
 def try_all(order):
     g.items=list(base); res=[]
     for net in order:
+        if os.getenv('TRACE'): print(net,flush=True)
         own=[i for i in g.items if i[1]==net]; comps=[[i] for i in own]
         # fusion des pastilles multiples superposees non necessaire ; on relie tout au composant courant
         cur=[comps[0][0]]; rest=[c[0] for c in comps[1:]]
         while rest:
             w=.2 if net[:3] in('USB','CC1','CC2') else WID.get(net,.25); ok=None
-            for ww in dict.fromkeys((w,.4 if w>.4 else w,.3 if w>.3 else w,.25)):
-                r=R.route(g,net,masks(net,cur),masks(net,rest),ww,.2,keep=RFZ if net not in('XIN','XOUT','VPA','VDD_RF') else KEEP,cb=1.3 if net in('XIN','XOUT') else 1.6,fine_y=40.8 if w==.2 else None,nov=NOV)
+            for ww in (w,):
+                r=R.route(g,net,masks(net,cur),masks(net,rest),ww,.2,keep=RFZ if net not in('XIN','XOUT','VPA','VDD_RF') else KEEP,cb=1.3 if net in('XIN','XOUT') else 1.6,fine_y=40.8 if w==.2 or net=='VBUS' else None,nov=NOV)
                 if r: ok=(r,ww); break
             if not ok: print('  reste',[(i[0],[round(v,1) for v in i[2][0]]) for i in rest]); return net,res
             pts,ww=ok; T=[]
@@ -153,11 +171,10 @@ def try_all(order):
                 (cur if (m&mz).any() else nr).append(z)
             rest=nr
     return None,res
-for it in range(int(os.environ.get('ESSAIS','14'))):
-    bad,res=try_all(order)
-    if bad is None: break
-    print('essai',it,'echec',bad,flush=True); order.remove(bad); order.insert(max(0,it//5),bad)
+# Un échec ne doit jamais faire passer un signal lent avant les alimentations.
+bad,res=try_all(order)
 print('routage', 'complet' if bad is None else 'INCOMPLET '+bad)
+if bad: raise SystemExit('Routage incomplet, carte non exportée')
 g.items=list(base)
 for t in res:
     if t[0]=='v': via(t[1],round(t[2],3),round(t[3],3))
@@ -179,31 +196,45 @@ print('vias de couture',n)
 def zone(l,net,pts,rule=False,name=''):
     z=p.ZONE(b); z.SetLayerSet(l) if rule else z.SetLayer(l); o=z.Outline(); o.NewOutline()
     for x,y in pts: o.Append(MM(x),MM(y))
-    z.SetZoneName(name)
+    z.SetZoneName(name); z.SetLocked(True)
     if rule: z.SetIsRuleArea(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
     else: z.SetNet(nets[net]); z.SetLocalClearance(MM(.25)); z.SetMinThickness(MM(.25)); z.SetThermalReliefGap(MM(.3)); z.SetThermalReliefSpokeWidth(MM(.5)); z.SetPadConnection(p.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(p.ISLAND_REMOVAL_MODE_ALWAYS)
     b.Add(z)
 rc=lambda a,c,d,e:[(a,c),(d,c),(d,e),(a,e)]
-for l in(p.F_Cu,p.B_Cu): zone(l,'GND',rc(GX,.5,XK,H-.5),name='GND')
-LS=p.LSET(); LS.AddLayer(p.F_Cu); LS.AddLayer(p.B_Cu)
+zone(p.In2_Cu,'+3V3',rc(GX,.5,XK,H-.5),name='3V3')
+for l in(p.F_Cu,p.In1_Cu,p.B_Cu): zone(l,'GND',rc(GX,.5,XK,H-.5),name='GND')
+LS=p.LSET(); LS.AddLayer(p.F_Cu); LS.AddLayer(p.B_Cu); LS.AddLayer(p.In1_Cu); LS.AddLayer(p.In2_Cu)
 zone(LS,None,rc(0,0,GX-1.4,H),True,'ANT_433_KEEPOUT'); zone(LS,None,rc(XK+.05,0,W,H),True,'ANT_2G4_KEEPOUT')
 # ---------- serigraphie ----------
 def txt(s,x,y,sz=1,a=0,l=p.F_SilkS,j=None):
     t=p.PCB_TEXT(b); t.SetText(s); t.SetPosition(V(x,y)); t.SetTextSize(V(sz,sz)); t.SetTextThickness(MM(max(.12,sz*.15))); t.SetTextAngleDegrees(a); t.SetLayer(l)
     if l==p.B_SilkS: t.SetMirrored(True)
     b.Add(t)
-for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.9,1.6,.8),('+',57.3,42.6,1.4),('-',65.9,42.6,1.4),('LiPo 1S',61.6,39.9),('USB-C',83,46.5,1),('R17: PCB   R18: WIRE',53,1.6,.8),('WIRE 17.3cm/GND',XC+1.4,YL+9.8,.8),('3V3 GND TX RX 13 14',48.5,43.9,.8)): txt(*a)
+for a in(('RESET',92.1,4.4,.8,90),('BOOT',74.9,1.6,.8),('+',57.3,42.6,1.4),('-',65.9,42.6,1.4),('LiPo 1S',61.6,39.9),('USB-C',83,46.5,1),('R17: PCB   R18: WIRE',53,1.6,.8),('WIRE  GND',XC+1.4,YL+9.8,.8),('TX RX GND 3V3',45.8,43.9,.8),('5V',71,35.6,.8),('VBAT',67.5,35.6,.8),('3V3 REG',55.5,33.5,.8),('GND',43,41.6,.8),('3V3',54.5,29.3,.8),('K',71.4,49,.8),('K',72,25.6,.8),('OPEN',59.2,25.5,.8)): txt(*a)
 _xt=G.GX-G.FINAL['u1']-(G.FINAL['rows']-1)*G.FINAL['pitch']
 for k in range(1,7): line(p.F_SilkS,.15,_xt+.3,49-2*k,_xt+1.3,49-2*k)
 txt('CUT HERE: +1 MHz/mm',_xt+2.3,37.5,.8,90)
-txt('CAME 433.92 MHz / Thread gateway - rev B',63,25,1.2,0,p.B_SilkS); txt('PROTECTED LiPo (PCM) ONLY - CHECK POLARITY + / -',66,29,1,0,p.B_SilkS); txt('NO COPPER UNDER ANTENNAS',18,25,1,90,p.B_SilkS)
+txt('CAME 433.92 MHz / Thread gateway - rev C',63,25,1.2,0,p.B_SilkS); txt('PROTECTED LiPo (PCM) ONLY - CHECK POLARITY + / -',66,29,1,0,p.B_SilkS); txt('NO COPPER UNDER ANTENNAS',18,25,1,90,p.B_SilkS)
+# J1 : tableau au dos, les noms ne tiennent pas entre les contacts au pas de 0,5 mm.
+for y,label in enumerate((
+    'J1 USB-C   A1/A12 B1/B12 S1 GND',
+    'A4/A9 B4/B9 VBUS   A5 CC1   B5 CC2',
+    'A6/B6 D+   A7/B7 D-   A8/B8 NC',
+    'J4 3V3 REF ONLY   JP1 OPEN FOR TEST',
+)):
+    txt(label,66,8+2*y,.9,0,p.B_SilkS)
 for f in b.GetFootprints(): f.Reference().SetTextSize(V(.8,.8)); f.Reference().SetTextThickness(MM(.12))
 import silk; silk.place(b,p)
-p.SaveBoard(OUT,b); b2=p.LoadBoard(OUT); p.ZONE_FILLER(b2).Fill(b2.Zones()); p.SaveBoard(OUT,b2)
+import stackup
+p.SaveBoard(OUT,b)
+stackup.apply(OUT)
+b2=p.LoadBoard(OUT)
+p.ZONE_FILLER(b2).Fill(b2.Zones())
+p.SaveBoard(OUT,b2)
 # ---------- projet : classes de nets et contraintes ----------
 pj=HW+'/garage-gateway.kicad_pro'; J=json.load(open(pj)) if os.path.exists(pj) else {}
 cl=lambda n,w,c,pr:dict(name=n,track_width=w,clearance=c,via_diameter=.6,via_drill=.3,microvia_diameter=.3,microvia_drill=.1,diff_pair_width=.25,diff_pair_gap=.2,diff_pair_via_gap=.25,wire_width=6,bus_width=12,line_style=0,pcb_color='rgba(0, 0, 0, 0.000)',schematic_color='rgba(0, 0, 0, 0.000)',priority=pr)
-J['net_settings']=dict(meta=dict(version=4),classes=[cl('Default',.25,.2,2147483647),cl('Power',.5,.2,1),cl('RF50',1.4,.2,0)],net_colors=None,netclass_assignments=None,
- netclass_patterns=[dict(netclass=c,pattern=n) for c,L in(('Power',['GND','+3V3','/VBUS','/VBAT','/VDD_RF','/VPA']),('RF50',['/ANT_FEED','/PI_IN','/RF50','/ANT_WIRE'])) for n in L])
+J['net_settings']=dict(meta=dict(version=4),classes=[cl('Default',.25,.2,2147483647),cl('Power',.5,.2,1),cl('RF50',.35,.2,0)],net_colors=None,netclass_assignments=None,
+ netclass_patterns=[dict(netclass=c,pattern=n) for c,L in(('Power',['GND','+3V3','/RF_SW','/REG_3V3','/VBUS','/VBAT','/VDD_RF','/VPA']),('RF50',['/ANT_FEED','/PI_IN','/RF50','/ANT_WIRE'])) for n in L])
 D=J.setdefault('board',{}).setdefault('design_settings',{}); D['rules']=dict(D.get('rules',{}),min_clearance=.15,min_track_width=.15,min_via_diameter=.5,min_through_hole_diameter=.3,min_via_annular_width=.13,min_copper_edge_clearance=.3,min_hole_to_hole=.25,min_hole_clearance=.25,min_text_height=.8,min_text_thickness=.12,min_silk_clearance=0.0,solder_mask_to_copper_clearance=0.0,min_resolved_spokes=1)
 J.setdefault('meta',dict(filename='garage-gateway.kicad_pro',version=3)); json.dump(J,open(pj,'w'),indent=2)

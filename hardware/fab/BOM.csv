@@ -9,9 +9,14 @@ U2,1,MCP73831T-2ACI/OT,MCP73831T-2ACI/OT,C424093,Package_TO_SOT_SMD:SOT-23-5_Han
 R4 R13,2,1k,0805W8F1001T5E,C17513,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Limitation LED charge ; Limitation LED statut,oui
 D1,1,CHARGE rouge,NCD0805R1,C84256,LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,LED de charge (alimentee par VBUS),oui
 J2,1,LiPo 1S,S2B-PH-K-S(LF)(SN),C173752,Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal,Batterie LiPo 1S avec protection (PCM) ; broche 1 = +,oui
-U3,1,MCP1700T-3302E/TT,MCP1700T-3302E/TT,C39051,Package_TO_SOT_SMD:SOT-23_Handsoldering,"LDO 3,3 V 250 mA, Iq 1,6 uA",oui
-C3,1,1uF,CL21B105KBFNNNE,C28323,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Entree LDO,oui
-C4 C5,2,10uF,CL21A106KAYNNNE,C15850,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Sortie LDO ; Reserve locale module,oui
+U3,1,AP2112K-3.3TRG1,AP2112K-3.3TRG1,C51118,Package_TO_SOT_SMD:SOT-23-5_HandSoldering,"600 mA, EN sur VIN, broche 4 libre",oui
+C3 C4 C5 C8,4,10uF,CL21A106KAYNNNE,C15850,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Entree LDO ; Sortie LDO avant JP1 ; Reserve locale module ; Reserve locale U5,oui
+JP1,1,OPEN,,,Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm,Fermer hors tension apres essai a vide,NON
+TP1,1,VBUS,,,TestPoint:TestPoint_Pad_D1.5mm,Cuivre nu,NON
+TP2,1,VBAT,,,TestPoint:TestPoint_Pad_D1.5mm,Cuivre nu,NON
+TP3,1,REG_3V3,,,TestPoint:TestPoint_Pad_D1.5mm,Cuivre nu,NON
+TP4,1,GND,,,TestPoint:TestPoint_Pad_D1.5mm,Cuivre nu,NON
+TP5,1,+3V3,,,TestPoint:TestPoint_Pad_D1.5mm,Cuivre nu,NON
 Q1 Q3,2,AO3401A,AO3401A,C15127,Package_TO_SOT_SMD:SOT-23_Handsoldering,Interrupteur haut du pont ; Coupure alimentation emetteur (2 mA sinon),oui
 Q2,1,BSS138,BSS138,C7420339,Package_TO_SOT_SMD:SOT-23_Handsoldering,"Commande de Q1 (VBAT > 3,3 V)",oui
 R5 R6,2,1M,0805W8F1004T5E,C17514,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Pull-up de grille Q1 (bloque au repos) ; Pull-down VBAT_EN (veille),oui
@@ -22,7 +27,8 @@ R11 R12 R19,3,10k,0805W8F1002T5E,C17414,Resistor_SMD:R_0805_2012Metric_Pad1.20x1
 SW1,1,RESET,TS-1187A-B-A-B,C318884,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,Reset (RC 10k/1uF interne au module),oui
 SW2,1,BOOT,TS-1187A-B-A-B,C318884,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,Boot / bouton utilisateur (reveil LP GPIO9),oui
 D2,1,STATUT rouge,NCD0805R1,C84256,LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,LED de statut,oui
-J4,1,UART / 32k,PZ254V-11-06P,C492405,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,UART de secours + IO13/IO14,NON
+J4,1,UART 3V3,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,UART secours 3V3 reference seule,NON
+R20,1,10R,0805W8F100JT5E,C17415,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Limite le courant de charge C8 a la commutation de Q3,oui
 C10,1,100pF,CL21C101JBANNNC,C1790,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Decouplage RF,oui
 U5,1,MICRF113YM6-TR,MICRF113YM6-TR,C481380,Package_TO_SOT_SMD:SOT-23-6_Handsoldering,"Emetteur OOK 433,92 MHz +10 dBm (compatible SYN115/F115)",oui
 Y1,1,13.56MHz,HY13560M49SBSMDOB1R30,C5265806,garage:Crystal_49SB-SMD_7.0x4.1mm_HandSolder,"Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF",oui

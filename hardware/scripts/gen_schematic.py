@@ -73,7 +73,7 @@ def inst(full,ref,val,x,y,rot,uid,fp='',extra=(),dnp=False,show=True,rp=None,pow
     rx,ry,vx,vy=rp or (x,y-3.81,x,y+3.81)
     p=''.join(f'(property {q(k)} {q(v)} (at {x} {y} 0) {HID})' for k,v in extra)
     pp=' '.join(f'(pin {q(n)} (uuid {q(U(uid+n))}))' for n in dict.fromkeys(z[0] for z in pins_of(b)))
-    out.append(f'''(symbol (lib_id {q(full)}) (at {x} {y} {rot}) (unit 1) (exclude_from_sim no) (in_bom {"no" if pw else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid {q(U(uid))})
+    out.append(f'''(symbol (lib_id {q(full)}) (at {x} {y} {rot}) (unit 1) (exclude_from_sim no) (in_bom {"no" if pw or ref.startswith(("TP","JP")) else "yes"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid {q(U(uid))})
  (property "Reference" {q(ref)} (at {rx} {ry} 0) {HID if pw else EFF}) (property "Value" {q(val)} (at {vx} {vy} 0) {EFF if show else HID})
  (property "Footprint" {q(fp)} (at {x} {y} 0) {HID}) (property "Datasheet" "" (at {x} {y} 0) {HID}) (property "Description" "" (at {x} {y} 0) {HID}) {p} {pp}
  (instances (project {q(NAME)} (path "/{ROOT}" (reference {q(ref)}) (unit 1)))))''')
@@ -108,24 +108,24 @@ def place(c,x,y):
             la={(-1,0):180,(1,0):0,(0,1):270,(0,-1):90}[(dx,dy)]
             j='right' if la in(180,270) else 'left'
             out.append(f'(label {q(net)} (at {X2} {Y2} {la}) (effects (font (size 1.27 1.27)) (justify {j} bottom)) (uuid {q(U(c["ref"]+n+"l"))}))')
-        if net not in flags and net in('VBUS','GND','VDD_RF') and dx:
+        if net not in flags and net in('VBUS','GND','VDD_RF','+3V3') and dx:
             flags.add(net); X3,Y3=round(X2,2),Y2
             inst('power:PWR_FLAG',f'#FLG{len(flags):02d}','PWR_FLAG',X3,Y3,0,'flag'+net,rp=(X3,Y3,X3,round(Y3-3.81,2)),power=True,show=False)
 # ---------- implantation des blocs (A2) ----------
 POS=dict(J1=(45,60),R1=(80,45),R2=(80,60),R9=(80,75),R10=(80,90),U4=(45,112),
  U2=(150,55),C1=(126,85),R3=(157,85),C2=(188,85),R4=(126,102),D1=(157,102),J2=(188,102),
- U3=(235,55),C3=(224,75),C4=(254,75),
+ JP1=(242,91),TP1=(216,113),TP2=(230,113),TP3=(244,113),TP4=(258,113),TP5=(271,113),R20=(252,187),C8=(252,207),U3=(235,55),C3=(224,75),C4=(254,75),
  Q1=(310,55),Q2=(350,55),R5=(310,80),R6=(350,80),R7=(310,95),R8=(350,95),C7=(310,110),
  U1=(95,185),C5=(35,222),C6=(65,222),R11=(95,222),R12=(125,222),R19=(155,222),R13=(35,240),D2=(65,240),SW1=(95,240),SW2=(130,240),J4=(155,245),
  Q3=(225,147),R14=(225,167),C9=(225,187),C10=(225,207),U5=(275,152),R15=(275,172),Y1=(275,187),C11=(275,202),C12=(275,215),
  R16=(325,147),L1=(365,147),C13=(325,167),L2=(365,167),C14=(325,187),
  R17=(215,242),C15=(245,242),L3=(275,242),R18=(215,260),C16=(245,260),AE1=(277,266),J3=(215,275))
-FR={'USB':(15,20,100,135),'CHG':(108,20,206,118),'LDO':(210,20,276,90),'VSENSE':(280,20,390,122),'MCU':(15,142,190,268),'RF':(195,127,400,224),'ANT':(195,228,297,286)}
+FR={'USB':(15,20,100,135),'CHG':(108,20,206,118),'LDO':(210,20,276,122),'VSENSE':(280,20,390,122),'MCU':(15,142,190,268),'RF':(195,127,400,224),'ANT':(195,228,297,286)}
 for k,(a,b,c_,d) in FR.items():
     out.append(f'(rectangle (start {a} {b}) (end {c_} {d}) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid {q(U("fr"+k))}))'); text(K.BLOCKS[k],a+3,b+5)
 for c in K.P: place(c,*POS[c['ref']])
 sch=f'''(kicad_sch (version 20231120) (generator "ha_garage_gen") (generator_version "8.0") (uuid {q(ROOT)}) (paper "A3")
-(title_block (title "Passerelle Matter/Thread - CAME 433,92 MHz") (rev "B") (comment 1 "Genere par scripts/gen_schematic.py"))
+(title_block (title "Passerelle ESPHome/Thread - CAME 433,92 MHz") (rev "C") (comment 1 "Genere par scripts/gen_schematic.py"))
 (lib_symbols {chr(10).join(libs.values())})
 {chr(10).join(out)}
 (sheet_instances (path "/" (page "1"))))'''

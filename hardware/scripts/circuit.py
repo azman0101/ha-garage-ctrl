@@ -39,9 +39,12 @@ R_('R4','1k','VBUS','CHG_LED','CHG',*R1K,'Limitation LED charge')
 add('D1','Device:LED','CHARGE rouge',LED,{1:'CHG_STAT',2:'CHG_LED'},'CHG','NCD0805R1','C84256','LED de charge (alimentee par VBUS)')
 add('J2','Connector:Conn_01x02_Pin','LiPo 1S','Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal',{1:'VBAT',2:G},'CHG','S2B-PH-K-S(LF)(SN)','C173752','Batterie LiPo 1S avec protection (PCM) ; broche 1 = +')
 # --- LDO ---
-add('U3','Regulator_Linear:MCP1700x-330xxTT','MCP1700T-3302E/TT',S23,{1:G,2:V,3:'VBAT'},'LDO','MCP1700T-3302E/TT','C39051','LDO 3,3 V 250 mA, Iq 1,6 uA')
-C_('C3','1uF','VBAT',G,'LDO',*C1U,'Entree LDO')
-C_('C4','10uF',V,G,'LDO',*C10U,'Sortie LDO')
+add('U3','Regulator_Linear:AP2112K-3.3','AP2112K-3.3TRG1',S5,{1:'VBAT',2:G,3:'VBAT',4:NC,5:'REG_3V3'},'LDO','AP2112K-3.3TRG1','C51118','600 mA, EN sur VIN, broche 4 libre')
+C_('C3','10uF','VBAT',G,'LDO',*C10U,'Entree LDO')
+C_('C4','10uF','REG_3V3',G,'LDO',*C10U,'Sortie LDO avant JP1')
+add('JP1','Jumper:SolderJumper_2_Open','OPEN','Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm',{1:'REG_3V3',2:V},'LDO',role='Fermer hors tension apres essai a vide',dnp=True)
+for i,n in enumerate(['VBUS','VBAT','REG_3V3',G,V],1):
+    add(f'TP{i}','Connector:TestPoint',n,'TestPoint:TestPoint_Pad_D1.5mm',{1:n},'LDO',role='Cuivre nu',dnp=True)
 # --- mesure batterie ---
 add('Q1','Transistor_FET:AO3401A','AO3401A',S23,{1:'VSENSE_G',2:'VBAT',3:'VBAT_SW'},'VSENSE','AO3401A','C15127','Interrupteur haut du pont')
 add('Q2','Transistor_FET:BSS138','BSS138',S23,{1:'VBAT_EN',2:G,3:'VSENSE_G'},'VSENSE','BSS138','C7420339','Commande de Q1 (VBAT > 3,3 V)')
@@ -52,7 +55,7 @@ R_('R8','220k','VBAT_ADC',G,'VSENSE',*R220K,'Pont 1:2 (bas)')
 C_('C7','100nF','VBAT_ADC',G,'VSENSE',*C100N,'Reservoir ADC')
 # --- MCU ---
 add('U1','garage:ESP32-H2-WROOM-02C','ESP32-H2-WROOM-02C-H4S','garage:ESP32-H2-WROOM-02C_HandSolder',
- {1:V,2:'EN',3:NC,4:NC,5:'RF_ASK',6:'RF_PWR_N',7:'IO8',8:'BOOT',9:G,10:'LED_STAT',11:'IO13',12:'IO14',13:G,14:NC,15:NC,16:NC,17:NC,18:NC,19:NC,
+ {1:V,2:'EN',3:NC,4:NC,5:'RF_ASK',6:'RF_PWR_N',7:'IO8',8:'BOOT',9:G,10:'LED_STAT',11:NC,12:NC,13:G,14:NC,15:NC,16:NC,17:NC,18:NC,19:NC,
   20:'IO25',21:'RXD0',22:'TXD0',23:'USB_DM',24:'USB_DP',25:'VBUS_DET',26:NC,27:'VBAT_ADC',28:'VBAT_EN',29:G},
  'MCU','ESP32-H2-WROOM-02C-H4S','','Module Thread/BLE a demi-trous, flash 4 Mo')
 C_('C5','10uF',V,G,'MCU',*C10U,'Reserve locale module')
@@ -64,9 +67,11 @@ add('SW1','Switch:SW_Push','RESET','Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A'
 add('SW2','Switch:SW_Push','BOOT','Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A',{1:'BOOT',2:G},'MCU','TS-1187A-B-A-B','C318884','Boot / bouton utilisateur (reveil LP GPIO9)')
 R_('R13','1k','LED_STAT','LED_A','MCU',*R1K,'Limitation LED statut')
 add('D2','Device:LED','STATUT rouge',LED,{1:G,2:'LED_A'},'MCU','NCD0805R1','C84256','LED de statut')
-add('J4','Connector:Conn_01x06_Pin','UART / 32k','Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical',{1:V,2:G,3:'TXD0',4:'RXD0',5:'IO13',6:'IO14'},'MCU','PZ254V-11-06P','C492405','UART de secours + IO13/IO14',True)
+add('J4','Connector:Conn_01x04_Pin','UART 3V3','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',{1:'TXD0',2:'RXD0',3:G,4:V},'MCU',role='UART secours 3V3 reference seule',dnp=True)
+R_('R20','10R','RF_SW','VDD_RF','RF','0805W8F100JT5E','C17415','Limite le courant de charge C8 a la commutation de Q3')
+C_('C8','10uF','VDD_RF',G,'RF',*C10U,'Reserve locale U5')
 # --- RF ---
-add('Q3','Transistor_FET:AO3401A','AO3401A',S23,{1:'RF_PWR_N',2:V,3:'VDD_RF'},'RF','AO3401A','C15127','Coupure alimentation emetteur (2 mA sinon)')
+add('Q3','Transistor_FET:AO3401A','AO3401A',S23,{1:'RF_PWR_N',2:V,3:'RF_SW'},'RF','AO3401A','C15127','Coupure alimentation emetteur (2 mA sinon)')
 R_('R14','100k',V,'RF_PWR_N','RF',*R100K,'Pull-up de grille Q3 (RF coupee en veille)')
 C_('C9','100nF','VDD_RF',G,'RF',*C100N,'Decouplage emetteur')
 C_('C10','100pF','VDD_RF',G,'RF',*C100P,'Decouplage RF')
@@ -95,7 +100,7 @@ MONTEES=[c for c in P if c['lcsc'] and not c['dnp'] and c['ref'] not in MANUEL] 
 # L'orientation zero de JLCPCB differe de celle de KiCad pour certains boitiers : LCSC -> (rotation en degres sens trigo,
 # dx, dy en mm, repere empreinte, y vers le haut). Obtenu en superposant nos pastilles, numero par numero, a celles de la
 # bibliotheque officielle JLCEDA/EasyEDA (https://easyeda.com, https://lceda.cn).
-JLC={'C165948':(0,0,1.575),'C2827654':(270,0,0),'C424093':(270,0,0),'C39051':(180,0,0),'C15127':(180,0,0),'C7420339':(180,0,0),'C481380':(180,0,0)}
+JLC={'C165948':(0,0,1.575),'C2827654':(270,0,0),'C424093':(270,0,0),'C51118':(270,0,0),'C15127':(180,0,0),'C7420339':(180,0,0),'C481380':(180,0,0)}
 def uid(s):
     """UUID stable : relie chaque empreinte de la carte a son symbole du schema."""
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'ha-garage/'+s))

@@ -12,15 +12,15 @@ cd ../antenna && python3 validate_dipole.py && python3 sweep.py   # géométrie 
 
 | Simulation | Critère | Résultat |
 |---|---|---|
-| Rail 3,3 V, pic radio 123 mA | > 3,0 V | **3,264 V** |
-| Rail 3,3 V, batterie à 3,4 V, radio au maximum du module (156 mA) | > 3,0 V | **3,135 V** (3,272 V à 9 dBm, réglage du firmware) |
-| Rail 3,3 V, mise sous tension RF | > 3,0 V | **3,249 V** |
+| Rail 3,3 V, pic radio 123 mA | > 3,0 V | **3,266 V** |
+| Rail 3,3 V, batterie à 3,4 V, radio au maximum du module (156 mA) | > 3,0 V | **3,249 V** (3,281 V à 9 dBm, réglage du firmware) |
+| Rail 3,3 V, mise sous tension RF | > 3,0 V | **3,201 V** |
 | Réseau RF à 868 MHz | atténuation / 434 MHz | **27 dB** (17 dB sans le Pi) |
 | Réseau RF à 1,30 GHz | atténuation / 434 MHz | **76 dB** (55 dB sans le Pi) |
 | Pont batterie | établi en 60 ms | 2,091 V pour 2,10 V |
 
 Limites :
-- Le modèle du MCP1700 est **comportemental**, construit d'après sa fiche technique. Espressif recommande une alimentation capable de 350 mA ; U3 en garantit 250, pour 156 mA consommés au plus. À confirmer [sur prototype](F-mesures-prototype.md).
+- Le modèle comportemental de l’AP2112K utilise 0,417 et 0,667 Ω déduits des chutes typique et maximale à 600 mA. Sa boucle est approximative. Mesurer sur prototype, notamment au démarrage et lors des émissions simultanées.
 - L'émetteur est une source de courant idéale : les chiffres sont l'atténuation **du réseau**, pas le niveau d'harmonique rayonné.
 - Les parasites (ESL 0,8 nH, Q ≈ 55) sont des valeurs typiques. Le pic du réseau tombe à 534 MHz : prévoyez 1,8 / 2,2 / 2,7 pF pour régler C13.
 
@@ -36,7 +36,7 @@ Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (
 ## Liste de contrôle avant commande
 
 - [ ] ERC et DRC relancés après toute modification (touche `B` pour remplir les zones avant)
-- [ ] Zones d'antenne vides de cuivre sur les deux faces
+- [ ] Zones d'antenne sans cuivre étranger sur les quatre couches
 - [ ] Empreinte imprimée à l'échelle 1:1 et **pièces réelles posées dessus**, surtout U1, J1, Y1 et J2
 - [ ] Module U1 en stock, polarité de la batterie vérifiée
 - [ ] Gerbers relus dans GerbView ou l'aperçu JLCPCB : contour, trous, masque
@@ -70,21 +70,21 @@ Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pât
 | `garage-gateway-gerbers.zip` | Carte nue et pochoir, montage à la main | Toutes les pastilles CMS |
 | `garage-gateway-gerbers-assemblage.zip` | **Assemblage partiel** par le fabricant | Sans U1 ni R18, qu'il ne pose pas |
 
-Une carte déjà commandée nue n'est pas concernée. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
+Les fichiers de la révision B ne sont pas interchangeables avec ceux de la révision C. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
 
 ## Commande
 
-Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#export) pour choisir le ZIP).
+**Ne pas envoyer avant revue de l’empilage et du DFM.** Cible JLCPCB JLC04161H-7628. Pour Seeed demander une équivalence écrite et recalculer les impédances.
 
 | Option | Choix |
 |---|---|
-| Couches / matière / épaisseur | 2 / FR-4 / 1,6 mm |
+| Couches / matière / épaisseur | 4 / FR-4 / 1,6 mm |
 | Quantité | 5 |
 | Finition | **ENIG** si possible (pastilles plates, plus facile à la main), sinon HASL sans plomb |
-| Cuivre | 1 oz |
+| Cuivre | 1 oz externe, 0,5 oz interne nominal |
 | Piste / isolement mini | 6/6 mil (0,15 mm) |
 | Perçage mini | 0,3 mm |
-| Impédance contrôlée | Non |
+| Impédance contrôlée | À confirmer sur empilage retenu |
 | Demi-trous (castellated) | Non : ils sont sur le module, pas sur la carte |
 | Vias borgnes ou bouchés, bords métallisés | Non |
 | Vias | Recouverts (tented) |
@@ -95,7 +95,7 @@ Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#exp
 
 ### Option : assemblage partiel par JLCPCB
 
-Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 49 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
+Envoyer `garage-gateway-gerbers-assemblage.zip`. `fab/jlcpcb/` contient aussi `garage-gateway-BOM-JLCPCB.csv` et `garage-gateway-CPL-JLCPCB.csv` : 51 pièces, 30 références, face avant. **U1 et J2 sont exclus** (à souder à la main) ; R18, J3 et J4 restent vides. Les rotations ont été recalées sur les empreintes de la [bibliothèque officielle JLCEDA/EasyEDA](https://easyeda.com) ([lceda.cn](https://lceda.cn/)). Vérifier quand même dans l'aperçu : point n° 1 de U2, U4, U5, sens de Q1–Q3, U3, D1, D2, et USB-C tourné vers le bord.
 
 <!-- videos:jlcpcb:debut (généré, modifier docs/training/videos.yaml) -->
 
@@ -113,7 +113,7 @@ Ces vidéos régénèrent les fichiers avec leurs propres outils : **envoyer ceu
 
 ### Option : assemblage partiel par Seeed Fusion
 
-Mêmes 49 pièces, mêmes exclusions. Fichiers à envoyer :
+Mêmes 51 pièces, mêmes exclusions. Fichiers à envoyer :
 
 | Champ Seeed | Fichier |
 |---|---|
@@ -138,14 +138,9 @@ Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa 
 
 ## Assemblage et première mise sous tension
 
-1. Pâte au pochoir (Sn63Pb37 ou SAC305), en masquant R18 qui reste vide. Pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
-2. U1 : aligner, fixer deux coins au fer, souder les demi-trous. Pastille centrale : pâte + air chaud, ou chauffe par les 3 trous au dos.
-3. Y1, SW1, SW2, puis J2 au fer. **R18, J3 et J4 restent vides.**
-4. **Sans batterie** : pas de court-circuit entre VBUS, VBAT, 3V3 et GND.
-5. **USB débranché**, alimentation de labo sur J2 à 3,7 V, limite 50 mA : 3,3 V sur C4. Avec l'USB, le chargeur injecterait son courant dans l'alimentation de labo.
-6. Retirer l'alimentation de labo. Batterie, polarité vérifiée.
-7. USB : LED de charge allumée, l'ESP32-H2 apparaît comme « USB JTAG/serial ». Sinon, maintenir BOOT, appuyer sur RESET, relâcher BOOT. 4,20 V en fin de charge.
-8. [Mesures sur prototype](F-mesures-prototype.md).
+**Révision C uniquement.** Suivre [la checklist complète](DFA-rev-C.md). J1 est réservé au fabricant. Garder JP1 ouvert et U1 absent pour le premier essai. Batterie et USB débranchés, appliquer 3,7 V sur J2 avec une limite de 50 mA. Attendre 3,3 V sur TP3 et vérifier que TP5 reste hors tension. Couper et décharger avant de ponter JP1, puis poser U1. Vérifier la polarité avant toute utilisation de la LiPo. Voir [les mesures](F-mesures-prototype.md).
+
+Pour la masse centrale de U1, les 3 trous donnent accès au dos. Pour la LiPo protégée, vérifier la fin de charge à 4,20 V.
 
 ### Vidéos par étape
 

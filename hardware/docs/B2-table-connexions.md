@@ -31,9 +31,15 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 
 | Réf. | Valeur | Broche → net | Rôle |
 |---|---|---|---|
-| U3 | MCP1700T-3302E/TT | 1→GND, 2→+3V3, 3→VBAT | LDO 3,3 V 250 mA, Iq 1,6 uA |
-| C3 | 1uF | 1→VBAT, 2→GND | Entree LDO |
-| C4 | 10uF | 1→+3V3, 2→GND | Sortie LDO |
+| U3 | AP2112K-3.3TRG1 | 1→VBAT, 2→GND, 3→VBAT, 4→NC, 5→REG_3V3 | 600 mA, EN sur VIN, broche 4 libre |
+| C3 | 10uF | 1→VBAT, 2→GND | Entree LDO |
+| C4 | 10uF | 1→REG_3V3, 2→GND | Sortie LDO avant JP1 |
+| JP1 (non monté) | OPEN | 1→REG_3V3, 2→+3V3 | Fermer hors tension apres essai a vide |
+| TP1 (non monté) | VBUS | 1→VBUS | Cuivre nu |
+| TP2 (non monté) | VBAT | 1→VBAT | Cuivre nu |
+| TP3 (non monté) | REG_3V3 | 1→REG_3V3 | Cuivre nu |
+| TP4 (non monté) | GND | 1→GND | Cuivre nu |
+| TP5 (non monté) | +3V3 | 1→+3V3 | Cuivre nu |
 
 ### MESURE BATTERIE (fuite nulle au repos)
 
@@ -51,7 +57,7 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 
 | Réf. | Valeur | Broche → net | Rôle |
 |---|---|---|---|
-| U1 | ESP32-H2-WROOM-02C-H4S | 1→+3V3, 2→EN, 3→NC, 4→NC, 5→RF_ASK, 6→RF_PWR_N, 7→IO8, 8→BOOT, 9→GND, 10→LED_STAT, 11→IO13, 12→IO14, 13→GND, 14→NC, 15→NC, 16→NC, 17→NC, 18→NC, 19→NC, 20→IO25, 21→RXD0, 22→TXD0, 23→USB_DM, 24→USB_DP, 25→VBUS_DET, 26→NC, 27→VBAT_ADC, 28→VBAT_EN, 29→GND | Module Thread/BLE a demi-trous, flash 4 Mo |
+| U1 | ESP32-H2-WROOM-02C-H4S | 1→+3V3, 2→EN, 3→NC, 4→NC, 5→RF_ASK, 6→RF_PWR_N, 7→IO8, 8→BOOT, 9→GND, 10→LED_STAT, 11→NC, 12→NC, 13→GND, 14→NC, 15→NC, 16→NC, 17→NC, 18→NC, 19→NC, 20→IO25, 21→RXD0, 22→TXD0, 23→USB_DM, 24→USB_DP, 25→VBUS_DET, 26→NC, 27→VBAT_ADC, 28→VBAT_EN, 29→GND | Module Thread/BLE a demi-trous, flash 4 Mo |
 | C5 | 10uF | 1→+3V3, 2→GND | Reserve locale module |
 | C6 | 100nF | 1→+3V3, 2→GND | Decouplage module |
 | R11 | 10k | 1→+3V3, 2→IO8 | Strapping IO8 = 1 (mode telechargement) |
@@ -61,13 +67,15 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 | SW2 | BOOT | 1→BOOT, 2→GND | Boot / bouton utilisateur (reveil LP GPIO9) |
 | R13 | 1k | 1→LED_STAT, 2→LED_A | Limitation LED statut |
 | D2 | STATUT rouge | 1→GND, 2→LED_A | LED de statut |
-| J4 (non monté) | UART / 32k | 1→+3V3, 2→GND, 3→TXD0, 4→RXD0, 5→IO13, 6→IO14 | UART de secours + IO13/IO14 |
+| J4 (non monté) | UART 3V3 | 1→TXD0, 2→RXD0, 3→GND, 4→+3V3 | UART secours 3V3 reference seule |
 
 ### EMETTEUR OOK 433.92 MHz
 
 | Réf. | Valeur | Broche → net | Rôle |
 |---|---|---|---|
-| Q3 | AO3401A | 1→RF_PWR_N, 2→+3V3, 3→VDD_RF | Coupure alimentation emetteur (2 mA sinon) |
+| R20 | 10R | 1→RF_SW, 2→VDD_RF | Limite le courant de charge C8 a la commutation de Q3 |
+| C8 | 10uF | 1→VDD_RF, 2→GND | Reserve locale U5 |
+| Q3 | AO3401A | 1→RF_PWR_N, 2→+3V3, 3→RF_SW | Coupure alimentation emetteur (2 mA sinon) |
 | R14 | 100k | 1→+3V3, 2→RF_PWR_N | Pull-up de grille Q3 (RF coupee en veille) |
 | C9 | 100nF | 1→VDD_RF, 2→GND | Decouplage emetteur |
 | C10 | 100pF | 1→VDD_RF, 2→GND | Decouplage RF |
@@ -98,7 +106,7 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 
 | Net | Broches |
 |---|---|
-| +3V3 | U3.2, C4.1, U1.1, C5.1, C6.1, R11.1, R12.1, J4.1, Q3.2, R14.1 |
+| +3V3 | JP1.2, TP5.1, U1.1, C5.1, C6.1, R11.1, R12.1, J4.4, Q3.2, R14.1 |
 | ANT_FEED | L3.2, C16.1, AE1.1 |
 | ANT_WIRE | R18.2, J3.1 |
 | BOOT | U1.8, R12.2, SW2.1 |
@@ -108,9 +116,7 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 | CHG_PROG | U2.5, R3.1 |
 | CHG_STAT | U2.1, D1.1 |
 | EN | U1.2, SW1.1 |
-| GND | J1.A1, J1.A12, J1.B1, J1.B12, J1.S1, R1.2, R2.2, U4.2, R10.2, C1.2, U2.2, R3.2, C2.2, J2.2, U3.1, C3.2, C4.2, Q2.2, R6.2, R8.2, C7.2, U1.9, U1.13, U1.29, C5.2, C6.2, R19.2, SW1.2, SW2.2, D2.1, J4.2, C9.2, C10.2, U5.2, R15.2, C11.2, C12.2, C14.2, C15.2, C16.2, AE1.2, J3.2 |
-| IO13 | U1.11, J4.5 |
-| IO14 | U1.12, J4.6 |
+| GND | J1.A1, J1.A12, J1.B1, J1.B12, J1.S1, R1.2, R2.2, U4.2, R10.2, C1.2, U2.2, R3.2, C2.2, J2.2, U3.2, C3.2, C4.2, TP4.1, Q2.2, R6.2, R8.2, C7.2, U1.9, U1.13, U1.29, C5.2, C6.2, R19.2, SW1.2, SW2.2, D2.1, J4.3, C8.2, C9.2, C10.2, U5.2, R15.2, C11.2, C12.2, C14.2, C15.2, C16.2, AE1.2, J3.2 |
 | IO25 | U1.20, R19.1 |
 | IO8 | U1.7, R11.2 |
 | LED_A | R13.2, D2.2 |
@@ -118,20 +124,22 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 | MATCH | C13.2, L2.1 |
 | PA_OUT | U5.1, L1.2, C13.1 |
 | PI_IN | R17.2, C15.1, L3.1 |
+| REG_3V3 | U3.5, C4.1, JP1.1, TP3.1 |
 | RF50 | L2.2, C14.1, R17.1, R18.1 |
 | RF_ASK | U1.5, U5.6, R15.1 |
 | RF_PWR_N | U1.6, Q3.1, R14.2 |
-| RXD0 | U1.21, J4.4 |
-| TXD0 | U1.22, J4.3 |
+| RF_SW | R20.1, Q3.3 |
+| RXD0 | U1.21, J4.2 |
+| TXD0 | U1.22, J4.1 |
 | USB_DM | J1.A7, J1.B7, U4.1, U4.6, U1.23 |
 | USB_DP | J1.A6, J1.B6, U4.3, U4.4, U1.24 |
-| VBAT | U2.3, C2.1, J2.1, U3.3, C3.1, Q1.2, R5.1 |
+| VBAT | U2.3, C2.1, J2.1, U3.1, U3.3, C3.1, TP2.1, Q1.2, R5.1 |
 | VBAT_ADC | R7.2, R8.1, C7.1, U1.27 |
 | VBAT_EN | Q2.1, R6.1, U1.28 |
 | VBAT_SW | Q1.3, R7.1 |
-| VBUS | J1.A4, J1.A9, J1.B4, J1.B9, U4.5, R9.1, C1.1, U2.4, R4.1 |
+| VBUS | J1.A4, J1.A9, J1.B4, J1.B9, U4.5, R9.1, C1.1, U2.4, R4.1, TP1.1 |
 | VBUS_DET | R9.2, R10.1, U1.25 |
-| VDD_RF | Q3.3, C9.1, C10.1, U5.3, R16.1 |
+| VDD_RF | R20.2, C8.1, C9.1, C10.1, U5.3, R16.1 |
 | VPA | R16.2, L1.1 |
 | VSENSE_G | Q1.1, Q2.3, R5.2 |
 | XIN | U5.5, Y1.1, C11.1 |

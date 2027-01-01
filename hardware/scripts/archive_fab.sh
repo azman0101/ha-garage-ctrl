@@ -15,7 +15,7 @@ for d,n in (('seeed','Seeed'),('jlcpcb','JLCPCB')):
     for t in ('BOM','CPL'): F[f'{d}/{N}-{t}-{n}.csv']=f'fab/{d}/{N}-{t}-{n}.csv'
 def ok(c,m):
     if not c: sys.exit('ECHEC : '+m)
-calques={f'{N}-{x}' for x in ('F_Cu.gtl','B_Cu.gbl','F_Mask.gts','B_Mask.gbs','F_Paste.gtp','F_Silkscreen.gto','B_Silkscreen.gbo','Edge_Cuts.gm1','PTH.drl','NPTH.drl')}
+calques={f'{N}-{x}' for x in ('F_Cu.gtl','In1_Cu.g1','In2_Cu.g2','B_Cu.gbl','F_Mask.gts','B_Mask.gbs','F_Paste.gtp','F_Silkscreen.gto','B_Silkscreen.gbo','Edge_Cuts.gm1','PTH.drl','NPTH.drl')}
 z=zipfile.ZipFile(G); ok(z.testzip() is None and set(z.namelist())==calques,'contenu du ZIP des Gerbers inattendu')
 za=zipfile.ZipFile(GA); ok(za.testzip() is None and set(za.namelist())==calques and [n for n in calques if z.read(n)!=za.read(n)]==[f'{N}-F_Paste.gtp'],'les deux ZIP de Gerbers doivent differer par le seul calque de pate')
 refs=[]
@@ -28,12 +28,12 @@ git=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True).stdout.s
 src=['garage-gateway.kicad_pcb','garage-gateway.kicad_sch','garage-gateway.kicad_pro','garage-gateway.kicad_dru','scripts','lib']
 v=(git('rev-parse','--short','HEAD') or 'inconnue')+(' + modifications non enregistrees' if git('status','--porcelain','--',*src) else '')
 D={k:open(p,'rb').read() for k,p in F.items()}
-m=f'''Archive de fabrication garage-gateway
+m=f'''REV C - PROTOTYPE 4 COUCHES - DFM A CONFIRMER AVANT COMMANDE
 Version git : {v}
 {len(refs[0])} pieces a assembler. A souder a la main : U1 et J2.
 
 Decompresser cette archive, puis envoyer un seul ZIP de Gerbers, tel quel :
-- carte nue et pochoir, montage a la main : {N}-gerbers.zip
+- carte nue, J1 reserve a la pose usine : {N}-gerbers.zip
 - assemblage partiel par le fabricant : {N}-gerbers-assemblage.zip (sans pate sur U1 ni R18)
 BOM et CPL : dossier seeed/ ou jlcpcb/, sans melanger les deux.
 

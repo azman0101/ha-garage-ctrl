@@ -1,6 +1,8 @@
-ERC report (2026-12-30T22:16:18+0000, Encoding UTF8)
-Report includes: Errors
+ERC report (2027-01-01T07:21:44+0000, Encoding UTF8)
 
 ***** Sheet /
+[lib_symbol_mismatch]: Symbol 'BSS138' doesn't match copy in library 'Transistor_FET'
+    ; warning
+    @(350.52 mm, 54.61 mm): Symbol Q2 [BSS138]
 
- ** ERC messages: 0  Errors 0  Warnings 0
+ ** ERC messages: 1  Errors 0  Warnings 1

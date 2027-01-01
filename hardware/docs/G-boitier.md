@@ -48,7 +48,7 @@ Positions tirées de `garage-gateway.kicad_pcb` : origine en haut à gauche, fac
 | Batterie (J2) | 61,6, bord bas | Environ 15 mm libres devant, pour la fiche et le pli des fils |
 | BOOT (SW2) / RESET (SW1) | 79,2 ; 4,4 / 87,5 ; 4,4 | BOOT accessible, avec languette ou poussoir ; RESET par un petit trou. Hauteur à mesurer |
 | LED charge (D1) / statut (D2) | 70,4 ; 47,4 / 73,8 ; 26,6 | Trou ou paroi fine translucide |
-| J4 (non monté) | 42 à 54,7 ; 46,5 | Rien, sauf débogage |
+| J4 (non monté) | 42 à 49,62 ; 46,5 | Rien, sauf débogage |
 
 Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée. Aucun trou de fixation du côté de l'antenne 433 MHz : prévoir un appui simple au bord gauche, sans vis.
 

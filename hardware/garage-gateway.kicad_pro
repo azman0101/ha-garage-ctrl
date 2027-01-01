@@ -276,7 +276,7 @@
       },
       {
         "name": "RF50",
-        "track_width": 1.4,
+        "track_width": 0.35,
         "clearance": 0.2,
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -303,6 +303,14 @@
       {
         "netclass": "Power",
         "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/RF_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/REG_3V3"
       },
       {
         "netclass": "Power",

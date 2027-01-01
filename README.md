@@ -1,5 +1,7 @@
 # ha-garage-ctrl
 
+**Révision C en revue, commande suspendue.** Lire [la procédure quatre couches](hardware/docs/DFA-rev-C.md) avant de souder. Le film illustre la révision B.
+
 Passerelle Thread → CAME 433,92 MHz pour deux portes de garage.
 
 Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Firmware ESPHome : [`firmware/gateway/`](firmware/gateway/README.md), compilé mais pas encore essayé sur une carte.
@@ -34,7 +36,7 @@ Toutes les autres, classées par étape : [guide vidéo](docs/training/GUIDE_VID
 
 ## Reste à acheter ou à concevoir
 
-Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fournit et soude 49 pièces. Il reste à souder U1 et J2, puis à ajouter la batterie et le boîtier.
+Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fournit et soude 51 pièces. Il reste à souder U1 et J2, puis à ajouter la batterie et le boîtier.
 
 ### Composants
 
