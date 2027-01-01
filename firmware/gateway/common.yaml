@@ -157,6 +157,4 @@ binary_sensor:
     id: boot_button
     internal: true
     pin: {number: GPIO9, inverted: true, mode: {input: true, pullup: true}, ignore_strapping_warning: true}
-    use_interrupt: false
-    filters:
-      - delayed_on_off: 30ms
+    use_interrupt: false  # une interruption sur front se perd en veille legere

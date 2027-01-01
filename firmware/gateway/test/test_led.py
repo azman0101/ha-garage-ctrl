@@ -13,7 +13,7 @@ ICI = pathlib.Path(__file__).resolve().parent
 PROGRAMME = ICI/'.esphome/build/garage-gateway/.pioenvs/garage-gateway/program'
 NOMS = ['recherche', 'connecté', 'refusé', 'batterie faible', 'mise à jour']
 COURANT = (3.3 - 1.8) / 1000       # A : R13 = 1 kohm, LED rouge ~1,8 V a ce courant, comme hardware/boitier/lumiere.py
-REPOS = 180e-6                     # A : milieu du budget de la doc A
+REPOS = 410e-6                     # A : milieu du budget de la doc A
 echecs = 0
 
 
@@ -73,6 +73,7 @@ class Firmware:
             except Exception: await asyncio.sleep(.1)
         ent, serv = await self.c.list_entities_services()
         self.serv = next(s for s in serv if s.name == 'simuler')
+        self.serv_appuis = next(s for s in serv if s.name == 'appuis')
         self.serv_ordre = next(s for s in serv if s.name == 'door_press')
         self.maj = next(e for e in ent if 'mise' in e.name.lower())
         self.etat = dict(boot=False, reseau=False, batterie=False)
@@ -144,6 +145,15 @@ async def scenario():
         t = asyncio.create_task(f.vu(3)); await asyncio.sleep(.05); await f.appui(.2); await asyncio.sleep(.3); await f.appui(.2)
         v, e = await t
         dit(e == [2] and len(v) == 1, f'BOOT 2 appuis : porte 2 {e}')
+
+        # Appuis brefs, a trois instants du tour de boucle. Ne rien faire est permis sous 60 ms, se tromper de porte jamais.
+        for un, creux, deux in ((65, 0, 0), (65, 80, 65), (40, 80, 40), (40, 80, 120), (120, 80, 40)):
+            porte, vus = [2 if deux else 1], []
+            for k in range(3):
+                await f.service(f.serv_appuis, dict(attente=100 + 11 * k, un=un, creux=creux, deux=deux))
+                vus.append((await f.vu(2.5))[1])
+            bref = min(x for x in (un, deux) if x) < 60
+            dit(all(e == porte or (bref and not e) for e in vus), f'BOOT {un}/{creux}/{deux} ms : porte {porte[0]}{" ou rien" * bref} {vus}')
 
         t = asyncio.create_task(f.vu(3)); await f.service(f.serv_ordre, dict(door=1, ticket=5, elapsed_ms=0))
         v, e = await t

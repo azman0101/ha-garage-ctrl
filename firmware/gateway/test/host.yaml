@@ -14,11 +14,22 @@ api:
       variables: {boot: bool, reseau: bool, batterie: bool}
       then:
         - lambda: |-
-            id(boot_button).publish_state(boot);
+            id(boot_tenu) = boot;
             id(thread_link).publish_state(reseau);
             id(battery_low) = batterie;
             id(panne) = batterie;
+    - action: appuis  # un ou deux appuis, en ms. Sans reseau pendant l'appui : il reveillerait la boucle
+      variables: {attente: int, un: int, creux: int, deux: int}
+      then:
+        - lambda: |-
+            id(t_un) = millis() + attente; id(t_un_fin) = id(t_un) + un;
+            id(t_deux) = id(t_un_fin) + creux; id(t_deux_fin) = id(t_deux) + deux;
 globals:
+  - {id: boot_tenu, type: bool, initial_value: "false"}
+  - {id: t_un, type: uint32_t, initial_value: "0"}
+  - {id: t_un_fin, type: uint32_t, initial_value: "0"}
+  - {id: t_deux, type: uint32_t, initial_value: "0"}
+  - {id: t_deux_fin, type: uint32_t, initial_value: "0"}
   - {id: panne, type: bool, initial_value: "false"}
 substitutions:
   led_search_s: "6"
@@ -33,7 +44,11 @@ output:
           avant = state;
           fflush(stdout);
 binary_sensor:
-  - {platform: template, id: boot_button}
+  - platform: template  # lu a chaque tour de boucle, comme GPIO9 sur la carte
+    id: boot_button
+    lambda: |-
+      uint32_t t = millis();
+      return id(boot_tenu) || (t >= id(t_un) && t < id(t_un_fin)) || (t >= id(t_deux) && t < id(t_deux_fin));
   - {platform: template, id: thread_link}
 script:
   - id: pulse

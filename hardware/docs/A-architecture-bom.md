@@ -44,12 +44,15 @@ La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans 
 |---|---|
 | ESP32-H2 en light sleep | 25–85 µA |
 | Réveils Thread, un par seconde | ~125 µA |
+| Boucle d'ESPHome, 33 réveils par seconde | 130–330 µA |
 | MCP1700 + fuites | ~2–3 µA |
 | Émetteur, pont de mesure | ≈ 0 (coupés) |
 | LED de statut, éteinte au repos | < 1 µA |
-| **Total** | **~150–210 µA**, soit **5 à 7 mois** sur 1000 mAh, pertes de la batterie comprises ([calcul](H-lipo-ou-aaa.md)) |
+| **Total** | **~280–540 µA**, soit **2 à 4 mois** sur 1000 mAh, pertes de la batterie comprises ([calcul](H-lipo-ou-aaa.md)) |
 
-La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. Intervalle de réveil de 1 s : ~1 s de latence ; 3 s multiplient l'autonomie par 1,6 à 2.
+La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. Intervalle de réveil de 1 s : ~1 s de latence ; 3 s multiplient l'autonomie par 1,2 à 1,4.
+
+**Boucle d'ESPHome** : elle lit BOOT et l'USB toutes les 30 ms (`led.yaml`). Hypothèse : 10 mA (fiche du H2, 96 MHz) pendant 0,4 à 1 ms par réveil. C'est le poste le plus incertain, à mesurer en premier. Avec les 16 ms d'origine, il doublerait. Pour le supprimer, il faudrait réveiller la puce par les broches, ce qui reste à mettre au point sur une vraie carte.
 
 ## Charge et USB
 
@@ -57,7 +60,7 @@ U2 charge la batterie et alimente la carte par le même point (VBAT). Il arrête
 
 | Mode | Courant de la carte | Fin de charge |
 |---|---|---|
-| Firmware en veille légère | ~0,2 mA | Oui |
+| Firmware en veille légère | ~0,3 à 0,5 mA | Oui |
 | Radio en écoute continue (« Mode mise à jour ») | ~26 mA | **Non**, tant que le mode dure |
 | USB relié à un ordinateur (veille légère impossible) | non mesuré | Incertaine |
 
