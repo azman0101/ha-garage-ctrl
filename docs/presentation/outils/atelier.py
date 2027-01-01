@@ -20,46 +20,54 @@ GOLD = '#ffcb62'
 MINT = '#95e3c9'
 WHITE = '#f6faf8'
 # Étape du niveau 6, secondes, vue Blender, titre, geste, contrôle, repère sur la vue (350 × 230).
-PLANS = [
+PLANS = [   # ordre de la rev B.1 : J2, contrôles sans U1, puis U1
     (1, 8, 'recue', 'Préparer le poste',
      'Débranche la batterie et l’USB. Immobilise la carte et inspecte les deux faces à la loupe.',
      'Lunettes, extraction des fumées et support de fer. Entraîne-toi sur une carte de rebut.', None),
-    (2, 8, 'u1_aligner', 'Aligner U1',
-     'Dépose un peu de flux. Pose le module avec son antenne vers le bord droit de la carte.',
-     'Regarde de dessus. Sur les trois côtés, centre chaque demi-trou sur sa pastille.', (175, 115, 33)),
-    (3, 8, 'u1_coins', 'Fixer deux coins',
-     'Tiens le module avec une pince. Soude un premier coin, puis le coin opposé.',
-     'Vérifie les trois rangées avant de continuer. Si le module a bougé, reprends le point.', (121, 119, 26)),
-    (4, 12, None, 'Le geste au ralenti',
-     'Pose la panne, la pointe du fer, contre le contact et la pastille de cuivre en même temps.',
-     'La durée du schéma est illustrative. Évite de maintenir le fer sur la carte.', None),
-    (4, 7, 'u1_bords', 'Souder les bords',
-     'Répète le geste contact par contact. Alterne les côtés pour laisser refroidir le module.',
-     'L’étain relie le demi-trou à sa pastille sans toucher la pastille voisine.', (160, 125, 25)),
-    (4, 8, 'u1_pont', 'Repérer un pont',
-     'Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et une tresse à dessouder, un ruban de cuivre qui aspire l’étain chaud.',
-     'Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés.', (179, 126, 28)),
-    (5, 9, 'u1_dos', 'La masse sous U1',
-     'Retourne la carte. Les trois trous métallisés donnent accès à la pastille centrale du module.',
-     'Chauffe et apporte un peu d’étain par le dos. Un trou rempli ne prouve pas que le joint caché est bon.', (176, 118, 26)),
-    (6, 7, 'j2_poser', 'Orienter J2',
+    (2, 7, 'j2_poser', 'Orienter J2',
      'Insère les deux pattes par le dessus. L’ouverture de la prise doit regarder le bord de la carte.',
      'Plaque le connecteur contre le circuit. La batterie reste débranchée.', (165, 150, 26)),
-    (6, 8, 'j2_dos', 'Souder J2 au dos',
+    (2, 7, 'j2_dos', 'Souder J2 au dos',
      'Chauffe la première patte avec son anneau de cuivre. Apporte un peu d’étain et laisse refroidir.',
      'Contrôle la position de J2 avant de souder la seconde patte. Les deux joints doivent rester séparés.', (177, 108, 38)),
-    (7, 9, 'courts', 'Avant le courant',
+    (3, 9, 'courts', 'Contrôler sans U1',
      'Hors tension, multimètre en mode continuité. Teste chaque alimentation (USB, batterie, 3,3\xa0V) contre la masse, puis chacune contre les autres.',
      'Sur C4 : une pointe sur la ligne 3,3\xa0V, l’autre sur la masse. Un bip bref est normal. S’il dure, cherche le court-circuit avant de brancher.', (162, 134, 30)),
-    (8, 9, 'labo', 'Essai sur établi',
+    (4, 9, 'labo', 'Essai à 50\xa0mA, sans U1',
      'Sans USB ni batterie, règle la source sur 3,7\xa0V, limite à 50\xa0mA. Relie son fil rouge au + de J2, puis allume.',
-     'Vise 3,3\xa0V sur C4. Coupe si la limite persiste ou si un composant chauffe. Ne force pas le démarrage.', None),
+     'Attendu sur C4 : de 3,2 à 3,4\xa0V. Autre tension, limite atteinte ou pièce chaude : coupe, et ne soude pas U1.', None),
+    (4, 9, 'decharge', 'Décharger C4',
+     'Mesure bonne : coupe et débranche la source. Attends moins de 0,1\xa0V sur C4 avant de souder U1.',
+     'La tension reste ? Relie les deux bouts de C4 par une résistance de 1\xa0kiloohm. Jamais par un court-circuit.', (184, 72, 26)),
+    (5, 8, 'u1_aligner', 'Aligner U1',
+     'Dépose un peu de flux. Pose le module avec son antenne vers le bord droit de la carte.',
+     'Regarde de dessus. Sur les trois côtés, centre chaque demi-trou sur sa pastille.', (175, 115, 33)),
+    (6, 8, 'u1_coins', 'Fixer deux coins',
+     'Tiens le module avec une pince. Soude un premier coin, puis le coin opposé.',
+     'Vérifie les trois rangées avant de continuer. Si le module a bougé, reprends le point.', (121, 119, 26)),
+    (7, 12, None, 'Le geste au ralenti',
+     'Pose la panne, la pointe du fer, contre le contact et la pastille de cuivre en même temps.',
+     'La durée du schéma est illustrative. Évite de maintenir le fer sur la carte.', None),
+    (7, 7, 'u1_bords', 'Souder les bords',
+     'Répète le geste contact par contact. Alterne les côtés pour laisser refroidir le module.',
+     'L’étain relie le demi-trou à sa pastille sans toucher la pastille voisine.', (160, 125, 25)),
+    (7, 8, 'u1_pont', 'Repérer un pont',
+     'Ici, l’étain relie deux contacts voisins. Enlève le surplus avec du flux et une tresse à dessouder, un ruban de cuivre qui aspire l’étain chaud.',
+     'Retire ensemble la tresse et le fer. Vérifie à la loupe que les contacts sont séparés.', (179, 126, 28)),
+    (8, 9, 'u1_dos', 'La masse sous U1',
+     'Retourne la carte. Les trois trous métallisés donnent accès à la pastille centrale du module.',
+     'Chauffe et apporte un peu d’étain par le dos. Un trou rempli ne prouve pas que le joint caché est bon.', (176, 118, 26)),
+    (8, 9, 'essai_u1', 'Essai à 200\xa0mA',
+     'Hors tension, refais les tests de continuité. Puis reprends l’essai sur J2 : 3,7\xa0V, limite à 200\xa0mA, sans USB ni batterie.',
+     'Attendu sur C4 : de 3,2 à 3,4\xa0V. Limite atteinte ou pièce chaude : coupe, et cherche le défaut.', None),
     (9, 9, 'batterie', 'Vérifier la polarité',
      'Retire la source de laboratoire. Mesure la tension de la LiPo protégée sans court-circuiter sa fiche.',
      'Compare le + mesuré au + de J2 avant de brancher. La couleur des fils ne garantit pas la polarité.', (178, 82, 42)),
 ]
+# Séquences à deux vues : la première, la seconde, et le rang de la phrase où l'image change.
+VUES = {'labo': ('labo', 'labo_mesure', 3), 'essai_u1': ('courts_u1', 'essai_u1', 2)}
 GESTES = [
-    PLANS[3][4],
+    next(p[4] for p in PLANS if p[2] is None),
     'Présente le fil d’étain à la jonction chaude. L’étain doit mouiller les deux surfaces.',
     'Retire d’abord le fil d’étain. Une petite quantité suffit pour former le joint.',
     'Éloigne le fer et laisse le joint refroidir sans bouger le module.',
@@ -67,7 +75,7 @@ GESTES = [
 
 
 def voix(muet=False, dossier=VOIX):
-    """[(wav, durée parlée, phrases)] par séquence, ou [] pour un atelier muet. Un jeu incomplet est une erreur."""
+    """[(wav, durée parlée, phrases, gain)] par séquence, ou [] pour un atelier muet. Un jeu incomplet est une erreur."""
     if muet:
         return []
     if not (dossier/'timings.json').exists():
@@ -78,7 +86,7 @@ def voix(muet=False, dossier=VOIX):
     absents = [s['scene'] for s in scenes if not (dossier/(s['scene']+'.wav')).exists()]
     if absents:
         raise ValueError('Relancer voix.py --dossier voix/atelier, WAV absents : '+', '.join(absents))
-    return [(dossier/(s['scene']+'.wav'), s['duree'], s['phrases']) for s in scenes]
+    return [(dossier/(s['scene']+'.wav'), s['duree'], s['phrases'], s['gain']) for s in scenes]
 
 
 def durees(parole):
@@ -171,11 +179,16 @@ def plan(i, t, photo, duree, bornes):
     assert y < 650, (titre,y)
     d.text((36,655), 'Soudure et contrôles   /   Niveau 6', WHITE, police(23))
     for j in range(len(PLANS)):
-        x = 633+j*51
-        d.rectangle((x,669,x+41,675), '#42605b')
+        pas = 612/len(PLANS)
+        x, l = 633+j*pas, pas-10
+        d.rectangle((x,669,x+l,675), '#42605b')
         if j<=i:
-            d.rectangle((x,669,x+41*(1 if j<i else t/duree),675), GOLD)
+            d.rectangle((x,669,x+l*(1 if j<i else t/duree),675), GOLD)
     return im
+
+
+def charger(vue):
+    return Image.open(MEDIA/(vue+'.webp')).convert('RGB').resize((768,504), Image.Resampling.LANCZOS)
 
 
 def monter(film, muet=False):
@@ -201,7 +214,7 @@ def monter(film, muet=False):
         if son:
             fmt = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=mono'
             if parole:   # entrées 2 et suivantes : une scène par séquence
-                filtres += [f'[{i+2}:a]{fmt},adelay={int(ATTENTE*1000)},apad,atrim=end={s},asetpts=PTS-STARTPTS[s{i}]' for i, s in enumerate(secs)]
+                filtres += [f'[{i+2}:a]{fmt},volume={parole[i][3]}dB,adelay={int(ATTENTE*1000)},apad,atrim=end={s},asetpts=PTS-STARTPTS[s{i}]' for i, s in enumerate(secs)]
                 filtres += [''.join(f'[s{i}]' for i in range(len(secs)))+f'concat=n={len(secs)}:v=0:a=1,loudnorm=I=-16:TP=-1.5,{fmt},apad,atrim=end={duree},asetpts=PTS-STARTPTS[m]']
             else:
                 filtres += [f'anullsrc=r=48000:cl=mono,{fmt},atrim=end={duree}[m]']
@@ -209,7 +222,7 @@ def monter(film, muet=False):
                         f'[0:a]{fmt},atrim=start={debut},asetpts=PTS-STARTPTS[d]',
                         '[c][m][d]concat=n=3:v=0:a=1[audio]']
         cmd = ['ffmpeg','-loglevel','error','-i',str(film),'-f','rawvideo','-s','1280x720',
-               '-pix_fmt','rgb24','-r','12','-i','-',*[x for w,_,_ in parole for x in ('-i',str(w))],'-filter_complex',';'.join(filtres),'-map','[v]']
+               '-pix_fmt','rgb24','-r','12','-i','-',*[x for w,*_ in parole for x in ('-i',str(w))],'-filter_complex',';'.join(filtres),'-map','[v]']
         if son:
             cmd += ['-map','[audio]','-c:a','aac','-b:a','128k']
         cmd += ['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',
@@ -224,10 +237,12 @@ def monter(film, muet=False):
                     if not vue:
                         assert len(parole[i][2])==4, 'le schéma attend quatre phrases'
                         bornes = [0]+[ATTENTE+d for d,_ in parole[i][2][1:]]+[sec]
-                photo = Image.open(MEDIA/(vue+'.webp')).convert('RGB').resize((768,504), Image.Resampling.LANCZOS) if vue else None
+                avant, apres, rang = VUES.get(vue, (vue, vue, 0))
+                photo1, photo = (charger(v) if v else None for v in (avant, apres))
+                bascule = ATTENTE+parole[i][2][rang][0] if parole else sec/2
                 infos['atelier'].append([round(t,3),etape,titre,geste if vue else ' '.join(GESTES),controle])
                 for k in range(round(sec*12)):
-                    ff.stdin.write(plan(i,k/12,photo,sec,bornes).tobytes())
+                    ff.stdin.write(plan(i,k/12,photo1 if k/12 < bascule else photo,sec,bornes).tobytes())
                 t += sec
         if ff.returncode:
             raise RuntimeError('Échec du montage')

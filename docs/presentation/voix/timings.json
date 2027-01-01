@@ -2,6 +2,7 @@
  {
   "scene": "titre",
   "duree": 4.81,
+  "gain": -3.7,
   "phrases": [
    [
     0,
@@ -12,21 +13,22 @@
  {
   "scene": "pieces",
   "duree": 15.4,
+  "gain": -1.4,
   "phrases": [
    [
     0,
     "Ceci est une reconstitution."
    ],
    [
-    1.91,
+    1.95,
     "On pose d'abord l'émetteur, puis l'antenne et son filtre."
    ],
    [
-    5.87,
+    5.64,
     "Voici le cerveau : un ESP32-H2."
    ],
    [
-    7.98,
+    8.8,
     "Viennent ensuite le régulateur, la charge de la batterie, la prise USB-C, et la mesure de batterie."
    ]
   ]
@@ -34,46 +36,77 @@
  {
   "scene": "pistes",
   "duree": 9.22,
+  "gain": -2.3,
   "phrases": [
    [
     0,
     "Les pistes relient les pièces."
    ],
    [
-    1.81,
+    2.09,
     "Les vias, de petits trous, passent d'une face à l'autre."
    ],
    [
-    5.13,
+    5.56,
     "Enfin, la masse remplit les vides, sauf autour des antennes."
    ]
   ]
  },
  {
   "scene": "historique",
-  "duree": 15.32,
+  "duree": 46.09,
+  "gain": -1.7,
   "phrases": [
    [
     0,
     "Voici maintenant les vrais états du projet."
    ],
    [
-    2.65,
-    "En révision B, le quartz, dessiné trop grand, est corrigé."
+    2.62,
+    "La révision A place et relie tout."
    ],
    [
-    6.33,
-    "Puis les scripts sont simplifiés, et les textes passent en anglais, des deux côtés."
+    5.55,
+    "La révision B corrige le quartz, dessiné trop grand."
    ],
    [
-    11.52,
-    "Enfin, une fausse alerte de court-circuit disparaît."
+    8.84,
+    "Puis les textes passent en anglais, des deux côtés."
+   ],
+   [
+    12.08,
+    "Avant de commander, une relecture trouve un défaut sous le module U1 : trois trous trop serrés."
+   ],
+   [
+    18.02,
+    "Il reste 0,40 millimètre entre leurs bords, et le fabricant en demande 0,45."
+   ],
+   [
+    23.9,
+    "La révision B.1 les écarte à 0,50 millimètre."
+   ],
+   [
+    28.38,
+    "Désormais, un contrôle automatique bloque ce défaut avant la fabrication."
+   ],
+   [
+    32.42,
+    "Un K repère aussi la cathode des deux LED, et le dos porte le nom de la révision."
+   ],
+   [
+    37.59,
+    "Enfin, le montage change d'ordre : on teste l'alimentation avant de souder U1."
+   ],
+   [
+    42.81,
+    "Le circuit, les composants et l'antenne, eux, ne bougent pas."
    ]
   ]
  },
  {
   "scene": "reste",
   "duree": 5.74,
+  "gain": -3.2,
   "phrases": [
    [
     0,
@@ -83,28 +116,30 @@
  },
  {
   "scene": "assemblage",
-  "duree": 9.95,
+  "duree": 10.07,
+  "gain": 0.7,
   "phrases": [
    [
     0,
     "La suite est une image de synthèse, car aucune carte n'est encore fabriquée."
    ],
    [
-    4.62,
-    "Tu souderas deux pièces à la main : le module U1, et la prise de batterie, J2."
+    4.36,
+    "Tu souderas deux pièces à la main : la prise de batterie, J2, puis le module U1."
    ]
   ]
  },
  {
   "scene": "fin",
   "duree": 4.31,
+  "gain": -0.7,
   "phrases": [
    [
     0,
     "À toi de jouer."
    ],
    [
-    0.78,
+    1.16,
     "Commence par un montage d'essai : rien n'est encore mesuré."
    ]
   ]

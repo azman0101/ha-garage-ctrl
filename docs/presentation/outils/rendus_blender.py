@@ -102,8 +102,8 @@ def sw(x,y):
 def y1():
     g=[]; boite(P(71.65,12.85,H+1.75),(4.2,10.5,3.3),'acier',g,1.6); boite(P(71.65,12.85,H+.2),(4.3,11.4,.35),'noir',g); boite(P(71.65,12.85,H+.12),(.8,13,.12),'acier',g); return g
 PIECES.update(U1=u1(),J1=j1(),SW1=sw(87.55,4.45),SW2=sw(79.25,4.45),Y1=y1())
-for r in ('R18',): 
-    for o in PIECES.pop(r): bpy.data.objects.remove(o)   # R18, J3, J4 : non montes
+for r in ('R18','J3','J4'):
+    for o in PIECES.pop(r,()): bpy.data.objects.remove(o)   # R18, J3, J4 : non montes
 
 # ---------- soudures
 def conge(x,y,dx,dy,w=.86,h=.82,L=1.15):
@@ -155,9 +155,12 @@ def labo():
     c=P(51.5,83,9); boite(c,(46,18,24),'gris',g,1.2); f=c+V((0,9.05,0))
     return g,c
 G['labo'],CL=labo()
-q=(math.radians(90),0,math.radians(0))
-# facade de l'alimentation, tournee vers la carte et la camera du dessus
-G['labo']+= [boite(CL+V((0,0,12.1)),(40,13,.4),'ecran',None,.1),texte('3.70 V   0.05 A MAX',CL+V((0,0,12.4)),3.5,'chiffres')]
+# facade de l'alimentation, tournee vers la carte et la camera du dessus ; une limite de courant par essai
+G['labo']+= [boite(CL+V((0,0,12.1)),(40,13,.4),'ecran',None,.1)]
+for n,a in (('50ma','0.05'),('200ma','0.20')): G[n]=[texte(f'3.70 V   {a} A MAX',CL+V((0,0,12.4)),3.5,'chiffres')]
+# multimetre pose sous la carte, pour la decharge de C4
+def multimetre(x,y,t): return [boite(P(x,y,5),(44,24,10),'orange',None,1.6),boite(P(x,y,10.1),(38,17,.4),'ecran',None,.1),texte(t,P(x,y,10.4),9,'chiffres')]
+G['multimetre']=multimetre(44,68,'< 0.1 V'); G['multi33']=multimetre(101,70,'3.3 V')   # valeurs attendues, pas des mesures
 G['batterie']=[boite(P(64,90,3.),(34,26,6),'argent',None,1.6),boite(P(64,76.2,3.),(33,3,3.6),'ambre',None,.3),texte('LiPo 1S  3.7 V',P(64,90,6.05),3.4,'noir')]+fiche(8)+fils(8,[P(57,72,5),P(59,77,4)],[P(66,71,5),P(65,77,4)])
 G['bat_branchee']=[boite(P(64,72,3.),(34,26,6),'argent',None,1.6),boite(P(64,58.6,3.),(33,3,3.6),'ambre',None,.3),texte('LiPo 1S  3.7 V',P(64,72,6.05),3.4,'noir')]+fiche(-1.4)
 
@@ -189,22 +192,26 @@ def poser():
     cam.data.type='PERSP'; sc.render.resolution_x,sc.render.resolution_y=TAILLE
     for r in PIECES: lever(r,0)
 
-T=set(PIECES); RECU=T-{'U1','J2'}; AVEC=T-{'J2'}; U1S=('haut','bas','cote')
+T=set(PIECES); RECU=T-{'U1','J2'}; SANS=T-{'U1'}; U1S=('haut','bas','cote')   # J2 est soude et controle avant U1
 def v_dessus():   # vue droite de 108 x 54 mm, pour la carte cliquable
     montrer(T,(*U1S,'j2')); viser(P(50,25),150,-90,90); cam.rotation_euler=(0,0,0); cam.data.type='ORTHO'; cam.data.ortho_scale=108; cam.data.dof.aperture_fstop=99; sc.render.resolution_x,sc.render.resolution_y=1600,800
 def v_recue():   montrer(RECU); viser(P(50,27),182,-70,50)
 def v_eclatee():
     montrer(T); lever('U1',26); lever('J2',18); viser(P(56,24,9),178,-66,32)
 def v_finale():  montrer(T,('bat_branchee','j2',*U1S)); viser(P(54,40),205,-66,46)
-def v_u1_aligner(): montrer(AVEC); lever('U1',5.5); viser(P(88,24,4),58,-152,34)
-def v_u1_coins(): montrer(AVEC,('coins','fer_coin','etain_coin')); viser(P(88.5,17,2),44,118,44)
-def v_u1_bords(): montrer(AVEC,('haut','bas','fer_bord','etain_bord','cote_haut')); viser(P(81,24,2),34,-122,42)
-def v_u1_pont():  montrer(AVEC,(*U1S,'pont')); viser(P(80,23.4,2),17,-168,42)
-def v_u1_dos():   montrer(AVEC,(*U1S,'fer_dos'),True); viser(P(86,23.2,0),32,-150,-50)
-def v_j2_poser(): montrer(T,U1S); lever('J2',8); viser(P(62,43,5),46,-120,22)
-def v_j2_dos():   montrer(T,(*U1S,'j2','fer_j2'),True); viser(P(61.5,42.5,-.5),24,-70,-36)
-def v_courts():   montrer(T,(*U1S,'j2','p_rouge','p_noire')); viser(P(60,31,3),52,-85,44)
-def v_labo():     montrer(T,(*U1S,'j2','labo')); viser(P(58,56,3),165,-84,58)
+def v_u1_aligner(): montrer(T,('j2',)); lever('U1',5.5); viser(P(88,24,4),58,-152,34)
+def v_u1_coins(): montrer(T,('j2','coins','fer_coin','etain_coin')); viser(P(88.5,17,2),44,118,44)
+def v_u1_bords(): montrer(T,('j2','haut','bas','fer_bord','etain_bord','cote_haut')); viser(P(81,24,2),34,-122,42)
+def v_u1_pont():  montrer(T,('j2',*U1S,'pont')); viser(P(80,23.4,2),17,-168,42)
+def v_u1_dos():   montrer(T,('j2',*U1S,'fer_dos'),True); viser(P(86,23.2,0),32,-150,-50)
+def v_j2_poser(): montrer(SANS); lever('J2',8); viser(P(62,43,5),46,-120,22)
+def v_j2_dos():   montrer(SANS,('j2','fer_j2'),True); viser(P(61.5,42.5,-.5),24,-70,-36)
+def v_courts():   montrer(SANS,('j2','p_rouge','p_noire')); viser(P(60,31,3),52,-85,44)
+def v_labo():     montrer(SANS,('j2','labo','50ma')); viser(P(58,56,3),165,-84,58)
+def v_labo_mesure(): montrer(SANS,('j2','labo','50ma','p_rouge','p_noire','multi33')); viser(P(72,52,3),185,-85,58)
+def v_decharge(): montrer(SANS,('j2','p_rouge','p_noire','multimetre')); viser(P(58,46,3),120,-85,56)
+def v_essai_u1(): montrer(T,(*U1S,'j2','labo','200ma')); viser(P(58,56,3),165,-84,58)
+def v_courts_u1(): montrer(T,(*U1S,'j2','p_rouge','p_noire')); viser(P(68,33,3),92,-85,52)
 def v_batterie(): montrer(T,(*U1S,'j2','batterie')); viser(P(61,62,2),150,-80,56)
 VV={k[2:]:v for k,v in list(globals().items()) if k.startswith('v_')}
 
@@ -220,10 +227,10 @@ if not ANIM:
 else:   # assemblage image par image, pour le time lapse
     c.samples=10 if BR else 16; sc.render.resolution_percentage=50 if BR else 100
     N=84; ordre=sorted(RECU,key=lambda r:(PIECES[r][0].matrix_world.translation.x)); chute=10
-    depart={r:4+i*40/len(ordre) for i,r in enumerate(ordre)}|{'U1':48,'J2':58}
+    depart={r:4+i*40/len(ordre) for i,r in enumerate(ordre)}|{'J2':48,'U1':58}
     for f in range(0,N,8 if BR else 1):
         if os.path.exists(os.path.join(OUT,f'a{f:03d}.png')): continue   # reprise
-        poser(); montrer({r for r in T if f>=depart[r]},U1S if f>=60 else ())
+        poser(); montrer({r for r in T if f>=depart[r]},U1S if f>=70 else ())
         for r,d in depart.items():
             t=min(1,max(0,(f-d)/chute)); lever(r,(1-t)**3*(34 if r in('U1','J2') else 22))
         viser(P(51,25),158,-84+28*f/N,48+6*math.sin(f/N*3.14)); sc.render.filepath=os.path.join(OUT,f'a{f:03d}.png'); bpy.ops.render.render(write_still=True)

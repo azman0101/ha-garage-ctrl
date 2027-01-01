@@ -12,11 +12,11 @@ FOND,ENCRE,VERT,CUIVRE,ROUGE,BLANC,DOUX=(238,242,236),(14,36,27),(11,86,58),(216
 def F(t,g=400,_c={}):
     if (t,g) not in _c: f=ImageFont.truetype(ICI+'/../media/lexend.woff2',t); f.set_variation_by_axes([g]); _c[t,g]=f
     return _c[t,g]
-JOURS=lambda iso:(d:=datetime.fromisoformat(iso).astimezone(ZoneInfo('Europe/Paris'))) and f"{d.day} décembre 2026, {d:%H:%M}"
-log=[l.split('\t') for l in sp.run(['git','log','--reverse','--no-merges','--author-date-order','--format=%h\t%aI\t%s','a162014'],cwd=ICI,capture_output=True,text=True,check=True).stdout.splitlines()]
+JOURS=lambda iso:(d:=datetime.fromisoformat(iso).astimezone(ZoneInfo('Europe/Paris'))) and f"{'1er' if d.day==1 else d.day} {('janvier','décembre')[d.month==12]} {d.year}, {d:%H:%M}"
+log=[l.split('\t') for l in sp.run(['git','log','--reverse','--no-merges','--author-date-order','--format=%h\t%aI\t%s','325b8db'],cwd=ICI,capture_output=True,text=True,check=True).stdout.splitlines()]
 C={h[:7]:(JOURS(d),m) for h,d,m in log}
 VX=os.environ.get('VOIX') or ICI+'/../voix'; TV=json.load(open(VX+'/timings.json')) if os.path.exists(VX+'/voiceover.wav') else []
-SCENES=[('titre',3),('pieces',14.8),('pistes',9.3),('historique',17),('reste',8.55),('assemblage',9.42),('fin',3)]   # durees sans voix
+SCENES=[('titre',3),('pieces',14.8),('pistes',9.3),('historique',43),('reste',8.55),('assemblage',9.42),('fin',3)]   # durees sans voix
 assert not TV or [s['scene'] for s in TV]==[s for s,_ in SCENES],'scenes de la voix et parties du film differentes'
 MUET=OUT+'.muet.mp4' if TV else OUT
 ff=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','slow','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','-map_metadata','-1',MUET],stdin=sp.PIPE)
@@ -44,7 +44,7 @@ def plein(t,s,coul,duree):
     image(im,duree)
 
 # ---- 1. titre
-repere('Titre'); plein('Une carte prend forme','Du premier fichier à la carte prête à commander.\n30 et 31 décembre 2026',VERT,3)
+repere('Titre'); plein('Une carte prend forme','Du premier fichier à la carte prête à commander.\nDu 30 décembre 2026 au 1er janvier 2027',VERT,3)
 
 # ---- 2. reconstitution depuis le fichier final
 K=10.4; OX,OY=120,96; q=lambda x,y:(OX+x*K,OY+y*K); SS=2
@@ -90,18 +90,68 @@ pose(carte(NP,NV,1,faits),B,ENTRE,'La masse remplit les vides','Sauf autour des 
 
 # ---- 3. vrai historique
 B='VRAI HISTORIQUE GIT'; repere('Vrai historique')
-def rendu(f,cadres=()):
-    a=Image.open(f'{REN}/{f}.png').convert('RGBA'); m=a.crop((118,88,1483,777)).resize((1040,525),Image.LANCZOS); im=Image.new('RGBA',(W,H),(0,0,0,0)); im.paste(m,(120,90),m); d=ImageDraw.Draw(im)
-    for z in cadres: k=1040/1365; d.rounded_rectangle((120+(z[0]-118)*k,90+(z[1]-88)*k,120+(z[2]-118)*k,90+(z[3]-88)*k),8,outline=(255,214,92),width=5)
+JAUNE=(255,214,92); CADRE=(120,90,1040,525); _R={}   # cadre des rendus dans l'image
+def rendu(f,cam=(50,24.9,102),cadres=(),boite=CADRE):
+    """Rendu KiCad vu par une camera (centre x, y et largeur, en mm sur la carte) ; cadres en mm. Le dos (-b) est en miroir. Rend l'image et la projection mm -> pixels."""
+    if f not in _R: a=Image.open(f'{REN}/{f}.png').convert('RGBA'); _R.clear(); _R[f]=a,a.getbbox()
+    a,b=_R[f]; k=(b[2]-b[0])/100; dos=f.endswith('-b'); X,Y,LA,HA=boite; cx,cy,l=cam; e=LA/l
+    u=lambda x:100-x if dos else x; x0=u(cx)-l/2; y0=cy-HA/e/2
+    m=a.resize((LA,HA),Image.LANCZOS if l>30 else Image.BICUBIC,box=(max(0,b[0]+x0*k),max(0,b[1]+y0*k),min(a.width,b[0]+(x0+l)*k),min(a.height,b[1]+(y0+HA/e)*k)))
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); im.paste(m,(X,Y),m); d=ImageDraw.Draw(im); pt=lambda x,y:(X+(u(x)-x0)*e,Y+(y-y0)*e)
+    for z in cadres: (xa,ya),(xb,yb)=pt(*z[:2]),pt(*z[2:]); d.rounded_rectangle((min(xa,xb),ya,max(xa,xb),yb),8,outline=JAUNE,width=5)
+    return im,pt
+def etiquette(d,x,y,t,taille=30,coul=ENCRE,fond=JAUNE,ancre='mm'):
+    w=d.textlength(t,F(taille,600)); x-={'m':w/2,'l':0,'r':w}[ancre[0]]; d.rounded_rectangle((x-14,y-taille*.8,x+w+14,y+taille*.8),8,fill=fond); d.text((x,y),t,coul,F(taille,600),'lm')
+def cote(im,pt,y,pas,t,coul=JAUNE,taille=34):
+    """Cote l'ecart entre les bords des deux premiers trous (diametre 0,50 mm) sous U1, centres a x=86,27."""
+    d=ImageDraw.Draw(im); a,b=pt(86.27,y+.25),pt(86.27,y+pas-.25); x=a[0]-pt(86.27+.75,0)[0]; x=a[0]+abs(x)
+    for p in (a,b): d.line((a[0],p[1],x+14,p[1]),fill=coul,width=4)
+    d.line((x,a[1],x,b[1]),fill=coul,width=6); d.line((x,(a[1]+b[1])/2,x+44,(a[1]+b[1])/2),fill=coul,width=4); etiquette(d,x+58,(a[1]+b[1])/2,t,taille,ENCRE,coul,'lm')
+TROUS=(86.27,23.13); PRES=(*TROUS,11); LOIN=(50,24.9,102); doux=lambda u:(u:=min(1,max(0,u)))*u*(3-2*u); glisse=lambda a,b,u:tuple(x+(y-x)*doux(u) for x,y in zip(a,b))
+CT=(85.2,21.1,87.34,25.16); VERIF=(28,126,80)
+# Une vue par phrase de la scene : vue(u, t) dessine l'avancement u de 0 a 1, t en secondes.
+def fixe(f,cadres=()): return lambda u,t:rendu(f,LOIN,cadres)[0]
+def relecture(u,t): return rendu('c30471a-b',glisse(LOIN,PRES,(t-.9)/2.3),(CT,) if t>1.2 else ())[0]
+def serres(u,t):
+    im,pt=rendu('c30471a-b',PRES); cote(im,pt,22.23,.9,'0,40 mm')
+    if u>.5: etiquette(ImageDraw.Draw(im),160,576,'Minimum du fabricant : 0,45 mm',28,BLANC,ENCRE,'lm')
     return im
-ETATS=[('c3dbd83','c3dbd83','Première carte : révision A','Tout est placé et relié.',(),3),
- ('ebeda90','ebeda90','Révision B : le quartz Y1 était trop grand','Son empreinte est corrigée avant toute commande.',((965,128,1243,412),),4),
- ('5f8bc0f','5f8bc0f','Scripts simplifiés','La carte ne change pas : même dessin, code plus court.',(),2.4),
- ('aa0a1aa','aa0a1aa','Les textes passent en anglais','« FIL » devient « WIRE ». Le cuivre ne bouge pas.',((170,496,202,716),(740,90,944,118),(768,338,984,370)),2.4),
- ('aa0a1aa','aa0a1aa-b','Les textes passent en anglais','Même chose au dos de la carte.',((278,414,914,506),(1220,268,1254,596)),2.4),
- ('c30471a','c30471a','Fausse alerte de court-circuit supprimée','Dessin identique, contrôle automatique enfin propre.',(),2.8)]
-for h,f,t,s,z,du in ETATS:
-    im,_=cadre(B,VERT,C[h][0],t,s); r=rendu(f,z); im.paste(r,(0,0),r); image(im,du)
+def ecartes(u,t):
+    a=rendu('c30471a-b',PRES)[0]; im,pt=rendu('325b8db-b',PRES); im=Image.blend(a,im,doux((t-.3)/.9))
+    if t>1.3: cote(im,pt,22.13,1,'0,50 mm',(149,227,201)); etiquette(ImageDraw.Draw(im),160,576,'Minimum du fabricant : 0,45 mm',28,BLANC,ENCRE,'lm')
+    return im
+def paire(g,d_,lg,ld,cg=ENCRE,cd=ENCRE):
+    """Deux vues cote a cote dans le cadre habituel : (rendu, camera, cadres)."""
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    for x,v,l,c in ((120,g,lg,cg),(650,d_,ld,cd)):
+        if v: r=rendu(*v,(x,90,510,455))[0]; im.alpha_composite(r); d.rounded_rectangle((x,553,x+510,607),8,fill=c); d.text((x+255,580),l,BLANC,F(25,600),'mm')
+    return im
+def controle(u,t): return paire(('c30471a-b',(*TROUS,5),()),('325b8db-b',(*TROUS,5),()) if t>1.1 else None,'Rev B : 0,40 mm, refusée','Rev B.1 : 0,50 mm, acceptée',(178,36,28),VERIF)
+def reperes_b1(u,t):
+    if u<.53: return paire(('325b8db',(71.4,44,13),((70.6,48.2,72.2,49.8),)),('325b8db',(72,27.5,13),((71.2,24.8,72.8,26.4),)),'D1 : LED de charge','D2 : LED d’état')
+    return rendu('325b8db-b',glisse(LOIN,(63,25,46),(u-.53)*5),(REV,) if u>.68 else ())[0]
+REV=(40.8,23.6,48.3,26.4)
+def montage(u,t):
+    Z=[D['pieces'][r][2:6] for r in ('J2','C4','U1')]; k=1+(u>.38)+(u>.68); im,pt=rendu('325b8db',LOIN,Z[:k]); d=ImageDraw.Draw(im)
+    for z,l,(dx,dy) in zip(Z[:k],('1. J2','2. C4 : 3,3 V ?','3. U1'),((0,-30),(0,-30),(0,-30))): x,y=pt((z[0]+z[2])/2,z[1]); etiquette(d,x+dx,y+dy,l,24)
+    return im
+ETATS=[('c3dbd83','Première carte : révision A','Tout est placé et relié.',fixe('c3dbd83'),2.6),
+ ('c3dbd83','Première carte : révision A','Tout est placé et relié.',fixe('c3dbd83'),2.7),
+ ('ebeda90','Révision B : le quartz Y1 était trop grand','Son empreinte est corrigée avant toute commande.',fixe('ebeda90',((62.5,2.35,83.2,23.6),)),3.3),
+ ('aa0a1aa','Les textes passent en anglais','« FIL » devient « WIRE ». Même travail au dos. Le cuivre ne bouge pas.',lambda u,t:(fixe('aa0a1aa',((3.9,30,6.4,46.6),(46,.3,61.5,2.6),(48,19,64.4,21.5))) if u<.5 else fixe('aa0a1aa-b',((41.2,23.5,89.3,30.9),(16.9,13,19.4,38))))(u,t),2.6),
+ ('c30471a','Relecture avant la commande','Au dos de la révision B, sous le module U1 : trois trous métallisés.',relecture,5.9),
+ ('c30471a','Révision B : des trous trop serrés','L’écart se mesure entre les bords des perçages.',serres,5.2),
+ ('325b8db','Révision B.1 : les trous s’écartent','Chaque trou extérieur recule de 0,10 mm. Celui du centre reste en place.',ecartes,3.7),
+ ('325b8db','Le contrôle automatique veille','Un écart sous 0,45 mm arrête maintenant la création des fichiers.',controle,4.5),
+ ('325b8db','Révision B.1 : la carte se lit mieux','« K » marque la cathode de D1 et D2. Au dos, « rev B.1 ».',reperes_b1,4.7),
+ ('325b8db','Un nouvel ordre de montage','J2 d’abord, puis la mesure du 3,3 V sur C4. U1 en dernier.',montage,4.9),
+ ('325b8db','Révision B.1 : la carte à commander','Même circuit, mêmes composants, même antenne.',fixe('325b8db'),2.9)]
+if TV: V=TV[3]; assert len(V['phrases'])==len(ETATS),'une vue par phrase de la scene historique'; DB=[a for a,_ in V['phrases']]; facteur=1; DU=[b-a for a,b in zip(DB,DB[1:]+[V['duree']])]
+else: DU=[e[4] for e in ETATS]
+for (h,t,s,vue,_),du in zip(ETATS,DU):
+    fond,_=cadre(B,VERT,C[h][0],t,s); N=max(1,round(du*12))
+    for i in range(N):   # 12 images par seconde, comme l'atelier
+        im=fond.copy(); r=vue(i/N,du*i/N); im.paste(r,(0,0),r); image(im,du/N)
 
 # ---- 4. le reste du projet
 repere('Le reste du projet'); suite=[('4c56c1f','Programme de test radio CAME'),('0f8fd2f','Fichiers pour Seeed Fusion'),('91cf81a','Archive de fabrication en une commande'),('0583244','Firmware ESPHome pour l’ESP32-H2'),('71b7124','Gerbers pour l’assemblage partiel'),('20ce3f4','Contrôles automatiques'),('16aba61','Banc d’essai Thread et bladeRF'),('397e74a','Liste d’achats et cahier des charges du boîtier'),('17691ee','Vidéos pour apprendre à souder'),('a162014','Contrôles limités aux fichiers modifiés')]
@@ -114,7 +164,7 @@ for i in range(len(suite)):
 repere('Assemblage à venir'); fs=sorted(f for f in os.listdir(ANI) if f.endswith('.png')); assert len(fs)==84,len(fs)
 for i,f in enumerate(fs):
     a=Image.new('RGB',(W,H),FOND); a.paste(Image.open(f'{ANI}/{f}').convert('RGB').resize((920,518),Image.LANCZOS),(180,86)); d=ImageDraw.Draw(a); t='IMAGE DE SYNTHÈSE'; w=d.textlength(t,F(22,600)); d.rounded_rectangle((36,26,68+w,68),8,fill=ENCRE); d.text((52,47),t,BLANC,F(22,600),'lm'); d.text((W-36,47),'Date à venir',ENCRE,F(22,500),'rm')
-    d.text((36,640),'Et ensuite : la vraie carte',ENCRE,F(30,600),'lm'); d.text((36,682),'Aucune carte n’est encore fabriquée. U1 et J2 seront soudés à la main.',DOUX,F(22,400),'lm'); image(a,2/FPS if i<83 else 2.5)
+    d.text((36,640),'Et ensuite : la vraie carte',ENCRE,F(30,600),'lm'); d.text((36,682),'Aucune carte n’est encore fabriquée. J2, puis U1, seront soudés à la main.',DOUX,F(22,400),'lm'); image(a,2/FPS if i<83 else 2.5)
 repere('Fin'); plein('À toi de jouer','Rien n’est encore fabriqué ni mesuré.\nPremière étape : tester sur un montage d’essai.',VERT,3)
 repere(None); ff.stdin.close(); assert ff.wait()==0
 if TV: sp.run(['ffmpeg','-y','-loglevel','error','-i',MUET,'-i',VX+'/voiceover.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5','-ar','48000','-c:a','aac','-b:a','96k','-movflags','+faststart','-map_metadata','-1',OUT],check=True); os.remove(MUET)

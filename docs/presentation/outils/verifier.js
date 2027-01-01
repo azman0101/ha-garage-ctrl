@@ -20,13 +20,13 @@ for(const [w,h] of [[390,844],[1440,900]]){
  const tr=p.locator('#transcription button');if(await tr.count()){await tr.nth(5).click();await p.waitForTimeout(1200);dit(await p.evaluate(()=>{const v=document.querySelector('#film'),b=[...document.querySelectorAll('#transcription button')];v.pause();return v.webkitAudioDecodedByteCount>0&&!v.muted&&v.textTracks[0].cues.length===b.length&&b[5].hasAttribute('aria-current')}),T('voix, sous-titres et transcription'))}else console.log('     (film sans voix off)');
  await p.click('#atelier');
  await p.waitForFunction(()=>document.querySelector('#gestes [aria-current]'),null,{timeout:5000});
- dit(await p.evaluate(()=>{
+ dit(await p.evaluate(n=>{
    const v=document.querySelector('#film'),a=document.querySelectorAll('#gestes button');
    v.pause();
    const l=[...document.querySelectorAll('#transcription button')].find(b=>+b.dataset.t>=+a[0].dataset.t&&+b.dataset.t<+[...document.querySelectorAll('#reperes button')].at(-1).dataset.t);
    const dit=document.querySelector('#transcription [aria-current]');   // la phrase d'avant l'atelier ne doit pas rester
-   return a.length===12 && v.currentTime>=+a[0].dataset.t && (!dit||l&&+dit.dataset.t>=+a[0].dataset.t) && [...v.textTracks[0]?.activeCues||[]].every(c=>c.startTime>=+a[0].dataset.t)
- }),T('atelier accessible sans sous-titres résiduels'));
+   return a.length===n && v.currentTime>=+a[0].dataset.t && (!dit||l&&+dit.dataset.t>=+a[0].dataset.t) && [...v.textTracks[0]?.activeCues||[]].every(c=>c.startTime>=+a[0].dataset.t)
+ },require('../media/timelapse.json').atelier.length),T('atelier accessible sans sous-titres résiduels'));
  if(await p.evaluate(()=>/reprend pour la conclusion/.test(document.body.innerText)))console.log('     (atelier sans voix off)');
  else{await p.locator('#gestes').evaluate(e=>e.open=true);await p.locator('#gestes button').nth(10).click();await p.waitForTimeout(1500);
   dit(await p.evaluate(()=>{const v=document.querySelector('#film'),g=document.querySelectorAll('#gestes button')[10],n=v.webkitAudioDecodedByteCount;v.pause();const c=v.textTracks[0].activeCues[0],d=document.querySelector('#transcription [aria-current]');return n>0&&c&&c.startTime>=+g.dataset.t&&d&&d.textContent===c.text}),T('atelier : voix, sous-titre et transcription d’accord'));await p.locator('#gestes').evaluate(e=>e.open=false)}

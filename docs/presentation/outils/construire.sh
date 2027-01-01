@@ -9,10 +9,10 @@ if [ "${1:-}" = tout ]; then
   export KICAD9_3DMODEL_DIR=${KICAD9_3DMODEL_DIR:-/usr/share/kicad/3dmodels}
   cp "$R/hardware/garage-gateway.kicad_pcb" "$T/"
   kicad-cli pcb export glb "$T/garage-gateway.kicad_pcb" -f -o "$T/carte.glb" --subst-models --include-tracks --include-pads --include-zones --include-silkscreen --include-soldermask
-  for c in c3dbd83 ebeda90 5f8bc0f aa0a1aa c30471a; do   # les cinq etats de la carte dans git, carte nue
+  for c in c3dbd83 ebeda90 aa0a1aa c30471a 325b8db; do   # les etats de la carte montres dans le film, carte nue ; en grand, car la camera s'approche
     git show "$c:hardware/garage-gateway.kicad_pcb" > "$T/h/$c.kicad_pcb"
-    KICAD9_3DMODEL_DIR=/aucun kicad-cli pcb render "$T/h/$c.kicad_pcb" -o "$T/h/$c.png" --side top -w 1600 --height 867 --zoom 1.6 --quality basic
-    KICAD9_3DMODEL_DIR=/aucun kicad-cli pcb render "$T/h/$c.kicad_pcb" -o "$T/h/$c-b.png" --side bottom -w 1600 --height 867 --zoom 1.6 --quality basic
+    KICAD9_3DMODEL_DIR=/aucun kicad-cli pcb render "$T/h/$c.kicad_pcb" -o "$T/h/$c.png" --side top -w 6400 --height 3468 --zoom 1.6 --quality basic
+    KICAD9_3DMODEL_DIR=/aucun kicad-cli pcb render "$T/h/$c.kicad_pcb" -o "$T/h/$c-b.png" --side bottom -w 6400 --height 3468 --zoom 1.6 --quality basic
   done
   "$KIPY" geometrie.py "$T/geo.json"
   "$PY" rendus_blender.py "$T/carte.glb" "$T/images"
