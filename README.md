@@ -13,7 +13,7 @@ Pour débuter : [présentation du projet en sept niveaux](docs/presentation/READ
 3. [ ] Module ESP32-H2 [trouvé et acheté](hardware/docs/A-architecture-bom.md#approvisionnement)
 4. [ ] Cartes [commandées](hardware/docs/D-simulation-verification-fabrication.md#commande)
 5. [ ] Firmware validé sur la carte : consommation, batterie, USB
-6. [ ] Boîtier [conçu](hardware/docs/G-boitier.md) et imprimé
+6. [ ] Boîtier [dessiné](hardware/docs/G-boitier.md) et imprimé
 7. [ ] Antenne [accordée](hardware/docs/C-routage-rf-antenne.md) dans son boîtier, et portée mesurée
 
 ## Vidéos à regarder avant de souder
@@ -70,12 +70,13 @@ Pas besoin de pochoir : le fabricant s'en charge.
 
 ### Boîtier à imprimer en 3D
 
-☐ **À concevoir : aucun modèle n'existe encore.** [Cahier des charges](hardware/docs/G-boitier.md) : dimensions, trous, ouvertures et zones à laisser libres pour les antennes.
+☐ **Modèle prêt, jamais imprimé** : [fichiers, réglages et montage](hardware/docs/G-boitier.md). Choisir la batterie d'abord : ses dimensions fixent l'épaisseur.
 
 | | Pièce | Remarque |
 |---|---|---|
 | ☐ | Filament PETG ou ASA | **Sans carbone ni charge métallique**, qui bloqueraient la radio |
-| ☐ | 4 vis M2.5 en nylon | Pas de métal près des antennes |
+| ☐ | 4 vis M2.5 × 8 et 4 écrous M2.5, en nylon | Pas de métal près des antennes |
+| ☐ | Un peu de mousse fine | Caler la batterie sans la serrer |
 
 ### Pour l'essai avant commande
 

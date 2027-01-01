@@ -22,6 +22,7 @@ jobs:
       passerelle: ${{ steps.tri.outputs.passerelle }}
       simulations: ${{ steps.tri.outputs.simulations }}
       fabrication: ${{ steps.tri.outputs.fabrication }}
+      boitier: ${{ steps.tri.outputs.boitier }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false, fetch-depth: 0}
@@ -45,6 +46,7 @@ jobs:
           tri passerelle 'firmware/(gateway/[^/]+$|came-test/came\.h$)'
           tri simulations 'hardware/sim/'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
+          tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
 
   trames:
     name: Trames CAME
@@ -133,6 +135,20 @@ jobs:
       - run: python3 hardware/sim/check_sims.py
       - run: python3 hardware/sim/check_ldo.py
       - run: python3 hardware/sim/pi_antenne.py
+
+  boitier:
+    name: Boîtier
+    needs: changements
+    if: needs.changements.outputs.boitier == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q cadquery==2.8.0
+      - run: python3 hardware/boitier/verifier.py
 
   fabrication:
     name: Fabrication

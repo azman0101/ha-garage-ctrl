@@ -1,8 +1,44 @@
-# G – Boîtier (cahier des charges)
+# G – Boîtier
 
-**Aucun modèle 3D n'existe encore.** Positions tirées de `garage-gateway.kicad_pcb` : origine en haut à gauche, face composants vers soi, antenne 433 MHz à gauche, en mm. À contrôler sur une carte réelle avant impression définitive.
+**État :** modèle 3D dessiné et contrôlé par calcul. **Jamais imprimé, rien n'est mesuré.** Batterie non choisie : dimensions supposées.
 
-## Carte
+![Vue éclatée](../boitier/img/eclate.jpg)
+
+| Pièce | Fichier | Rôle |
+|---|---|---|
+| Fond | [`fond.stl`](../boitier/fond.stl) | Batterie, ouverture USB, appuis au bord gauche |
+| Plateau | [`plateau.stl`](../boitier/plateau.stl) | Porte la carte avec 4 vis et l'isole de la batterie |
+| Couvercle | [`couvercle.stl`](../boitier/couvercle.stl) | S'emboîte. Languette BOOT, trou RESET, LED, aération |
+| Gabarit | [`gabarit.stl`](../boitier/gabarit.stl) | À imprimer d'abord, pour contrôler la carte réelle |
+
+114 × 74,5 × 28 mm fermé. Tout l'assemblage : [`boitier.step`](../boitier/boitier.step). Autres vues : [fermé](../boitier/img/ferme.jpg), [ouvert](../boitier/img/ouvert.jpg), [coupe USB](../boitier/img/coupe-usb.jpg), [coupe batterie](../boitier/img/coupe-batterie.jpg), [dessous du couvercle](../boitier/img/dessous-couvercle.jpg).
+
+## Adapter à la batterie
+
+Hypothèse : LiPo protégée d'environ 1000 mAh, **35 × 53 × 6,5 mm** circuit compris. Changer `BATTERIE` en haut de [`boitier.py`](../boitier/boitier.py), puis :
+
+```bash
+pip install cadquery==2.8.0
+python3 hardware/boitier/boitier.py     # écrit les STL et le STEP
+python3 hardware/boitier/verifier.py    # collisions, ouvertures, zones radio, batterie
+```
+
+`verifier.py` compare le boîtier au modèle 3D de la carte. U1, J1, SW1, SW2 et Y1 n'ont pas de modèle KiCad : ils sont remplacés par des volumes. Largeur possible : 43 mm au plus ; longueur : 54 mm.
+
+## Imprimer et monter
+
+- Impression dans l'orientation des fichiers, sans support. Le couvercle est à l'envers, face extérieure sur le plateau.
+- 4 vis M2.5 × 8 et 4 écrous M2.5, **en nylon**. Les écrous se logent sous le plateau.
+- Ordre : batterie dans le fond, écrous et carte sur le plateau, fils par l'encoche, fiche dans J2, plateau dans le fond, couvercle.
+- Caler la batterie avec un peu de mousse, sans la serrer.
+- Le plastique reste à 5 mm ou plus du cuivre des antennes, sauf aux appuis du bord gauche et au poteau H1, qui tiennent la carte.
+- Variante filaire : `TROU_FIL = 2.5` perce le couvercle au-dessus de J3.
+
+## Cahier des charges
+
+Positions tirées de `garage-gateway.kicad_pcb` : origine en haut à gauche, face composants vers soi, antenne 433 MHz à gauche, en mm. À contrôler sur une carte réelle avant impression définitive.
+
+### Carte
 
 | Élément | Position (x ; y) | Besoin |
 |---|---|---|
@@ -16,7 +52,7 @@
 
 Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée. Aucun trou de fixation du côté de l'antenne 433 MHz : prévoir un appui simple au bord gauche, sans vis.
 
-## Zones radio
+### Zones radio
 
 | Zone | Règle |
 |---|---|
@@ -24,14 +60,14 @@ Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée
 | x > 93 (antenne Thread) | Idem ; vis nylon obligatoires |
 | Parois près des antennes | Plastique sans carbone ni métal, à 5 mm ou plus du cuivre si possible |
 
-## Batterie
+### Batterie
 
 - Sous la carte, entre x = 45 et x = 90, dans un logement séparé des soudures par une cloison ou un isolant.
 - Éviter les plots de fixation et laisser du jeu : une LiPo gonfle en vieillissant. Ne jamais la serrer.
-- Choisir la batterie **avant** de dessiner : ses dimensions fixent l'épaisseur du boîtier.
+- Choisir la batterie **avant** d'imprimer : ses dimensions fixent l'épaisseur du boîtier.
 - Quelques fentes d'aération près de U2 (x = 70 ; y = 39), qui chauffe pendant la charge.
 
-## Usage
+### Usage
 
 - Pose à l'intérieur, à l'abri de la pluie et du soleil, loin des grandes surfaces métalliques.
 - PETG ou ASA plutôt que PLA, qui se déforme à la chaleur.
@@ -53,10 +89,10 @@ Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée
 
 <!-- videos:boitier:fin -->
 
-Modèle 3D de la carte à importer : `kicad-cli pcb export step --subst-models -o carte.step hardware/garage-gateway.kicad_pcb`. Les composants n'y figurent que si les modèles 3D de KiCad sont installés.
+Modèle 3D de la carte, à refaire si elle change : `kicad-cli pcb export step --subst-models --no-dnp -f -o hardware/boitier/carte.step hardware/garage-gateway.kicad_pcb` (paquet `kicad-packages3d` nécessaire).
 
 ## Vérifications
 
-1. Imprimer d'abord une plaque avec les 4 trous et la découpe USB-C.
+1. Imprimer d'abord `gabarit.stl`.
 2. Y poser la carte assemblée, câble USB et batterie branchés.
 3. Imprimer le boîtier complet, puis refaire les [mesures radio](F-mesures-prototype.md#radio-43392-mhz) boîtier fermé.
