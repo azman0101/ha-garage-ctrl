@@ -84,6 +84,26 @@ Brancher la **Nuand bladeRF 1.0 x40** (FPGA 40 kLE) au PC par USB et une antenne
 
 La durée visible va du premier front montant au dernier front descendant : la première synchronisation, basse, ne se distingue pas du repos. L'écart avec la durée totale n'est donc pas une émission tronquée.
 
+**Capturer, puis comparer** — dans `bladeRF-cli -i`, avec le gain choisi plus haut :
+
+```text
+set frequency rx 434.17M
+set samplerate rx 2M
+set bandwidth rx 1.5M
+set agc off
+set gain rx 10
+rx config file=porte1.sc16q11 format=bin n=6M
+rx start
+rx wait
+```
+
+```bash
+pip install numpy
+python3 scripts/analyse_capture.py porte1.sc16q11 porte2.sc16q11
+```
+
+Le script compare chaque capture au tableau ci-dessus : porteuse, 320 µs, période, 20 répétitions, durée visible, séquence en trop, écrêtage. Il distingue une capture tronquée d'une émission incomplète et dit si les deux portes ont des codes différents, sans jamais les afficher. Testé sur des signaux synthétiques seulement, jamais sur une vraie capture. **Les fichiers `.sc16q11` contiennent le code : ne pas les partager.**
+
 **Lire le code** — Flipper Zero : Sub-GHz → *Read*, 433,92 MHz, AM650. Il doit afficher CAME, 24 bits et le code donné par `show_codes` pour la porte demandée. La bladeRF sert aux durées, aux répétitions et aux niveaux.
 
 <!-- videos:radio:debut (généré, modifier docs/training/videos.yaml) -->
