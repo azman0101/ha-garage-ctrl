@@ -64,7 +64,7 @@ touche = [commun(couvercle.translate((0, 0, z)), fond) for z in (0, 1, 2.4, 3.3,
 dit(touche[0] < .01 and max(touche[1:4]) > .1 and touche[4] < .01, f'crochets : serrés au passage seulement (mm3 communs à 0, 1, 2,4, 3,3 et 6 mm : {[round(x, 1) for x in touche]})')
 
 # ouverture : un cote souleve de 4 mm, le couvercle pivote sur l'autre petit cote ; 3,4 mm suffisent a liberer les crochets
-for nom, x0, s in (('droit', -MARGE - b.MUR, -1), ('gauche', b.LX + MARGE + b.MUR, 1)):
+for nom, x0, s in (('droit', b.X_EXT[0], -1), ('gauche', b.X_EXT[1], 1)):
     touche = {}
     for h in (1, 2, 3, 4):
         m = sans_bourrelets.rotate((x0, 0, HAUT), (x0, 1, HAUT), s * math.degrees(h / 114))
@@ -234,13 +234,13 @@ dit(d_max <= .02, f'déformation au plus {100 * d_max:.2f} % : sous 2 %, réouvr
 total = [sum(f for f, _ in efforts.values()) * e * facteur for e in E]
 pire = max(f for f, _ in efforts.values()) * E[1] * facteur
 dit(total[1] <= 120, f'fermeture : {total[0]:.0f} à {total[1]:.0f} N pour les trois crochets ensemble, {pire:.0f} N au plus pour un seul')
-lames = [pave(x0, x1, -LY / 2 - 5, -LY / 2 + 5, HAUT - 1, HAUT - .05) for x0, x1 in ((-MARGE - b.MUR, -MARGE - b.MUR + 1.5), (b.LX + MARGE + b.MUR - 1.5, b.LX + MARGE + b.MUR))]
+lames = [pave(x0, x1, -LY / 2 - 5, -LY / 2 + 5, HAUT - 1, HAUT - .05) for x0, x1 in ((b.X_EXT[0], b.X_EXT[0] + 1.5), (b.X_EXT[1] - 1.5, b.X_EXT[1]))]
 dit(all(commun(l, o) < .01 for l in lames for o in (fond, couvercle)), 'ouverture : boîtier fermé, une lame de 10 × 0,95 mm entre de 1,5 mm sous le couvercle, aux deux petits côtés')
 lev = 12 / 2                                                                    # tournevis : bras de 12 cm contre 2 cm
 dit(total[1] / lev < 30, f'ouverture au tournevis plat : {total[1] / lev:.0f} N au plus dans la main, un côté après l’autre')
 
 xb, yb = P['SW2']
-ep_l, lg, lar = b.TOIT - .6, b.LANGUETTE[1], b.LANGUETTE[0]
+ep_l, lg, lar = 1.4, b.LANGUETTE[1], b.LANGUETTE[0]
 course = .4 + .25                                                               # jeu, puis course du bouton
 I = lar * ep_l ** 3 / 12
 F = [3 * e * I * course / lg ** 3 for e in E]

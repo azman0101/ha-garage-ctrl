@@ -32,8 +32,10 @@ class Texte(unittest.TestCase):
     def test_graphies_mot_entier_et_casse(self): self.assertEqual(V.graphies('Pod Pods pod (Pod)',[{'word':'Pod','say':'Podd'}]),'Podd Pods pod (Podd)')
     def test_phrases_calees_sur_les_pauses(self):
         ps=[(0,'A.'),(4.3,'B.'),(12.8,'C.')]
-        self.assertEqual(V.caler(ps,[(2,2.2),(4.5,5.3),(8,8.2),(11,11.9)]),[(0,'A.'),(5.3,'B.'),(11.9,'C.')])   # longues pauses, pas les virgules
-        self.assertEqual(V.caler(ps,[(4,5)]),ps)   # pas assez de pauses : prorata
+        self.assertEqual(V.caler(ps,[(2,2.2),(4.5,5.3),(8,8.2),(11,11.9)],17),[(0,'A.'),(5.3,'B.'),(11.9,'C.')])   # longues pauses, pas les virgules
+        self.assertEqual(V.caler(ps,[(4,5)],17),ps)   # pas assez de pauses : prorata
+        bloc=V.phrases('Troisième forme : le bloc. Des lignes nettes, un fond foncé, un couvercle clair, et un joint creux entre les deux. Ici aussi, la façade cache la bosse. Il te faut donc deux couleurs de plastique.',12.6)
+        self.assertEqual([d for d,_ in V.caler(bloc,[(.77,1.05),(1.59,2.18),(2.88,3.03),(3.11,3.56),(4.43,5.06),(5.99,6.66),(7.77,8.42),(10.46,11.)],12.6)],[0,2.18,8.42,11.])   # une phrase pleine de virgules
     def test_phrases_au_prorata(self): self.assertEqual(V.phrases('Abc. Abcdefg. Oui',16),[(0,'Abc.'),(4.27,'Abcdefg.'),(12.8,'Oui')])
 class Reseau(unittest.TestCase):
     def setUp(self): V._dernier[0]=None; self.t=0; self.dodos=[]

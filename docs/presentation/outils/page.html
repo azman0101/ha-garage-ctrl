@@ -26,7 +26,7 @@ figcaption{font-size:14px;color:var(--doux);padding-top:8px}code{overflow-wrap:a
 .accueil{background:var(--vert);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(620px,82vh)}
 .accueil>div{padding:clamp(32px,5vw,72px) max(5vw,18px);align-self:center}.accueil p{font-size:19px;margin-top:18px}
 .accueil figure{position:relative;min-height:300px}.accueil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#transcription{margin-top:22px}#transcription summary{font-weight:600;cursor:pointer;padding:10px 0}#transcription button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:6px;margin:0;text-align:left;cursor:pointer}#transcription button:hover{text-decoration:underline}#transcription [aria-current]{background:var(--encre);color:#fff}.accueil figcaption{position:absolute;right:12px;bottom:12px;background:var(--encre);color:#fff;padding:4px 10px;border-radius:6px}.accueil .b{background:var(--or);color:var(--encre)}
+.transcription{margin-top:22px}.transcription summary{font-weight:600;cursor:pointer;padding:10px 0}.transcription button{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:6px;margin:0;text-align:left;cursor:pointer}.transcription button:hover{text-decoration:underline}.transcription [aria-current]{background:var(--encre);color:#fff}.accueil figcaption{position:absolute;right:12px;bottom:12px;background:var(--encre);color:#fff;padding:4px 10px;border-radius:6px}.accueil .b{background:var(--or);color:var(--encre)}
 .etat{background:var(--vert2);color:#fff}.etat .bande{padding-block:26px}.etat ul{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}.etat b{display:block;font-size:20px;font-weight:600}.etat li{margin:0;font-size:15px}
 /* progression : sept pastilles a souder */
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait);padding:8px max(5vw,12px)}
@@ -76,11 +76,13 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}.fixe{scroll-behavior:auto}
 @media print{nav,.b,.rang{display:none}}
 #reperes .atelier{flex-basis:100%;margin:12px 0 2px;color:white;font-weight:600}
-#reperes button[aria-current],#gestes button[aria-current]{background:var(--or);color:var(--encre)}
+#reperes button[aria-current],#reperes-boitier button[aria-current],#gestes button[aria-current]{background:var(--or);color:var(--encre)}
 #gestes{margin-top:22px}
 #gestes article{border-top:1px solid var(--trait);padding-block:14px}
 #gestes button{cursor:pointer;background:var(--vert);color:white;border:0;border-radius:7px;min-height:44px;font:500 16px Lexend,sans-serif;padding:9px 14px;margin-bottom:8px}
 #gestes small{font-size:14px}
+.quatre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 34px;margin-top:22px}.quatre img{border-radius:10px}.quatre h4,.choix h4{font-size:20px;margin:12px 0 4px}.quatre p{margin:0}.emploi{display:grid;gap:12px;padding-left:24px}
+@media(max-width:640px){.quatre{grid-template-columns:minmax(0,1fr)}}
 .film-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px auto}
 #consigne{color:white;padding:18px 10px 0}
 #consigne h3{color:var(--or)}
@@ -248,9 +250,28 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <tr><td>Chaque porte répond-elle toujours ?</td><td data-l="Objectif">{{20/20|att|F#radio-43392-mhz}} depuis l'emplacement prévu</td><td data-l="Outil">Toi, porte surveillée</td></tr></tbody></table></div>
 <div class="duo" style="margin-top:44px"><div><h3>Accorder l'antenne</h3><p>Le dernier brin est gravé <b>volontairement trop long</b> : on peut couper du cuivre, pas en rajouter. En coupant, la fréquence monte d'environ {{+1 MHz/mm|cal|C#dimensions-exactes-de-lantenne-imprimée}}. Le [[S11]] dit si le signal part ou s'il revient.</p><p>On mesure <b>avant</b> chaque coupe, carte dans son boîtier, puis on retire {{1 mm à la fois|con|C#réglage}}. Objectif : {{< −10 dB|att|C#réglage}}.</p><p><b>Sans appareil de mesure, ne coupe rien.</b> Telle quelle, la perte attendue reste de {{0 à ~2 dB|cal|C#réglage}}. En secours : un fil droit de {{17,3 cm|con|C#réglage}}.</p></div>
 <div class="essai" style="background:var(--pale)"><h3>Essaie la coupe, ici sans risque</h3><div class="rang" role="group" aria-label="Longueur du dernier brin" id="brins"></div><div class="brin" aria-hidden="true"><i style="height:160px"></i><i style="height:160px"></i><i style="height:160px"></i><i id="brin" style="height:160px;background:var(--or)"></i></div><p id="brinfo" aria-live="polite" style="margin-top:12px"></p></div></div>
-<h3 style="margin-top:36px">Habiller</h3><p>Un boîtier est dessiné et vérifié par calcul, mais il n'a jamais été imprimé. Il respecte ce cahier des charges :</p>
-<div class="trio choix"><div><h3>La matière</h3><p>PETG ou ASA, <b>sans carbone ni métal</b> : ils bloqueraient la radio. Vis en nylon.</p></div><div><h3>Les vides</h3><p>Carte de {{100 × 50 × 1,6|con|G#carte}} mm. Ni batterie, ni fil, ni métal sous les deux antennes, à gauche comme à droite.</p></div><div><h3>La batterie</h3><p>Sous la carte, dans son propre logement, avec du jeu : une LiPo gonfle en vieillissant.</p></div></div>
-<p style="margin-top:20px">Le boîtier vient avant l'accord final : le plastique et la batterie décalent la fréquence. Tous les détails : <a href="@G">cahier des charges</a>, <a href="@F">fiche de mesures</a>, <a href="@C#réglage">réglage de l'antenne</a>.</p>
+<h3 style="margin-top:44px" id="boitier">Habiller : quatre boîtiers au choix</h3><p>Quatre formes sont dessinées et vérifiées par calcul. <b>Aucune n'a encore été imprimée.</b> L'intérieur est le même : seul l'extérieur change.</p>
+<div class="quatre">
+<article>{{img:boitier_galet|Boîtier aux bords arrondis, de couleur crème, avec une prise USB en retrait|}}<h4>Le galet, conseillé</h4><p>Il se fait oublier sur une étagère. Son couvercle fléchit {{trois fois moins|cal|G#choisir-la-forme}} que celui de la référence. Il demande environ {{40 %|cal|G#choisir-la-forme}} de plastique en plus.</p></article>
+<article>{{img:boitier_bloc|Boîtier rectangulaire à fond foncé et couvercle clair|}}<h4>Le bloc</h4><p>Lignes nettes et deux couleurs, séparées par un joint creux. Il faut changer de plastique entre le fond et le couvercle.</p></article>
+<article>{{img:boitier_technique|Boîtier à nervures verticales et couvercle rainuré, avec une bosse en façade|}}<h4>Le technique</h4><p>Ses nervures et ses rainures cachent les petits défauts d'impression. La bosse de la prise de batterie reste visible.</p></article>
+<article>{{img:boitier_actuel|Boîtier gris simple, avec une bosse en façade|}}<h4>La référence</h4><p>La plus simple, avec {{58 cm³|cal|G#choisir-la-forme}} de plastique. Son couvercle est souple : il se ferme par les bords, jamais au milieu.</p></article></div>
+<h3 style="margin-top:36px">La vidéo : choisir, imprimer, monter, ouvrir</h3>
+<div class="tl"><video id="film-boitier" controls preload="metadata" playsinline poster="media/boitier.webp" width="1280" height="720" src="media/boitier.mp4" aria-describedby="resume-boitier"></video>
+<div class="rang" id="reperes-boitier">@@REPERES_BOITIER@@</div></div>
+<p id="resume-boitier" style="margin-top:14px">Durée @@DUREE_BOITIER@@. Images de synthèse, voix de synthèse (Gemini), sous-titres et transcription. Dans le montage, les fils sont dessinés pour illustrer : leur longueur reste à valider.</p>
+@@TRANSCRIPTION_BOITIER@@
+<h3 style="margin-top:36px">Ce qui a guidé le dessin</h3>
+<div class="trio choix"><div><h4>La radio</h4><p>Le plastique reste à {{5 mm|con|G#imprimer-et-monter}} du cuivre des antennes, sauf là où la carte s'appuie. Ni batterie, ni fil, ni métal sous elles.</p></div><div><h4>La batterie</h4><p>Elle a son logement sous la carte, avec du jeu : une LiPo gonfle en vieillissant. La bosse laisse la place de brancher ses fils.</p></div><div><h4>La matière</h4><p>PETG, ou ASA si le boîtier chauffe, <b>sans carbone ni métal</b> : ils bloqueraient la radio. Couvercle clair, sinon les voyants ne se voient pas.</p></div></div>
+<h3 style="margin-top:36px">Mode d'emploi</h3>
+<ol class="emploi"><li><b>Essaie.</b> Imprime d'abord le gabarit et poses-y la vraie carte. Essaie aussi les fils de batterie avec leur propre gabarit.</li>
+<li><b>Imprime</b> les trois pièces sans support. Sur le galet et le bloc, surveille le plafond au-dessus de l'USB : {{16 mm|con|G#choisir-la-forme}} dans le vide.</li>
+<li><b>Monte.</b> Visse la carte sur le plateau, pose la batterie, contrôle la polarité au multimètre, branche, descends la carte, puis ferme en appuyant sur les bords.</li>
+<li><b>Colle quatre patins</b> de {{10 mm|con|G#mode-demploi}}. Le galet, le bloc et le technique ont des creux pour eux. Le fond de la référence est plat.</li>
+<li><b>Utilise.</b> Un appui sur la languette commande la porte 1, deux appuis la porte 2. Tenue 2 s, elle montre l'état sans bouger de porte. Le petit trou redémarre la carte.</li>
+<li><b>Ouvre.</b> Débranche l'USB. Glisse une lame plate dans l'encoche d'un petit côté, soulève, puis fais l'autre côté.</li></ol>
+<p>Le galet et la référence ont leurs fichiers prêts à imprimer. Le bloc et le technique se génèrent avec une commande. Tout est dans la <a href="@G#choisir-la-forme">fiche du boîtier</a>.</p>
+<p style="margin-top:20px">Le boîtier vient avant l'accord final de l'antenne : le plastique et la batterie décalent la fréquence. Voir la <a href="@F">fiche de mesures</a> et le <a href="@C#réglage">réglage de l'antenne</a>.</p>
 <form class="quiz" data-q="7"></form></section>
 
 <section class="bande nuit" id="fin"><h2>Et maintenant ?</h2><p class="intro" id="bilan"></p><p>La prochaine vraie action est l'essai 1 du niveau 4 : acheter un ESP32-H2-DevKitM-1 et un FS1000A, puis câbler quatre fils. La liste complète des achats est dans le <a href="@R#reste-à-acheter-ou-à-concevoir">README du projet</a>.</p></section>
@@ -350,6 +371,13 @@ film.ontimeupdate=()=>{
  }
  surligner(chapitres,t);surligner(gestes,atelier?t:-1);surligner(phrases,actif&&!phrases.some(b=>+b.dataset.t>=+actif.dataset.t&&+b.dataset.t<=t)?-1:t);   // rien tant que la phrase du geste n’a pas commencé
 };
+
+/* video du boitier */
+const fb=$('#film-boitier'),chapB=$$('#reperes-boitier button'),phrB=$$('#texte-boitier button');
+for(const b of [...chapB,...phrB]) b.onclick=()=>{fb.currentTime=+b.dataset.t+.02;fb.scrollIntoView({block:'center'});fb.play().catch(()=>{})};
+if(typeof VTTCue!=='undefined'){const p=fb.addTextTrack('captions','Français','fr');p.mode='hidden';phrB.forEach((b,i)=>p.addCue(new VTTCue(+b.dataset.t,phrB[i+1]?+phrB[i+1].dataset.t:9999,b.textContent)))}
+fb.ontimeupdate=()=>{surligner(chapB,fb.currentTime);surligner(phrB,fb.currentTime)};
+fb.onplay=()=>film.pause();film.onplay=()=>fb.pause();
 
 /* cases a cocher et verdict */
 const BES={t1:'le montage d\'essai',t2:'Thread sans émetteur',t3:'le message au Flipper',t4:'les durées à la bladeRF',t5a:'la porte 1',t5b:'la porte 2',u1:'le module U1 en main',ech:'la carte imprimée à l\'échelle'};

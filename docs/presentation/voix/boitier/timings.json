@@ -1,0 +1,340 @@
+[
+ {
+  "scene": "intro",
+  "duree": 11.09,
+  "gain": -2.6,
+  "phrases": [
+   [
+    0,
+    "Voici les quatre boîtiers dessinés pour la passerelle."
+   ],
+   [
+    3.04,
+    "À l'intérieur, tout est identique : seul l'extérieur change."
+   ],
+   [
+    7.06,
+    "Aucun n'est encore imprimé."
+   ],
+   [
+    8.53,
+    "Ce que tu vois est calculé et simulé."
+   ]
+  ]
+ },
+ {
+  "scene": "interieur",
+  "duree": 11.08,
+  "gain": -0.5,
+  "phrases": [
+   [
+    0,
+    "Chaque boîtier a trois pièces."
+   ],
+   [
+    2.34,
+    "Le fond reçoit la batterie."
+   ],
+   [
+    4.74,
+    "Le plateau porte la carte, et la sépare de la batterie."
+   ],
+   [
+    8.6,
+    "Le couvercle s'emboîte, sans vis."
+   ]
+  ]
+ },
+ {
+  "scene": "contraintes",
+  "duree": 14.84,
+  "gain": 0.9,
+  "phrases": [
+   [
+    0,
+    "Ce sont la batterie et la radio qui imposent la forme."
+   ],
+   [
+    3.04,
+    "La batterie garde un peu de jeu, car elle gonfle en vieillissant."
+   ],
+   [
+    6.22,
+    "Le plastique reste écarté du cuivre des antennes, sauf aux appuis de la carte."
+   ],
+   [
+    10.27,
+    "Et devant la prise de batterie, il faut de la place pour les fils."
+   ],
+   [
+    13.19,
+    "C'est l'origine de la bosse."
+   ]
+  ]
+ },
+ {
+  "scene": "actuel",
+  "duree": 11.34,
+  "gain": -2.0,
+  "phrases": [
+   [
+    0,
+    "Première forme : la référence."
+   ],
+   [
+    2.4,
+    "Elle est simple, et demande peu de plastique."
+   ],
+   [
+    4.76,
+    "La bosse reste visible."
+   ],
+   [
+    6.54,
+    "Son couvercle est souple : pour fermer, appuie sur les bords, jamais au milieu."
+   ]
+  ]
+ },
+ {
+  "scene": "galet",
+  "duree": 14.6,
+  "gain": -1.4,
+  "phrases": [
+   [
+    0,
+    "Deuxième forme : le galet."
+   ],
+   [
+    2.57,
+    "Ses bords sont doux, et sa façade cache la bosse."
+   ],
+   [
+    5.65,
+    "Un renfoncement accueille les grosses fiches USB."
+   ],
+   [
+    8.93,
+    "Son couvercle fléchit trois fois moins."
+   ],
+   [
+    11.3,
+    "En échange, il demande environ quarante pour cent de plastique en plus."
+   ]
+  ]
+ },
+ {
+  "scene": "bloc",
+  "duree": 13.17,
+  "gain": -2.2,
+  "phrases": [
+   [
+    0,
+    "Troisième forme : le bloc."
+   ],
+   [
+    2.18,
+    "Des lignes nettes, un fond foncé, un couvercle clair, et un joint creux entre les deux."
+   ],
+   [
+    8.42,
+    "Ici aussi, la façade cache la bosse."
+   ],
+   [
+    11.0,
+    "Il te faut donc deux couleurs de plastique."
+   ]
+  ]
+ },
+ {
+  "scene": "technique",
+  "duree": 9.67,
+  "gain": -0.6,
+  "phrases": [
+   [
+    0,
+    "Quatrième forme : le technique."
+   ],
+   [
+    2.27,
+    "Les nervures des côtés et les rainures du couvercle cachent les petits défauts d'impression."
+   ],
+   [
+    7.05,
+    "La bosse, elle, reste visible."
+   ]
+  ]
+ },
+ {
+  "scene": "matiere",
+  "duree": 14.97,
+  "gain": -1.9,
+  "phrases": [
+   [
+    0,
+    "Quelle que soit la forme, choisis du PETG."
+   ],
+   [
+    3.14,
+    "Ses couches tiennent bien entre elles, et il s'imprime facilement."
+   ],
+   [
+    6.83,
+    "Évite les plastiques chargés en carbone ou en métal : ils bloqueraient la radio."
+   ],
+   [
+    11.06,
+    "Garde aussi un couvercle clair, sinon tu ne verras pas les voyants."
+   ]
+  ]
+ },
+ {
+  "scene": "imprimer",
+  "duree": 19.38,
+  "gain": -1.4,
+  "phrases": [
+   [
+    0,
+    "Commence par le gabarit, une petite plaque d'essai."
+   ],
+   [
+    3.3,
+    "Pose la vraie carte dessus, et contrôle les trous, la prise USB et les voyants."
+   ],
+   [
+    8.17,
+    "S'il convient, imprime les trois pièces dans le sens des fichiers, sans support."
+   ],
+   [
+    12.77,
+    "Sur le galet et le bloc, surveille le plafond du renfoncement USB : le plastique y franchit seize millimètres dans le vide."
+   ]
+  ]
+ },
+ {
+  "scene": "monter",
+  "duree": 18.37,
+  "gain": -1.2,
+  "phrases": [
+   [
+    0,
+    "Pose la batterie dans le fond."
+   ],
+   [
+    2.08,
+    "Tiens la carte, vissée sur son plateau, juste au-dessus."
+   ],
+   [
+    5.79,
+    "Contrôle la polarité au multimètre, puis branche la fiche."
+   ],
+   [
+    10.26,
+    "Descends la carte, en gardant les fils devant, dans leur poche."
+   ],
+   [
+    13.84,
+    "Pose le couvercle bien droit."
+   ],
+   [
+    16.11,
+    "Appuie sur les bords jusqu'au clic."
+   ]
+  ]
+ },
+ {
+  "scene": "patins",
+  "duree": 9.8,
+  "gain": -1.2,
+  "phrases": [
+   [
+    0,
+    "Retourne le boîtier."
+   ],
+   [
+    1.34,
+    "Le galet, le bloc et le technique ont quatre creux, pour des patins adhésifs de dix millimètres."
+   ],
+   [
+    6.6,
+    "La référence n'en a pas : colle-les directement sur le fond."
+   ]
+  ]
+ },
+ {
+  "scene": "utiliser",
+  "duree": 19.39,
+  "gain": -2.7,
+  "phrases": [
+   [
+    0,
+    "Une fois fermé, tout se fait par le couvercle, de la même façon sur les quatre."
+   ],
+   [
+    4.5,
+    "Un appui sur la languette commande la porte 1, deux appuis, la porte 2."
+   ],
+   [
+    9.58,
+    "Tiens-la deux secondes : le voyant montre l'état, sans bouger de porte."
+   ],
+   [
+    13.87,
+    "Le petit trou, lui, redémarre la carte."
+   ],
+   [
+    16.23,
+    "Et la batterie se recharge par l'USB, sans rien ouvrir."
+   ]
+  ]
+ },
+ {
+  "scene": "ouvrir",
+  "duree": 11.15,
+  "gain": -1.4,
+  "phrases": [
+   [
+    0,
+    "Pour ouvrir, débranche d'abord l'USB."
+   ],
+   [
+    2.71,
+    "Glisse une lame plate dans l'encoche d'un petit côté, et soulève doucement."
+   ],
+   [
+    7.28,
+    "Recommence de l'autre côté, puis retire le couvercle bien droit."
+   ]
+  ]
+ },
+ {
+  "scene": "choisir",
+  "duree": 20.64,
+  "gain": 0.6,
+  "phrases": [
+   [
+    0,
+    "Alors, lequel choisir ?"
+   ],
+   [
+    2.27,
+    "Je te conseille le galet : il se fait oublier sur une étagère, et son couvercle est bien plus raide que celui de la référence."
+   ],
+   [
+    8.93,
+    "Le bloc, si tu veux deux couleurs."
+   ],
+   [
+    11.43,
+    "Le technique, si ton imprimante laisse des traces."
+   ],
+   [
+    14.26,
+    "La référence, pour aller au plus simple."
+   ],
+   [
+    16.46,
+    "Mais avant d'imprimer en entier, essaie la vraie carte et les vrais fils."
+   ]
+  ]
+ }
+]

@@ -4,9 +4,14 @@
     python3 hardware/boitier/verifier.py [dossier]     # dossier : y ecrire les volumes pour rendus.py
 """
 import itertools
+import math
 import sys
 
 import cadquery as cq
+from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+from OCP.gp import gp_Pnt, gp_Vec
+from OCP.TopAbs import TopAbs_IN
 
 import boitier as b
 from boitier import EP, LX, LY, P, cyl, pave
@@ -100,6 +105,13 @@ for r in ('D1', 'D2'):
         dit(abs(v - b.FENETRE) < .05, f'{r} : paroi de {v:.1f} mm au-dessus de la LED')
 x, y = P['U2']
 dit(commun(couvercle, cyl(x, y, 1, b.HAUT - 1, 50)) == 0, 'aération ouverte au-dessus de U2')
+if b.FORME != 'actuel':
+    for x, y in b.PATINS:
+        patin = cyl(x, y, 10, b.Z_SOL - b.SOL - 1.2, b.Z_SOL - b.SOL + .8)
+        dit(commun(fond, patin) < .01 and ecart(patin, batterie) > 0 and commun(fond, cyl(x, y, 10, b.Z_SOL - b.SOL, b.Z_SOL)) > 80, f'patin en ({x:.0f} ; {y:.0f}) : logé, fond non percé')
+if b.FORME in ('galet', 'bloc'):
+    pouce = pave(b.J1X - 9, b.J1X + 9, b.Y_EXT[0] - 20, -LY - b.MARGE - b.MUR, b.USB_Z - 4, b.USB_Z + 4).edges('|Y').fillet(3)
+    dit(commun(fond, pouce) < .01, 'USB : renfoncement de 18 x 8 mm devant la prise, pour les fiches larges')
 dit(min(ecart(fond, cable), ecart(fond, fiche)) > 0, 'J2 : 15 mm libres devant la carte')
 
 # --- 3. Zones radio
@@ -140,16 +152,62 @@ def lit_stl(f):
     return [tuple(tuple(x[i:i + 3]) for i in (3, 6, 9)) for x in struct.iter_unpack('<12fH', d[84:])]
 
 
+def surplombs(forme, pas=.2):
+    """Pente la plus couchee (degres), pont le plus long entre deux appuis, et avancee la plus longue tenue d'un seul cote (mm)."""
+    sol, pire, pont, vide = forme.BoundingBox().zmin, 0, 0, 0
+    test = BRepClass3d_SolidClassifier(forme.wrapped)
+
+    def plein(x, y, z):
+        test.Perform(gp_Pnt(x, y, z), 1e-4)
+        return test.State() == TopAbs_IN
+
+    def marche(x, y, z, dx, dy):
+        d = 0                                                    # avance sous la face jusqu'a un appui, ou jusqu'au vide ; un trou de vis (3 mm) se franchit
+        trou = 0
+        while d < 150:
+            d += pas
+            if plein(x + d * dx, y + d * dy, z - .05): return d, True
+            trou = 0 if plein(x + d * dx, y + d * dy, z + .05) else trou + pas
+            if trou > 3: return d, False
+        return d, False
+
+    for f in forme.Faces():
+        bf = f.BoundingBox()
+        if bf.zmax < sol + .01: continue
+        u0, u1, v0, v1 = f._uvBounds()
+        surface = BRepAdaptor_Surface(f.wrapped)
+        for u, v in itertools.product([.02, .25, .5, .75, .98], repeat=2):
+            p, du, dv = gp_Pnt(), gp_Vec(), gp_Vec()
+            surface.D1(u0 + u * (u1 - u0), v0 + v * (v1 - v0), p, du, dv)
+            nz = du.Crossed(dv)
+            if nz.Magnitude() < 1e-9: continue
+            nz = nz.Z() / nz.Magnitude()
+            x, y, z = p.X(), p.Y(), p.Z()
+            if abs(nz) < .01 or z < sol + .3 or not plein(x, y, z + .05) or plein(x, y, z - .05): continue      # hors de la face, ou pas vers le bas
+            if abs(nz) < .999: pire = max(pire, math.degrees(math.asin(abs(nz)))); continue
+            axes = [(marche(x, y, z, *d), marche(x, y, z, -d[0], -d[1])) for d in ((1, 0), (0, 1), (.7071, .7071), (.7071, -.7071))]
+            ponts = [a[0] + c[0] for a, c in axes if a[1] and c[1]]
+            bord = min([d for a in axes for d, tenu in a if tenu] or [99])
+            if bord <= 1: vide = max(vide, bord)                          # tout pres d'un appui
+            elif ponts: pont = max(pont, min(ponts))
+            else: vide = max(vide, bord)
+    return pire, pont, vide
+
+
 for n in b.PIECES:
     piece = pieces.get(n) or b.PIECES[n]()
     s = piece.val().BoundingBox()
-    tri = [[tuple(round(c, 4) for c in p) for p in t] for t in lit_stl(b.ICI/f'{n}.stl')]
+    tri = [[tuple(round(c, 4) for c in p) for p in t] for t in lit_stl(b.SORTIE/f'{n}.stl')]
     aretes = {}
     for t in tri:
         for i in range(3): aretes[t[i], t[i - 2]] = aretes.get((t[i], t[i - 2]), 0) + 1
     dit(all(aretes.get((v, u), 0) == k for (u, v), k in aretes.items()), f'{n}.stl : maillage fermé')
     vol = sum(p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0]) for p, q, r in tri) / 6
     dit(abs(vol / piece.val().Volume() - 1) < .003, f'{n}.stl : à jour avec boitier.py')
+    # sans support : ni face penchee a plus de 45 degres vers le bas, ni pont de plus de 20 mm, ni avancee de plus de 2 mm dans le vide
+    posee = piece.rotate((0, 0, 0), (1, 0, 0), 180) if n in ('couvercle', 'guide') else piece
+    pire, pont, vide = surplombs(posee.val())
+    dit(pire <= 46 and pont <= 20 and vide <= 2, f'{n} : sans support, pente de {pire:.0f}° au plus, pont de {pont:.0f} mm au plus, avancée dans le vide de {vide:.1f} mm au plus')
     dit(max(s.xlen, s.ylen) <= 180 and s.zlen <= 180, f'{n} : tient sur un plateau de 180 x 180 mm')
 if len(sys.argv) > 1:                              # volumes en place, pour rendus.py
     import pathlib

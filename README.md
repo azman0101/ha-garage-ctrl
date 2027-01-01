@@ -76,7 +76,7 @@ Pas besoin de pochoir : le fabricant s'en charge.
 
 | | Pièce | Remarque |
 |---|---|---|
-| ☐ | Filament PETG ou ASA | **Sans carbone ni charge métallique**, qui bloqueraient la radio |
+| ☐ | Filament PETG ([ASA si le boîtier chauffe](hardware/docs/G-boitier.md#matériau-et-résistance)) | **Sans carbone ni charge métallique**, qui bloqueraient la radio |
 | ☐ | 4 vis M2.5 × 8 et 4 écrous M2.5, en nylon | Pas de métal près des antennes |
 | ☐ | Un peu de mousse fine | Caler la batterie sans la serrer |
 

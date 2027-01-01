@@ -35,6 +35,10 @@ for(const [w,h] of [[390,844],[1440,900]]){
  dit(await p.evaluate(()=>{const v=document.querySelector('#film'),t=+document.querySelectorAll('#gestes button')[1].dataset.t;return v.currentTime>=t&&[...v.textTracks[0]?.activeCues||[]].every(c=>c.startTime>=t)}),T('pause entre gestes : pas de sous-titre du geste précédent'));
  await p.evaluate(()=>document.querySelector('#film').play());await p.waitForTimeout(1500);
  dit(await p.evaluate(()=>{const v=document.querySelector('#film'),g=[...document.querySelectorAll('#gestes button')].map(b=>+b.dataset.t),c=v.textTracks[0]?.activeCues[0],joue=!v.paused;v.pause();const voix=[...document.querySelectorAll('#transcription button')].some(b=>+b.dataset.t>=g[1]&&+b.dataset.t<g[2]);document.querySelector('#pause-atelier').checked=false;if(v.textTracks[0])v.textTracks[0].mode='hidden';return joue&&(!voix||c&&c.startTime>=g[1]&&c.startTime<g[2])}),T('reprise après la pause, avec le bon sous-titre'));
+ // video du boitier
+ dit(await p.evaluate(async()=>{const v=document.querySelector('#film-boitier');if(v.readyState<1){v.load();await new Promise(r=>v.onloadedmetadata=r)}return !v.autoplay&&v.videoWidth===1280?v.duration:0}).then(d=>Math.abs(d-require('../media/boitier.json').duree)<.3),T('vidéo du boîtier : durée'));
+ await p.locator('#reperes-boitier button').nth(9).click();await p.waitForTimeout(1300);
+ dit(await p.evaluate(()=>{const v=document.querySelector('#film-boitier'),c=v.textTracks[0].activeCues[0],b=document.querySelector('#texte-boitier [aria-current]');v.pause();return v.webkitAudioDecodedByteCount>0&&document.querySelector('#film').paused&&document.querySelector('#reperes-boitier [aria-current]').textContent.startsWith('Monter')&&c&&b&&b.textContent===c.text}),T('vidéo du boîtier : chapitre, voix et sous-titre d’accord'));
  const consigne=()=>p.evaluate(()=>!document.querySelector('#consigne').hidden),avant=await consigne();
  await p.locator('#reperes button').first().click();await p.waitForTimeout(900);
  dit(avant&&!await consigne(),T('consigne masquée hors de l’atelier'));await p.evaluate(()=>document.querySelector('#film').pause());

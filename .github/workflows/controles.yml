@@ -44,7 +44,7 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation 'docs/presentation/'
+          dossier presentation '(docs/presentation/|hardware/docs/)'      # la page cite ces docs
           dossier essais 'docs/essais/'
           dossier simulations 'hardware/(sim/|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
@@ -199,9 +199,32 @@ jobs:
       - run: python3 hardware/boitier/verifier.py
       - run: python3 hardware/boitier/montage.py
       - run: python3 hardware/boitier/lumiere.py
+      - run: python3 hardware/boitier/ouverture.py
       - run: python3 hardware/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
         run: GUIDE=1 python3 hardware/boitier/boitier.py && GUIDE=1 python3 hardware/boitier/verifier.py
+      - name: Boîtier galet
+        env: {FORME: galet}
+        run: python3 hardware/boitier/verifier.py && python3 hardware/boitier/montage.py && python3 hardware/boitier/lumiere.py && python3 hardware/boitier/ouverture.py
+
+  resistance:
+    name: Résistance du boîtier ${{ matrix.forme }}
+    needs: changements
+    if: needs.changements.outputs.boitier == 'true'
+    strategy:
+      fail-fast: false
+      matrix: {forme: [actuel, galet]}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
+      - run: pip install -q cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
+      - run: python3 hardware/boitier/resistance.py
+        env: {FORME: "${{ matrix.forme }}"}
 
   fabrication:
     name: Fabrication
@@ -241,6 +264,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-dejavu-core
       - run: python3 docs/presentation/outils/test_atelier.py
       - run: python3 docs/presentation/outils/test_voix.py
+      - run: python3 docs/presentation/outils/test_boitier.py
       - name: Chiffres retrouvés dans leur source, page à jour
         run: python3 docs/presentation/outils/construire_page.py && git diff --exit-code docs/presentation/index.html
       - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
