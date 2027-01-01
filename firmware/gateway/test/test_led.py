@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""LED de statut et bouton BOOT sur PC : motifs (led.h), puis firmware entier (test/host.yaml) pilote par son API.
+
+    esphome compile test/host.yaml && python3 test/test_led.py     # avec le Python d'ESPHome
+"""
+import asyncio
+import pathlib
+import subprocess as sp
+import sys
+import tempfile
+
+ICI = pathlib.Path(__file__).resolve().parent
+PROGRAMME = ICI/'.esphome/build/garage-gateway/.pioenvs/garage-gateway/program'
+NOMS = ['recherche', 'connecté', 'refusé', 'batterie faible', 'mise à jour']
+COURANT = (3.3 - 1.9) / 1000       # A : R13 = 1 kohm, LED rouge ~1,9 V
+REPOS = 180e-6                     # A : milieu du budget de la doc A
+echecs = 0
+
+
+def dit(ok, texte):
+    global echecs
+    echecs += not ok
+    print('ok   ' if ok else 'ECHEC', texte, flush=True)
+
+
+def motifs():
+    """Lit les durees dans led.h."""
+    src = r'''#include <cstdio>
+#include "led.h"
+int main() {
+  for (int m = 0; m < LED_COUNT; m++, puts("")) for (int i = 0; led_step(m, i); i++) printf("%d ", led_step(m, i));
+  for (int i = 0; i < 8; i++) printf("%d ", led_status(i & 4, i & 2, i & 1));
+}'''
+    with tempfile.TemporaryDirectory() as t:
+        t = pathlib.Path(t)
+        (t/'m.cpp').write_text(src)
+        sp.run(['g++', '-std=c++20', '-Wall', '-Wextra', '-Werror', '-I', ICI.parent, t/'m.cpp', '-o', t/'m'], check=True)
+        *l, etats = sp.run([t/'m'], capture_output=True, text=True, check=True).stdout.splitlines()
+    return [list(map(int, x.split())) for x in l], list(map(int, etats.split()))
+
+
+M, ETATS = motifs()
+dit(len(M) == 5 and all(M), '5 motifs, pas un de plus')
+dit(ETATS == [0, 1, 3, 3, 4, 4, 4, 4], 'priorité : mise à jour, batterie faible, puis réseau')
+# Sans couleur : nombre d'eclats d'affilee (pause de moins de 0,5 s) sur 4 s, et part du temps allumee.
+def signature(m):
+    n, suite = 0, (m * 8)[:40] if len(m) % 2 == 0 else m
+    for i in range(0, len(suite), 2):
+        n += 1
+        if sum(suite[:i + 2]) > 4000 or (i + 1 < len(suite) and suite[i + 1] >= 500): break
+    return n, sum(m[::2]) / sum(m)
+
+
+S = [signature(m) for m in M]
+dit(all(a[0] != b[0] or abs(a[1] - b[1]) >= .25 for i, a in enumerate(S) for b in S[:i]),
+    'motifs distincts sans la couleur : ' + ', '.join(f'{n} {k} éclat(s) {100 * p:.0f} %' for n, (k, p) in zip(NOMS, S)))
+dit(min(x for m in M for x in m[::2]) >= 100, 'aucun éclat de moins de 100 ms')
+
+
+class Firmware:
+    async def __aenter__(self):
+        try: return await self._demarre()
+        except BaseException: self.p.kill(); raise
+
+    async def _demarre(self):
+        import aioesphomeapi
+        self.p = await asyncio.create_subprocess_exec(PROGRAMME, stdout=sp.PIPE, stderr=sp.DEVNULL)
+        self.lignes, self.t0 = [], asyncio.get_running_loop().time()
+        self.tache = asyncio.create_task(self._lire())
+        self.c = aioesphomeapi.APIClient('127.0.0.1', 16053, None)
+        for _ in range(50):
+            try: await self.c.connect(login=False); break
+            except Exception: await asyncio.sleep(.1)
+        ent, serv = await self.c.list_entities_services()
+        self.serv = next(s for s in serv if s.name == 'simuler')
+        self.serv_ordre = next(s for s in serv if s.name == 'door_press')
+        self.maj = next(e for e in ent if 'mise' in e.name.lower())
+        self.etat = dict(boot=False, reseau=False, batterie=False)
+        return self
+
+    async def _lire(self):
+        while l := await self.p.stdout.readline():
+            l = l.decode(errors='replace').strip()
+            if l.startswith(('LED', 'EMISSION')): self.lignes.append((asyncio.get_running_loop().time(), l))
+
+    async def __aexit__(self, *_):
+        self.p.kill()
+        await self.p.wait()
+        await self.c.disconnect(force=True)
+
+    async def service(self, s, donnees):
+        r = self.c.execute_service(s, donnees)
+        if asyncio.iscoroutine(r): await r                     # selon la version d'aioesphomeapi
+
+    async def regle(self, **k):
+        self.etat |= k
+        await self.service(self.serv, self.etat)
+
+    async def appui(self, duree):
+        await self.regle(boot=True); await asyncio.sleep(duree); await self.regle(boot=False)
+
+    async def vu(self, secondes):
+        """Durees (allumee, eteinte, ...) en ms et portes commandees pendant ce temps."""
+        n = len(self.lignes)
+        await asyncio.sleep(secondes)
+        l = self.lignes[n:]
+        led = [x.split() for _, x in l if x.startswith('LED')]
+        while led and led[0][1] == '0': led.pop(0)
+        t = [int(x[2]) for x in led]
+        return [b - a for a, b in zip(t, t[1:])], [int(x.split()[1]) for _, x in l if x.startswith('EMISSION')]
+
+
+def pareil(vu, motif, fois=1):
+    """Les durees vues suivent le motif, a 60 ms pres. La derniere pause n'est pas vue."""
+    attendu = (motif * fois)[:max(1, len(motif) * fois - (len(motif) % 2 == 0))]
+    return len(vu) >= len(attendu) and all(abs(a - b) <= 60 for a, b in zip(vu, attendu))
+
+
+async def scenario():
+    async with Firmware() as f:
+        await f.regle()
+        v, e = await f.vu(4)
+        dit(pareil(v, M[0], 2), f'démarrage sans réseau : recherche {v[:4]}')
+        v, e = await f.vu(4)
+        v, e = await f.vu(2.5)
+        dit(not v and not e, 'réseau introuvable : éteinte à la fin du délai')
+        await f.regle(reseau=True)
+        v, e = await f.vu(4)
+        dit(pareil(v, M[1]) and len(v) == 1, f'réseau trouvé : allumée 2 s, puis éteinte {v}')
+        v, e = await f.vu(3)
+        dit(not v, 'usage normal : éteinte')
+
+        for nom, duree in (('2,5 s', 2.5), ('6 s', 6)):
+            t = asyncio.create_task(f.vu(duree + 3.5))
+            await asyncio.sleep(.05); await f.appui(duree)
+            v, e = await t
+            dit(pareil(v, M[1]) and not e, f'BOOT tenu {nom} : état affiché, aucune porte commandée {v} {e}')
+        t = asyncio.create_task(f.vu(4)); await asyncio.sleep(.05); await f.appui(1.5)
+        v, e = await t
+        dit(not v and not e, 'BOOT tenu 1,5 s : rien')
+        t = asyncio.create_task(f.vu(2.5)); await asyncio.sleep(.05); await f.appui(.2)
+        v, e = await t
+        dit(e == [1] and len(v) == 1 and 150 < v[0] < 400, f'BOOT 1 appui : porte 1, LED allumée pendant l’émission {v}')
+        t = asyncio.create_task(f.vu(3)); await asyncio.sleep(.05); await f.appui(.2); await asyncio.sleep(.3); await f.appui(.2)
+        v, e = await t
+        dit(e == [2] and len(v) == 1, f'BOOT 2 appuis : porte 2 {e}')
+
+        t = asyncio.create_task(f.vu(3)); await f.service(f.serv_ordre, dict(door=1, ticket=5, elapsed_ms=0))
+        v, e = await t
+        dit(pareil(v, M[2]) and not e, 'ordre refusé : scintille 2 s')
+
+        await f.regle(reseau=False)
+        v, e = await f.vu(3)
+        dit(pareil(v, M[0], 2), 'réseau perdu : recherche')
+        await asyncio.sleep(5); await f.regle(reseau=True); await asyncio.sleep(3)
+
+        await f.regle(batterie=True)
+        t = asyncio.create_task(f.vu(6)); await asyncio.sleep(.05); await f.appui(2.5)
+        v, e = await t
+        dit(pareil(v, M[3], 2), f'batterie faible : deux éclats {v[:6]}')
+        t = asyncio.create_task(f.vu(8)); await asyncio.sleep(8); await t
+        t = asyncio.create_task(f.vu(5)); await asyncio.sleep(.05); await f.appui(.2)
+        v, e = await t
+        dit(not e and pareil(v[-3:], M[3]), f'émission impossible : deux éclats, aucune porte {v}')
+        t = asyncio.create_task(f.vu(33))
+        v, e = await t
+        dit(pareil(v, M[3]), 'batterie faible : rappel toutes les 30 s')
+        await f.regle(batterie=False)
+
+        f.c.switch_command(f.maj.key, True)
+        v, e = await f.vu(.1)
+        t = asyncio.create_task(f.vu(5)); await asyncio.sleep(.05); await f.appui(2.5)
+        v, e = await t
+        dit(pareil(v[2:], M[4], 1), f'mise à jour : allumée, brefs creux {v[:6]}')
+
+
+if sys.argv[1:] != ['--motifs']: asyncio.run(scenario())
+
+# --- Cout : calcule, rien n'est mesure
+mah = lambda m, n=1: n * sum(M[m][::2]) / 1000 * COURANT / 3.6
+an = {'deux redémarrages par mois, 2 min de recherche': mah(0, 24 * 120), 'une perte de réseau par jour, 2 min de recherche': mah(0, 365 * 120),
+      'un état demandé par jour': mah(1, 365), '20 ordres refusés par mois': mah(2, 240), 'une mise à jour par mois, 15 min': mah(4, 12 * 900)}
+total = sum(an.values())
+part = total / (REPOS * 1000 * 8760)
+print('\nCoût calculé sur un an (LED seule, 1,4 mA) :')
+for n, x in an.items(): print(f'  {x:5.1f} mAh  {n}')
+print(f'  {total:5.1f} mAh  total, soit {100 * part:.1f} % de la consommation au repos')
+print(f'  rappel « batterie faible » : {sum(M[3][::2]) / 30000 * COURANT * 1e6:.0f} µA en moyenne tant qu’elle est faible')
+dit(part < .03, 'la LED coûte moins de 3 % de l’autonomie')
+print('TOUT EST BON' if not echecs else f'{echecs} ECHEC(S)')
+sys.exit(bool(echecs))

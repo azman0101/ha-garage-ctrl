@@ -25,7 +25,8 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 - Mémoire non volatile : `door1` et `door2` = {code, 12 ou 24 bits, durée d'impulsion}.
 - Au premier démarrage, un code aléatoire **différent** pour chaque porte.
 - ESPHome : **deux boutons** dans Home Assistant (« Porte 1 », « Porte 2 »), sans état, donc rien à rejouer après un redémarrage.
-- Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau.
+- Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau. Tenu 2 s : affiche l'état sur la LED, sans commander de porte.
+- Réseau Thread reçu par USB, gardé en mémoire, jamais affiché : [parcours et LED](../../docs/utilisation/README.md).
 
 ### Installation de référence
 

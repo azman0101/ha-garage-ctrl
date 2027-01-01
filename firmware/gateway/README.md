@@ -2,13 +2,17 @@
 
 Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
 
-**État :** compile pour les deux configurations (37 % de l'espace programme). La trame et l'ordre d'alimentation de l'émetteur sont vérifiés sur PC. **Jamais essayé sur une carte.**
+**État :** compile pour les deux configurations (38 % de l'espace programme). La trame, l'alimentation de l'émetteur, l'appairage Thread et la LED sont vérifiés sur PC. **Jamais essayé sur une carte.**
 
 | Fichier | Usage |
 |---|---|
 | `devkit-h2.yaml` | Montage d'essai, avant de commander la carte |
 | `garage-gateway.yaml` | Carte définitive : ajoute batterie et détection USB |
 | `common.yaml`, `came_tx.h`, [`came.h`](../came-test/came.h) | Partie commune |
+| `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
+| `led.yaml`, `led.h` | LED de statut et bouton BOOT |
+
+Usage, LED, changement de réseau : [utiliser la passerelle](../../docs/utilisation/README.md).
 
 ## Montage d'essai
 
@@ -61,9 +65,12 @@ Sur un SMLIGHT de la série U (dont le SLZB-MR4U), avec SLZB-OS 3.5.0 ou plus : 
 ```bash
 pip install esphome==2026.12.3
 cd firmware/gateway
-cp secrets.example.yaml secrets.yaml   # puis remplir les trois valeurs
+cp secrets.example.yaml secrets.yaml   # puis remplir les deux valeurs
 esphome run devkit-h2.yaml             # câble sur le port USB natif du H2
+python3 reseau.py                      # colle le code du réseau Thread, sans l'afficher
 ```
+
+Le code se trouve dans Home Assistant : Paramètres > Appareils et services > Thread > réseau préféré > informations. Il reste dans la carte, même après une mise à jour du firmware. Pour changer de réseau, relancer `reseau.py` : rien à recompiler.
 
 Home Assistant découvre ensuite l'appareil « Garage ». Sinon, l'ajouter dans l'intégration ESPHome avec la même `api_key`.
 
@@ -78,7 +85,7 @@ homeassistant:
 
 ## Apprendre aux moteurs
 
-Suivre [l'essai sur la ZL56](../came-test/README.md#essai-sur-la-zl56) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Cela marche sans réseau.
+Suivre [l'essai sur la ZL56](../came-test/README.md#essai-sur-la-zl56) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
 
 Actions dans Home Assistant (Outils de développement) :
 
@@ -100,7 +107,17 @@ Actions dans Home Assistant (Outils de développement) :
 ```bash
 python3 test/check.py         # émission radio (demande g++)
 python3 test/test_order.py    # âge et usage unique des ordres (demande g++)
+esphome compile test/host.yaml && python3 test/test_led.py   # motifs, BOOT et coût de la LED (Python d'ESPHome)
 esphome compile test/host.yaml && python3.14 test/e2e.py   # vrai Home Assistant et coupures simulées (demande le paquet homeassistant)
+```
+
+Appairage complet, avec le code d'OpenThread et un routeur simulé (demande CMake, Ninja et pyserial) :
+
+```bash
+git init -q /tmp/ot && git -C /tmp/ot fetch -q --depth 1 https://github.com/espressif/openthread 43cc05a9bcf780bd758bad53d897e2d88cf8cb75 && git -C /tmp/ot checkout -q FETCH_HEAD
+git -C /tmp/ot submodule update -q --init --recursive --depth 1 third_party/mbedtls/repo
+cmake -GNinja -S test/thread -B /tmp/ot-build -DOPENTHREAD=/tmp/ot && ninja -C /tmp/ot-build carte routeur
+python3 test/thread/test_appairage.py /tmp/ot-build
 ```
 
 ## Pourquoi un ticket

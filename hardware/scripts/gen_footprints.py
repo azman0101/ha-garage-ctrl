@@ -16,7 +16,8 @@ P=lambda n,x,y,w,h:f' (pad "{n}" smd rect (at {x:g} {y:g}) (size {w:g} {h:g}) (l
 for i in range(9): s+=P(i+1,-9.1,-2.9+1.5*i,2.2,.9); s+=P(28-i,9.1,-2.9+1.5*i,2.2,.9)
 for i in range(10): s+=P(10+i,-6.75+1.5*i,10.1,.9,2.2)
 s+=P(29,-.47,3.73,2.8,1.6)+P(29,-.47,2.01,2.8,.55)
-for x in(-1.37,-.47,.43): s+=f' (pad "29" thru_hole circle (at {x:g} 3.73) (size 0.9 0.9) (drill 0.5) (layers "*.Cu" "*.Mask"))\n'
+# entraxe 1 mm : 0.5 mm entre percages, 0.45 mm exiges par JLCPCB et Seeed (regle DRC dans garage-gateway.kicad_dru)
+for x in(-1.47,-.47,.53): s+=f' (pad "29" thru_hole circle (at {x:g} 3.73) (size 0.9 0.9) (drill 0.5) (layers "*.Cu" "*.Mask"))\n'
 s+=box('F.Fab',.1,-9,-10,9,10)+box('F.CrtYd',.05,-10.45,-10.25,10.45,11.45)+ln('F.SilkS',.12,-9,-9.6,-9,-3.7)+ln('F.SilkS',.12,9,-9.6,9,-3.7)
 s+=ln('F.SilkS',.3,-10.6,-3.3,-10.6,-2.5)
 s+=''' (zone (net 0) (net_name "") (layers "F.Cu" "B.Cu") (name "ANT_2G4_KEEPOUT") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25)

@@ -7,3 +7,13 @@
 (rule "RF sans via"
   (constraint disallow via)
   (condition "A.NetClass == 'RF50'"))
+# Trous de pastilles : 0,45 mm mini entre bords. Meme valeur chez les deux fabricants, pages lues le 2027-01-01 :
+#   JLCPCB, "Pad Hole-to-Hole Spacing" : https://jlcpcb.com/capabilities/pcb-capabilities
+#   Seeed, "Minimum distance between plated holes" : https://support.seeed.cc/portal/en/kb/articles/fusion-pcb-specification
+# Les vias gardent la limite du projet.
+# "severity error" est indispensable : le projet classe hole_to_hole en avertissement, que l'export ignore.
+# KiCad ne controle ici que les trous ronds, pas les fentes de J1.
+(rule "Trous de pastilles"
+  (severity error)
+  (constraint hole_to_hole (min 0.45mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'"))

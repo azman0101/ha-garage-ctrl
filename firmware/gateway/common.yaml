@@ -1,6 +1,10 @@
 # Partie commune a la carte et au montage d'essai. Ne pas compiler seule.
 packages:
   orders: !include orders.yaml
+  led: !include led.yaml
+
+external_components:
+  - source: {type: local, path: components}
 
 substitutions:
   rf_at_boot: "true"
@@ -16,6 +20,7 @@ esphome:
       then:
         - lambda: |-
             came_radio_off(GPIO_NUM_10, GPIO_NUM_11);
+            gpio_sleep_sel_dis(GPIO_NUM_12);  // la LED garde son etat en veille legere
             uint32_t *door[2] = {&id(door1), &id(door2)};
             bool changed = false;
             for (int d = 0; d < 2; d++) {
@@ -50,9 +55,15 @@ network:
 
 openthread:
   device_type: MTD
-  tlv: !secret thread_tlv
+  # « Aucun reseau » : cle publique, jamais utilisee. Le vrai reseau arrive par USB (reseau.py) et reste en memoire.
+  network_key: 0x00000000000000000000000000000000
+  ext_pan_id: 0xCA3E000000000000
+  channel: 15
+  pan_id: 0xFFFD
   poll_period: 1s
   output_power: 9dBm  # 60 mA au lieu de 108 mA a 18 dBm
+
+thread_usb:
 
 power_management:
   - platform: esp32_power_management
@@ -112,12 +123,10 @@ script:
           condition:
             lambda: return id(rf_allowed);
           then:
-            - output.turn_on: led
             - lambda: |-
                 bool ok = came_transmit(door == 1 ? id(door1) : id(door2), GPIO_NUM_10, GPIO_NUM_11);
                 id(rf_ok) = ok;
                 ESP_LOGI("came", "Porte %d : %s", (int) door, ok ? "emis" : "ECHEC");
-            - output.turn_off: led
           else:
             - logger.log: {level: ERROR, tag: came, format: "Emission refusee : batterie faible ou non mesuree"}
 
@@ -130,6 +139,7 @@ switch:
     restore_mode: ALWAYS_OFF
     on_turn_on:
       - openthread.set_poll_period: 0s
+      - script.execute: {id: led_show, seconds: 900}
       - delay: 15min
       - switch.turn_off: update_mode
     on_turn_off:
@@ -137,18 +147,16 @@ switch:
     id: update_mode
 
 binary_sensor:
-  # 1 appui = porte 1, 2 appuis = porte 2. Tout autre rythme est ignore.
-  - platform: gpio
+  - platform: template
+    id: thread_link
+    internal: true
+    lambda: return openthread::global_openthread_component->is_connected();
+    filters:
+      - delayed_off: 10s
+  - platform: gpio  # rythmes des appuis : led.yaml
     id: boot_button
     internal: true
     pin: {number: GPIO9, inverted: true, mode: {input: true, pullup: true}, ignore_strapping_warning: true}
     use_interrupt: false
     filters:
       - delayed_on_off: 30ms
-    on_multi_click:
-      - timing: [ON for 50ms to 1s, OFF for at least 1s]
-        then:
-          - script.execute: {id: pulse, door: 1}
-      - timing: [ON for 50ms to 1s, OFF for 50ms to 900ms, ON for 50ms to 1s, OFF for at least 1s]
-        then:
-          - script.execute: {id: pulse, door: 2}

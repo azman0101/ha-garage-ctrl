@@ -29,7 +29,7 @@
 
 | Problème | Essayer |
 |---|---|
-| « Garage » n'apparaît pas | Vérifier que `thread_tlv` vient du même réseau Thread, et qu'IPv6 est actif |
+| « Garage » n'apparaît pas | `python3 reseau.py --etat`. Renvoyer le code si besoin. Vérifier qu'IPv6 est actif |
 | Marche près du routeur seulement | Rapprocher un appareil Thread branché sur secteur, qui relaie |
 | Délai proche de 5 s ou plus | Ne pas continuer : noter le délai, chercher la cause du réseau |
 | **Émission tardive** | **Ne pas brancher l'émetteur.** Vérifier que le firmware est à jour |

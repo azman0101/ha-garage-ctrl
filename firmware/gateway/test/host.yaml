@@ -1,6 +1,7 @@
 # Meme gestion des ordres que la carte, compilee pour le PC. L'emission est remplacee par une ligne de journal.
 packages:
   orders: !include ../orders.yaml
+  led: !include ../led.yaml
 esphome:
   name: garage-gateway
   friendly_name: Garage
@@ -8,17 +9,45 @@ host:
 logger:
 api:
   port: 16053
+  actions:  # commandes du test : bouton BOOT, reseau, batterie
+    - action: simuler
+      variables: {boot: bool, reseau: bool, batterie: bool}
+      then:
+        - lambda: |-
+            id(boot_button).publish_state(boot);
+            id(thread_link).publish_state(reseau);
+            id(battery_low) = batterie;
+            id(panne) = batterie;
+globals:
+  - {id: panne, type: bool, initial_value: "false"}
+substitutions:
+  led_search_s: "6"
+output:
+  - platform: template
+    id: led
+    type: binary
+    write_action:
+      - lambda: |-
+          static bool avant = false;
+          if (state != avant) printf("LED %d %u\n", (int) state, (unsigned) millis());
+          avant = state;
+          fflush(stdout);
+binary_sensor:
+  - {platform: template, id: boot_button}
+  - {platform: template, id: thread_link}
 script:
   - id: pulse
     parameters:
       door: int
     then:
       - lambda: |-
+          if (id(panne)) return;
           id(rf_ok) = true;
+          delay(200);  // l'emission bloque
           printf("EMISSION %d\n", (int) door);
           fflush(stdout);
 switch:
-  - {platform: template, name: Mode mise à jour, optimistic: true}
+  - {platform: template, id: update_mode, name: Mode mise à jour, optimistic: true}
 button:  # l'ancien bouton, pour montrer le defaut
   - platform: template
     name: Ancien bouton

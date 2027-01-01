@@ -33,13 +33,16 @@ Limites :
 
 Contraintes du projet : piste et isolement mini 0,15 mm, via mini 0,5 / 0,3 mm (0,6 / 0,3 utilisé), cuivre-bord 0,3 mm, trou-trou 0,25 mm. Règles RF dans `garage-gateway.kicad_dru`.
 
+Entre trous de **pastilles**, la règle monte à 0,45 mm, limite publiée par [JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) (« Pad Hole-to-Hole Spacing ») et par [Seeed](https://support.seeed.cc/portal/en/kb/articles/fusion-pcb-specification) (« Plated through-holes »), pages lues le 1er janvier 2027. Les trois trous sous U1 sont à 0,50 mm bord à bord. En dessous de 0,45 mm, l'export s'arrête. La règle ne contrôle que les trous ronds : les fentes de J1 restent à vérifier dans l'analyse DFM du fabricant.
+
 ## Liste de contrôle avant commande
 
 - [ ] ERC et DRC relancés après toute modification (touche `B` pour remplir les zones avant)
 - [ ] Zones d'antenne vides de cuivre sur les deux faces
 - [ ] Empreinte imprimée à l'échelle 1:1 et **pièces réelles posées dessus**, surtout U1, J1, Y1 et J2
 - [ ] Module U1 en stock, polarité de la batterie vérifiée
-- [ ] Gerbers relus dans GerbView ou l'aperçu JLCPCB : contour, trous, masque
+- [ ] Gerbers relus dans GerbView ou l'aperçu JLCPCB : contour, trous, masque, « rev B.1 » au dos
+- [ ] Analyse DFM du fabricant sans alerte sur les trous de U1 et de J1, ni sur le sens de D1 et D2 (« K » = cathode, broche 1)
 
 ## Contrôles automatiques
 
@@ -73,6 +76,10 @@ Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pât
 Une carte déjà commandée nue n'est pas concernée. Pour un assemblage déjà commandé avec le premier ZIP, prévenir le fabricant : la pâte refondue sur U1 gênerait la pose du module.
 
 ## Commande
+
+Carte à fabriquer : **rev B.1**, marquée au dos.
+
+**N'équiper et ne mettre en service qu'une seule carte** avant les [mesures du premier exemplaire](F-mesures-prototype.md#premier-exemplaire). Le minimum de commande est de 5 : garder les autres de côté et ne rien recommander d'ici là.
 
 Valable chez JLCPCB et Seeed Fusion, avec les mêmes Gerbers (voir [Export](#export) pour choisir le ZIP).
 
@@ -139,29 +146,32 @@ Ne pas échanger les CPL : celui de JLCPCB contient des rotations propres à sa 
 ## Assemblage et première mise sous tension
 
 1. Pâte au pochoir (Sn63Pb37 ou SAC305), en masquant R18 qui reste vide. Pièces basses à l'air chaud : passifs, SOT-23, J1. Pour J1, contrôler les ponts à la loupe.
-2. U1 : aligner, fixer deux coins au fer, souder les demi-trous. Pastille centrale : pâte + air chaud, ou chauffe par les 3 trous au dos.
-3. Y1, SW1, SW2, puis J2 au fer. **R18, J3 et J4 restent vides.**
-4. **Sans batterie** : pas de court-circuit entre VBUS, VBAT, 3V3 et GND.
-5. **USB débranché**, alimentation de labo sur J2 à 3,7 V, limite 50 mA : 3,3 V sur C4. Avec l'USB, le chargeur injecterait son courant dans l'alimentation de labo.
+2. Y1, SW1, SW2, puis J2 au fer. **U1 attend l'étape 5. R18, J3 et J4 restent vides.**
+3. **À froid, USB et batterie débranchés**, multimètre en continuité : aucun court-circuit entre VBUS, VBAT, 3V3 et GND, pris deux à deux. Un bip bref vient d'un condensateur qui se charge. Bip continu : ne pas alimenter, chercher le pont à la loupe et le retirer.
+4. **Sans U1, USB débranché**, alimentation de labo sur J2, 3,7 V, limite 50 mA. Avec l'USB, le chargeur injecterait son courant dans l'alimentation de labo.
+   - Attendu : environ 3,3 V sur C4 (3,2 à 3,4 V), courant proche de 0 une fois les condensateurs chargés.
+   - Limite de courant atteinte, pièce chaude ou autre tension : couper aussitôt, **ne pas souder U1**. Vérifier la polarité sur J2, puis U3, C3 et C4.
+   - Mesure bonne : couper, débrancher l'alimentation, attendre **moins de 0,1 V sur C4**. Si la tension reste, décharger C4 par une résistance de 1 kΩ, pas par un court-circuit.
+5. U1 : aligner, fixer deux coins au fer, souder les demi-trous. Pastille centrale : pâte + air chaud, ou chauffe par les 3 trous au dos. Refaire ensuite l'étape 3, puis l'étape 4 avec une limite de 200 mA (156 mA consommés au plus, calculés).
 6. Retirer l'alimentation de labo. Batterie, polarité vérifiée.
 7. USB : LED de charge allumée, l'ESP32-H2 apparaît comme « USB JTAG/serial ». Sinon, maintenir BOOT, appuyer sur RESET, relâcher BOOT. 4,20 V en fin de charge.
 8. [Mesures sur prototype](F-mesures-prototype.md).
 
 ### Vidéos par étape
 
-Avec un assemblage partiel par le fabricant, il reste U1 et J2 à souder, puis les étapes 4 à 8. S'entraîner d'abord sur une carte d'essai.
+Avec un assemblage partiel par le fabricant, il reste U1 et J2 à souder : suivre les étapes 2 à 8. S'entraîner d'abord sur une carte d'essai.
 
 <!-- videos:assemblage:debut (généré, modifier docs/training/videos.yaml) -->
 
 | Étape | Vidéos |
 |---|---|
 | Avant de commencer | [Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11) : les bases<br>[How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47) : le geste, en 4 minutes |
-| 2 – bords de U1 | [SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32) : les bords de U1<br>[Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24) : ESP32-WROOM au fer, puis contrôle à la loupe<br>À lire : [SparkFun : souder des demi-trous](https://learn.sparkfun.com/tutorials/how-to-solder-castellated-mounting-holes/all) |
-| 2 – pastille centrale de U1 | [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) (Kaamos Tech, EN, 19:13) : le dessous de U1<br>[How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) \| Digi-Key Electronics](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) (DigiKey, EN, 13:29) : air chaud |
-| 3 – J2 | [How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47) : le geste, en 4 minutes<br>[SDG #066 Solder Through-hole Components - Soldering Techniques #02](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=26s) (SDG Electronics, EN, 4:50) : retrait de ponts compris<br>À lire : [SparkFun : souder du traversant](https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering/all) |
-| 3 – retirer un pont | [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12) : retirer un pont<br>[Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys&t=369s) (Olivier Becker, FR, 9:44) : pompe et tresse |
-| 4 – courts-circuits | [Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, 1:41) : la liste de contrôle, en 90 secondes<br>[Comment savoir si un circuit intégré est MORT (sans datasheet !)](https://www.youtube.com/watch?v=EthBylwEhdI&t=286s) (TronicsHack, FR, 13:06) : réglage du multimètre |
-| 5 – mise sous tension | [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38) : première mise sous tension<br>[Cyrob : Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0&t=183s) (Philippe Demerliac, FR, 10:46) : régler la limite de courant<br>À lire : [Altium : première mise sous tension (article de la vidéo)](https://resources.altium.com/p/expert-tips-safely-powering-your-new-pcb-first-time) |
+| 2 – J2 | [How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47) : le geste, en 4 minutes<br>[SDG #066 Solder Through-hole Components - Soldering Techniques #02](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=26s) (SDG Electronics, EN, 4:50) : retrait de ponts compris<br>À lire : [SparkFun : souder du traversant](https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering/all) |
+| 3 – courts-circuits | [Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, 1:41) : la liste de contrôle, en 90 secondes<br>[Comment savoir si un circuit intégré est MORT (sans datasheet !)](https://www.youtube.com/watch?v=EthBylwEhdI&t=286s) (TronicsHack, FR, 13:06) : réglage du multimètre |
+| 4 – mise sous tension | [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38) : première mise sous tension<br>[Cyrob : Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0&t=183s) (Philippe Demerliac, FR, 10:46) : régler la limite de courant<br>À lire : [Altium : première mise sous tension (article de la vidéo)](https://resources.altium.com/p/expert-tips-safely-powering-your-new-pcb-first-time) |
+| 5 – bords de U1 | [SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32) : les bords de U1<br>[Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24) : ESP32-WROOM au fer, puis contrôle à la loupe<br>À lire : [SparkFun : souder des demi-trous](https://learn.sparkfun.com/tutorials/how-to-solder-castellated-mounting-holes/all) |
+| 5 – pastille centrale de U1 | [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) (Kaamos Tech, EN, 19:13) : le dessous de U1<br>[How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) \| Digi-Key Electronics](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) (DigiKey, EN, 13:29) : air chaud |
+| 5 – retirer un pont | [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12) : retirer un pont<br>[Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys&t=369s) (Olivier Becker, FR, 9:44) : pompe et tresse |
 | 6 – batterie | [Reversing the Polarity on LiPo Battery JST Connectors](https://www.youtube.com/watch?v=hyN3iTemDf4&t=14s) (PTSolns, EN, 6:07) : si la fiche est inversée<br>[DIY LiPo Charge/Protect/5V Boost Circuit](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) (GreatScott!, EN, 11:31) : rôle des circuits de charge et de protection |
 
 *Vidéos non visionnées. Transcription lue : 14 sur 15. Les autres passages viennent des chapitres YouTube.*

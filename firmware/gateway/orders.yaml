@@ -49,4 +49,5 @@ api:
                     - api.respond: {success: false, error_message: "aucune emission, voir le journal de la carte"}
             else:
               - logger.log: {level: WARN, tag: came, format: "Ordre refuse : trop ancien ou ticket deja utilise"}
+              - script.execute: {id: led_once, motif: !lambda "return LED_REFUSED;"}
               - api.respond: {success: false, error_message: "ordre trop ancien, porte non commandee"}
