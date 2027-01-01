@@ -67,7 +67,7 @@ Rien ne garantit encore que les fils se rangent sans être pincés ni tirés, qu
 - **Pas contrôlé** : les deux fils ensemble, leur mouvement pendant la descente de la carte, la fermeture et l'ouverture, ni l'effort sur la fiche et la batterie.
 - Le rayon de 3,9 mm (3 fois le diamètre) est une hypothèse, à comparer au câble acheté.
 
-Seul un essai avec un vrai câble permettra de choisir la longueur. Le boîtier reste inchangé d'ici là.
+Seul un essai avec un vrai câble permettra de choisir la longueur : [gabarit à imprimer et protocole](../boitier/gabarit-fils/README.md). Le boîtier reste inchangé d'ici là.
 
 Hypothèses des efforts : PETG imprimé de 1500 à 2100 MPa, frottement de 0,3, parois parfaites. La force réelle peut facilement varier du simple au double.
 

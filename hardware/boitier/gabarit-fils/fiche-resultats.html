@@ -1,0 +1,20 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Fiche de résultats – rangement des fils</title>
+<style>@page{size:A4 landscape;margin:9mm}*{box-sizing:border-box}body{font:9pt/1.25 "DejaVu Sans",Arial,sans-serif;color:#111;margin:0}
+h1{font-size:15pt;margin:0 0 4pt;color:#0b6b45}p{margin:3pt 0}table{border-collapse:collapse;width:99.7%;margin:5pt 0}td,th{border:.7pt solid #777;padding:2pt 4pt;text-align:center;height:17pt}
+th{background:#e7f0eb}.g td{text-align:left;width:25%}.g{margin-bottom:6pt}h2{font-size:11pt;margin:7pt 0 2pt;color:#0b6b45}.saut{break-before:page}</style>
+<body><div id="a"></div><script>
+const L=[75,85,90,100,120,140],C=['C1 Branche','C2 Descend','C3 Couvercle','C4 Gaine','C5 Courbure','C6 Traction','C7 Zone radio','C8 Ouverture'],v='<td></td>';
+const tete='<tr><th>Fil (mm)</th><th>Essai</th>'+C.map(c=>`<th>${c}</th>`).join('')+'<th>Jeu couvercle (mm)</th><th style="width:20%">Remarque, n° de photo</th></tr>';
+const ligne=(l,n)=>`<tr><td>${l}</td><td>${n}</td>${v.repeat(10)}</tr>`;
+const bloc=ls=>'<table>'+tete+ls.map(l=>[1,2,3,4,5].map(n=>ligne(l,n)).join('')).join('')+'</table>';
+const tab=(n)=>'<table>'+tete+Array.from({length:n},(_,i)=>ligne('',i+1)).join('')+'</table>';
+document.getElementById('a').innerHTML=`<h1>Rangement des fils de batterie : fiche de résultats</h1>
+<p>Mettre ✓ ou ✗. Critères et méthode : README.md du gabarit. <b>Fausse batterie seulement, rien sous tension.</b></p>
+<table class="g"><tr><td>Date :</td><td>Opérateur (initiales) :</td><td>Version (commit) :</td><td>Plastique, buse, couche :</td></tr>
+<tr><td>Câble (référence, gaine) :</td><td>Diamètre d’un fil mesuré (mm) :</td><td>Diamètre de la pige mesuré (mm) :</td><td>Cotes de la fausse batterie (mm) :</td></tr>
+<tr><td>Contrôle des cotes : carte 62,0 × 50,0 →</td><td>Poche, largeur 17,0 →</td><td>Témoin sans fils, jeu aux 4 coins (mm) :</td><td>Sortie des fils : ☐ normale &nbsp; ☐ retournée</td></tr></table>
+${bloc(L.slice(0,3))}<div class="saut"></div>${bloc(L.slice(3))}
+<h2>Batterie retournée (fils de l’autre côté), longueur retenue</h2>${tab(5)}
+<div class="saut"></div><h2>Confirmation : 20 montages à la longueur retenue, dont 10 par une personne qui découvre</h2>${tab(20)}
+<h2>Conclusion</h2><table class="g"><tr><td>Longueurs à 5/5 :</td><td>Longueur retenue :</td><td>Confirmation : &nbsp;&nbsp;&nbsp; / 20</td><td>Boîtier à modifier ? ☐ non ☐ oui, pourquoi :</td></tr></table>`;
+</script></body></html>
