@@ -49,7 +49,7 @@ Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fourn
 
 | | Pièce | À respecter |
 |---|---|---|
-| ☐ | **LiPo 1S 3,7 V, 500 mAh ou plus** (1000 mAh : 6 à 9 mois, estimation) | **Circuit de protection intégré**, fiche JST-PH 2 mm. Pas de LiFePO4 |
+| ☐ | **LiPo 1S 3,7 V, 500 mAh ou plus** (1000 mAh : 5 à 7 mois, [estimation](hardware/docs/H-lipo-ou-aaa.md)) | **Circuit de protection intégré**, fiche JST-PH 2 mm. Pas de LiFePO4 |
 | ☐ | Chargeur USB 5 V et câble USB-C **avec données** | Le câble sert aussi à charger le firmware |
 
 **Vérifier la polarité au multimètre avant de brancher** : elle n'est pas normalisée. Sur la carte, le + est la broche 1 de J2, marquée « + ».

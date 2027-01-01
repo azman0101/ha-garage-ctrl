@@ -50,7 +50,7 @@ jobs:
           tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
           tri test_radio 'firmware/came-test/[^/]+$'
           tri passerelle '(home-assistant/|firmware/(gateway/[^/]+$|came-test/came\.h$))'
-          tri simulations 'hardware/sim/'
+          tri simulations 'hardware/(sim/|docs/[AH]-)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
 
@@ -157,6 +157,7 @@ jobs:
       - run: python3 hardware/sim/check_sims.py
       - run: python3 hardware/sim/check_ldo.py
       - run: python3 hardware/sim/pi_antenne.py
+      - run: python3 hardware/sim/autonomie.py --verifier
 
   boitier:
     name: Boîtier

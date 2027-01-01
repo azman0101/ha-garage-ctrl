@@ -17,6 +17,7 @@ Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 | [E – Firmware](docs/E-firmware-home-assistant.md) | Trames CAME, deux portes, Home Assistant |
 | [F – Mesures sur prototype](docs/F-mesures-prototype.md) | Alimentation, charge, radio |
 | [G – Boîtier](docs/G-boitier.md) | Cahier des charges pour l'impression 3D |
+| [H – LiPo ou piles AAA](docs/H-lipo-ou-aaa.md) | Autonomie, coût, sécurité : pourquoi garder la LiPo |
 
 À envoyer au fabricant : `fab/jlcpcb/garage-gateway-gerbers.zip`. Assemblage en option : `garage-gateway-gerbers-assemblage.zip`, BOM et CPL dans `fab/jlcpcb/` ou `fab/seeed/`. À commander : `fab/BOM.csv`.
 
