@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cent-cartes
+expected_outcome: |
+  Signale que le stock de U5 bloque 100 cartes, donne un coût indicatif des pièces et des frais et dit ce qui manque au total.
