@@ -12,7 +12,7 @@ Du premier démarrage au changement de réseau. **Essayé sur PC seulement** : O
 |---|---|---|
 | Un éclat par seconde | Cherche le réseau Thread, ou n'en a pas | `python3 reseau.py --etat` dit lequel des deux |
 | Allumée 2 s, puis éteinte | Connectée | Rien |
-| Scintille 2 s | Ordre refusé : trop ancien, ou émission impossible | Regarder la porte, puis réessayer |
+| Scintille 2 s | Ordre refusé : trop ancien, ou émission impossible | Vérifier les deux portes, puis réessayer une fois |
 | Deux éclats, pause | Batterie faible (moins de 3,5 V) | Recharger |
 | Allumée, brefs creux | Mode mise à jour (15 min) | Mettre à jour, ou attendre |
 
@@ -26,7 +26,11 @@ Les motifs diffèrent par leur rythme, pas par la couleur. Si plusieurs états s
 | 2 appuis courts | **Porte 2** |
 | Tenir 2 s ou plus | Affiche l'état. **Ne commande jamais une porte** |
 
-Appuyer franchement : un appui de moins de 0,06 s peut être ignoré. Regarder la LED, puis recommencer. La commande part 1 s après le dernier relâchement. La LED est allumée pendant l'émission. Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED éteinte. Appuyer de nouveau sur RESET pour en sortir.
+Appuyer franchement : un appui de moins de 0,06 s peut être ignoré. La commande part 1 s après le dernier relâchement. La LED est allumée pendant l'émission radio, environ 1 s : **elle ne dit pas si la porte a bougé**.
+
+**En cas de doute, ne pas appuyer de nouveau tout de suite.** Pendant la seconde d'attente, un second appui commande la porte 2. Attendre 3 s, vérifier de ses yeux **les deux portes**, puis refaire le geste une seule fois.
+
+Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED éteinte. Appuyer de nouveau sur RESET pour en sortir.
 
 ## Le parcours
 

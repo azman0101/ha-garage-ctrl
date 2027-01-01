@@ -87,7 +87,7 @@ homeassistant:
 
 ## Apprendre aux moteurs
 
-Suivre l'[essai 5](../../docs/essais/5-portes.md) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
+Suivre l'[essai 5](../../docs/essais/5-portes.md) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. [En cas de doute](../../docs/utilisation/README.md#le-bouton-boot), ne pas appuyer de nouveau tout de suite. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
 
 Actions dans Home Assistant (Outils de développement) :
 
@@ -99,7 +99,7 @@ Actions dans Home Assistant (Outils de développement) :
 ## Utiliser
 
 - Latence attendue : 2 à 3 s, deux allers-retours avec un réveil Thread chaque seconde (non mesurée).
-- **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Délai réglable : `order_max_age_ms` dans [`orders.yaml`](orders.yaml). Regarder la porte avant de réessayer.
+- **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Ne pas augmenter ce délai (`order_max_age_ms` dans [`orders.yaml`](orders.yaml)) pour cacher un réseau lent : il empêche une porte de bouger en retard. Vérifier les deux portes avant de réessayer.
 - Dans une automatisation, appuyer sur les boutons « Porte 1 » et « Porte 2 ». Ne pas appeler `door_press` directement avec un `elapsed_ms` inventé : la carte ne pourrait plus voir le retard.
 - Mise à jour sans fil : activer « Mode mise à jour » (15 min), puis `esphome run`.
 - Carte définitive : émission refusée sous 3,4 V sur batterie, puis veille profonde avec un nouvel essai chaque heure.

@@ -45,6 +45,22 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 
 Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revoir U3 ou le chemin d'alimentation avant toute autre fabrication.
 
+## Réveil Thread : 1 s ou 3 s
+
+**Le réglage de référence est 1 s.** Cet essai facultatif dit si 3 s économise vraiment la batterie, sans faire refuser d'ordres ([pourquoi ce risque](H-lipo-ou-aaa.md#réveil-thread-à-3-s--une-expérience)). Le montage d'essai suffit pour les délais et les refus, **émetteur débranché**. Le courant se mesure sur la carte rev B.1.
+
+1. Faire tout l'essai à 1 s, puis à 3 s. En local, changer les deux `1s` de `common.yaml` : `poll_period` et la fin du mode mise à jour. Garder la limite de 5 s.
+2. Courant : batterie seule, USB débranché, au repos, 10 min.
+3. Ordres : 60 par réglage, depuis un script Home Assistant qui reprend les deux actions de « Porte 1 ». Les espacer de 10 s, plus 0 à 3 s au hasard, pour tomber à tous les moments du cycle. Fermer le journal sans fil : ses messages changent les réveils.
+4. Pour chaque ordre, noter la durée jusqu'au ticket, la durée totale et le refus éventuel. La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'attente du premier réveil. La durée totale comprend environ 1 s d'émission.
+
+| Réveil | Courant moyen | Durée totale, médiane et maximum | Refus, ticket reçu en moins de 1 s | Refus, 1 à 2 s | Refus, plus de 2 s | Refus / 60 |
+|---|---|---|---|---|---|---|
+| 1 s | | | | | | |
+| 3 s | | | | | | |
+
+**Au moindre refus à 3 s, garder 1 s.** Aucun refus sur 60 laisse encore possible un taux d'environ 5 %.
+
 ## Radio 433,92 MHz
 
 | Essai | À relever | Attendu |

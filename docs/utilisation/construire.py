@@ -14,7 +14,7 @@ LED = ICI.parents[1]/'firmware/gateway/led.h'
 LIGNES = [  # motif, ce qu'on voit, sens, action
     ('LED_OK', 'Allumée 2 s', 'Connectée', 'Rien à faire.'),
     ('LED_SEARCH', 'Un éclat par seconde', 'Cherche le réseau Thread, ou n’en a pas', 'Vérifier le routeur Thread. Sinon : <b>reseau.py</b>'),
-    ('LED_REFUSED', 'Scintille 2 s', 'Ordre refusé', 'Regarder la porte, puis réessayer.'),
+    ('LED_REFUSED', 'Scintille 2 s', 'Ordre refusé', 'Vérifier les deux portes, puis réessayer une fois.'),
     ('LED_BATTERY', 'Deux éclats, pause', 'Batterie faible', 'Brancher l’USB.'),
     ('LED_UPDATE', 'Allumée, brefs creux', 'Mise à jour possible (15 min)', 'Rien à faire.'),
 ]
@@ -54,9 +54,10 @@ def page():
     return f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Aide-mémoire de la passerelle</title><style>{CSS}</style>
 <h1>Passerelle de garage : aide-mémoire</h1>
 <h2>Bouton BOOT</h2><table class="b"><tr><td>1 appui court</td><td>Porte 1. Part 1 s après</td></tr><tr><td>2 appuis courts</td><td>Porte 2. Part 1 s après</td></tr>
-<tr><td>Tenir 2 s ou plus</td><td>Affiche l’état sur la LED. Ne commande aucune porte</td></tr></table>
+<tr><td>Tenir 2 s ou plus</td><td>Affiche l’état sur la LED. Ne commande aucune porte</td></tr>
+<tr><td>Un doute ?</td><td><b>Ne pas appuyer de nouveau.</b> Attendre 3 s et vérifier les deux portes. Ensuite seulement, refaire le geste une fois</td></tr></table>
 <h2>LED de statut</h2><p>Éteinte en usage normal : tenir BOOT 2 s pour l’interroger. Les frises montrent 4 secondes, en rouge quand elle est allumée.</p>
-<table><tr><th>Rythme</th><th>On voit</th><th>Sens</th><th>À faire</th></tr>{motifs}</table><p class="n">L’autre LED, près de la fiche de batterie, reste allumée pendant la charge. Pendant un appui court sur BOOT, la LED de statut s’allume le temps de l’émission.</p>
+<table><tr><th>Rythme</th><th>On voit</th><th>Sens</th><th>À faire</th></tr>{motifs}</table><p class="n">L’autre LED, près de la fiche de batterie, reste allumée pendant la charge. Pendant un appui court sur BOOT, la LED de statut s’allume le temps de l’émission. Elle ne dit pas si la porte a bougé.</p>
 <h2>Changer de réseau Thread</h2><p>Brancher la carte à un ordinateur, prise USB native, puis lancer <b>python3 reseau.py</b> dans <b>firmware/gateway</b>. Coller le code donné par Home Assistant : Paramètres, Appareils et services, Thread. Les codes des portes sont gardés.</p>
 <h2>Rien ne répond</h2><table class="b"><tr><td>Aucune lumière en tenant BOOT</td><td>Batterie vide : brancher l’USB, attendre 10 min</td></tr>
 <tr><td>Connectée, mais boutons grisés</td><td>Vérifier Home Assistant</td></tr><tr><td>Ordre parti, porte immobile</td><td>Regarder le moteur et la portée. La carte ne sait pas si la porte a bougé</td></tr></table>
