@@ -1,13 +1,12 @@
 # Liste d'achats
 
-Pour débuter sans matériel, à part des tournevis et un fer à souder. Livraison en France, prix TTC en euros.
+Pour débuter sans matériel, à part des tournevis et [un fer à souder](#ton-fer-à-souder--à-garder). Livraison en France, prix TTC en euros.
 
 **Prix relevés le 1er janvier 2027** sur la page du vendeur. « À vérifier » : page illisible ou prix non trouvé, donc **hors des totaux**. Rien n'est commandé, ni essayé.
 
 | Panier | Quand | Total vérifié | Reste à chiffrer |
 |---|---|---|---|
-| [1. Maintenant](#panier-1--maintenant) | Essais 1 à 5, entraînement | **311,55 €**, port compris | La carte ESP32-H2, et le routeur Thread si tu ne l'as pas |
-| [Fer neuf](#et-ton-fer-à-souder-) | Seulement si le tien ne convient pas | + **103,60 €** | |
+| [1. Maintenant](#panier-1--maintenant) | Essais 1 à 5, entraînement | **305,60 €**, port compris | La carte ESP32-H2, et le routeur Thread si tu ne l'as pas |
 | [2. À la commande des cartes](#panier-2--à-la-commande-des-cartes) | Souder U1 et J2, mettre sous tension, fermer le boîtier | **162,75 €**, port compris | U1, J2, vis en nylon |
 | [3. Facultatif, ou à emprunter](#panier-3--facultatif-ou-à-emprunter) | Matériel cher, peu utilisé | **274,00 €** si tout est acheté, sans le port | Flipper, bladeRF, PPK2, NanoVNA |
 
@@ -20,7 +19,6 @@ Presque tout vient de **GoTronic** (France) : stock et prix affichés. Port : 5,
 | **Sécurité** | | | | | | |
 | [Lunettes 48036](https://www.gotronic.fr/art-lunettes-de-securite-48036.htm) | EN166, se portent sur des lunettes de vue | [48035](https://www.gotronic.fr/art-lunettes-de-securite-48035.htm), 2,50 € | Yeux : flux, pattes coupées | 1 | 2,90 | 2,90 |
 | [Tapis silicone AS19](https://www.gotronic.fr/art-tapis-de-soudage-en-silicone-as19-32463.htm), 35 × 25 cm | Annoncé pour 500 °C et antistatique | AS11, 45 × 30 cm, 18,50 € | Table, carte | 1 | 9,90 | 9,90 |
-| [Support de fer RF51207](https://www.gotronic.fr/art-support-de-fer-rf300-7391.htm) | Le fer chaud ne roule pas. Inutile avec un fer neuf, livré avec le sien | ST77, 19,20 € | Brûlures, incendie | 1 | 5,95 | 5,95 |
 | **Soudure** | | | | | | |
 | [Étain sans plomb ESP003](https://www.gotronic.fr/art-soudure-esp003-100-7474.htm), 0,5 mm, 100 g | Assez fin pour les bords de U1, assez gros pour J2 | ESP007, 0,7 mm, 19,50 € | [Antenne de l'essai 1](../essais/1-montage.md#matériel), [J2 et U1](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension) | 1 | 19,50 | 19,50 |
 | [Flux sans nettoyage MOB39](https://www.gotronic.fr/art-flux-sans-nettoyage-mob39.htm), 5 cc | Ses restes n'attaquent pas la carte. L'aiguille est à part : poser avec un cure-dent | FLUX10, 5,90 €, avec aiguille, mais pas annoncé « sans nettoyage » | U1, tresse | 1 | 10,40 | 10,40 |
@@ -50,7 +48,7 @@ Presque tout vient de **GoTronic** (France) : stock et prix affichés. Port : 5,
 | GoTronic | Offert dès 120 € en point relais | | | 1 | 0,00 | 0,00 |
 | Jeulin | Livraison sous 8 jours | | | 1 | 12,50 | 12,50 |
 
-**Total du panier 1 : 311,55 €**
+**Total du panier 1 : 305,60 €**
 
 - **Port de Mouser** : à vérifier. Pour une seule petite carte, il peut dépasser son prix. Mieux vaut la commander avec U1 et J2 si Mouser les a.
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre et photos de près), règle, cutter, ruban adhésif, 3 piles AAA.
@@ -62,27 +60,27 @@ Dans l'Union européenne, l'étain contenant 0,3 % de plomb ou plus **ne peut pa
 
 **Fumées** : elles viennent du flux. Fenêtre ouverte, petit ventilateur sur le côté, visage jamais au-dessus. Se laver les mains. Sans fenêtre, prendre l'extracteur du panier 3.
 
-### Et ton fer à souder ?
+### Ton fer à souder : à garder
 
-**Le garder s'il remplit tout** :
+Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à acheter. D'après [le fabricant](https://hototools.com/products/snapbloq-a06-cordless-soldering-iron) et les fiches des vendeurs, sans essai de ma part :
 
-| Critère | Comment le voir |
+| Critère | Ce fer | |
+|---|---|---|
+| Réglage jusqu'à 350 °C | 93 à 449 °C, écran | ✓ |
+| 50 W ou plus | 60 W sur batterie, 140 W branché | ✓ |
+| Pannes utiles, encore vendues | 3 pannes C245, un format courant | ✓ |
+| Support | Fourni, avec une éponge | ✓ |
+| Panne reliée à la terre | Pas de fiche secteur, donc pas de terre | **Souder sur batterie, câble USB-C débranché** |
+
+Sur batterie, le fer n'a aucun lien avec le secteur : rien ne peut en remonter vers U1. Le bracelet et le tapis antistatiques restent nécessaires. Batterie pleine avant de commencer.
+
+| Panne fournie | Usage |
 |---|---|
-| Température réglable jusqu'à 350 °C au moins | Molette ou écran gradué en °C. Un fer sans réglage ne convient pas |
-| 50 W ou plus | Étiquette. En dessous, la masse de U1 refroidit la panne |
-| Panne plate ou biseautée de 2 à 3 mm, et une fine de 1 mm, encore vendues | Modèle gravé sur le manche |
-| Panne reliée à la terre | Fiche secteur à trois contacts, et, **fer débranché et froid**, quelques ohms au plus entre la panne et la terre de la fiche |
-| Panne qui prend l'étain | Un peu d'étain y reste brillant |
+| **C245-KU**, couteau | Bords de U1, retrait d'un pont à la tresse |
+| **C245-C2**, biseau | J2, antenne de l'essai 1 |
+| **C245-B**, pointe | Les 3 trous au dos de U1, petites pièces du kit |
 
-Sinon :
-
-| Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
-|---|---|---|---|---|---|---|
-| [Station ZD916](https://www.gotronic.fr/art-station-numerique-zd916-7311.htm), 60-130 W | Conçue pour le sans-plomb, 160 à 480 °C, support compris. Terre de la panne non précisée : à contrôler | ZD937, 48 W, 73,80 € : un peu faible pour la masse de U1 | Toutes les soudures | 1 | 98,90 | 98,90 |
-| [Panne plate 2,5 mm](https://www.gotronic.fr/art-panne-plate-2-5-mm-zd-2-5-7376.htm) | Porte la chaleur sur les bords de U1 et J2 | 3,0 mm, 2,40 € | [Étapes 2 et 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension) | 1 | 2,30 | 2,30 |
-| [Panne 1,0 mm](https://www.gotronic.fr/art-panne-1-0-mm-zd-1-0-7373.htm) | Entre dans les trous du dos | 0,4 mm, 2,40 € : trop fine pour chauffer | [Pastille centrale](#pastille-centrale-de-u1--le-fer-par-le-dos) | 1 | 2,40 | 2,40 |
-
-**Total du fer neuf : 103,60 €** (retirer alors le support RF51207)
+Commencer à 350 °C. Essayer les trois sur le kit d'initiation, surtout la pointe dans des trous : si l'étain ne fond pas en 3 s, prendre le biseau.
 
 ## Panier 2 : à la commande des cartes
 
@@ -123,7 +121,7 @@ Sinon :
 | Risque | Chauffe trop brève : l'étain ne descend pas | Petites pièces voisines soufflées ou dessoudées, module trop chauffé |
 | Contrôle | On voit l'étain mouiller les trous | Presque rien n'est visible |
 
-**Retenu : le fer par le dos.** C'est le geste déjà montré dans l'atelier vidéo, et il ne demande aucun achat. Un peu de flux dans les trous, panne de 1 mm, puis de l'étain jusqu'à ce qu'il mouille les trois trous. Cette méthode n'a pas encore été faite sur la carte.
+**Retenu : le fer par le dos.** C'est le geste déjà montré dans l'atelier vidéo, et il ne demande aucun achat. Un peu de flux dans les trous, panne pointue C245-B, puis de l'étain jusqu'à ce qu'il mouille les trois trous. Cette méthode n'a pas encore été faite sur la carte.
 
 ## Panier 3 : facultatif, ou à emprunter
 
@@ -136,7 +134,7 @@ Sinon :
 | [Nordic PPK2](https://www.nordicsemi.com/Products/Development-hardware/Power-Profiler-Kit-2) | Seul ici à mesurer la veille correctement : [détail](#courant-de-veille). Environ 92 € d'après une recherche | À emprunter | [Veille ≤ 180 µA](../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge) | 1 | à vérifier | |
 | NanoVNA | Accorde l'antenne. Seulement si la portée déçoit | À emprunter | [Réglage de l'antenne](../../hardware/docs/C-routage-rf-antenne.md#réglage) | 1 | à vérifier | |
 | [Extracteur de fumée](https://www.gotronic.fr/art-extracteur-de-fumee-49236.htm), charbon actif | Indispensable sans fenêtre, sinon confort | Fenêtre et ventilateur | Fumées | 1 | 54,50 | 54,50 |
-| [Station à air chaud VTSS230](https://www.gotronic.fr/art-station-a-air-chaud-et-fer-a-souder-vtss230-40237.htm), avec fer de 60 W | Dessouder U1 en cas d'erreur. Remplacerait aussi la ZD916, si tu n'as pas encore de fer | VTSS210, air seul, 94,00 € | [Réparer U1](../../hardware/docs/D-simulation-verification-fabrication.md#vidéos-par-étape) | 1 | 129,90 | 129,90 |
+| [Station à air chaud VTSS230](https://www.gotronic.fr/art-station-a-air-chaud-et-fer-a-souder-vtss230-40237.htm), avec fer de 60 W | Dessouder U1 en cas d'erreur. | VTSS210, air seul, 94,00 € | [Réparer U1](../../hardware/docs/D-simulation-verification-fabrication.md#vidéos-par-étape) | 1 | 129,90 | 129,90 |
 | [Pied à coulisse PC150D](https://www.gotronic.fr/art-pied-a-coulisse-pc150d-7074.htm) | Le gabarit se juge à 0,1 mm | À emprunter | [Gabarit](../../hardware/boitier/gabarit-fils/README.md#préparer) | 1 | 29,80 | 29,80 |
 
 **Total du panier 3 : 274,00 €**

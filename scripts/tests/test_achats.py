@@ -30,7 +30,7 @@ def ancres(fichier):
 
 
 class Achats(unittest.TestCase):
-    PANIERS = ('## Panier 1', '### Et ton fer', '## Panier 2', '## Panier 3')
+    PANIERS = ('## Panier 1', '## Panier 2', '## Panier 3')
 
     def test_totaux(self):
         recap = TEXTE.split('## Panier 1')[0]
