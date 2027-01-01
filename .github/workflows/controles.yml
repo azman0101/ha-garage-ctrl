@@ -203,9 +203,27 @@ jobs:
       - run: python3 hardware/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
         run: GUIDE=1 python3 hardware/boitier/boitier.py && GUIDE=1 python3 hardware/boitier/verifier.py
-      - name: Boîtier galet
-        env: {FORME: galet}
-        run: python3 hardware/boitier/verifier.py && python3 hardware/boitier/montage.py && python3 hardware/boitier/lumiere.py && python3 hardware/boitier/ouverture.py
+
+  formes:
+    name: Boîtier ${{ matrix.forme }}
+    needs: changements
+    if: needs.changements.outputs.boitier == 'true'
+    strategy:
+      fail-fast: false
+      matrix: {forme: [galet, bloc, technique]}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env: {FORME: "${{ matrix.forme }}"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q cadquery==2.8.0 numpy==2.5.3
+      - run: python3 hardware/boitier/verifier.py
+      - run: python3 hardware/boitier/montage.py
+      - run: python3 hardware/boitier/lumiere.py
+      - run: python3 hardware/boitier/ouverture.py
 
   resistance:
     name: Résistance du boîtier ${{ matrix.forme }}
@@ -213,7 +231,7 @@ jobs:
     if: needs.changements.outputs.boitier == 'true'
     strategy:
       fail-fast: false
-      matrix: {forme: [actuel, galet]}
+      matrix: {forme: [actuel, galet, bloc, technique]}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

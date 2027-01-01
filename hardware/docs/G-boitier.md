@@ -113,17 +113,31 @@ Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://w
 
 **Résistance calculée** en 3D par éléments finis. La marge est le rapport entre la limite du plastique et la contrainte, à plat ou entre couches, selon le cas le plus défavorable. Il faut au moins 2. Contraintes lues en surface, là où elles sont les plus fortes.
 
-| Effort | Boîtier actuel, PETG / ASA | Galet, PETG / ASA |
-|---|---|---|
-| Fermer ou ouvrir, paroi du fond | × 3,3 / **× 1,9** | × 3,3 / **× 1,9** |
-| Fermer ou ouvrir, lèvre du couvercle | × 3,9 / × 2,3 | × 3,7 / × 2,1 |
-| Pousser 40 N sur la prise USB : pied des poteaux | × 7 / × 4 | × 7 / × 4 |
-| Appuyer 30 N au milieu du couvercle | × 3,6 / × 3,2 | × 7 / × 6 |
-| Appuyer sur BOOT | × 9 / × 7 | × 9 / × 7 |
+| Effort, PETG / ASA | Référence | Galet | Bloc | Technique |
+|---|---|---|---|---|
+| Fermer ou ouvrir, paroi du fond | × 3,3 / **× 1,9** | × 3,3 / **× 1,9** | × 3,2 / **× 1,8** | × 3,0 / **× 1,7** |
+| Fermer ou ouvrir, lèvre du couvercle | × 3,9 / × 2,3 | × 3,7 / × 2,1 | × 3,7 / × 2,1 | × 3,3 / **× 1,9** |
+| Appuyer 30 N (3 kg) au milieu du couvercle | × 3,6 / × 3,2 | × 7,9 / × 7,0 | × 3,8 / × 3,4 | × 3,5 / × 3,1 |
+| Appuyer sur BOOT | × 9,1 / × 7,6 | × 9,3 / × 7,8 | × 8,9 / × 7,5 | × 8,8 / × 7,4 |
+| Pousser 40 N (4 kg) sur la prise USB : pied des poteaux | × 7,2 / × 4,4 | × 7,2 / × 4,4 | × 7,2 / × 4,4 | × 7,2 / × 4,4 |
+
+**En PETG, les quatre formes tiennent** à tous ces efforts.
+
+**Voir chaque essai.** Plus le bleu est foncé, plus le plastique approche de sa limite. Les déformations sont grossies pour être visibles, du même facteur pour les quatre boîtiers.
+
+| Essai | Animation |
+|---|---|
+| [Fermer ou ouvrir : paroi du fond](../boitier/img/resistance-paroi.mp4) | [![Parois du fond écartées par les crochets](../boitier/img/resistance-paroi.jpg)](../boitier/img/resistance-paroi.mp4) |
+| [Fermer ou ouvrir : lèvre du couvercle](../boitier/img/resistance-levre.mp4) | [![Lèvre du couvercle poussée par les crochets](../boitier/img/resistance-levre.jpg)](../boitier/img/resistance-levre.mp4) |
+| [Appuyer au milieu du couvercle](../boitier/img/resistance-milieu.mp4) | [![Couvercles creusés par le pouce](../boitier/img/resistance-milieu.jpg)](../boitier/img/resistance-milieu.mp4) |
+| [Appuyer sur BOOT](../boitier/img/resistance-boot.mp4) | [![Languette BOOT pliée](../boitier/img/resistance-boot.jpg)](../boitier/img/resistance-boot.mp4) |
+| [Pousser sur la prise USB](../boitier/img/resistance-usb.mp4) | [![Plateau et poteaux de la carte sous la poussée](../boitier/img/resistance-usb.jpg)](../boitier/img/resistance-usb.mp4) |
+
+Le plateau est la même pièce dans les quatre boîtiers, d'où une seule vue pour l'USB. Pour refaire les animations : `hardware/boitier/resistance_animee.py`.
 
 - **Les poteaux de la carte ont une collerette** de 9 mm de diamètre et 1,5 mm de haut : le logement d'écrou traverse le plateau, et c'est elle qui relie le poteau au reste. Près de la vis H1, elle est rognée pour rester à 5 mm du cuivre de l'antenne.
 - **En ASA, ouvrir le boîtier rarement** : la marge des crochets passe sous 2.
-- **Le couvercle actuel est souple** : 30 N au milieu le creusent de 1,3 mm en PETG, contre 0,4 mm pour le galet. Le poussoir touche BOOT dès 12 N et le déclenche vers 90 N, soit la force de fermeture. Pour le galet : 37 N, puis plus de 200 N.
+- **Trois couvercles sont souples : référence, bloc et technique.** 30 N au milieu les creusent de 1,3 à 1,4 mm en PETG, contre 0,4 mm pour le galet. Le poussoir touche BOOT dès 12 N et le déclenche vers 90 N, soit la force de fermeture : appuyer sur les bords, jamais au milieu. Pour le galet : 37 N, puis plus de 200 N.
 - **Rien ne force en permanence sur les crochets** : une fois le boîtier fermé, il reste 0,25 mm de jeu autour d'eux. Le plastique n'a donc pas de raison de se détendre à cet endroit.
 
 **Limites du calcul :**
@@ -131,7 +145,7 @@ Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://w
 - Pièces supposées pleines, sans défaut, à température ambiante. Une impression creuse ou mal collée tient moins.
 - Calcul linéaire : les 90 N et 200 N sont des ordres de grandeur.
 - Un maillage plus fin change de moins de 10 % les marges des crochets et des poteaux.
-- **Pas simulé** : chute, vieillissement, échauffement pendant la charge, gonflement de la batterie. Les formes bloc et technique n'ont pas été calculées.
+- **Pas simulé** : chute, vieillissement, échauffement pendant la charge, gonflement de la batterie.
 
 ## Choisir la forme
 
@@ -145,19 +159,23 @@ Quatre formes, même intérieur, mêmes contrôles de collision, de radio et d'i
 | Bosse de J2 | Visible | Cachée par la façade | Cachée par la façade | Visible |
 | Teintes | Couvercle clair | Une seule, claire | Fond foncé, couvercle clair | Couvercle clair |
 | Prise USB | Ouverture simple | Renfoncement pour les grosses fiches | Renfoncement | Ouverture simple |
-| Résistance | Calculée | Calculée | **Non calculée** | **Non calculée** |
+| [Solidité en PETG](#matériau-et-résistance) | Suffisante, couvercle souple | Suffisante, couvercle rigide | Suffisante, couvercle souple | Suffisante, couvercle souple |
 | À surveiller à l'impression | Rien de particulier | Pont de 16 mm au-dessus de l'USB | Pont de 16 mm au-dessus de l'USB | Rien de particulier |
 | Patins de 10 mm | À coller sur le fond, plat | Quatre creux | Quatre creux | Quatre creux |
 | À prendre si | Tu vas au plus simple | Il reste visible sur une étagère | Tu veux deux couleurs | Ton imprimante laisse des traces : nervures et rainures les cachent |
 
 **Pourquoi le galet** : il se fait oublier, son couvercle clair laisse voir les LED et fléchit [trois fois moins](#matériau-et-résistance) que celui de la référence, et l'USB a un renfoncement. En contrepartie, il demande environ 40 % de plastique en plus. Son couvercle plus épais coûte un peu de lumière : 4,4 fois le seuil au pire pour la LED de statut, au lieu de 5,5.
 
-Fichiers du galet : [fond](../boitier/galet/fond.stl), [couvercle](../boitier/galet/couvercle.stl), [plateau](../boitier/galet/plateau.stl), [assemblage](../boitier/galet/boitier.step). Vues : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg). Le bloc et le technique se génèrent, dans `hardware/boitier/bloc/` ou `technique/` :
+**Fichiers prêts à imprimer :**
 
-```bash
-FORME=bloc python3 hardware/boitier/boitier.py        # ou FORME=technique
-FORME=bloc python3 hardware/boitier/verifier.py
-```
+| Forme | Fond | Couvercle | Plateau | Pour modifier |
+|---|---|---|---|---|
+| Référence | [fond](../boitier/fond.stl) | [couvercle](../boitier/couvercle.stl) | [plateau](../boitier/plateau.stl) | [assemblage](../boitier/boitier.step) |
+| **Galet** | [fond](../boitier/galet/fond.stl) | [couvercle](../boitier/galet/couvercle.stl) | [plateau](../boitier/galet/plateau.stl) | [assemblage](../boitier/galet/boitier.step) |
+| Bloc | [fond](../boitier/bloc/fond.stl) | [couvercle](../boitier/bloc/couvercle.stl) | [plateau](../boitier/bloc/plateau.stl) | [assemblage](../boitier/bloc/boitier.step) |
+| Technique | [fond](../boitier/technique/fond.stl) | [couvercle](../boitier/technique/couvercle.stl) | [plateau](../boitier/technique/plateau.stl) | [assemblage](../boitier/technique/boitier.step) |
+
+Vues du galet : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg). Après un changement de `boitier.py`, régénérer chaque forme : `FORME=bloc python3 hardware/boitier/boitier.py`.
 
 ## Mode d'emploi
 

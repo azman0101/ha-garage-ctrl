@@ -18,5 +18,3 @@ secrets.yaml
 *.cs16
 *.iq
 *.sub
-hardware/boitier/bloc/
-hardware/boitier/technique/
