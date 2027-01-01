@@ -40,7 +40,7 @@ Un mot mal prononcé se corrige dans `voix/pronunciation.json`, après écoute s
 
 ## Atelier de soudure dans le film
 
-Après la présentation de U1 et J2, le bouton **Voir directement l’atelier** permet de revoir douze séquences illustrées. Elles reprennent les neuf étapes du niveau 6. La voix dit le geste, l’écran garde le détail et les contrôles. Les instructions sont aussi disponibles en texte sous le lecteur. Cocher la pause entre les gestes pour avancer à son rythme.
+Après la présentation de U1 et J2, le bouton **Voir directement l’atelier** permet de revoir douze séquences illustrées. Elles reprennent les neuf étapes du niveau 6. **L'ordre du film est encore celui de la rev B**, avec U1 soudé avant le premier courant : pour monter la carte, suivre la page. La voix dit le geste, l’écran garde le détail et les contrôles. Les instructions sont aussi disponibles en texte sous le lecteur. Cocher la pause entre les gestes pour avancer à son rythme.
 
 Les vues de synthèse proviennent de Blender. La coupe animée de la soudure est un schéma pédagogique. Sa durée ne donne aucune consigne de chauffe. Les méthodes proposées restent à vérifier sur la carte réelle.
 

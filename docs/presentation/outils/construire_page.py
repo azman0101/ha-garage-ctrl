@@ -43,9 +43,10 @@ def chiffre(m):
     if not ok: E.append(f'« {att} » absent de {ref}')
     CITES.append((v,STAT[s][0],ref)); t=f'<small>{STAT[s][1]}</small>' if STAT[s][1] else ''
     return f'<a class="n {s}" href="{url(ref)}" title="Source : {SRC[k]} ({STAT[s][0]})">{v}{t}</a>'
+MOIS={12:'déc.',1:'janv.'}
 def commit(m):
     h,d=sp.run(['git','show','-s','--format=%h|%aI',m[1]],cwd=R,capture_output=True,text=True,check=True).stdout.strip().split('|'); d=datetime.fromisoformat(d).astimezone(ZoneInfo('Europe/Paris'))
-    return f'<a class="n" href="{GH}commit/{h}">{d.day} déc., {d:%H:%M}</a>'
+    return f'<a class="n" href="{GH}commit/{h}">{d.day} {MOIS[d.month]}, {d:%H:%M}</a>'
 VUS=[]
 def terme(m):
     mot,_,cle=m[1].partition('|'); cle=cle or mot
