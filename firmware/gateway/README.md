@@ -11,6 +11,7 @@ Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
 | `common.yaml`, `came_tx.h`, `came.h` | Partie commune |
 | `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
 | `led.yaml`, `led.h` | LED de statut et bouton BOOT |
+| `reactivite.yaml` | Réglage « Réactivité » : réveil Thread de 1 ou 2 s |
 | `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus après 5 s |
 | `board.h` | Veille et port USB de la carte |
 
@@ -98,7 +99,8 @@ Actions dans Home Assistant (Outils de développement) :
 
 ## Utiliser
 
-- Latence attendue : 2 à 3 s, deux allers-retours avec un réveil Thread chaque seconde (non mesurée).
+- **Délai attendu, non mesuré** : l'émission part 1 à 2 s après l'appui, et dure environ 1 s. Elle est donc terminée en 2 à 3 s.
+- **Réactivité** (page de l'appareil « Garage », Configuration) : « Normale (1 s) » ou « Économe (2 s) ». Avec 2 s, l'émission part en 2 à 4 s, pour [1,1 à 1,25 fois plus d'autonomie](../../hardware/docs/H-lipo-ou-aaa.md#réveil-thread--1-2-ou-3-s). Le choix est gardé après un redémarrage.
 - **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Ne pas augmenter ce délai (`order_max_age_ms` dans [`orders.yaml`](orders.yaml)) pour cacher un réseau lent : il empêche une porte de bouger en retard. Regarder les deux portes, et réessayer seulement si aucune n'a bougé.
 - Dans une automatisation, appuyer sur les boutons « Porte 1 » et « Porte 2 ». Ne pas appeler `door_press` directement avec un `elapsed_ms` inventé : la carte ne pourrait plus voir le retard.
 - Mise à jour sans fil : activer « Mode mise à jour » (15 min), puis `esphome run` ([étapes](../../docs/utilisation/README.md#mettre-à-jour)).

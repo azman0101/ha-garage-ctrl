@@ -50,7 +50,7 @@ La liste complète (empreinte KiCad, référence fabricant, code LCSC) est dans 
 | LED de statut, éteinte au repos | < 1 µA |
 | **Total** | **~280–540 µA**, soit **2 à 4 mois** sur 1000 mAh, pertes de la batterie comprises ([calcul](H-lipo-ou-aaa.md)) |
 
-La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. **Réglage de référence : un réveil Thread par seconde.** Avec un réveil toutes les 3 s, ce calcul donne 1,2 à 1,4 fois plus d'autonomie, mais des ordres valables pourraient être refusés : c'est [une expérience](H-lipo-ou-aaa.md#réveil-thread-à-3-s--une-expérience), pas un réglage validé.
+La carte reste en light sleep : en deep sleep (7 µA), elle ne reçoit pas d'ordre. **Réglage de référence : un réveil Thread par seconde.** Home Assistant peut le passer à 2 s. À 3 s, des ordres valables seraient refusés : ce n'est pas proposé ([comparaison](H-lipo-ou-aaa.md#réveil-thread--1-2-ou-3-s)).
 
 **Boucle d'ESPHome** : elle lit BOOT et l'USB toutes les 30 ms (`led.yaml`). Hypothèse : 10 mA (fiche du H2, 96 MHz) pendant 0,4 à 1 ms par réveil. C'est le poste le plus incertain, à mesurer en premier. Avec les 16 ms d'origine, il doublerait. Pour le supprimer, il faudrait réveiller la puce par les broches, ce qui reste à mettre au point sur une vraie carte.
 

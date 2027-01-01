@@ -2,6 +2,7 @@
 packages:
   orders: !include ../orders.yaml
   led: !include ../led.yaml
+  reactivite: !include ../reactivite.yaml
 esphome:
   name: garage-gateway
   friendly_name: Garage
@@ -63,6 +64,11 @@ binary_sensor:
       return id(boot_tenu) || (t >= id(t_un) && t < id(t_un_fin)) || (t >= id(t_deux) && t < id(t_deux_fin));
   - {platform: template, id: thread_link}
 script:
+  - id: thread_poll
+    parameters:
+      ms: int
+    then:
+      - lambda: printf("REVEIL %d\n", (int) ms); fflush(stdout);
   - id: pulse
     parameters:
       door: int
@@ -74,7 +80,14 @@ script:
           printf("EMISSION %d\n", (int) door);
           fflush(stdout);
 switch:
-  - {platform: template, id: update_mode, name: Mode mise à jour, optimistic: true}
+  - platform: template
+    id: update_mode
+    name: Mode mise à jour
+    optimistic: true
+    on_turn_on:
+      - script.execute: {id: thread_poll, ms: 0}
+    on_turn_off:
+      - script.execute: poll_chosen
 button:  # l'ancien bouton, pour montrer le defaut
   - platform: template
     name: Ancien bouton
