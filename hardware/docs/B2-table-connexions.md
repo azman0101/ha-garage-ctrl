@@ -73,7 +73,7 @@ Produite par `scripts/gen_docs.py` à partir de `scripts/circuit.py`.
 
 | Réf. | Valeur | Broche → net | Rôle |
 |---|---|---|---|
-| R20 | 10R | 1→RF_SW, 2→VDD_RF | Limite le courant de charge C8 a la commutation de Q3 |
+| R20 | 15R | 1→RF_SW, 2→VDD_RF | Limite le courant de charge C8 a la commutation de Q3 |
 | C8 | 10uF | 1→VDD_RF, 2→GND | Reserve locale U5 |
 | Q3 | AO3401A | 1→RF_PWR_N, 2→+3V3, 3→RF_SW | Coupure alimentation emetteur (2 mA sinon) |
 | R14 | 100k | 1→+3V3, 2→RF_PWR_N | Pull-up de grille Q3 (RF coupee en veille) |

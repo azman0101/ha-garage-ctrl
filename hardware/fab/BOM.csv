@@ -28,7 +28,7 @@ SW1,1,RESET,TS-1187A-B-A-B,C318884,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,R
 SW2,1,BOOT,TS-1187A-B-A-B,C318884,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,Boot / bouton utilisateur (reveil LP GPIO9),oui
 D2,1,STATUT rouge,NCD0805R1,C84256,LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,LED de statut,oui
 J4,1,UART 3V3,,,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,UART secours 3V3 reference seule,NON
-R20,1,10R,0805W8F100JT5E,C17415,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Limite le courant de charge C8 a la commutation de Q3,oui
+R20,1,15R,0805W8F150JT5E,C17480,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Limite le courant de charge C8 a la commutation de Q3,oui
 C10,1,100pF,CL21C101JBANNNC,C1790,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Decouplage RF,oui
 U5,1,MICRF113YM6-TR,MICRF113YM6-TR,C481380,Package_TO_SOT_SMD:SOT-23-6_Handsoldering,"Emetteur OOK 433,92 MHz +10 dBm (compatible SYN115/F115)",oui
 Y1,1,13.56MHz,HY13560M49SBSMDOB1R30,C5265806,garage:Crystal_49SB-SMD_7.0x4.1mm_HandSolder,"Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF",oui

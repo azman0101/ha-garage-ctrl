@@ -14,7 +14,7 @@ cd ../antenna && python3 validate_dipole.py && python3 sweep.py   # géométrie 
 |---|---|---|
 | Rail 3,3 V, pic radio 123 mA | > 3,0 V | **3,266 V** |
 | Rail 3,3 V, batterie à 3,4 V, radio au maximum du module (156 mA) | > 3,0 V | **3,249 V** (3,281 V à 9 dBm, réglage du firmware) |
-| Rail 3,3 V, mise sous tension RF | > 3,0 V | **3,201 V** |
+| Rail 3,3 V, mise sous tension RF | > 3,0 V | **3,232 V** |
 | Réseau RF à 868 MHz | atténuation / 434 MHz | **27 dB** (17 dB sans le Pi) |
 | Réseau RF à 1,30 GHz | atténuation / 434 MHz | **76 dB** (55 dB sans le Pi) |
 | Pont batterie | établi en 60 ms | 2,091 V pour 2,10 V |

@@ -13,9 +13,11 @@
 | C3, C4 | 10 µF 0805, C15850 | C3 passe de 1 à 10 µF pour limiter le creux d’entrée. C4 reste en sortie même lorsque JP1 est ouvert. Vérifier la capacité effective sous tension. |
 | JP1, TP1–TP5 | Pont à souder ouvert et cinq disques de cuivre exposés | TP1 = 5V USB, TP2 = VBAT, TP3 = 3V3 REG avant pont, TP4 = GND, TP5 = 3V3 après pont. Les croix sur le schéma indiquent qu’aucun composant ne doit être posé. |
 | C5/C6, C8/C9 | 10 µF et 100 nF par circuit, 0805 | Paire U1 conservée. C8 ajouté sur U5, C10 radio conservé. |
-| R20 | 10 Ω 0805 C17415 entre Q3 et VDD_RF | Limiter la charge initiale de C8. Le modèle à 3,6 V donne 2,22 V sur le rail avec R20 court-circuitée et 3,20 V avec R20. À 12,5 mA la perte continue vaut 125 mV. Vérifier la tenue impulsionnelle de R20 et la puissance RF. |
+| R20 | 15 Ω 0805 C17480 entre Q3 et VDD_RF | Limiter la charge initiale de C8. Le modèle à 3,6 V donne 2,22 V sur le rail avec R20 court-circuitée et 3,23 V avec R20. À 12,5 mA la perte continue vaut 187,5 mV. Vérifier la tenue impulsionnelle de R20 et la puissance RF. |
 | J4 | 1×4 au pas de 2,54 mm, facultatif | Remplace le 1×6. Broche carrée 1 TX, 2 RX, 3 GND, 4 référence 3V3. IO13 et IO14 libres. UART logique 3,3 V, croiser TX/RX. Ne pas brancher le fil d’alimentation de l’adaptateur. |
 | SW1/SW2 | RESET et BOOT | IO8 et IO9 rappelés au 3V3, IO25 à la masse par 10 kΩ. Pas de capteur ou émetteur sur ces trois broches. IO10 et IO11 pilotent U5. |
+
+**Essai de sensibilité ngspice.** À 3,4 V, résistance totale cellule + protection + fils de 0,50 Ω et pic Thread de 156 mA couvrant l’activation de Q3 et l’émission, le minimum simulé du 3V3 passe de 2,986 V avec 10 Ω à 3,041 V avec 15 Ω. Il reste seulement 41 mV au-dessus du seuil. Ce scénario ne borne pas la dispersion des composants. Mesurer simultanément TP5 et C9 à l’oscilloscope et qualifier la batterie avant toute série.
 
 J1 TYPE-C-31-M-12 **PCBA usine uniquement**. Les deux listes de pose comptent 51 pièces en face avant. Ni U1, J2, J3, J4, R18, JP1 ni les TP ne doivent recevoir de composant à l’usine. U1 et J2 sont à poser ensuite. Pour une première brasure, s’exercer sur une chute et faire contrôler la masse cachée de U1 par une personne équipée.
 

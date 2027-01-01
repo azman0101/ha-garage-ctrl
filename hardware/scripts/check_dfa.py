@@ -43,6 +43,9 @@ for f in board.GetFootprints():
             require(k.ToMM(p.GetBoundingBox().GetRight())<=93.45, r+' sous antenne H2')
 
 require({c['ref'] for c in circuit.MONTEES}.issuperset({'J1','U3','C8','R20'}),'PCBA incomplet')
+require(parts['R20'].GetValue()=='15R' and not parts['R20'].IsDNP()
+        and 'R20 drain vr 15' in (Path(__file__).resolve().parents[1] / 'sim/ldo_transient.cir').read_text().splitlines(),
+        'R20 doit correspondre au modèle de démarrage RF')
 require(parts['U3'].GetValue()=='AP2112K-3.3TRG1','U3 non qualifié')
 require(parts['JP1'].IsDNP() and 'Open' in str(parts['JP1'].GetFPID().GetLibItemName()),'JP1 fermé')
 require(connections('REG_3V3')=={('U3','5'),('C4','1'),('JP1','1'),('TP3','1')},'bypass de JP1')

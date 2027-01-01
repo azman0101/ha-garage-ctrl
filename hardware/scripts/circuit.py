@@ -68,7 +68,7 @@ add('SW2','Switch:SW_Push','BOOT','Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A',
 R_('R13','1k','LED_STAT','LED_A','MCU',*R1K,'Limitation LED statut')
 add('D2','Device:LED','STATUT rouge',LED,{1:G,2:'LED_A'},'MCU','NCD0805R1','C84256','LED de statut')
 add('J4','Connector:Conn_01x04_Pin','UART 3V3','Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical',{1:'TXD0',2:'RXD0',3:G,4:V},'MCU',role='UART secours 3V3 reference seule',dnp=True)
-R_('R20','10R','RF_SW','VDD_RF','RF','0805W8F100JT5E','C17415','Limite le courant de charge C8 a la commutation de Q3')
+R_('R20','15R','RF_SW','VDD_RF','RF','0805W8F150JT5E','C17480','Limite le courant de charge C8 a la commutation de Q3')
 C_('C8','10uF','VDD_RF',G,'RF',*C10U,'Reserve locale U5')
 # --- RF ---
 add('Q3','Transistor_FET:AO3401A','AO3401A',S23,{1:'RF_PWR_N',2:V,3:'RF_SW'},'RF','AO3401A','C15127','Coupure alimentation emetteur (2 mA sinon)')

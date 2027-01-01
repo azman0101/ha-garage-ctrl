@@ -27,7 +27,7 @@ Itx vm 0 pulse(0 108m 5m 5u 5u 4m 20m)
 S1 vm drain sw 0 swon
 Vsw sw 0 pulse(0 1 12m 1u 1u 7m 1)
 .model swon sw(vt=0.5 vh=0.1 ron=0.06 roff=100meg)
-R20 drain vr 10
+R20 drain vr 15
 Cr vr cr 8.1u
 Rcr cr 0 10m
 Iook vr 0 pulse(0 12.5m 17m 2u 2u 320u 960u)

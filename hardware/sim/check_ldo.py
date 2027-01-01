@@ -8,18 +8,27 @@ import tempfile
 source = Path(__file__).with_name("ldo_transient.cir").read_text()
 # Courant total en mA, dont 15 mA de CPU dans le modèle.
 # 75 : radio a 9 dBm (firmware) ; 156 : 20 dBm, maximum du module.
-cases = [(3.6, 123, 0.417), (3.4, 75, 0.667), (3.4, 156, 0.667)]
+# Dernier cas de sensibilité, hors profil nominal : les deux radios se chevauchent.
+cases = [(3.6, 123, 0.417, False), (3.4, 75, 0.667, False),
+         (3.4, 156, 0.667, False), (3.4, 156, 0.667, True)]
 bad = False
 with tempfile.TemporaryDirectory() as tmp:
     path = Path(tmp) / "case.cir"
-    for voltage, current, resistance in cases:
+    for voltage, current, resistance, overlap in cases:
         model = source
-        for old, new in [
+        edits = [
             (".param vbat=3.6", f".param vbat={voltage}"),
             ("pulse(0 108m", f"pulse(0 {current - 15}m"),
             ("/0.417)", f"/{resistance})"),
             ("v(in)=3.6 v(b)=3.6", f"v(in)={voltage} v(b)={voltage}"),
-        ]:
+        ]
+        if overlap:
+            edits.extend([
+                ("Rb b in 0.25", "Rb b in 0.50"),
+                ("5m 5u 5u 4m", "11m 5u 5u 8m"),
+                ("from=5m to=9m", "from=11m to=18.9m"),
+            ])
+        for old, new in edits:
             if model.count(old) != 1:
                 raise ValueError(f"Modèle à actualiser pour {old}")
             model = model.replace(old, new)
@@ -31,6 +40,6 @@ with tempfile.TemporaryDirectory() as tmp:
             if not match:
                 raise RuntimeError(result.stdout + result.stderr)
             value = float(match[1])
-            print(f"{voltage} V, {current} mA, {resistance} ohm -> {name} {value:.3f} V")
+            print(f"simultané={overlap}, {voltage} V, {current} mA, {resistance} ohm -> {name} {value:.3f} V")
             bad |= value <= threshold
 sys.exit(bad)
