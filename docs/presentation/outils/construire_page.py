@@ -88,6 +88,8 @@ def bouton(t,nom):
     return f'<button type="button" data-t="{t}">{html.escape(nom)} <small>{chrono(t)}</small></button>'
 debut=atelier[0][0] if atelier else None; parle=any(atelier and debut<=t<tl['reperes'][-1][0] for t,_ in TX)
 reperes=''.join(bouton(t,n) for t,n in tl['reperes'] if not atelier or t<debut)
+revision=next((t for t,nom in tl['reperes'] if nom=='Révision B → B.1'), None)
+voir_revision=f'<button type="button" class="b clair" id="voir-revision" data-t="{revision}">Voir le passage de B à B.1</button>' if revision is not None else ''
 texte=''
 if atelier:
     conclusion=tl['reperes'][-1][0]
@@ -97,8 +99,10 @@ if atelier:
     for t,etape,titre,geste,controle in atelier:
         texte+=f'<article>{bouton(t,titre)}<p>{html.escape(geste)} {html.escape(controle)}</p></article>'
     texte+='</details>'
-tx='<details id="transcription" open><summary>Transcription de la voix off</summary><p>Touche une phrase pour l’entendre.</p><div>'+' '.join(f'<button type="button" data-t="{t}">{html.escape(p)}</button>' for t,p in TX)+'</div></details>' if TX else ''
-s=(corps+sep+script).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',reperes).replace('@@TRANSCRIPTION@@',texte+tx).replace('@@DUREE@@',chrono(round(tl['duree']))).replace('@@SON@@','Voix de synthèse (Gemini), sous-titres et transcription.' if parle else 'L’atelier est sans son. La voix de synthèse (Gemini) reprend pour la conclusion.' if TX else 'Film sans son.').replace('<!--SCRIPT-->','')
+# Les cartons ne sont pas des paroles attribuées au narrateur.
+lignes=sorted(TX+[[t, 'À l’écran · '+texte] for t,texte in tl.get('cartons',[])])
+tx='<details id="transcription" open><summary>Transcription du film</summary><p>Choisis une phrase ou un passage indiqué « À l’écran » pour le revoir. Les schémas de la B.1 sont sans narration.</p><div>'+' '.join(bouton(t,p) for t,p in lignes)+'</div></details>' if lignes else ''
+s=(corps+sep+script).replace('@@BOUTON_REVISION@@',voir_revision).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',reperes).replace('@@TRANSCRIPTION@@',texte+tx).replace('@@DUREE@@',chrono(round(tl['duree']))).replace('@@SON@@','Voix de synthèse (Gemini), sous-titres et transcription.' if parle else 'L’atelier est sans son. La voix de synthèse (Gemini) reprend pour la conclusion.' if TX else 'Film sans son.').replace('<!--SCRIPT-->','')
 # liens @SOURCE#ancre
 s=re.sub(r'href="@(\w+(?:#[^"]*)?)"',lambda m:f'href="{url(m[1])}"',s)
 s=re.sub(r'href="@/([^"]+)"',lambda m:(os.path.exists(f'{R}/{m[1]}') or E.append('fichier absent : '+m[1])) and f'href="{GH}blob/main/{m[1]}"' or '',s)

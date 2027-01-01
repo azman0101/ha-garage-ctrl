@@ -1,7 +1,7 @@
 // Controle ../index.html dans Chromium, hors ligne, a 390 et 1440 px. Usage : node verifier.js [dossier_captures] [page.html]
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 const out=process.argv[2],page_=path.resolve(process.argv[3]||__dirname+'/../index.html');
-(async()=>{const nav=await chromium.launch();let ko=0;const dit=(ok,m)=>{if(!ok)ko++;console.log((ok?'ok   ':'ECHEC ')+m)};
+(async()=>{const nav=await chromium.launch({executablePath:process.env.CHROMIUM});let ko=0;const dit=(ok,m)=>{if(!ok)ko++;console.log((ok?'ok   ':'ECHEC ')+m)};
 for(const [w,h] of [[390,844],[1440,900]]){
  const ctx=await nav.newContext({viewport:{width:w,height:h},hasTouch:w<500});const p=await ctx.newPage();const err=[],req=[];
  p.on('console',m=>['error','warning'].includes(m.type())&&err.push(m.text()));p.on('pageerror',e=>err.push(String(e)));p.on('request',r=>/^(file|data|blob):/.test(r.url())||req.push(r.url()));p.on('requestfailed',r=>r.url().includes('mp4')||err.push('fichier : '+r.url()));
@@ -18,6 +18,15 @@ for(const [w,h] of [[390,844],[1440,900]]){
  const d=await p.evaluate(async()=>{const v=document.querySelector('#film');if(v.readyState<1){v.load();await new Promise(r=>v.onloadedmetadata=r)}return[v.duration,v.videoWidth,v.autoplay]});dit(Math.abs(d[0]-require("../media/timelapse.json").duree)<0.2&&d[1]===1280&&!d[2],T('film '+d[0].toFixed(1)+' s, sans lecture automatique'));
  await p.locator('#reperes button').nth(3).click();await p.waitForTimeout(900);dit(await p.evaluate(()=>{const v=document.querySelector('#film'),t=v.currentTime;v.pause();return t>+document.querySelectorAll('#reperes button')[3].dataset.t}),T('repere du film'));
  const tr=p.locator('#transcription button');if(await tr.count()){await tr.nth(5).click();await p.waitForTimeout(1200);dit(await p.evaluate(()=>{const v=document.querySelector('#film'),b=[...document.querySelectorAll('#transcription button')];v.pause();return v.webkitAudioDecodedByteCount>0&&!v.muted&&v.textTracks[0].cues.length===b.length&&b[5].hasAttribute('aria-current')}),T('voix, sous-titres et transcription'))}else console.log('     (film sans voix off)');
+ const revision=p.locator('#reperes button').filter({hasText:'Révision B → B.1'});
+ await revision.click();
+ await p.waitForTimeout(900);
+ dit(await p.evaluate(()=>{
+   const film=document.querySelector('#film');
+   film.pause();
+   const ligne=document.querySelector('#transcription [aria-current]');
+   return ligne?.textContent.includes('0,40 mm') && film.textTracks[0].activeCues[0]?.text===ligne.textContent;
+ }),T('chapitre B.1 et transcription du schéma'));
  await p.click('#atelier');
  await p.waitForFunction(()=>document.querySelector('#gestes [aria-current]'),null,{timeout:5000});
  dit(await p.evaluate(()=>{

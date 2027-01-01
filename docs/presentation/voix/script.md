@@ -55,7 +55,8 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 > Voici maintenant les vrais états du projet. En révision B, le quartz, dessiné trop grand, est corrigé. Puis les scripts sont simplifiés, et les textes passent en anglais, des deux côtés. Enfin, une fausse alerte de court-circuit disparaît.
 
 **À l'écran**
-- Les cinq états de la carte enregistrés dans git.
+- Les cinq premiers états de la carte enregistrés dans git.
+- Avant la scène 5, le schéma animé de `outils/revision.py` présente le sixième état, la révision B.1. Les indications à l’écran sont transcrites séparément de la voix.
 
 **Intention** : on passe du jeu aux faits. Un peu plus sobre ; appuyer « vrais ».
 

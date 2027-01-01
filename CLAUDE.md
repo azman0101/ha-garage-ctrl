@@ -46,3 +46,10 @@
 
 - Source unique : `docs/training/videos.yaml`. Les sections entre balises `videos:` et `GUIDE_VIDEO.md` sont générés par `scripts/verify_videos.py`.
 - Ne pas indiquer un niveau de preuve non obtenu. Inconnu = `null`.
+
+## Site de présentation, film et transcription
+
+- À chaque révision du site de présentation, revoir dans la même PR le film associé et sa transcription. Comparer les sujets déjà traités avec les sources à jour, notamment l’historique, les révisions de carte et l’ordre des gestes.
+- Si un sujet du film évolue, corriger les scènes concernées, la narration, les textes à l’écran, les sous-titres, la transcription et les repères. Régénérer le MP4, son JSON et la page. Une note à côté du lecteur ne suffit pas.
+- Garder le film sélectif. Une rubrique propre au site n’a pas à entrer dans le film. Si rien ne change dans son périmètre, expliquer dans la PR ce qui a été vérifié et pourquoi le film reste valable.
+- Avant publication, relire la transcription, visionner les passages modifiés avec le son et tester les liens de chapitre. Signaler les contrôles non réalisés. Vérifier que le site sert le même montage que celui de la PR.

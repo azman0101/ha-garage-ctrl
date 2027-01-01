@@ -18,6 +18,78 @@
   ]
  },
  {
+  "scene": "j2_poser",
+  "duree": 6.53,
+  "phrases": [
+   [
+    0,
+    "Place J2, la prise de batterie, par le dessus."
+   ],
+   [
+    3.1,
+    "Son ouverture regarde le bord de la carte."
+   ]
+  ]
+ },
+ {
+  "scene": "j2_dos",
+  "duree": 6.63,
+  "phrases": [
+   [
+    0,
+    "Retourne la carte, et soude une première patte."
+   ],
+   [
+    2.78,
+    "Vérifie que J2 est bien à plat, puis soude la seconde."
+   ]
+  ]
+ },
+ {
+  "scene": "courts",
+  "duree": 7.93,
+  "phrases": [
+   [
+    0,
+    "Avant le courant, cherche les courts-circuits au multimètre, en mode continuité."
+   ],
+   [
+    4.55,
+    "Un bip bref est normal."
+   ],
+   [
+    5.83,
+    "S'il dure, ne branche rien."
+   ]
+  ]
+ },
+ {
+  "scene": "labo",
+  "duree": 16.51,
+  "phrases": [
+   [
+    0,
+    "Pour le premier essai, ni USB, ni batterie."
+   ],
+   [
+    3.39,
+    "Règle l'alimentation sur 3,7 volts, et limite-la à 50 milliampères."
+   ],
+   [
+    8.9,
+    "Le fil rouge va sur le pôle positif."
+   ],
+   [
+    11.81,
+    "Tu dois lire 3,3 volts sur C4."
+   ],
+   [
+    14.18,
+    "Si ça chauffe, coupe."
+   ]
+  ]
+ },
+ {
   "scene": "u1_aligner",
   "duree": 8.43,
   "phrases": [
@@ -114,78 +186,6 @@
    [
     6.04,
     "Attention : un trou rempli ne prouve pas que le joint caché est bon."
-   ]
-  ]
- },
- {
-  "scene": "j2_poser",
-  "duree": 6.53,
-  "phrases": [
-   [
-    0,
-    "Place J2, la prise de batterie, par le dessus."
-   ],
-   [
-    3.1,
-    "Son ouverture regarde le bord de la carte."
-   ]
-  ]
- },
- {
-  "scene": "j2_dos",
-  "duree": 6.63,
-  "phrases": [
-   [
-    0,
-    "Retourne la carte, et soude une première patte."
-   ],
-   [
-    2.78,
-    "Vérifie que J2 est bien à plat, puis soude la seconde."
-   ]
-  ]
- },
- {
-  "scene": "courts",
-  "duree": 7.93,
-  "phrases": [
-   [
-    0,
-    "Avant le courant, cherche les courts-circuits au multimètre, en mode continuité."
-   ],
-   [
-    4.55,
-    "Un bip bref est normal."
-   ],
-   [
-    5.83,
-    "S'il dure, ne branche rien."
-   ]
-  ]
- },
- {
-  "scene": "labo",
-  "duree": 16.51,
-  "phrases": [
-   [
-    0,
-    "Pour le premier essai, ni USB, ni batterie."
-   ],
-   [
-    3.39,
-    "Règle l'alimentation sur 3,7 volts, et limite-la à 50 milliampères."
-   ],
-   [
-    8.9,
-    "Le fil rouge va sur le pôle positif."
-   ],
-   [
-    11.81,
-    "Tu dois lire 3,3 volts sur C4."
-   ],
-   [
-    14.18,
-    "Si ça chauffe, coupe."
    ]
   ]
  },

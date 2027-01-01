@@ -24,6 +24,7 @@ if [ "${1:-}" = tout ] || [ "${1:-}" = film ]; then   # film : remonte seulement
   MUET=(--muet)   # sans cle ni prises
   if [ -n "${GEMINI_API_KEY:-}" ] || ls ../voix/atelier/*.{flac,wav} 2>/dev/null | grep -q .; then "$PY" voix.py --dossier ../voix/atelier; MUET=(); fi
   "$PY" timelapse.py "$T/geo.json" "$T/h" "$T/anim" ../media/timelapse.mp4
+  "$PY" revision.py
   "$PY" atelier.py "${MUET[@]}"
   ffmpeg -y -loglevel error -ss "$("$PY" -c "import json; print(json.load(open('../media/timelapse.json'))['reperes'][3][0]-.7)")" -i ../media/timelapse.mp4 -frames:v 1 -quality 82 -map_metadata -1 ../media/timelapse.webp
 fi
