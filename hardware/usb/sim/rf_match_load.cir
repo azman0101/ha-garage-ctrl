@@ -1,0 +1,17 @@
+* Impedance vue par le PA (entre PAOUT et masse) a 433,92 MHz
+I1 0 pa ac 1
+L1 pa 0 470n
+Cl1 pa 0 0.38p
+C13 pa m 1.8p
+L2 m x 82n
+Rl2 x out 4
+Cl2 m out 0.175p
+C14 out e 6.8p
+Le e 0 0.8n
+RL out 0 50
+.ac lin 3 433.92meg 433.93meg
+.control
+run
+print v(pa)[0]
+.endc
+.end

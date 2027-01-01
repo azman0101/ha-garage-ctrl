@@ -15,13 +15,13 @@ Depuis la racine du dépôt, le script étant dans le dossier de cette skill :
 python3 .claude/skills/verifier-pieces/scripts/pieces.py --depot . --cartes 5
 ```
 
-Le script lit `hardware/scripts/circuit.py`, la source des BOM, et interroge `jlcsearch.tscircuit.com`, un catalogue public non officiel. Il n'envoie que des références de pièces. Prendre le nombre de cartes **à équiper**, pas le nombre de circuits nus. S'il n'est pas donné, utiliser 5 et le dire.
+Par défaut, le script contrôle la **carte USB** : il lit `hardware/usb/scripts/circuit.py`, la source de sa BOM. `--carte batterie` lit la B.1, en pause. Il interroge `jlcsearch.tscircuit.com`, un catalogue public non officiel. Il n'envoie que des références de pièces. Prendre le nombre de cartes **à équiper**, pas le nombre de circuits nus. S'il n'est pas donné, utiliser 5 et le dire.
 
 Code de retour 1 : au moins une ligne `BLOQUANT` (rupture, référence absente ou différente, catalogue muet). Une panne du catalogue n'est pas une rupture : le dire ainsi.
 
 ## Compléter
 
-- **U1 et J2 sont hors liste**, car soudés à la main. U1 doit être en main avant de commander les cartes : reprendre le point d'attention de `hardware/docs/A-architecture-bom.md`, et chercher `--chercher "ESP32-H2-WROOM"`. Une recherche vide prouve seulement que ce catalogue ne l'a pas.
+- **Carte USB : aucune pièce hors liste**, le fabricant pose tout. Sur la B.1, U1 et J2 étaient soudés à la main.
 - **Lignes bloquantes, faibles ou au relevé ancien** : confirmer sur `https://jlcpcb.com/partdetail/<code LCSC>`. Si la page est illisible, demander au propriétaire de regarder.
 - **Seeed** commande par référence fabricant (MPN), pas par code LCSC : ce relevé ne prouve rien sur son stock ni sur ses frais.
 
@@ -40,4 +40,4 @@ Ne rien modifier sans accord. Une fois d'accord, changer `circuit.py` puis expor
 1. Verdict en une phrase : commande possible ou non, et pourquoi.
 2. Lignes bloquantes et à surveiller, avec stock, date du relevé et action. Pas le tableau complet, sauf demande.
 3. Coût indicatif : pièces, puis frais de chargement. Préciser qu'il manque les circuits, la pose, les pièces perdues, le port et la TVA. Le devis fait foi.
-4. U1 et J2, toujours cités.
+4. U5, toujours cité : son stock est faible et rien ne le remplace sans nouvel essai radio.

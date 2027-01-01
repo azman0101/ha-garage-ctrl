@@ -1,0 +1,34 @@
+Reference,Qte,Valeur,MPN,LCSC,Empreinte KiCad,Role,Monter
+J1,1,USB-C 16P,TYPE-C-31-M-12,C165948,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,USB-C 2.0 : alimentation et chargement du firmware,oui
+R1 R2,2,5.1k,0805W8F5101T5E,C27834,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,CC1 : demande 5 V au chargeur ; CC2 : demande 5 V au chargeur,oui
+F1,1,0.75A,1206L075/24NR,C7542952,Fuse:Fuse_1206_3216Metric,"Fusible rearmable, 0,75 A tenus et 1,5 A de declenchement a 25 C",oui
+D3,1,SMF5.0A,SMF5.0A,C19077497,Diode_SMD:D_SOD-123F,Ecrete les surtensions au branchement ; broche 1 = cathode,oui
+U4,1,USBLC6-2SC6,USBLC6-2SC6,C2827654,Package_TO_SOT_SMD:SOT-23-6_Handsoldering,Protection ESD D+/D-,oui
+C1,1,4.7uF,CL21A475KAQNNNE,C1779,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Reserve 5 V (10 uF au plus sur VBUS),oui
+U3,1,LDL1117S33R,LDL1117S33R,C435835,Package_TO_SOT_SMD:SOT-223-3_TabPin2,"Regulateur 3,3 V 1,2 A, accepte 18 V en entree",oui
+C3 C17,2,1uF,CL21B105KBFNNNE,C28323,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Entree du regulateur ; Retard de demarrage : 10 ms avec R20,oui
+C4 C5,2,10uF,CL21A106KAYNNNE,C15850,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Sortie du regulateur ; Reserve locale du module,oui
+U1,1,ESP32-C6-WROOM-1-N8,ESP32-C6-WROOM-1-N8,C5366877,garage:ESP32-C6-WROOM-1,"Module Thread et Wi-Fi, flash 8 Mo",oui
+C6 C9,2,100nF,CC0805KRX7R9BB104,C49678,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Decouplage du module ; Decouplage emetteur,oui
+R20 R11 R12,3,10k,0805W8F1002T5E,C17414,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Retard de demarrage (haut) ; IO8 = 1 : mode telechargement possible ; IO9 = 1 : demarrage normal,oui
+SW1,1,RESET,TS-1187A-B-A-B,C318884,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,Redemarrage,oui
+SW2,1,BOOT,TS-1187A-B-A-B,C318884,Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A,Commande des portes et mode telechargement,oui
+R13,1,1k,0805W8F1001T5E,C17513,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Limitation LED statut,oui
+D2,1,STATUT rouge,NCD0805R1,C84256,LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder,LED de statut,oui
+J4,1,SECOURS,PZ254V-11-06P,C492405,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,Chargement de secours par UART si l USB ne repond plus,NON
+Q3,1,AO3401A,AO3401A,C15127,Package_TO_SOT_SMD:SOT-23_Handsoldering,Coupure alimentation emetteur (2 mA sinon),oui
+R14 R15,2,100k,0805W8F1003T5E,C149504,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Pull-up de grille Q3 (RF coupee en veille) ; Pull-down ASK,oui
+C10,1,100pF,CL21C101JBANNNC,C1790,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Decouplage RF,oui
+U5,1,MICRF113YM6-TR,MICRF113YM6-TR,C481380,Package_TO_SOT_SMD:SOT-23-6_Handsoldering,"Emetteur OOK 433,92 MHz +10 dBm (compatible SYN115/F115)",oui
+Y1,1,13.56MHz,HY13560M49SBSMDOB1R30,C5265806,garage:Crystal_49SB-SMD_7.0x4.1mm_HandSolder,"Quartz 49SB-SMD 7x4,1 mm 13,56 MHz = 433,92/32, CL 20 pF",oui
+C11 C12,2,33pF,CC0805JRNPO9BN330,C107115,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Charge quartz (CL 20 pF),oui
+R16 R17,2,0R,0805W8F0000T5E,C17477,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,"Reglage puissance (0R=+10 ; 100R=+8,6 ; 1k=-3 dBm) ; Selection antenne PCB (monte par defaut)",oui
+L1,1,470nH,LQW2BASR47J00L,C337959,Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder,Self de choc du PA,oui
+C13,1,1.8pF,0805CG1R8C500NT,C1789,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,"Adaptation PA (C0G +/-0,25 pF)",oui
+L2,1,82nH,AHW2012C-82NJTF,C6364713,Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder,Adaptation PA + passe-bas,oui
+C14,1,6.8pF,0805CG6R8C500NT,C1832,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,Adaptation PA + passe-bas,oui
+R18,1,0R,0805W8F0000T5E,C17477,Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,Selection antenne filaire (monter R17 OU R18),NON
+C15 C16,2,5.6pF,CC0805CRNPO9BN5R6,C513555,Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,"Pi passe-bas / accord antenne, shunt entree ; Pi passe-bas / accord antenne, shunt sortie",oui
+L3,1,15nH,AHW2012C-15NJTF,C6808028,Inductor_SMD:L_0805_2012Metric_Pad1.05x1.20mm_HandSolder,"Pi passe-bas / accord antenne, serie",oui
+AE1,1,"IFA meandre 433,92",(imprimee),,garage:ANT_IFA_Meander_433MHz,Antenne imprimee,oui
+J3,1,"FIL 17,3 cm","(fil cuivre 0,8-1 mm)",,garage:WirePad_1x02_GND,Antenne filaire quart d onde / coax de mesure,NON
