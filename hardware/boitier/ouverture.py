@@ -3,10 +3,11 @@
 
     pip install cadquery==2.8.0 && python3 hardware/boitier/ouverture.py
 """
+import os
 import sys
 
 ANGLE = 10                                       # degres, cote souleve
-PIVOT = (-7, 0, 9.6)                             # arete exterieure haute de la paroi, du cote encore clipse
+PIVOT = (-9 if os.environ.get('FORME') == 'galet' else -7, 0, 9.6)   # arete exterieure haute de la paroi, du cote encore clipse
 
 
 def doux(t, a, b):

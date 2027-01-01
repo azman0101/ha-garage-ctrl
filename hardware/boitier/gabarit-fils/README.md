@@ -2,7 +2,7 @@
 
 Une tranche du vrai boîtier à l'échelle 1:1, avec une fausse carte et une fausse batterie. Elle sert à répondre à une question : **avec quelle longueur de fil peut-on fermer le boîtier sans pincer ni tirer les fils ?**
 
-**État : dessiné et contrôlé par calcul. Jamais imprimé, aucun essai fait.** Le boîtier et la carte ne changent pas avant les résultats.
+**État : dessiné et contrôlé par calcul. Jamais imprimé, aucun essai fait.** La poche des fils et la carte ne changent pas avant les résultats.
 
 ![Vue éclatée du gabarit](eclate.jpg)
 

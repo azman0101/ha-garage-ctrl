@@ -52,12 +52,14 @@ def silences(pcm,taux,mini=.15,seuil=.012):
             if i-a>=mini*100 and a and i<len(calme): out.append((a/100,i/100))
             a=None
     return out
-def caler(ps,pauses):
-    """Place chaque debut de phrase a la fin d'une vraie pause : pauses dans l'ordre, longues et proches du prorata. Sans assez de pauses, garde le prorata."""
-    if len(pauses)<len(ps)-1: return ps
+def caler(ps,pauses,total):
+    """Place chaque debut de phrase a la fin d'une vraie pause : pauses dans l'ordre, longues et proches du prorata. Sans assez de pauses, garde le prorata.
+    Le prorata se compte en temps parle, silences retires : sinon une phrase pleine de virgules est coupee trop tot."""
+    if not pauses or len(pauses)<len(ps)-1: return ps
+    muet=[sum(b-a for a,b in pauses[:j+1]) for j in range(len(pauses))]; part=1-muet[-1]/total
     best={-1:(0,[])}
     for t,_ in ps[1:]:
-        best={j:min((c+abs(pauses[j][1]-t)-3*min(1,pauses[j][1]-pauses[j][0]),l+[j]) for k,(c,l) in best.items() if k<j) for j in range(len(pauses)) if any(k<j for k in best)}
+        best={j:min((c+abs(pauses[j][1]-muet[j]-t*part)-3*min(1,pauses[j][1]-pauses[j][0]),l+[j]) for k,(c,l) in best.items() if k<j) for j in range(len(pauses)) if any(k<j for k in best)}
     l=min(best.values())[1]; return ps[:1]+[(round(pauses[j][1],2),p) for j,(_,p) in zip(l,ps[1:])]
 NIVEAU=-20   # LUFS de chaque prise : Gemini varie de 4 dB d'une scene a l'autre
 def gain(wav):
@@ -113,7 +115,7 @@ def scene(d,nom,t,modele,cle,cache=True,demande=demander):
     """WAV de la scene, depuis le cache si le texte, la voix, le style et le modele n'ont pas change."""
     b=os.path.join(d,nom); e=empreinte(modele,t); j=b+'.tts.json'
     if cache and os.path.exists(j) and json.load(open(j))['sha256']==e:
-        if not os.path.exists(b+'.wav') and os.path.exists(b+'.flac'): ffmpeg(b+'.flac',b+'.wav')
+        if os.path.exists(b+'.flac'): ffmpeg(b+'.flac',b+'.wav')   # le FLAC du depot fait foi : un WAV local peut dater d'une ancienne prise
         if os.path.exists(b+'.wav'): return open(b+'.wav','rb').read(),False
     if not cle: raise Erreur(f'scene {nom} a generer : GEMINI_API_KEY est absente')
     w=demande(t,modele,cle); open(b+'.wav','wb').write(w); ffmpeg(b+'.wav',b+'.flac'); json.dump({'sha256':e,'modele':modele,'voix':VOIX},open(j,'w')); return w,True
@@ -123,7 +125,7 @@ def assembler(d,prises):
         f,p=lire_wav(w)
         if fmt and f!=fmt: raise Erreur(f'formats differents : {fmt} puis {f} ({nom})')
         g=gain(w); k=10**(g/20); fmt=f; pcm+=array.array('h',(round(x*k) for x in array.array('h',p))).tobytes()+bytes(2*round(SILENCE*f[2])); n=len(p)/2/f[2]
-        T.append({'scene':nom,'duree':round(n+SILENCE,3),'gain':g,'phrases':caler(phrases(t,n),silences(p,f[2]))})
+        T.append({'scene':nom,'duree':round(n+SILENCE,3),'gain':g,'phrases':caler(phrases(t,n),silences(p,f[2]),n)})
     open(os.path.join(d,'voiceover.wav'),'wb').write(ecrire_wav(pcm,fmt[2])); json.dump(T,open(os.path.join(d,'timings.json'),'w'),ensure_ascii=False,indent=1); return T
 def principal(a,d=None,demande=demander):
     d=d or getattr(a,'dossier',None) or DOSSIER; g=os.path.join(d,'pronunciation.json'); g=g if os.path.exists(g) else os.path.join(DOSSIER,'pronunciation.json')   # graphies communes par defaut
