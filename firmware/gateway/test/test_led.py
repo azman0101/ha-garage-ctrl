@@ -74,6 +74,7 @@ class Firmware:
         ent, serv = await self.c.list_entities_services()
         self.serv = next(s for s in serv if s.name == 'simuler')
         self.serv_appuis = next(s for s in serv if s.name == 'appuis')
+        self.serv_rebond = next(s for s in serv if s.name == 'rebond')
         self.serv_ordre = next(s for s in serv if s.name == 'door_press')
         self.maj = next(e for e in ent if 'mise' in e.name.lower())
         self.etat = dict(boot=False, reseau=False, batterie=False)
@@ -154,6 +155,12 @@ async def scenario():
                 vus.append((await f.vu(2.5))[1])
             bref = min(x for x in (un, deux) if x) < 60
             dit(all(e == porte or (bref and not e) for e in vus), f'BOOT {un}/{creux}/{deux} ms : porte {porte[0]}{" ou rien" * bref} {vus}')
+
+        # Rebond du bouton pendant que des paquets reseau arrivent. Le dernier : second appui plus de 1 s apres le debut du premier.
+        for un, creux, deux in ((200, 0, 0), (150, 150, 150), (700, 400, 200)):
+            await f.service(f.serv_rebond, dict(un=un, creux=creux, deux=deux))
+            e = (await f.vu((un + creux + deux) / 1000 + 2))[1]
+            dit(e == [2 if deux else 1], f'BOOT {un}/{creux}/{deux} ms, rebond et paquets réseau : porte {2 if deux else 1} {e}')
 
         t = asyncio.create_task(f.vu(3)); await f.service(f.serv_ordre, dict(door=1, ticket=5, elapsed_ms=0))
         v, e = await t

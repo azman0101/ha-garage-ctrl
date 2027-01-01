@@ -5,7 +5,7 @@ substitutions:
 
 esphome:
   # BOOT est lu a chaque tour. 16 ms par defaut : deux fois plus de reveils. 50 ms : un appui bref
-  # peut passer inapercu, et deux appuis commandent alors la porte 1. Tient lieu d'antirebond.
+  # peut passer inapercu, et deux appuis commandent alors la porte 1.
   loop_interval: 30ms
   includes:
     - led.h
@@ -92,6 +92,8 @@ binary_sensor:
       - script.execute: {id: led_show, seconds: "${led_search_s}"}
   # 1 appui = porte 1, 2 appuis = porte 2, 2 s ou plus = afficher l'etat. Tout autre rythme est ignore.
   - id: !extend boot_button
+    filters:
+      - delayed_on_off: 10ms  # antirebond : un paquet reseau relance la lecture sans attendre loop_interval
     on_multi_click:
       - timing: [ON for 50ms to 1s, OFF for at least 1s]
         then:
