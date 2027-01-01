@@ -1,0 +1,370 @@
+{
+ "duree": 207.17,
+ "reperes": [
+  [
+   0,
+   "Les quatre formes"
+  ],
+  [
+   11.667,
+   "Trois pièces"
+  ],
+  [
+   23.25,
+   "Pourquoi cette bosse"
+  ],
+  [
+   38.667,
+   "Forme 1 : la référence"
+  ],
+  [
+   50.583,
+   "Forme 2 : le galet"
+  ],
+  [
+   65.75,
+   "Forme 3 : le bloc"
+  ],
+  [
+   79.5,
+   "Forme 4 : le technique"
+  ],
+  [
+   89.75,
+   "Quel plastique"
+  ],
+  [
+   105.25,
+   "Imprimer"
+  ],
+  [
+   125.167,
+   "Monter"
+  ],
+  [
+   144.083,
+   "Coller les patins"
+  ],
+  [
+   154.417,
+   "Utiliser"
+  ],
+  [
+   174.333,
+   "Ouvrir"
+  ],
+  [
+   186.0,
+   "Choisir"
+  ]
+ ],
+ "phrases": [
+  [
+   0.5,
+   "Voici les quatre boîtiers dessinés pour la passerelle."
+  ],
+  [
+   3.54,
+   "À l'intérieur, tout est identique : seul l'extérieur change."
+  ],
+  [
+   7.56,
+   "Aucun n'est encore imprimé."
+  ],
+  [
+   9.03,
+   "Ce que tu vois est calculé et simulé."
+  ],
+  [
+   12.17,
+   "Chaque boîtier a trois pièces."
+  ],
+  [
+   14.51,
+   "Le fond reçoit la batterie."
+  ],
+  [
+   16.91,
+   "Le plateau porte la carte, et la sépare de la batterie."
+  ],
+  [
+   20.77,
+   "Le couvercle s'emboîte, sans vis."
+  ],
+  [
+   23.75,
+   "Ce sont la batterie et la radio qui imposent la forme."
+  ],
+  [
+   26.79,
+   "La batterie garde un peu de jeu, car elle gonfle en vieillissant."
+  ],
+  [
+   29.97,
+   "Le plastique reste écarté du cuivre des antennes, sauf aux appuis de la carte."
+  ],
+  [
+   34.02,
+   "Et devant la prise de batterie, il faut de la place pour les fils."
+  ],
+  [
+   36.94,
+   "C'est l'origine de la bosse."
+  ],
+  [
+   39.17,
+   "Première forme : la référence."
+  ],
+  [
+   41.57,
+   "Elle est simple, et demande peu de plastique."
+  ],
+  [
+   43.93,
+   "La bosse reste visible."
+  ],
+  [
+   45.71,
+   "Son couvercle est souple : pour fermer, appuie sur les bords, jamais au milieu."
+  ],
+  [
+   51.08,
+   "Deuxième forme : le galet."
+  ],
+  [
+   53.65,
+   "Ses bords sont doux, et sa façade cache la bosse."
+  ],
+  [
+   56.73,
+   "Un renfoncement accueille les grosses fiches USB."
+  ],
+  [
+   60.01,
+   "Son couvercle fléchit trois fois moins."
+  ],
+  [
+   62.38,
+   "En échange, il demande environ quarante pour cent de plastique en plus."
+  ],
+  [
+   66.25,
+   "Troisième forme : le bloc."
+  ],
+  [
+   68.43,
+   "Des lignes nettes, un fond foncé, un couvercle clair, et un joint creux entre les deux."
+  ],
+  [
+   74.67,
+   "Ici aussi, la façade cache la bosse."
+  ],
+  [
+   77.25,
+   "Il te faut donc deux couleurs de plastique."
+  ],
+  [
+   80.0,
+   "Quatrième forme : le technique."
+  ],
+  [
+   82.27,
+   "Les nervures des côtés et les rainures du couvercle cachent les petits défauts d'impression."
+  ],
+  [
+   87.05,
+   "La bosse, elle, reste visible."
+  ],
+  [
+   90.25,
+   "Quelle que soit la forme, choisis du PETG."
+  ],
+  [
+   93.39,
+   "Ses couches tiennent bien entre elles, et il s'imprime facilement."
+  ],
+  [
+   97.08,
+   "Évite les plastiques chargés en carbone ou en métal : ils bloqueraient la radio."
+  ],
+  [
+   101.31,
+   "Garde aussi un couvercle clair, sinon tu ne verras pas les voyants."
+  ],
+  [
+   105.75,
+   "Commence par le gabarit, une petite plaque d'essai."
+  ],
+  [
+   109.05,
+   "Pose la vraie carte dessus, et contrôle les trous, la prise USB et les voyants."
+  ],
+  [
+   113.92,
+   "S'il convient, imprime les trois pièces dans le sens des fichiers, sans support."
+  ],
+  [
+   118.52,
+   "Sur le galet et le bloc, surveille le plafond du renfoncement USB : le plastique y franchit seize millimètres dans le vide."
+  ],
+  [
+   125.67,
+   "Pose la batterie dans le fond."
+  ],
+  [
+   127.75,
+   "Tiens la carte, vissée sur son plateau, juste au-dessus."
+  ],
+  [
+   131.46,
+   "Contrôle la polarité au multimètre, puis branche la fiche."
+  ],
+  [
+   135.93,
+   "Descends la carte, en gardant les fils devant, dans leur poche."
+  ],
+  [
+   139.51,
+   "Pose le couvercle bien droit."
+  ],
+  [
+   141.78,
+   "Appuie sur les bords jusqu'au clic."
+  ],
+  [
+   144.58,
+   "Retourne le boîtier."
+  ],
+  [
+   145.92,
+   "Le galet, le bloc et le technique ont quatre creux, pour des patins adhésifs de dix millimètres."
+  ],
+  [
+   151.18,
+   "La référence n'en a pas : colle-les directement sur le fond."
+  ],
+  [
+   154.92,
+   "Une fois fermé, tout se fait par le couvercle, de la même façon sur les quatre."
+  ],
+  [
+   159.42,
+   "Un appui sur la languette commande la porte 1, deux appuis, la porte 2."
+  ],
+  [
+   164.5,
+   "Tiens-la deux secondes : le voyant montre l'état, sans bouger de porte."
+  ],
+  [
+   168.79,
+   "Le petit trou, lui, redémarre la carte."
+  ],
+  [
+   171.15,
+   "Et la batterie se recharge par l'USB, sans rien ouvrir."
+  ],
+  [
+   174.83,
+   "Pour ouvrir, débranche d'abord l'USB."
+  ],
+  [
+   177.54,
+   "Glisse une lame plate dans l'encoche d'un petit côté, et soulève doucement."
+  ],
+  [
+   182.11,
+   "Recommence de l'autre côté, puis retire le couvercle bien droit."
+  ],
+  [
+   186.5,
+   "Alors, lequel choisir ?"
+  ],
+  [
+   188.77,
+   "Je te conseille le galet : il se fait oublier sur une étagère, et son couvercle est bien plus raide que celui de la référence."
+  ],
+  [
+   195.43,
+   "Le bloc, si tu veux deux couleurs."
+  ],
+  [
+   197.93,
+   "Le technique, si ton imprimante laisse des traces."
+  ],
+  [
+   200.76,
+   "La référence, pour aller au plus simple."
+  ],
+  [
+   202.96,
+   "Mais avant d'imprimer en entier, essaie la vraie carte et les vrais fils."
+  ]
+ ],
+ "ecran": [
+  "Même intérieur, même carte, même batterie.",
+  "Rien n’est imprimé ni mesuré : calcul et simulation.",
+  "1. Fond : batterie et prise USB",
+  "2. Plateau : carte fixée par 4 vis et écrous M2.5 en nylon",
+  "3. Couvercle : emboîté",
+  "Batterie : 1 mm de jeu de chaque côté, 1,5 mm au-dessus",
+  "Antennes : plastique à 5 mm du cuivre, sauf aux appuis",
+  "Bosse : 15 mm pour la fiche et ses fils",
+  "Longueur des fils : à valider par un essai",
+  "114 × 74,5 × 28 mm",
+  "Plastique : 58 cm³",
+  "Bosse visible",
+  "Appui fort au milieu : il peut enfoncer BOOT et commander la porte 1",
+  "118 × 74,5 × 29 mm",
+  "Bosse cachée, une seule teinte claire",
+  "Renfoncement USB",
+  "Plastique : 83 cm³",
+  "114 × 74,5 × 28 mm",
+  "Deux teintes, joint creux",
+  "Bosse cachée, renfoncement USB",
+  "Plastique : 70 cm³",
+  "Résistance non calculée",
+  "114 × 75,3 × 28 mm",
+  "Nervures et rainures",
+  "Plastique : 58 cm³",
+  "Bosse visible",
+  "Résistance non calculée",
+  "PETG : solide entre ses couches, facile à imprimer",
+  "Ni carbone, ni métal",
+  "Couvercle blanc ou gris clair",
+  "Couvercle foncé : ajouter les guides de lumière",
+  "D’abord gabarit.stl",
+  "Y poser la carte assemblée",
+  "4 périmètres, remplissage 100 %, sans support",
+  "Ventilation forte au-dessus de l’USB",
+  "Bloc et technique : fichiers à générer, commande sous la vidéo",
+  "1. Batterie, fils vers la poche",
+  "2. Carte vissée, tenue au-dessus",
+  "3. Polarité, puis fiche dans J2",
+  "4. Descendre la carte",
+  "5. Couvercle bien droit",
+  "6. Appuyer sur les bords : environ 10 kg, à deux mains",
+  "Fils dessinés pour illustrer",
+  "4 patins de 10 mm, épaisseur 2 à 3 mm",
+  "Creux prévus : galet, bloc, technique",
+  "Référence : fond plat",
+  "1 appui : porte 1",
+  "2 appuis : porte 2",
+  "Tenir 2 s : état",
+  "Trou RESET : redémarrer",
+  "USB : recharger",
+  "1. Débrancher l’USB",
+  "2. Lame plate dans l’encoche",
+  "3. L’autre côté, puis tout droit",
+  "En ASA, ouvrir rarement : les crochets sont plus fragiles",
+  "Galet : conseillé",
+  "Bloc : deux couleurs",
+  "Technique : cache les défauts",
+  "Référence : au plus simple",
+  "Essayer d’abord la carte et les fils réels",
+  " PLA PETG ASA",
+  "Entre couches 17 MPa 18 MPa 11 MPa",
+  "Se déforme à 55 °C 68 °C 93 °C",
+  "Impression Facile Facile Difficile",
+  "Verdict Non Oui Si chaleur"
+ ]
+}

@@ -20,7 +20,7 @@ IPS, ATTENTE = 12, .5
 FORMES = ('actuel', 'galet', 'bloc', 'technique')
 # Scène, chapitre, titre à l'écran, lignes : (rang de la phrase qui les fait apparaître, texte). « ! » : réserve ou mise en garde.
 SCENES = [
-    ('intro', 'Les quatre formes', 'Quel boîtier choisir ?', [(1, 'Même intérieur, même carte, même batterie.'), (2, '!Rien n’est imprimé ni mesuré : calcul et simulation.')]),
+    ('intro', 'Les quatre formes', 'Quel boîtier\xa0?', [(1, 'Même intérieur, même carte, même batterie.'), (2, '!Rien n’est imprimé ni mesuré : calcul et simulation.')]),
     ('interieur', 'Trois pièces', 'Trois pièces', [(1, '1. Fond : batterie et prise USB'), (2, '2. Plateau : carte fixée par 4 vis et écrous M2.5 en nylon'), (3, '3. Couvercle : emboîté')]),
     ('contraintes', 'Pourquoi cette bosse', 'Ce qui fixe la forme', [(1, 'Batterie : 1 mm de jeu de chaque côté, 1,5 mm au-dessus'), (2, 'Antennes : plastique à 5 mm du cuivre, sauf aux appuis'), (3, 'Bosse : 15 mm pour la fiche et ses fils'), (3, '!Longueur des fils : à valider par un essai')]),
     ('actuel', 'Forme 1 : la référence', 'La référence', [(0, '114 × 74,5 × 28 mm'), (1, 'Plastique : 58 cm³'), (2, 'Bosse visible'), (3, '!Appui fort au milieu : il peut enfoncer BOOT et commander la porte 1')]),
@@ -33,7 +33,7 @@ SCENES = [
     ('patins', 'Coller les patins', 'Coller les patins', [(1, '4 patins de 10 mm, épaisseur 2 à 3 mm'), (1, 'Creux prévus : galet, bloc, technique'), (2, 'Référence : fond plat')]),
     ('utiliser', 'Utiliser', 'Utiliser', [(1, '1 appui : porte 1'), (1, '2 appuis : porte 2'), (2, 'Tenir 2 s : état'), (3, 'Trou RESET : redémarrer'), (4, 'USB : recharger')]),
     ('ouvrir', 'Ouvrir', 'Ouvrir', [(0, '1. Débrancher l’USB'), (1, '2. Lame plate dans l’encoche'), (2, '3. L’autre côté, puis tout droit'), (2, '!En ASA, ouvrir rarement : les crochets sont plus fragiles')]),
-    ('choisir', 'Choisir', 'Lequel choisir ?', [(1, 'Galet : conseillé'), (2, 'Bloc : deux couleurs'), (3, 'Technique : cache les défauts'), (4, 'Référence : au plus simple'), (5, '!Essayer d’abord la carte et les fils réels')]),
+    ('choisir', 'Choisir', 'Lequel choisir\xa0?', [(1, 'Galet : conseillé'), (2, 'Bloc : deux couleurs'), (3, 'Technique : cache les défauts'), (4, 'Référence : au plus simple'), (5, '!Essayer d’abord la carte et les fils réels')]),
 ]
 GESTES = [(0, 3), (3, 5.5), (5.5, 8), (8, 11), (11, 13.5), (13.5, 15.9)]      # secondes de l'animation, une plage par phrase de « monter »
 OUVERTURE = [(15.9, 16.1), (16.1, 17.9), (17.9, 19.9)]                       # et de « ouvrir »
