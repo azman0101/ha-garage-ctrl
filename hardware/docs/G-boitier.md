@@ -93,6 +93,28 @@ Combien de fois la lumière dépasse-t-elle le seuil de l'œil, à 1 m ? Sous 3,
 
 Essai réel : `gabarit.stl` porte quatre fenêtres de 0,4, 0,6, 0,8 et 1 mm. Le tenir au-dessus de D2 allumée et garder la plus épaisse qui se voit bien.
 
+## Trois allures
+
+Même intérieur, mêmes contrôles, même angle de vue. **Le boîtier actuel reste la référence** tant qu'aucune allure n'est choisie.
+
+| Galet doux **(recommandé)** | Bloc net | Technique texturé |
+|---|---|---|
+| ![Galet](../boitier/img/look-galet.jpg) | ![Bloc](../boitier/img/look-bloc.jpg) | ![Technique](../boitier/img/look-technique.jpg) |
+| 118 × 74,5 × 29 mm | 114 × 74,5 × 28 mm | 114 × 75,3 × 28 mm |
+| La bosse de J2 disparaît dans la façade | La bosse disparaît aussi | La bosse reste visible |
+| Une seule teinte claire | Deux teintes, joint creux | Nervures et rainures, qui cachent les défauts d'impression |
+
+**Pourquoi le galet** : il se fait oublier sur une étagère, son couvercle clair laisse voir les LED, ses bords adoucis s'impriment bien, et l'USB a un renfoncement pour les grosses fiches. En contrepartie, il demande environ 40 % de plastique en plus.
+
+Il est entièrement modélisé, dans [`boitier/galet/`](../boitier/galet) : [fond](../boitier/galet/fond.stl), [couvercle](../boitier/galet/couvercle.stl), [plateau](../boitier/galet/plateau.stl), [assemblage](../boitier/galet/boitier.step). Vues : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg).
+
+- Impression sans support : pentes de 45° au plus, ponts de 10 mm au plus.
+- **Quatre patins adhésifs** de 10 mm de diamètre et 2 à 3 mm d'épaisseur, dans les creux du dessous.
+- Son couvercle plus épais coûte un peu de lumière : 4,4 fois le seuil au pire pour la LED de statut, au lieu de 5,5.
+- Montage, fils et efforts : mêmes résultats que plus haut.
+
+`FORME=galet`, `bloc` ou `technique` devant `boitier.py`, `verifier.py` ou `montage.py` choisit l'allure. Aucune n'a été imprimée.
+
 ## Cahier des charges
 
 Positions tirées de `garage-gateway.kicad_pcb` : origine en haut à gauche, face composants vers soi, antenne 433 MHz à gauche, en mm. À contrôler sur une carte réelle avant impression définitive.

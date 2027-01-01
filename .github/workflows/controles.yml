@@ -202,6 +202,9 @@ jobs:
       - run: python3 hardware/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
         run: GUIDE=1 python3 hardware/boitier/boitier.py && GUIDE=1 python3 hardware/boitier/verifier.py
+      - name: Boîtier galet
+        env: {FORME: galet}
+        run: python3 hardware/boitier/verifier.py && python3 hardware/boitier/montage.py && python3 hardware/boitier/lumiere.py
 
   fabrication:
     name: Fabrication

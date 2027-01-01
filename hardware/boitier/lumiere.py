@@ -9,6 +9,7 @@
 """
 import json
 import math
+import os
 import pathlib
 import re
 import sys
@@ -30,6 +31,7 @@ MATIERES = {
 }
 N_PETG = 1.57
 PIECES = {'dans le noir': 1, 'à 100 lux': 100, 'à 500 lux': 500}   # lux ; « noir » : une veilleuse
+PLUS = os.environ.get('FORME') == 'galet'        # couvercle plus epais d'un millimetre
 DISTANCE = 1000                                  # mm
 N = 120_000
 
@@ -188,9 +190,9 @@ def tout():
                     res.append(dict(led=led, solution=solution, matiere=matiere, ep=ep, borne=borne, piece=piece, vue=vue, L=L, fond=fond, contraste=L / fond, niveau=v, verdict=mot))
     for led, i in LED.items():
         for m in list(MATIERES)[:2]:
-            for ep in (.4, .6, .8, 1.): ajoute(led, 'paroi', m, ep, lambda b: paroi(i, b, m, ep, 8.6, rng=rng))
-            ajoute(led, 'trou de 3 mm', m, 0, lambda b: ouverture(i, b, 9.2))
-            ajoute(led, 'guide', m, 0, lambda b: guide(i, b, .8, rng=rng))
+            for ep in (.4, .6, .8, 1.): ajoute(led, 'paroi', m, ep, lambda b: paroi(i, b, m, ep, 8.6 + PLUS, rng=rng))
+            ajoute(led, 'trou de 3 mm', m, 0, lambda b: ouverture(i, b, 9.2 + PLUS))
+            ajoute(led, 'guide', m, 0, lambda b: guide(i, b, .8, longueur=8.4 + PLUS, rng=rng))
     return res
 
 
