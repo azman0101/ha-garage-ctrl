@@ -8,7 +8,7 @@ Pour débuter : [présentation du projet en sept niveaux](docs/presentation/READ
 
 ## Étapes
 
-1. [ ] [Montage d'essai ESP32-H2](firmware/gateway/README.md) : les deux portes répondent ([essais et mesures](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))
+1. [ ] [Montage d'essai ESP32-H2](docs/essais/README.md) : cinq essais, jusqu'à ce que les deux portes répondent ([essais et mesures](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))
 2. [ ] Même montage vu par Home Assistant depuis l'emplacement prévu ([Thread avec le SLZB-MR4U](hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur))
 3. [ ] Module ESP32-H2 [trouvé et acheté](hardware/docs/A-architecture-bom.md#approvisionnement)
 4. [ ] Cartes [commandées](hardware/docs/D-simulation-verification-fabrication.md#commande)
@@ -77,10 +77,15 @@ Pas besoin de pochoir : le fabricant s'en charge.
 | ☐ | Filament PETG ou ASA | **Sans carbone ni charge métallique**, qui bloqueraient la radio |
 | ☐ | 4 vis M2.5 en nylon | Pas de métal près des antennes |
 
-### Pour l'essai avant commande
+### Pour les essais avant commande
+
+Déroulé : [carnet d'essais](docs/essais/README.md), une page par essai, [à imprimer](docs/essais/carnet.pdf) ou à lire sur téléphone.
 
 | | Matériel | Remarque |
 |---|---|---|
-| ☐ | ESP32-H2-DevKitM-1 et FS1000A 433,92 MHz | [Montage d'essai](firmware/gateway/README.md) |
-| ☐ | Fil droit de 17,3 cm et fils de liaison | Antenne du FS1000A |
+| ☐ | **ESP32-H2-DevKitM-1-N4S** | Pas l'ancienne « N4 », [déconseillée par Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html) |
+| ☐ | Émetteur FS1000A **433,92 MHz**, 1 + 1 de réserve | Ni 315 ni 868. Le récepteur vendu avec ne sert pas |
+| ☐ | Fil de cuivre rigide, environ 20 cm | À couper à 17,3 cm, bien droit : antenne du FS1000A |
+| ☐ | 3 fils de liaison femelle-femelle, + réserve | VCC → J1-14 (5V), GND → J1-13 (G), DATA → J3-4 (GPIO10) |
+| ☐ | Câble USB-C **avec données** | Certains câbles ne font que charger |
 | ☐ | Routeur de bordure Thread | Par exemple SLZB-MR4U ou Connect ZBT-2 |
