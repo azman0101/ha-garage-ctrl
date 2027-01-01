@@ -123,10 +123,16 @@ class Analyse(unittest.TestCase):
         r = ac.analyse(self.capture(sequences=2))
         self.assertIn('2 séquence(s) CAME', self.ecarts(r))
 
+    def test_trames_differentes(self):
+        """Une trame sur 20 avec un autre code : defaut d'emission."""
+        bonne, autre = self.trame(0xA5C3F4), self.trame(0xA5C3F5)
+        self.trame = lambda code, bits: bonne * 10 + autre + bonne * 9
+        self.assertIn('toutes identiques', self.ecarts(ac.analyse(self.capture(reps=1))))
+
     def test_mauvais_format(self):
         p = self.d/'x'
         (self.rng.integers(-30000, 30000, 1_000_000)).astype('<i2').tofile(p)
-        self.assertEqual(ac.analyse(p).retour, 2)
+        self.assertIn('SC16 Q11', ac.analyse(p).inutilisable)
         p.write_bytes(b'')
         self.assertEqual(ac.analyse(p).retour, 2)
 
