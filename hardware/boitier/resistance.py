@@ -3,7 +3,8 @@
 
     pip install cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
     python3 hardware/boitier/resistance.py            # ou un seul cas : temoins, crochets, couvercle, prise
-                                                      # FORME=galet : l'autre boitier ; MAILLE=1.5 : maillage plus fin
+                                                      # FORME=galet, bloc ou technique ; MAILLE=1.5 : maillage plus fin
+                                                      # CHAMPS=dossier : garde deformations et contraintes pour resistance_animee.py
 
 Calcul lineaire, matiere pleine et isotrope : une seule resolution avec E = 1 MPa, puis mise a l'echelle de chaque matiere.
 """
@@ -27,6 +28,7 @@ NU = .38
 MARGE_MIN = 2                 # contrainte admise : la moitie de la limite
 FIN = float(os.environ.get('FIN', .5))     # mm : maille des zones les plus chargees. Un angle vif du modele surestime la contrainte
 MAILLE = float(os.environ.get('MAILLE', 2.2))
+CHAMPS = os.environ.get('CHAMPS')
 echecs = 0
 
 
@@ -107,7 +109,7 @@ class Piece:
         for noeuds, axe, v in fixe: tenus.update(dict.fromkeys(s.ddl[noeuds, axe], v))
         contact = s.ddl[appui, 2] if len(appui) else np.array([], int)
         actifs = set(contact)
-        for _ in range(25):
+        for _ in range(80):                              # le contact du bloc en demande plus de 25
             d = np.array([*tenus, *actifs], int)
             u[:] = 0
             u[list(tenus)] = list(tenus.values())
@@ -144,6 +146,8 @@ class Piece:
         dev = moy - np.trace(moy, axis1=1, axis2=2)[:, None, None] / 3 * np.eye(3)
         vm = np.sqrt(1.5 * (dev ** 2).sum((1, 2)))
         zz = moy[:, 2, 2]
+        s.champ = np.full((2, len(garde)), np.nan)                                   # a dessiner ; vide la ou rien n'est evalue
+        s.champ[:, garde] = vm, np.maximum(zz, 0)
         s.pire = p[vm.argmax()], p[zz.argmax()]
         return vm.max(), max(zz.max(), 0)
 
@@ -157,6 +161,18 @@ def bilan(nom, vm, zz, par_force):
     for m, v, z, marge in t: print(f'       {m:5} {v:5.1f} MPa, {z:4.1f} MPa entre couches : marge × {marge:.1f}')
     petg = next(marge for m, *_, marge in t if m == 'PETG')
     dit(petg >= MARGE_MIN, f'{nom} : le PETG garde une marge de {MARGE_MIN} ou plus')
+    return petg
+
+
+def garder(nom, p, marge, k, par_force):
+    """Surface, deplacements (mm) et part de la limite utilisee, pour le PETG. `k` : echelle du calcul lineaire."""
+    if not CHAMPS: return
+    os.makedirs(CHAMPS, exist_ok=True)
+    e, plat, couche, *_ = MATIERES['PETG']
+    m = p.base.mesh
+    vm, zz = p.champ * k * (1 if par_force else e)
+    np.savez_compressed(f'{CHAMPS}/{b.FORME}-{nom}.npz', points=m.p.T, faces=m.facets[:, m.boundary_facets()].T, marge=marge,
+                        deplacement=p.u[p.ddl[:m.p.shape[1]]] * k / (e if par_force else 1), part=np.fmax(vm / plat, zz / couche))
 
 
 def temoin():
@@ -188,11 +204,12 @@ def crochets():
     vm, zz = p.contraintes([(x0 - 1, x1 + 1, c - 1, c + 1, HAUT - 2.9, HAUT - 1.1) for x0, x1, c, _ in lieux])
     f = [abs(p.r[p.ddl[z, 1]].sum()) for z in zones]
     print(f'     crochets : paroi reculée de {recul} mm, ' + ', '.join(f'{m} {max(f) * e:.0f} N au plus' for m, (e, *_) in MATIERES.items()) + f' ; pire point {p.pire[1].round(1)}')
-    bilan('crochets, paroi', vm, zz, False)
+    garder('paroi', p, bilan('crochets, paroi', vm, zz, False), 1, False)
 
     # Levre du couvercle : chaque bourrelet pousse aussi la levre vers l'interieur. Paroi et levre se partagent le recul
     p = Piece(b.couvercle(), fin(HAUT - 4, HAUT + .6, -2, .5))
     pose = p.ou(z=(HAUT + b.TOIT, HAUT + b.TOIT))
+    total, marges = 0, []
     for (x0, x1, c, n), fp in zip(lieux, f):
         bout = p.ou(x=(x0, x1), y=(c + .35 * n, c + .35 * n), z=(HAUT - 2.8, HAUT - 2.8))
         p.resout([(pose, a, 0) for a in range(3)] + [(bout, 1, -n)])
@@ -200,13 +217,19 @@ def crochets():
         part = recul * fp / recul / (fp / recul + fl)                                # deux ressorts en serie
         vm, zz = (v * part for v in p.contraintes([(x0 - 1, x1 + 1, min(c, c + n), max(c, c + n), HAUT - 3.5, HAUT - 2.1)], dans=(x0 - 3, x1 + 3, c - 3, c + 3, HAUT - 5, HAUT + 1)))
         print(f'     lèvre, x = {x0} à {x1} : recule de {part:.3f} mm, ' + ', '.join(f'{m} {part * fl * e:.0f} N' for m, (e, *_) in MATIERES.items()) + f' ; pire point {p.pire[1].round(1)}')
-        bilan(f'crochets, lèvre du couvercle x = {x0} à {x1}', vm, zz, False)
+        marges.append(bilan(f'crochets, lèvre du couvercle x = {x0} à {x1}', vm, zz, False))
+        total = total + p.u * part
+    p.u = total                                                                      # les crochets travaillent ensemble
+    p.contraintes([(x0 - 1, x1 + 1, min(c, c + n), max(c, c + n), HAUT - 3.5, HAUT - 2.1) for x0, x1, c, n in lieux])
+    garder('levre', p, min(marges), 1, False)
 
 
 def couvercle():
     # Couvercle : 30 N du pouce au milieu, pose sur le haut des parois
     bx, by = P['SW2']
-    p = Piece(b.couvercle(), [(bx - 4, bx + 4, by - 20, by + 4, HAUT - 1, HAUT + b.TOIT + 1, 1.)])
+    (gx, dx), (ay, hy), ret = b.X_EXT, b.Y_EXT, .8 if b.FORME == 'bloc' else 0             # joint creux du bloc : la paroi porte 0,8 mm en retrait
+    bords = [(gx, gx + 2, ay, hy), (dx - 2, dx, ay, hy), (gx, dx, ay, ay + 2), (gx, dx, hy - 2, hy)] if ret else []
+    p = Piece(b.couvercle(), [(bx - 4, bx + 4, by - 20, by + 4, HAUT - 1, HAUT + b.TOIT + 1, 1.)] + [(*z, HAUT - .1, HAUT + .1, 1.) for z in bords])
     f0, xm, ym = 30, 50, -27
     haut = HAUT + b.TOIT
     pouce = p.ou(x=(xm - 9, xm + 9), y=(ym - 9, ym + 9), z=(haut - .61, haut))
@@ -214,6 +237,7 @@ def couvercle():
     bord = p.ou(z=(HAUT, HAUT))
     q = p.x[bord]
     bord = bord[(q[:, 0] < -MARGE - .01) | (q[:, 0] > LX + MARGE + .01) | (q[:, 1] > MARGE + .01) | ((q[:, 1] < -LY - MARGE - .01) & ((q[:, 0] < b.POCHE[0]) | (q[:, 0] > b.POCHE[1]))) | (q[:, 1] < -LY - MARGE - b.POCHE[2] - .01)]
+    if ret: bord = bord[((p.x[bord, :2] > (gx + ret, ay + ret)) & (p.x[bord, :2] < (dx - ret, hy - ret))).all(1)]
     coin = bord[np.argmin(p.x[bord] @ [1, 1, 0])], bord[np.argmax(p.x[bord] @ [1, -1, 0])]
     cale = [([coin[0]], 0, 0), ([coin[0]], 1, 0), ([coin[1]], 1, 0)]                      # empeche le glissement, sans tenir la flexion
     p.resout(cale, (pouce, 2, -f0), bord)
@@ -223,7 +247,7 @@ def couvercle():
     boot = -p.u[p.ddl[bout, 2]].mean()
     for m, (e, *_) in MATIERES.items():
         print(f'     couvercle, {m:5}: {f0} N au milieu le creusent de {creux / e:.1f} mm')
-    bilan(f'couvercle, {f0} N au milieu', vm, zz, True)
+    garder('milieu', p, bilan(f'couvercle, {f0} N au milieu', vm, zz, True), 1, True)
 
     # Languette BOOT : 0,65 mm de course
     doigt = p.ou(x=(bx - 2.9, bx + 2.9), y=(by - 3, by + 2.9), z=(haut, haut))
@@ -231,7 +255,7 @@ def couvercle():
     force = .65 / -p.u[p.ddl[bout, 2]].mean()
     vm, zz = (force * v for v in p.contraintes())
     print('     languette BOOT : ' + ', '.join(f'{m} {force * e:.1f} N' for m, (e, *_) in MATIERES.items()) + ', sans le bouton')
-    bilan('languette BOOT', vm, zz, False)
+    garder('boot', p, bilan('languette BOOT', vm, zz, False), force, False)
     # Appui au milieu du couvercle : 0,4 mm pour toucher le bouton, puis 0,25 mm et 1,6 N pour le declencher, languette comprise
     for m, (e, *_) in MATIERES.items():
         print(f'     appui au milieu, {m:5}: le poussoir touche BOOT vers {f0 * .4 * e / boot:.0f} N et le déclenche vers {f0 * (.65 + 1.6 * .65 / (force * e)) * e / boot:.0f} N')
@@ -248,7 +272,7 @@ def prise():
     vm, zz = p.contraintes([(x - 4, x + 4, y - 4, y + 4, -.8, 1) for x, y in b.TROUS])
     k = 40 / p.r[p.ddl[tetes, 1]].sum()
     print(f'     poteaux : pire point {p.pire[1].round(1)}')
-    bilan('poteaux de la carte, 40 N sur la prise USB', vm * k, zz * k, True)
+    garder('usb', p, bilan('poteaux de la carte, 40 N sur la prise USB', vm * k, zz * k, True), k, True)
 
 
 if __name__ == '__main__':
