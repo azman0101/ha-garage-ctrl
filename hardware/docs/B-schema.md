@@ -1,6 +1,6 @@
 # B – Schéma
 
-- Schéma lisible : [`schema.pdf`](schema.pdf) · fichier KiCad : `garage-gateway.kicad_sch` · netliste : `fab/garage-gateway.net`
+- Schéma lisible : [`schema.pdf`](schema.pdf) · fichier KiCad : `garage-gateway.kicad_sch`
 - **Toutes les broches** : [`B2-table-connexions.md`](B2-table-connexions.md)
 
 ## Broches de l'ESP32-H2

@@ -1,4 +1,4 @@
-"""Signaux synthetiques : les durees viennent de firmware/came-test/came.h, le meme fichier que le firmware."""
+"""Signaux synthetiques : les durees viennent de firmware/gateway/came.h, le meme fichier que le firmware."""
 import contextlib
 import io
 import secrets
@@ -24,7 +24,7 @@ class Analyse(unittest.TestCase):
         cls.d = Path(cls.t.name)
         (cls.d/'m.cpp').write_text('#include <cstdio>\n#include <cstdlib>\n#include "came.h"\nint main(int, char **v) { came_seg_t s[CAME_MAX_SEG];'
                                    'size_t n = came_encode(strtoul(v[1], 0, 10), atoi(v[2]), s); for (size_t i = 0; i < n; i++) printf("%d %d\\n", s[i].level, (int) s[i].us); }')
-        sp.run(['g++', '-std=c++17', '-I', RACINE/'firmware/came-test', cls.d/'m.cpp', '-o', cls.d/'m'], check=True)
+        sp.run(['g++', '-std=c++17', '-I', RACINE/'firmware/gateway', cls.d/'m.cpp', '-o', cls.d/'m'], check=True)
 
     @classmethod
     def tearDownClass(cls):

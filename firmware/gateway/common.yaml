@@ -13,7 +13,7 @@ esphome:
   name: garage-gateway
   friendly_name: Garage
   includes:
-    - ../came-test/came.h
+    - came.h
     - came_tx.h
   on_boot:
     - priority: 700  # avant Thread et l'ADC : bootloader_random utilise le materiel analogique
@@ -78,7 +78,7 @@ api:
     key: !secret api_key
   reboot_timeout: 1h
   actions:
-    # Reprendre un code du test radio : 6 chiffres hexa = 24 bits, 3 = 12 bits.
+    # Imposer un code : 6 chiffres hexa = 24 bits, 3 = 12 bits.
     - action: set_code
       variables:
         door: int

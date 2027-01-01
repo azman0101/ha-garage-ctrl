@@ -22,7 +22,6 @@ with zipfile.ZipFile(src) as a, zipfile.ZipFile(dst,'w') as b:
 PY
 PYTHONPATH=scripts ${KIPY:-/usr/bin/python3} scripts/gen_assemblage.py
 kicad-cli sch export pdf $N.kicad_sch -o docs/schema.pdf
-kicad-cli sch export netlist $N.kicad_sch -o fab/$N.net
 kicad-cli pcb export pdf $N.kicad_pcb -o docs/implantation.pdf --layers F.Fab,F.Mask,F.Silkscreen,Edge.Cuts --mode-single --black-and-white
 for s in top bottom; do kicad-cli pcb render $N.kicad_pcb -o docs/img/$s.png --side $s -w 2400 --height 1300 --zoom 1.6 --quality basic; done
 python3 -m zipfile -l "$O/$N-gerbers.zip"

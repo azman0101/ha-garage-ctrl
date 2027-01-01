@@ -8,7 +8,7 @@ Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
 |---|---|
 | `devkit-h2.yaml` | Montage d'essai, avant de commander la carte |
 | `garage-gateway.yaml` | Carte définitive : ajoute batterie et détection USB |
-| `common.yaml`, `came_tx.h`, [`came.h`](../came-test/came.h) | Partie commune |
+| `common.yaml`, `came_tx.h`, `came.h` | Partie commune |
 | `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
 | `led.yaml`, `led.h` | LED de statut et bouton BOOT |
 | `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus après 5 s |
@@ -107,6 +107,7 @@ Actions dans Home Assistant (Outils de développement) :
 ## Vérifier sur PC
 
 ```bash
+python3 test/check_came.py    # trames relues par rtl_433, un outil indépendant (demande gcc et rtl_433)
 python3 test/check.py         # émission radio (demande g++)
 python3 test/test_order.py    # âge et usage unique des ordres (demande g++)
 esphome compile test/host.yaml && python3 test/test_led.py   # motifs, BOOT et coût de la LED (Python d'ESPHome)
