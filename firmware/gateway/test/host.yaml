@@ -24,7 +24,18 @@ api:
         - lambda: |-
             id(t_un) = millis() + attente; id(t_un_fin) = id(t_un) + un;
             id(t_deux) = id(t_un_fin) + creux; id(t_deux_fin) = id(t_deux) + deux;
+    - action: rebond  # le premier appui rebondit de 3 a 8 ms, et trois paquets reseau relancent la boucle a ce moment
+      variables: {un: int, creux: int, deux: int}
+      then:
+        - lambda: |-
+            uint32_t t = millis() + 200;
+            id(t_un) = t; id(t_un_fin) = t + un;
+            id(t_deux) = t + un + creux; id(t_deux_fin) = id(t_deux) + deux;
+            id(t_rebond) = t + 3;
+            for (uint32_t k : {1, 5, 10})
+              App.scheduler.set_timeout(id(boot_button), 900 + k, 200 + k, []() { esphome::wake_loop_threadsafe(); });
 globals:
+  - {id: t_rebond, type: uint32_t, initial_value: "0"}
   - {id: boot_tenu, type: bool, initial_value: "false"}
   - {id: t_un, type: uint32_t, initial_value: "0"}
   - {id: t_un_fin, type: uint32_t, initial_value: "0"}
@@ -48,6 +59,7 @@ binary_sensor:
     id: boot_button
     lambda: |-
       uint32_t t = millis();
+      if (id(t_rebond) && t >= id(t_rebond) && t < id(t_rebond) + 5) return false;
       return id(boot_tenu) || (t >= id(t_un) && t < id(t_un_fin)) || (t >= id(t_deux) && t < id(t_deux_fin));
   - {platform: template, id: thread_link}
 script:
