@@ -27,4 +27,7 @@ if [ "${1:-}" = tout ] || [ "${1:-}" = film ]; then   # film : remonte seulement
   "$PY" atelier.py "${MUET[@]}"
   ffmpeg -y -loglevel error -ss "$("$PY" -c "import json; print(json.load(open('../media/timelapse.json'))['reperes'][3][0]-.7)")" -i ../media/timelapse.mp4 -frames:v 1 -quality 82 -map_metadata -1 ../media/timelapse.webp
 fi
+if [ "${1:-}" = boitier ]; then   # video du boitier, avec T=<dossier de rendus_boitier.py>
+  "$PY" voix.py --dossier ../voix/boitier; "$PY" boitier.py "$T"
+fi
 "$PY" construire_page.py "${@:2}"

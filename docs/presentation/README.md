@@ -10,6 +10,7 @@
 | Glossaire, liste des photos | `outils/glossaire.json`, `outils/photos.json` |
 | Images de synthèse, film | `outils/rendus_blender.py`, `outils/timelapse.py` |
 | Voix off et direction d'acteur | [`voix/script.md`](voix/script.md) |
+| Vidéo du boîtier | [`voix/boitier/script.md`](voix/boitier/script.md), `outils/boitier.py`, `outils/rendus_boitier.py` |
 | Tes photos | [`photos/`](photos/README.md) |
 
 `index.html` est généré : ne pas le modifier.
@@ -57,3 +58,15 @@ python3 outils/construire_page.py
 ```
 
 Le script refuse une seconde insertion sur un film déjà étendu.
+
+## Vidéo du boîtier
+
+[`media/boitier.mp4`](media/boitier.mp4) présente les quatre formes, puis le mode d'emploi : imprimer, monter, utiliser, ouvrir. Elle est séparée du film : on la regarde au moment de choisir son boîtier. Même voix et même style que le film.
+
+Chaque texte à l'écran apparaît avec sa phrase (`SCENES` de `outils/boitier.py`). Les chiffres doivent figurer dans la [doc G](../../hardware/docs/G-boitier.md), sinon la page ne se construit pas. Les images viennent des volumes contrôlés par `verifier.py` : les commandes sont en tête de `outils/rendus_boitier.py`.
+
+```bash
+T=<images de rendus_boitier.py> outils/construire.sh boitier   # voix, vidéo et page
+```
+
+**Si une forme ou un geste change**, refaire les images, la vidéo et la section de la page dans la même PR.

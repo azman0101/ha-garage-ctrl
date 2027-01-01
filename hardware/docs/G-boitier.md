@@ -26,7 +26,7 @@ python3 hardware/boitier/boitier.py     # écrit les STL et le STEP
 python3 hardware/boitier/verifier.py    # collisions, ouvertures, zones radio, batterie
 ```
 
-`verifier.py` compare le boîtier au modèle 3D de la carte. U1, J1, SW1, SW2 et Y1 n'ont pas de modèle KiCad : ils sont remplacés par des volumes. Largeur possible : 43 mm au plus ; longueur : 54 mm.
+`verifier.py` compare le boîtier au modèle 3D de la carte. U1, J1, SW1, SW2 et Y1 n'ont pas de modèle KiCad : ils sont remplacés par des volumes. Largeur possible : 43 mm au plus ; longueur : 54 mm. Jeu prévu autour : 1 mm de chaque côté et 1,5 mm au-dessus, car une LiPo gonfle en vieillissant.
 
 ## Imprimer et monter
 
@@ -69,7 +69,7 @@ Rien ne garantit encore que les fils se rangent sans être pincés ni tirés, qu
 - **Pas contrôlé** : les deux fils ensemble, leur mouvement pendant la descente de la carte, la fermeture et l'ouverture, ni l'effort sur la fiche et la batterie.
 - Le rayon de 3,9 mm (3 fois le diamètre) est une hypothèse, à comparer au câble acheté.
 
-Seul un essai avec un vrai câble permettra de choisir la longueur : [gabarit à imprimer et protocole](../boitier/gabarit-fils/README.md). Le boîtier reste inchangé d'ici là.
+Seul un essai avec un vrai câble permettra de choisir la longueur : [gabarit à imprimer et protocole](../boitier/gabarit-fils/README.md). La poche des fils reste inchangée d'ici là.
 
 Hypothèses des efforts : PETG imprimé de 1500 à 2100 MPa, frottement de 0,3, parois parfaites. La force réelle peut facilement varier du simple au double.
 
@@ -133,27 +133,42 @@ Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://w
 - Un maillage plus fin change de moins de 10 % les marges des crochets et des poteaux.
 - **Pas simulé** : chute, vieillissement, échauffement pendant la charge, gonflement de la batterie. Les formes bloc et technique n'ont pas été calculées.
 
-## Trois allures
+## Choisir la forme
 
-Même intérieur, mêmes contrôles, même angle de vue. **Le boîtier actuel reste la référence** tant qu'aucune allure n'est choisie.
+Quatre formes, même intérieur, mêmes contrôles de collision, de radio et d'impression. **Conseillée : le galet.** Le boîtier de référence reste celui des fichiers décrits plus haut. **Aucune forme n'a été imprimée.**
 
-| Galet doux **(recommandé)** | Bloc net | Technique texturé |
-|---|---|---|
-| ![Galet](../boitier/img/look-galet.jpg) | ![Bloc](../boitier/img/look-bloc.jpg) | ![Technique](../boitier/img/look-technique.jpg) |
-| 118 × 74,5 × 29 mm | 114 × 74,5 × 28 mm | 114 × 75,3 × 28 mm |
-| La bosse de J2 disparaît dans la façade | La bosse disparaît aussi | La bosse reste visible |
-| Une seule teinte claire | Deux teintes, joint creux | Nervures et rainures, qui cachent les défauts d'impression |
+| | Référence | **Galet (conseillé)** | Bloc | Technique |
+|---|---|---|---|---|
+| | ![Référence](../boitier/img/look-actuel.jpg) | ![Galet](../boitier/img/look-galet.jpg) | ![Bloc](../boitier/img/look-bloc.jpg) | ![Technique](../boitier/img/look-technique.jpg) |
+| Dimensions | 114 × 74,5 × 28 mm | 118 × 74,5 × 29 mm | 114 × 74,5 × 28 mm | 114 × 75,3 × 28 mm |
+| Plastique, 3 pièces pleines | 58 cm³ | 83 cm³ | 70 cm³ | 58 cm³ |
+| Bosse de J2 | Visible | Cachée par la façade | Cachée par la façade | Visible |
+| Teintes | Couvercle clair | Une seule, claire | Fond foncé, couvercle clair | Couvercle clair |
+| Prise USB | Ouverture simple | Renfoncement pour les grosses fiches | Renfoncement | Ouverture simple |
+| Résistance | Calculée | Calculée | **Non calculée** | **Non calculée** |
+| À surveiller à l'impression | Rien de particulier | Pont de 16 mm au-dessus de l'USB | Pont de 16 mm au-dessus de l'USB | Rien de particulier |
+| Patins de 10 mm | À coller sur le fond, plat | Quatre creux | Quatre creux | Quatre creux |
+| À prendre si | Tu vas au plus simple | Il reste visible sur une étagère | Tu veux deux couleurs | Ton imprimante laisse des traces : nervures et rainures les cachent |
 
-**Pourquoi le galet** : il se fait oublier sur une étagère, son couvercle clair laisse voir les LED et fléchit [trois fois moins](#matériau-et-résistance), et l'USB a un renfoncement pour les grosses fiches. En contrepartie, il demande environ 40 % de plastique en plus.
+**Pourquoi le galet** : il se fait oublier, son couvercle clair laisse voir les LED et fléchit [trois fois moins](#matériau-et-résistance) que celui de la référence, et l'USB a un renfoncement. En contrepartie, il demande environ 40 % de plastique en plus. Son couvercle plus épais coûte un peu de lumière : 4,4 fois le seuil au pire pour la LED de statut, au lieu de 5,5.
 
-Il est entièrement modélisé, dans [`boitier/galet/`](../boitier/galet) : [fond](../boitier/galet/fond.stl), [couvercle](../boitier/galet/couvercle.stl), [plateau](../boitier/galet/plateau.stl), [assemblage](../boitier/galet/boitier.step). Vues : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg).
+Fichiers du galet : [fond](../boitier/galet/fond.stl), [couvercle](../boitier/galet/couvercle.stl), [plateau](../boitier/galet/plateau.stl), [assemblage](../boitier/galet/boitier.step). Vues : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg). Le bloc et le technique se génèrent, dans `hardware/boitier/bloc/` ou `technique/` :
 
-- Impression sans support : pentes de 45° au plus, et un pont de 16 mm au-dessus de l'USB. C'est le passage le plus délicat : ventilation forte à cet endroit.
-- **Quatre patins adhésifs** de 10 mm de diamètre et 2 à 3 mm d'épaisseur, dans les creux du dessous.
-- Son couvercle plus épais coûte un peu de lumière : 4,4 fois le seuil au pire pour la LED de statut, au lieu de 5,5.
-- Montage, fils et force de fermeture : mêmes résultats que plus haut.
+```bash
+FORME=bloc python3 hardware/boitier/boitier.py        # ou FORME=technique
+FORME=bloc python3 hardware/boitier/verifier.py
+```
 
-`FORME=galet`, `bloc` ou `technique` devant `boitier.py`, `verifier.py` ou `montage.py` choisit l'allure. Aucune n'a été imprimée.
+## Mode d'emploi
+
+Le même pour les quatre formes, sauf les points signalés dans le tableau. En vidéo : [`boitier.mp4`](../../docs/presentation/media/boitier.mp4), avec la voix off.
+
+1. **Essayer** : imprimer `gabarit.stl` et y poser la carte réelle. Contrôler les trous, la prise USB et les LED. Essayer les fils avec le [gabarit des fils](../boitier/gabarit-fils/README.md).
+2. **Imprimer** les trois pièces [sans support](#imprimer-et-monter). Galet et bloc : ventilation forte au-dessus de l'USB.
+3. **Monter** dans l'ordre : carte vissée sur le plateau, batterie dans le fond, polarité contrôlée au multimètre, fiche dans J2, carte, couvercle. Appuyer sur les bords.
+4. **Coller quatre patins** adhésifs de 10 mm de diamètre et 2 à 3 mm d'épaisseur.
+5. **Utiliser** : la languette du couvercle est le [bouton BOOT](../../docs/utilisation/README.md#le-bouton-boot), le petit trou est RESET. La batterie se recharge boîtier fermé.
+6. **Ouvrir** : débrancher l'USB. Glisser une lame plate dans l'encoche d'un petit côté, soulever, recommencer de l'autre côté, puis retirer le couvercle bien droit. L'ouverture a été contrôlée sans collision pour les quatre formes (`ouverture.py`).
 
 ## Cahier des charges
 

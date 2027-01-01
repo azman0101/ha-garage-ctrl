@@ -97,8 +97,14 @@ if atelier:
     for t,etape,titre,geste,controle in atelier:
         texte+=f'<article>{bouton(t,titre)}<p>{html.escape(geste)} {html.escape(controle)}</p></article>'
     texte+='</details>'
-tx='<details id="transcription" open><summary>Transcription de la voix off</summary><p>Touche une phrase pour l’entendre.</p><div>'+' '.join(f'<button type="button" data-t="{t}">{html.escape(p)}</button>' for t,p in TX)+'</div></details>' if TX else ''
-s=(corps+sep+script).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',reperes).replace('@@TRANSCRIPTION@@',texte+tx).replace('@@DUREE@@',chrono(round(tl['duree']))).replace('@@SON@@','Voix de synthèse (Gemini), sous-titres et transcription.' if parle else 'L’atelier est sans son. La voix de synthèse (Gemini) reprend pour la conclusion.' if TX else 'Film sans son.').replace('<!--SCRIPT-->','')
+tx='<details id="transcription" class="transcription" open><summary>Transcription de la voix off</summary><p>Touche une phrase pour l’entendre.</p><div>'+' '.join(f'<button type="button" data-t="{t}">{html.escape(p)}</button>' for t,p in TX)+'</div></details>' if TX else ''
+vb=json.load(open(P+'/media/boitier.json')); TG=norm(TXT['G'])
+for x in vb['ecran']:   # chiffres de la video du boitier : tous dans la doc G
+    for v in re.findall(r'\d+(?:,\d+)?(?:(?: × \d+(?:,\d+)?)+)?\s(?:mm|cm³|MPa|°C|%|kg)',x):
+        if re.search(r'(?<![\w,.])'+re.escape(norm(v))+r'(?!\w)',TG) is None: E.append(f'video du boitier : « {v} » absent de G')
+        CITES.append((v,'video du boitier','G'))
+tb='<details id="texte-boitier" class="transcription"><summary>Transcription de la vidéo du boîtier</summary><p>Touche une phrase pour l’entendre.</p><div>'+' '.join(f'<button type="button" data-t="{t}">{html.escape(p)}</button>' for t,p in vb['phrases'])+'</div></details>'
+s=(corps+sep+script).replace('@@REPERES_BOITIER@@',''.join(bouton(t,n) for t,n in vb['reperes'])).replace('@@DUREE_BOITIER@@',chrono(round(vb['duree']))).replace('@@TRANSCRIPTION_BOITIER@@',tb).replace('@@GLOSSAIRE@@',gl).replace('@@PHOTOS@@',ph).replace('@@REPERES@@',reperes).replace('@@TRANSCRIPTION@@',texte+tx).replace('@@DUREE@@',chrono(round(tl['duree']))).replace('@@SON@@','Voix de synthèse (Gemini), sous-titres et transcription.' if parle else 'L’atelier est sans son. La voix de synthèse (Gemini) reprend pour la conclusion.' if TX else 'Film sans son.').replace('<!--SCRIPT-->','')
 # liens @SOURCE#ancre
 s=re.sub(r'href="@(\w+(?:#[^"]*)?)"',lambda m:f'href="{url(m[1])}"',s)
 s=re.sub(r'href="@/([^"]+)"',lambda m:(os.path.exists(f'{R}/{m[1]}') or E.append('fichier absent : '+m[1])) and f'href="{GH}blob/main/{m[1]}"' or '',s)
