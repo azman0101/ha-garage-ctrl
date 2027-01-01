@@ -6,9 +6,9 @@ Pour la **passerelle alimentée par USB**, avec un ESP32-C6 posé en usine. Poin
 
 | Panier | Quand | Total vérifié | Reste à chiffrer |
 |---|---|---|---|
-| [1. Maintenant](#panier-1--maintenant) | Kit ESP32-C6, essais 1 à 5 | **237,85 €**, port compris | Le routeur Thread, si tu ne l'as pas |
+| [1. Maintenant](#panier-1--maintenant) | Kit ESP32-C6, essais 1 à 5 | **237,85 €**, port compris | Rien |
 | [2. À la commande des cartes](#panier-2--à-la-commande-des-cartes) | Contrôler la première carte, la mettre en boîte | **68,40 €**, port compris, **provisoire** | Visserie du boîtier |
-| [3. Facultatif, ou à emprunter](#panier-3--facultatif-ou-à-emprunter) | Matériel cher, peu utilisé | **59,80 €** si tout est acheté, sans le port | Flipper, bladeRF, NanoVNA |
+| [3. Facultatif, ou à emprunter](#panier-3--facultatif-ou-à-emprunter) | Matériel cher, peu utilisé | **49,90 €** si tout est acheté, sans le port | NanoVNA |
 
 La carte arrive **déjà soudée**. Il ne reste à souder que l'antenne du montage d'essai : un seul fil, pas de petite pièce.
 
@@ -32,7 +32,9 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 | [10 fils femelle-femelle BBJ15](https://www.gotronic.fr/art-pack-de-10-cables-de-connexion-f-f-bbj15-24396.htm), 15 cm | 3 pour l'émetteur, 2 pour mesurer sans toucher les broches voisines | BBJ5, 23 cm, 1,95 € | [Essai 1](../essais/1-montage.md#étapes) | 1 | 1,50 | 1,50 |
 | [Câble USB-C vers USB-C](https://www.gotronic.fr/art-cordon-1-m-usbcc-1-34550.htm), 1 m | **Avec données** (480 Mb/s annoncés), direct sur un MacBook | Un câble que tu as, s'il transporte les données | [Essai 1](../essais/1-montage.md#matériel), puis programmer la carte | 1 | 4,90 | 4,90 |
 | [Alimentation USB-C 5 V 3 A](https://www.gotronic.fr/art-alimentation-usb-type-c-30732.htm), Raspberry Pi officielle | Faite pour rester branchée, protégée contre les courts-circuits. Resservira pour la carte définitive | Un chargeur USB 5 V de marque que tu as déjà | Essais [2](../essais/2-thread.md#matériel) et [5](../essais/5-portes.md#matériel), à l'emplacement prévu | 1 | 12,50 | 12,50 |
-| [Routeur Thread : Home Assistant Connect ZBT-2](https://www.domadoo.fr/en/raspberry-pi/8542-nabu-casa-home-assistant-connect-zbt-2-adaptateur-usb-zigbee-ou-matter-thread-0860011789741.html) (Domadoo) | Relie la carte à Home Assistant. **Inutile si tu as déjà un SLZB-MR4U**, cité dans nos échanges. Environ 45 € d'après une recherche | SLZB-MR4U | [Essai 2](../essais/2-thread.md#matériel), puis l'usage normal | 1 | à vérifier | |
+| Routeur de bordure Thread | Déjà chez toi. Relie la carte à Home Assistant | Home Assistant Connect ZBT-2 | [Essai 2](../essais/2-thread.md#matériel), puis l'usage normal | 1 | 0,00 | 0,00 |
+| Flipper Zero | Déjà chez toi. Lit le message envoyé, sans ouvrir la porte | À emprunter | [Essai 3](../essais/3-flipper.md#matériel) | 1 | 0,00 | 0,00 |
+| bladeRF x40 et antenne 433 MHz | Déjà chez toi. Mesure les durées du signal | À emprunter | [Essai 4](../essais/4-bladerf.md#matériel) | 1 | 0,00 | 0,00 |
 | Une deuxième personne | Surveille la porte pendant l'essai. **Obligatoire**, rien à acheter | Reporter l'essai | [Essai 5](../essais/5-portes.md#matériel) | 1 | 0,00 | 0,00 |
 | Télécommandes et notices des moteurs | Déjà chez toi | Notice en ligne | [Essai 5](../essais/5-portes.md#matériel) | 1 | 0,00 | 0,00 |
 | **Mesurer** | | | | | | |
@@ -46,7 +48,6 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 
 - **Avant de commander** : le [carnet d'essais](../essais/README.md) et le firmware visent encore l'ancien kit ESP32-H2. Leur version ESP32-C6 est en préparation. Attendre qu'elle confirme ce kit et ses broches.
 - **Ne plus acheter le kit ESP32-H2-DevKitM-1.**
-- **Essais 3 et 4** : ils demandent aussi un Flipper Zero, puis une bladeRF avec son antenne, à emprunter si besoin ([panier 3](#panier-3--facultatif-ou-à-emprunter)).
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre, photos de près), règle, cutter.
 
 ### Soudure sans plomb
@@ -88,13 +89,10 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|
-| [Flipper Zero](https://flipper.net/products/flipper-zero) | Lit le message envoyé, sans ouvrir la porte. Déjà cité dans nos échanges | À emprunter | [Essai 3](../essais/3-flipper.md#matériel), **avant les cartes** | 1 | à vérifier | |
-| [bladeRF x40](https://www.nuand.com/product/bladerf-x40/) | Mesure les durées du signal. 520 $ hors taxes chez le fabricant. Déjà citée dans nos échanges | À emprunter | [Essai 4](../essais/4-bladerf.md#matériel), **avant les cartes** | 1 | à vérifier | |
-| [Antenne 433 MHz SMA](https://www.gotronic.fr/art-antenne-coudee-433-mhz-ant433c-8499.htm) | Se visse sur l'entrée RX de la bladeRF | Celle prêtée avec la bladeRF | [Essai 4](../essais/4-bladerf.md#matériel) | 1 | 9,90 | 9,90 |
 | [Oscilloscope DSO-200](https://www.gotronic.fr/art-oscilloscope-portable-dso-200-38026.htm) | Le moins cher lu qui suffit : [pourquoi](#creux-du-33-v). Seulement si la carte redémarre seule | À emprunter dans un fablab, 20 MHz ou plus | Creux du 3,3 V | 1 | 49,90 | 49,90 |
 | NanoVNA | Accorde l'antenne. Seulement si la portée déçoit | À emprunter | Réglage de l'antenne 433 MHz | 1 | à vérifier | |
 
-**Total du panier 3 : 59,80 €**
+**Total du panier 3 : 49,90 €**
 
 ## Multimètre relié au MacBook
 
@@ -133,8 +131,8 @@ Le C6 et l'émetteur tirent des pics de courant pendant les émissions. Le DSO-2
 |---|---|
 | [Essai 1](../essais/1-montage.md), montage et antenne | 1 |
 | [Essai 2](../essais/2-thread.md), Thread | 1 |
-| [Essai 3](../essais/3-flipper.md), Flipper Zero | 1, et le Flipper du 3 |
-| [Essai 4](../essais/4-bladerf.md), bladeRF | 1, et la bladeRF avec son antenne du 3 |
+| [Essai 3](../essais/3-flipper.md), Flipper Zero | 1 |
+| [Essai 4](../essais/4-bladerf.md), bladeRF | 1 |
 | [Essai 5](../essais/5-portes.md), portes | 1 |
 | Contrôle et mise sous tension de la carte USB | 1 (multimètre, hub, câble) et 2 |
 | Boîtier | 2 |
