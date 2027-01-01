@@ -206,6 +206,22 @@ jobs:
         env: {FORME: galet}
         run: python3 hardware/boitier/verifier.py && python3 hardware/boitier/montage.py && python3 hardware/boitier/lumiere.py
 
+  resistance:
+    name: Résistance du boîtier
+    needs: changements
+    if: needs.changements.outputs.boitier == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
+      - run: pip install -q cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
+      - run: python3 hardware/boitier/resistance.py
+      - run: FORME=galet python3 hardware/boitier/resistance.py
+
   fabrication:
     name: Fabrication
     needs: changements

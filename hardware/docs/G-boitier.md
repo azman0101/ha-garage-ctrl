@@ -30,17 +30,19 @@ python3 hardware/boitier/verifier.py    # collisions, ouvertures, zones radio, b
 
 ## Imprimer et monter
 
+- **PETG**, 4 périmètres et remplissage à 100 % : [pourquoi](#matériau-et-résistance).
 - Impression dans l'orientation des fichiers, sans support. Le couvercle est à l'envers, face extérieure sur le plateau.
 - 4 vis M2.5 × 8 et 4 écrous M2.5, **en nylon**. Les écrous se logent sous le plateau.
 - **Couvercle clair** (blanc ou gris clair), sinon les LED ne se voient pas : [pourquoi](#led-à-travers-la-paroi).
 - Ordre : écrous et carte sur le plateau, batterie dans le fond, **fiche dans J2 pendant que la carte est tenue au-dessus**, plateau dans le fond, couvercle. Une fois la carte en place, il n'y a plus la place pour les doigts.
 - Caler la batterie avec un peu de mousse, sans la serrer.
+- **Fermer en appuyant sur les bords, au-dessus des crochets, jamais au milieu** : un appui fort au milieu peut enfoncer BOOT et commander la porte 1.
 - Le plastique reste à 5 mm ou plus du cuivre des antennes, sauf aux appuis du bord gauche et au poteau H1, qui tiennent la carte.
 - Variante filaire : `TROU_FIL = 2.5` perce le couvercle au-dessus de J3.
 
 ## Simulations
 
-Calculé et simulé, jamais mesuré. `montage.py` et `lumiere.py` refont tout et sont contrôlés en CI.
+Calculé et simulé, jamais mesuré. `montage.py`, `lumiere.py` et `resistance.py` refont tout et sont contrôlés en CI.
 
 ### Montage
 
@@ -93,6 +95,42 @@ Combien de fois la lumière dépasse-t-elle le seuil de l'œil, à 1 m ? Sous 3,
 
 Essai réel : `gabarit.stl` porte quatre fenêtres de 0,4, 0,6, 0,8 et 1 mm. Le tenir au-dessus de D2 allumée et garder la plus épaisse qui se voit bien.
 
+### Matériau et résistance
+
+**Retenu : PETG.** Dans ce boîtier, les pièces sont peu chargées. Le choix se fait donc sur la tenue entre couches, la chaleur et la facilité d'impression.
+
+| Fiches Prusament | PLA | **PETG** | ASA |
+|---|---|---|---|
+| Rigidité (module) | 2,3 à 2,4 GPa | 1,5 à 1,6 GPa | 1,6 à 1,7 GPa |
+| Limite, à plat | 51 MPa | 47 MPa | 42 MPa |
+| **Tenue entre couches** | 17 MPa | **18 MPa** | 11 MPa |
+| Se déforme sous charge (0,45 MPa) à | **55 °C** | 68 °C | **93 °C** |
+| Choc, éprouvette lisse | 13 kJ/m² | pas de rupture | 25 kJ/m² |
+| Impression | Facile | Facile | Plateau à 110 °C, imprimante fermée, vapeurs à évacuer |
+| Verdict | Non : trop sensible à la chaleur | **Oui**, à l'intérieur et à l'ombre | Si le boîtier chauffe ou reçoit le soleil |
+
+Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://www.3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf) et [ASA](https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2024/05/86987011-tds_prusament-asa_2024_de.pdf) du fabricant, les deux premières copiées par des revendeurs. Une autre marque donnera d'autres valeurs.
+
+**Résistance calculée** en 3D par éléments finis. La marge est le rapport entre la limite du plastique et la contrainte, à plat ou entre couches, selon le cas le plus défavorable. Il faut au moins 2.
+
+| Effort | Boîtier actuel, PETG / ASA | Galet, PETG / ASA |
+|---|---|---|
+| Fermer ou ouvrir : chaque crochet recule la paroi de 0,35 mm | × 7 / × 4 | × 7 / × 4 |
+| Pousser 40 N sur la prise USB | × 8 / × 5 | × 8 / × 5 |
+| Appuyer 30 N au milieu du couvercle | × 6 / × 6 | × 13 / × 11 |
+| Appuyer sur BOOT | × 16 / × 14 | × 15 / × 12 |
+
+- **Aucune pièce n'est près de casser**, même en ASA.
+- **Le couvercle actuel est souple** : 30 N au milieu le creusent de 1,3 mm en PETG, contre 0,4 mm pour le galet. Le poussoir touche BOOT dès 12 N et le déclenche vers 90 N, soit la force de fermeture. Pour le galet : 37 N, puis plus de 200 N.
+- **Rien ne force en permanence sur les crochets** : une fois le boîtier fermé, il reste 0,25 mm de jeu autour d'eux. Le plastique n'a donc pas de raison de se détendre à cet endroit.
+
+**Limites du calcul :**
+
+- Pièces supposées pleines, sans défaut, à température ambiante. Une impression creuse ou mal collée tient moins.
+- Calcul linéaire : les 90 N et 200 N sont des ordres de grandeur.
+- Un maillage plus fin change les marges de 20 % au plus (boîtier actuel : crochets, prise USB, couvercle).
+- **Pas simulé** : chute, vieillissement, échauffement pendant la charge, gonflement de la batterie. Les formes bloc et technique n'ont pas été calculées.
+
 ## Trois allures
 
 Même intérieur, mêmes contrôles, même angle de vue. **Le boîtier actuel reste la référence** tant qu'aucune allure n'est choisie.
@@ -104,14 +142,14 @@ Même intérieur, mêmes contrôles, même angle de vue. **Le boîtier actuel re
 | La bosse de J2 disparaît dans la façade | La bosse disparaît aussi | La bosse reste visible |
 | Une seule teinte claire | Deux teintes, joint creux | Nervures et rainures, qui cachent les défauts d'impression |
 
-**Pourquoi le galet** : il se fait oublier sur une étagère, son couvercle clair laisse voir les LED, ses bords adoucis s'impriment bien, et l'USB a un renfoncement pour les grosses fiches. En contrepartie, il demande environ 40 % de plastique en plus.
+**Pourquoi le galet** : il se fait oublier sur une étagère, son couvercle clair laisse voir les LED et fléchit [trois fois moins](#matériau-et-résistance), et l'USB a un renfoncement pour les grosses fiches. En contrepartie, il demande environ 40 % de plastique en plus.
 
 Il est entièrement modélisé, dans [`boitier/galet/`](../boitier/galet) : [fond](../boitier/galet/fond.stl), [couvercle](../boitier/galet/couvercle.stl), [plateau](../boitier/galet/plateau.stl), [assemblage](../boitier/galet/boitier.step). Vues : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg).
 
 - Impression sans support : pentes de 45° au plus, ponts de 10 mm au plus.
 - **Quatre patins adhésifs** de 10 mm de diamètre et 2 à 3 mm d'épaisseur, dans les creux du dessous.
 - Son couvercle plus épais coûte un peu de lumière : 4,4 fois le seuil au pire pour la LED de statut, au lieu de 5,5.
-- Montage, fils et efforts : mêmes résultats que plus haut.
+- Montage, fils et force de fermeture : mêmes résultats que plus haut.
 
 `FORME=galet`, `bloc` ou `technique` devant `boitier.py`, `verifier.py` ou `montage.py` choisit l'allure. Aucune n'a été imprimée.
 
@@ -151,7 +189,7 @@ Hauteur libre au-dessus de la carte : 8 mm, à confirmer sur la carte assemblée
 ### Usage
 
 - Pose à l'intérieur, à l'abri de la pluie et du soleil, loin des grandes surfaces métalliques.
-- PETG ou ASA plutôt que PLA, qui se déforme à la chaleur.
+- PETG ; ASA si le boîtier chauffe ; pas de PLA : [comparaison](#matériau-et-résistance).
 - Accorder l'antenne **dans le boîtier fermé** : le plastique et la batterie décalent la fréquence.
 - Variante avec antenne filaire : prévoir 17,3 cm de fil droit depuis J3 (52,5 ; 17,9), dans le boîtier ou par un trou.
 
