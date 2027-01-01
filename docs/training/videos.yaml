@@ -550,7 +550,7 @@ videos:
     evidence_note: "Transcription lue. Trois images fixes : relais Gevako, puis écran d'ajout dans Home Assistant."
     note: "récupérer le code TLV et ajouter l'appareil"
     summary: "Copier le code TLV du réseau Thread dans Home Assistant, puis ajouter un relais ESPHome sur Thread."
-    limits: "Produit du commerce, configuré par l'outil web du fabricant : ne jamais y coller notre code TLV, qui va dans `secrets.yaml`."
+    limits: "Produit du commerce, configuré par l'outil web du fabricant : ne jamais y coller notre code TLV, qui va dans `reseau.py`."
     segments:
       - {start: 22, end: 43, source: transcript, label: "copier le code TLV"}
       - {start: 78, end: 103, source: transcript, label: "ajouter l'appareil"}
