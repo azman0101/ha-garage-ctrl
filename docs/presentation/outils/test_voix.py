@@ -30,6 +30,10 @@ class Texte(unittest.TestCase):
     def test_script_du_film(self):
         self.assertEqual([n for n,_,_ in V.scenes(open(V.DOSSIER+'/script.md').read())],['titre','pieces','pistes','historique','reste','assemblage','fin'])
     def test_graphies_mot_entier_et_casse(self): self.assertEqual(V.graphies('Pod Pods pod (Pod)',[{'word':'Pod','say':'Podd'}]),'Podd Pods pod (Podd)')
+    def test_phrases_calees_sur_les_pauses(self):
+        ps=[(0,'A.'),(4.3,'B.'),(12.8,'C.')]
+        self.assertEqual(V.caler(ps,[(2,2.2),(4.5,5.3),(8,8.2),(11,11.9)]),[(0,'A.'),(5.3,'B.'),(11.9,'C.')])   # longues pauses, pas les virgules
+        self.assertEqual(V.caler(ps,[(4,5)]),ps)   # pas assez de pauses : prorata
     def test_phrases_au_prorata(self): self.assertEqual(V.phrases('Abc. Abcdefg. Oui',16),[(0,'Abc.'),(4.27,'Abcdefg.'),(12.8,'Oui')])
 class Reseau(unittest.TestCase):
     def setUp(self): V._dernier[0]=None; self.t=0; self.dodos=[]

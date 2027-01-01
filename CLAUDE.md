@@ -46,3 +46,13 @@
 
 - Source unique : `docs/training/videos.yaml`. Les sections entre balises `videos:` et `GUIDE_VIDEO.md` sont générés par `scripts/verify_videos.py`.
 - Ne pas indiquer un niveau de preuve non obtenu. Inconnu = `null`.
+
+## Site de présentation et film
+
+- **Toute évolution du site impose une revue du film** dans la même PR : scénario, transcription, narration et séquences vidéo concernées.
+- Le film reste sélectif : une nouveauté du site n'y entre pas forcément. Mais **tout sujet déjà abordé dans le film doit rester à jour**. Une note à côté du lecteur ne remplace pas la correction.
+- Une révision de la carte s'ajoute dans la scène historique, à sa date, avec les vrais états git et leurs rendus KiCad. Pas de chapitre à part.
+- Toute séquence ajoutée ou modifiée est narrée, avec la voix, le modèle et le style de `outils/voix.py`. Pas de carton muet ni de seconde voix. Sans accès à la génération, signaler le blocage et ne pas livrer le film.
+- Chaque rendu montre la carte dans l'état réel de l'étape : une pièce pas encore soudée n'y figure pas.
+- Si le film n'a pas besoin de changer, dire dans la PR ce qui a été vérifié.
+- Avant la fusion, le propriétaire visionne le film en entier, avec le son. Les tests ne suffisent pas.

@@ -1,1 +1,5 @@
-[]
+[
+ {"word": "0,40", "say": "zéro virgule quarante"},
+ {"word": "0,45", "say": "zéro virgule quarante-cinq"},
+ {"word": "0,50", "say": "zéro virgule cinquante"}
+]

@@ -7,7 +7,7 @@
   voix.py --lister                           textes, tailles et durees estimees, sans reseau
 Dans une session Claude dont la cle est un secret reseau, GEMINI_API_KEY prend une valeur quelconque : le proxy la remplace.
 La cle n'est jamais affichee ni enregistree. Demande ffmpeg (archives FLAC)."""
-import argparse,base64,hashlib,io,json,os,random,re,subprocess as sp,sys,time,urllib.error,urllib.request,wave
+import argparse,array,base64,hashlib,io,json,os,random,re,subprocess as sp,sys,time,urllib.error,urllib.request,wave
 URL='https://generativelanguage.googleapis.com/v1beta/interactions'
 MODELE,SECOURS='gemini-3.8-flash-tts',('gemini-3.8-flash-lite-tts','gemini-3.1-flash-tts-preview')
 VOIX,TAUX,SILENCE,MAX,DEBIT='Charon',24000,.6,4000,16
@@ -43,6 +43,27 @@ def phrases(t,duree):
     for p in ps: out.append((round(d,2),p)); d+=duree*len(p.encode())/tot
     return out
 
+def silences(pcm,taux,mini=.15,seuil=.012):
+    """[(debut, fin)] des pauses, en secondes : fenetres de 10 ms sous le seuil."""
+    n=taux//100; e=array.array('h',pcm); calme=[sum(x*x for x in e[i:i+n])<n*(seuil*32768)**2 for i in range(0,len(e)-n+1,n)]; out=[]; a=None
+    for i,c in enumerate(calme+[False]):
+        if c and a is None: a=i
+        if not c and a is not None:
+            if i-a>=mini*100 and a and i<len(calme): out.append((a/100,i/100))
+            a=None
+    return out
+def caler(ps,pauses):
+    """Place chaque debut de phrase a la fin d'une vraie pause : pauses dans l'ordre, longues et proches du prorata. Sans assez de pauses, garde le prorata."""
+    if len(pauses)<len(ps)-1: return ps
+    best={-1:(0,[])}
+    for t,_ in ps[1:]:
+        best={j:min((c+abs(pauses[j][1]-t)-3*min(1,pauses[j][1]-pauses[j][0]),l+[j]) for k,(c,l) in best.items() if k<j) for j in range(len(pauses)) if any(k<j for k in best)}
+    l=min(best.values())[1]; return ps[:1]+[(round(pauses[j][1],2),p) for j,(_,p) in zip(l,ps[1:])]
+NIVEAU=-20   # LUFS de chaque prise : Gemini varie de 4 dB d'une scene a l'autre
+def gain(wav):
+    """Gain en dB qui amene une prise au niveau commun, sans ecreter."""
+    t=sp.run(['ffmpeg','-hide_banner','-nostats','-i','-','-af','ebur128=peak=sample','-f','null','-'],input=wav,capture_output=True,check=True).stderr.decode().split('Summary:')[1]
+    i,c=(float(re.search(k+r':\s+(-?(?:[\d.]+|inf))',t)[1]) for k in ('I','Peak')); return round(min(NIVEAU-i,-1-c),2) if i>-60 else 0.
 def corps(t,modele): return {'model':modele,'input':[{'type':'user_input','content':[{'type':'text','text':t,'annotations':[{'type':'speech_metadata','style':STYLE}]}]}],'response_format':{'type':'audio','mime_type':'audio/wav','sample_rate':TAUX},'generation_config':{'speech_config':[{'voice':VOIX}]}}
 def ecrire_wav(pcm,taux=TAUX):
     b=io.BytesIO()
@@ -101,8 +122,8 @@ def assembler(d,prises):
     for nom,t,w in prises:
         f,p=lire_wav(w)
         if fmt and f!=fmt: raise Erreur(f'formats differents : {fmt} puis {f} ({nom})')
-        fmt=f; pcm+=p+bytes(2*round(SILENCE*f[2])); n=len(p)/2/f[2]
-        T.append({'scene':nom,'duree':round(n+SILENCE,3),'phrases':phrases(t,n)})
+        g=gain(w); k=10**(g/20); fmt=f; pcm+=array.array('h',(round(x*k) for x in array.array('h',p))).tobytes()+bytes(2*round(SILENCE*f[2])); n=len(p)/2/f[2]
+        T.append({'scene':nom,'duree':round(n+SILENCE,3),'gain':g,'phrases':caler(phrases(t,n),silences(p,f[2]))})
     open(os.path.join(d,'voiceover.wav'),'wb').write(ecrire_wav(pcm,fmt[2])); json.dump(T,open(os.path.join(d,'timings.json'),'w'),ensure_ascii=False,indent=1); return T
 def principal(a,d=None,demande=demander):
     d=d or getattr(a,'dossier',None) or DOSSIER; g=os.path.join(d,'pronunciation.json'); g=g if os.path.exists(g) else os.path.join(DOSSIER,'pronunciation.json')   # graphies communes par defaut

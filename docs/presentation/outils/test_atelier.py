@@ -39,6 +39,21 @@ class Film(unittest.TestCase):
         for row in streams:
             self.assertAlmostEqual(float(row['duration']),meta['duree'],delta=.2)
 
+    def test_ordre_b1(self):
+        """Doc D : J2, contrôles sans U1, décharge de C4, puis U1 et le second essai."""
+        vues = [p[2] for p in PLANS if p[2]]
+        ordre = ['j2_dos', 'courts', 'labo', 'decharge', 'u1_aligner', 'u1_dos', 'essai_u1', 'batterie']
+        self.assertEqual([v for v in vues if v in ordre], ordre)
+        textes = {p[2]: p[3]+p[4]+p[5] for p in PLANS}
+        for vue, valeur in (('labo', '50\xa0mA'), ('decharge', '0,1\xa0V'), ('essai_u1', '200\xa0mA')):
+            self.assertIn(valeur, textes[vue])
+
+    def test_aucun_trou_de_narration(self):
+        """Une séquence muette au milieu du film est une régression."""
+        log = sp.run(['ffmpeg','-hide_banner','-nostats','-i',str(MEDIA/'timelapse.mp4'),'-vn',
+                      '-af','silencedetect=noise=-45dB:d=2.5','-f','null','-'],capture_output=True,text=True,check=True).stderr
+        self.assertEqual([l for l in log.splitlines() if 'silence_duration' in l], [])
+
     def test_schema_cale_sur_les_phrases(self):
         bornes = [0, 5, 9, 11, 14]
         self.assertEqual([temps_du_geste(t, bornes) for t in (0, 2.5, 5, 9, 11)], [0, 1.5, 3, 6, 9])
@@ -56,7 +71,7 @@ class Film(unittest.TestCase):
                 (d/(s['scene']+'.wav')).touch()
             with self.assertRaisesRegex(ValueError, 'WAV absents : batterie$'):
                 voix(dossier=d)
-            (d/'batterie.wav').touch()
+            (d/(PLANS[-1][2]+'.wav')).touch()
             self.assertEqual(len(voix(dossier=d)), len(PLANS))
 
 
