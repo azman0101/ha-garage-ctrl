@@ -207,9 +207,12 @@ jobs:
         run: python3 hardware/boitier/verifier.py && python3 hardware/boitier/montage.py && python3 hardware/boitier/lumiere.py
 
   resistance:
-    name: Résistance du boîtier
+    name: Résistance du boîtier ${{ matrix.forme }}
     needs: changements
     if: needs.changements.outputs.boitier == 'true'
+    strategy:
+      fail-fast: false
+      matrix: {forme: [actuel, galet]}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -220,7 +223,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
       - run: pip install -q cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
       - run: python3 hardware/boitier/resistance.py
-      - run: FORME=galet python3 hardware/boitier/resistance.py
+        env: {FORME: "${{ matrix.forme }}"}
 
   fabrication:
     name: Fabrication

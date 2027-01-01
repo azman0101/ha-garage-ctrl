@@ -32,7 +32,7 @@ python3 hardware/boitier/verifier.py    # collisions, ouvertures, zones radio, b
 
 - **PETG**, 4 périmètres et remplissage à 100 % : [pourquoi](#matériau-et-résistance).
 - Impression dans l'orientation des fichiers, sans support. Le couvercle est à l'envers, face extérieure sur le plateau.
-- 4 vis M2.5 × 8 et 4 écrous M2.5, **en nylon**. Les écrous se logent sous le plateau.
+- 4 vis M2.5 × 8 et 4 écrous M2.5, **en nylon**. Les écrous se logent sous le plateau. Le plafond de leur logement s'imprime sur 1,6 mm dans le vide : repasser un foret de 2,8 mm si la vis force.
 - **Couvercle clair** (blanc ou gris clair), sinon les LED ne se voient pas : [pourquoi](#led-à-travers-la-paroi).
 - Ordre : écrous et carte sur le plateau, batterie dans le fond, **fiche dans J2 pendant que la carte est tenue au-dessus**, plateau dans le fond, couvercle. Une fois la carte en place, il n'y a plus la place pour les doigts.
 - Caler la batterie avec un peu de mousse, sans la serrer.
@@ -97,7 +97,7 @@ Essai réel : `gabarit.stl` porte quatre fenêtres de 0,4, 0,6, 0,8 et 1 mm. Le 
 
 ### Matériau et résistance
 
-**Retenu : PETG.** Dans ce boîtier, les pièces sont peu chargées. Le choix se fait donc sur la tenue entre couches, la chaleur et la facilité d'impression.
+**Retenu : PETG**, pour sa tenue entre couches et sa facilité d'impression.
 
 | Fiches Prusament | PLA | **PETG** | ASA |
 |---|---|---|---|
@@ -107,20 +107,22 @@ Essai réel : `gabarit.stl` porte quatre fenêtres de 0,4, 0,6, 0,8 et 1 mm. Le 
 | Se déforme sous charge (0,45 MPa) à | **55 °C** | 68 °C | **93 °C** |
 | Choc, éprouvette lisse | 13 kJ/m² | pas de rupture | 25 kJ/m² |
 | Impression | Facile | Facile | Plateau à 110 °C, imprimante fermée, vapeurs à évacuer |
-| Verdict | Non : trop sensible à la chaleur | **Oui**, à l'intérieur et à l'ombre | Si le boîtier chauffe ou reçoit le soleil |
+| Verdict | Non : trop sensible à la chaleur | **Oui**, à l'intérieur et à l'ombre | Seulement si le boîtier chauffe ou reçoit le soleil : crochets plus fragiles |
 
 Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://www.3dprintergear.com.au/assets/files/technical-data-sheet%20(1).pdf) et [ASA](https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/2024/05/86987011-tds_prusament-asa_2024_de.pdf) du fabricant, les deux premières copiées par des revendeurs. Une autre marque donnera d'autres valeurs.
 
-**Résistance calculée** en 3D par éléments finis. La marge est le rapport entre la limite du plastique et la contrainte, à plat ou entre couches, selon le cas le plus défavorable. Il faut au moins 2.
+**Résistance calculée** en 3D par éléments finis. La marge est le rapport entre la limite du plastique et la contrainte, à plat ou entre couches, selon le cas le plus défavorable. Il faut au moins 2. Contraintes lues en surface, là où elles sont les plus fortes.
 
 | Effort | Boîtier actuel, PETG / ASA | Galet, PETG / ASA |
 |---|---|---|
-| Fermer ou ouvrir : chaque crochet recule la paroi de 0,35 mm | × 7 / × 4 | × 7 / × 4 |
-| Pousser 40 N sur la prise USB | × 8 / × 5 | × 8 / × 5 |
-| Appuyer 30 N au milieu du couvercle | × 6 / × 6 | × 13 / × 11 |
-| Appuyer sur BOOT | × 16 / × 14 | × 15 / × 12 |
+| Fermer ou ouvrir, paroi du fond | × 3,3 / **× 1,9** | × 3,3 / **× 1,9** |
+| Fermer ou ouvrir, lèvre du couvercle | × 3,9 / × 2,3 | × 3,7 / × 2,1 |
+| **Pousser 40 N sur la prise USB : pied des poteaux** | **environ × 1 / moins de 1** | **idem** |
+| Appuyer 30 N au milieu du couvercle | × 3,6 / × 3,2 | × 7 / × 6 |
+| Appuyer sur BOOT | × 9 / × 7 | × 9 / × 7 |
 
-- **Aucune pièce n'est près de casser**, même en ASA.
+- **Point faible : le pied des quatre poteaux.** Le logement d'écrou (2,1 mm) traverse toute l'épaisseur du plateau (2 mm) : le poteau ne tient que par un anneau d'environ 0,25 mm. Vis serrées, l'écrou aide sans doute, mais ce n'est pas calculé. **Tenir la carte en branchant l'USB, sans forcer.**
+- **En ASA, ouvrir le boîtier rarement** : la marge des crochets passe sous 2.
 - **Le couvercle actuel est souple** : 30 N au milieu le creusent de 1,3 mm en PETG, contre 0,4 mm pour le galet. Le poussoir touche BOOT dès 12 N et le déclenche vers 90 N, soit la force de fermeture. Pour le galet : 37 N, puis plus de 200 N.
 - **Rien ne force en permanence sur les crochets** : une fois le boîtier fermé, il reste 0,25 mm de jeu autour d'eux. Le plastique n'a donc pas de raison de se détendre à cet endroit.
 
@@ -128,7 +130,7 @@ Sources : fiches [PLA](https://www.matterhackers.com/r/xFvGl8), [PETG](https://w
 
 - Pièces supposées pleines, sans défaut, à température ambiante. Une impression creuse ou mal collée tient moins.
 - Calcul linéaire : les 90 N et 200 N sont des ordres de grandeur.
-- Un maillage plus fin change les marges de 20 % au plus (boîtier actuel : crochets, prise USB, couvercle).
+- Un maillage plus fin change peu la marge des crochets (moins de 5 %). Celle des poteaux baisse encore (de 2,0 à 1,2 en PETG) : ne retenir que l'ordre de grandeur.
 - **Pas simulé** : chute, vieillissement, échauffement pendant la charge, gonflement de la batterie. Les formes bloc et technique n'ont pas été calculées.
 
 ## Trois allures
@@ -146,7 +148,7 @@ Même intérieur, mêmes contrôles, même angle de vue. **Le boîtier actuel re
 
 Il est entièrement modélisé, dans [`boitier/galet/`](../boitier/galet) : [fond](../boitier/galet/fond.stl), [couvercle](../boitier/galet/couvercle.stl), [plateau](../boitier/galet/plateau.stl), [assemblage](../boitier/galet/boitier.step). Vues : [façade avec câble](../boitier/img/galet-face.jpg), [dessous avec patins](../boitier/img/galet-dessous.jpg).
 
-- Impression sans support : pentes de 45° au plus, ponts de 10 mm au plus.
+- Impression sans support : pentes de 45° au plus, et un pont de 16 mm au-dessus de l'USB. C'est le passage le plus délicat : ventilation forte à cet endroit.
 - **Quatre patins adhésifs** de 10 mm de diamètre et 2 à 3 mm d'épaisseur, dans les creux du dessous.
 - Son couvercle plus épais coûte un peu de lumière : 4,4 fois le seuil au pire pour la LED de statut, au lieu de 5,5.
 - Montage, fils et force de fermeture : mêmes résultats que plus haut.

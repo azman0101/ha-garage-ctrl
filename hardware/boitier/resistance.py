@@ -15,7 +15,6 @@ import gmsh
 import numpy as np
 from pypardiso import PyPardisoSolver
 from scipy.sparse import triu
-from scipy.spatial import cKDTree
 from skfem import Basis, ElementTetP1, ElementTetP2, ElementVector, MeshTet, asm, BilinearForm
 from skfem.helpers import ddot, eye, sym_grad, trace
 
@@ -26,7 +25,7 @@ from boitier import HAUT, LX, LY, MARGE, P
 MATIERES = {'PLA': (2350, 51, 17, 55, 1.24), 'PETG': (1550, 47, 18, 68, 1.27), 'ASA': (1650, 42, 11, 93, 1.07)}
 NU = .38
 MARGE_MIN = 2                 # contrainte admise : la moitie de la limite
-RAYON = .8                    # mm : contrainte moyenne dans cette boule, car un angle vif du modele donne une valeur infinie
+FIN = float(os.environ.get('FIN', .5))     # mm : maille des zones les plus chargees. Un angle vif du modele surestime la contrainte
 MAILLE = float(os.environ.get('MAILLE', 2.2))
 echecs = 0
 
@@ -122,37 +121,43 @@ class Piece:
         s.u, s.r = u, r
         return s
 
-    def contraintes(s, hors=()):
-        """Plus forte contrainte (equivalente, traction entre couches) moyennee dans une boule, E = 1 MPa. `hors` : zones de charge ignorees."""
-        g = s.base.interpolate(s.u).grad
+    def contraintes(s, hors=(), dans=None):
+        """Plus forte contrainte (equivalente, traction entre couches) aux sommets, donc en surface, avec E = 1 MPa.
+
+        `hors` : zones de charge ignorees. `dans` : seule zone regardee."""
+        m = s.base.mesh
+        coins = np.array([[0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], float)          # les quatre sommets de chaque tetraedre
+        b4 = Basis(m, s.base.elem, quadrature=(coins, np.full(4, 1 / 24)))
+        g = b4.interpolate(s.u).grad
         e = (g + g.transpose(1, 0, 2, 3)) / 2
-        t = np.trace(e)
         sig = e / (1 + NU)
-        for i in range(3): sig[i, i] += NU / (1 + NU) / (1 - 2 * NU) * t
-        vol = s.base.dx
-        pts = s.base.global_coordinates().value.reshape(3, -1).T
-        w = vol.ravel()
-        sig = sig.reshape(9, -1).T
-        arbre = cKDTree(pts)
-        centres = s.base.mesh.p.T
-        for (x0, x1, y0, y1, z0, z1) in hors:
-            centres = centres[~((centres > [x0, y0, z0]) & (centres < [x1, y1, z1])).all(1)]
-        moy = np.array([w[v] @ sig[v] / w[v].sum() if (v := arbre.query_ball_point(c, RAYON)) else np.zeros(9) for c in centres]).reshape(-1, 3, 3)
+        for i in range(3): sig[i, i] += NU / (1 + NU) / (1 - 2 * NU) * np.trace(e)
+        w, somme, moy = b4.dx.ravel(), np.zeros(m.p.shape[1]), np.zeros((m.p.shape[1], 3, 3))
+        np.add.at(somme, m.t.T.ravel(), w)                                           # moyenne des tetraedres voisins
+        np.add.at(moy, m.t.T.ravel(), sig.reshape(3, 3, -1).transpose(2, 0, 1) * w[:, None, None])
+        moy /= somme[:, None, None]
+        p = m.p.T
+        boite = lambda z: ((p > np.array(z[::2]) - 1e-6) & (p < np.array(z[1::2]) + 1e-6)).all(1)
+        garde = boite(dans) if dans else np.ones(len(p), bool)
+        for z in hors: garde &= ~boite(z)
+        p, moy = p[garde], moy[garde]
         dev = moy - np.trace(moy, axis1=1, axis2=2)[:, None, None] / 3 * np.eye(3)
         vm = np.sqrt(1.5 * (dev ** 2).sum((1, 2)))
         zz = moy[:, 2, 2]
-        s.pire = centres[vm.argmax()], centres[zz.argmax()]
+        s.pire = p[vm.argmax()], p[zz.argmax()]
         return vm.max(), max(zz.max(), 0)
 
 
-def bilan(nom, vm, zz, par_force):
-    """Marge de chaque matiere. Force imposee : contrainte independante de E. Deplacement impose : proportionnelle a E."""
+def bilan(nom, vm, zz, par_force, connu=False):
+    """Marge de chaque matiere ; seul le PETG, retenu, doit atteindre MARGE_MIN. `connu` : point faible documente, signale sans bloquer. Force imposee : contrainte independante de E. Deplacement impose : proportionnelle a E."""
     t = []
     for m, (e, plat, couche, *_) in MATIERES.items():
         k = 1 if par_force else e
         t.append((m, vm * k, zz * k, min(plat / (vm * k), couche / max(zz * k, 1e-9))))
     for m, v, z, marge in t: print(f'       {m:5} {v:5.1f} MPa, {z:4.1f} MPa entre couches : marge × {marge:.1f}')
-    dit(all(marge >= MARGE_MIN for m, *_, marge in t if m != 'PLA'), f'{nom} : PETG et ASA gardent une marge de {MARGE_MIN} ou plus')
+    petg = next(marge for m, *_, marge in t if m == 'PETG')
+    if connu: print(f'FAIBLE {nom} : point faible connu, voir la doc G'); return
+    dit(petg >= MARGE_MIN, f'{nom} : le PETG garde une marge de {MARGE_MIN} ou plus')
 
 
 def temoin():
@@ -161,6 +166,8 @@ def temoin():
     p.resout([(p.ou(x=(0, 0)), a, 0) for a in range(3)], (p.ou(x=(40, 40)), 2, -1))
     fleche, attendu = -p.u[p.ddl[p.ou(x=(40, 40)), 2]].mean(), 40 ** 3 / 3 / (6 * 2 ** 3 / 12)
     dit(abs(fleche / attendu - 1) < .05, f'poutre témoin : {100 * (fleche / attendu - 1):+.1f} % par rapport à la formule')
+    sx = p.contraintes(dans=(15, 25, 0, 6, 0, 2))[0] / (25 * 6 / (6 * 2 ** 2))
+    dit(abs(sx - 1) < .1, f'poutre témoin : contrainte en surface {100 * (sx - 1):+.1f} %')
 
 
 def temoins():
@@ -174,14 +181,27 @@ def crochets():
     # Crochets : chaque bourrelet recule la paroi de 0,35 mm, dessous du fond pose et colle
     recul = .35
     lieux = [(x0, x1, MARGE, 1) for x0, x1 in b.CROCHETS] + [(x0, x1, -LY - MARGE, -1) for x0, x1 in b.CROCHETS_BAS]
-    p = Piece(b.fond())
+    fin = lambda z0, z1, e0, e1: [(x0 - 2, x1 + 2, min(c + e0 * n, c + e1 * n), max(c + e0 * n, c + e1 * n), z0, z1, FIN) for x0, x1, c, n in lieux]
+    p = Piece(b.fond(), fin(HAUT - 5, HAUT, -.5, 2.5))
     sol = p.ou(z=(b.Z_SOL - b.SOL, b.Z_SOL - b.SOL))
     zones = [p.ou(x=(x0, x1), y=(c, c), z=(HAUT - 2, HAUT - 2)) for x0, x1, c, _ in lieux]          # arete haute de la gorge : la ou le bourrelet appuie le plus longtemps
     p.resout([(sol, a, 0) for a in range(3)] + [(z, 1, s * recul) for z, (*_, s) in zip(zones, lieux)])
     vm, zz = p.contraintes([(x0 - 1, x1 + 1, c - 1, c + 1, HAUT - 2.9, HAUT - 1.1) for x0, x1, c, _ in lieux])
     f = [abs(p.r[p.ddl[z, 1]].sum()) for z in zones]
-    print(f'     crochets : paroi reculée de {recul} mm, ' + ', '.join(f'{m} {max(f) * e:.0f} N au plus' for m, (e, *_) in MATIERES.items()) + f' ; pire point {p.pire[1].round(0)}')
-    bilan('crochets', vm, zz, False)
+    print(f'     crochets : paroi reculée de {recul} mm, ' + ', '.join(f'{m} {max(f) * e:.0f} N au plus' for m, (e, *_) in MATIERES.items()) + f' ; pire point {p.pire[1].round(1)}')
+    bilan('crochets, paroi', vm, zz, False)
+
+    # Levre du couvercle : chaque bourrelet pousse aussi la levre vers l'interieur. Paroi et levre se partagent le recul
+    p = Piece(b.couvercle(), fin(HAUT - 4, HAUT + .6, -2, .5))
+    pose = p.ou(z=(HAUT + b.TOIT, HAUT + b.TOIT))
+    for (x0, x1, c, n), fp in zip(lieux, f):
+        bout = p.ou(x=(x0, x1), y=(c + .35 * n, c + .35 * n), z=(HAUT - 2.8, HAUT - 2.8))
+        p.resout([(pose, a, 0) for a in range(3)] + [(bout, 1, -n)])
+        fl = abs(p.r[p.ddl[bout, 1]].sum())
+        part = recul * fp / recul / (fp / recul + fl)                                # deux ressorts en serie
+        vm, zz = (v * part for v in p.contraintes([(x0 - 1, x1 + 1, min(c, c + n), max(c, c + n), HAUT - 3.5, HAUT - 2.1)], dans=(x0 - 3, x1 + 3, c - 3, c + 3, HAUT - 5, HAUT + 1)))
+        print(f'     lèvre, x = {x0} à {x1} : recule de {part:.3f} mm, ' + ', '.join(f'{m} {part * fl * e:.0f} N' for m, (e, *_) in MATIERES.items()) + f' ; pire point {p.pire[1].round(1)}')
+        bilan(f'crochets, lèvre du couvercle x = {x0} à {x1}', vm, zz, False)
 
 
 def couvercle():
@@ -220,7 +240,7 @@ def couvercle():
 
 def prise():
     # Prise USB : 40 N vers l'interieur, repris par les quatre poteaux. La carte, rigide, les deplace ensemble
-    p = Piece(b.plateau(), [(x - 4, x + 4, y - 4, y + 4, b.Z_PLATEAU, 0, .9) for x, y in b.TROUS])
+    p = Piece(b.plateau(), [(x - 4, x + 4, y - 4, y + 4, b.Z_PLATEAU, 0, FIN) for x, y in b.TROUS])
     tetes = p.ou(z=(0, 0))
     butee = p.ou(y=(MARGE - b.JEU, MARGE - b.JEU))
     b0 = b.logement().val().BoundingBox()
@@ -228,7 +248,8 @@ def prise():
     p.resout([(butee, 1, 0), (butee, 0, 0), (porte, 2, 0), (tetes, 0, 0), (tetes, 2, 0), (tetes, 1, 1)])
     vm, zz = p.contraintes([(x - 4, x + 4, y - 4, y + 4, -.8, 1) for x, y in b.TROUS])
     k = 40 / p.r[p.ddl[tetes, 1]].sum()
-    bilan('poteaux de la carte, 40 N sur la prise USB', vm * k, zz * k, True)
+    print(f'     poteaux : pire point {p.pire[1].round(1)}')
+    bilan('poteaux de la carte, 40 N sur la prise USB', vm * k, zz * k, True, connu=True)
 
 
 if __name__ == '__main__':

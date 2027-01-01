@@ -6,6 +6,7 @@
 Repere en mm : x vers la droite, y vers le haut (y = -y de KiCad), z = 0 sous la carte.
 Les positions des trous, boutons, LED et connecteurs sont lues dans le fichier KiCad.
 """
+import itertools
 import pathlib
 import os
 import re
@@ -25,7 +26,8 @@ TROU_FIL = 0                   # variante antenne filaire : diametre du trou au-
 # ---- Choix du dessin
 LX, LY, EP = 100, 50, 1.6      # carte
 MARGE = 5                      # carte -> paroi : eloigne aussi le plastique du cuivre des antennes
-FORME = os.environ.get('FORME', 'actuel')   # actuel, galet, bloc ou technique : l'exterieur seul change
+FORME = os.environ.get('FORME') or 'actuel'   # l'exterieur seul change
+if FORME not in ('actuel', 'galet', 'bloc', 'technique'): raise SystemExit(f'FORME={FORME} inconnue : actuel, galet, bloc ou technique')
 MUR, SOL, TOIT = 2, 2, 3 if FORME == 'galet' else 2
 SORTIE = ICI if FORME == 'actuel' else ICI/FORME
 HAUT = EP + 8                  # face interieure du couvercle
@@ -103,8 +105,13 @@ def enveloppe(z0, z1, bas=0, haut=0):
     v = pave(*X_EXT, *Y_EXT, z0, z1)
     if R_AVANT: v = v.edges('|Z and <Y').fillet(R_AVANT).edges('|Z and >Y').fillet(R_ARRIERE)
     for h, face in ((bas, '<Z'), (haut, '>Z')):
-        if h and FORME == 'galet':                                               # 45 degres sur un tiers, puis plus raide
-            v = v.faces(face).edges().chamfer(h, h * .62).faces(face).edges().chamfer(h * .38)
+        if h and FORME == 'galet':                                               # 45 degres sur une moitie, puis plus raide
+            # chamfer() ne garantit pas de quel cote va chaque longueur : garder l'ordre qui donne les bonnes pentes
+            for d1, d2 in itertools.product(((h, h * .62), (h * .62, h)), ((h * .18, h * .56), (h * .56, h * .18))):
+                w = v.faces(face).edges().chamfer(*d1).faces(face).edges().chamfer(*d2)
+                if max(n for n in (abs(f.normalAt().z) for f in w.val().Faces()) if n < .999) < .72: break
+            else: raise RuntimeError('biseau du galet : aucune pente de 45 degres')
+            v = w
         elif h: v = v.faces(face).edges().chamfer(h)
     return v
 
@@ -124,7 +131,8 @@ JAMBES = [(47, 1), (92, 1), (47, -1), (92, -1)]
 def fond():
     f = enveloppe(Z_SOL - SOL, HAUT, bas={'actuel': 0, 'galet': 1.6}.get(FORME, .8))
     if FORME in ('galet', 'bloc'):
-        f = f.cut(devant(Z_SOL, HAUT + 1)).cut(pave(J1X - NICHE / 2, J1X + NICHE / 2, Y_EXT[0] - 1, -LY - MARGE - MUR, USB_Z - 5, USB_Z + 5).edges('|Y').fillet(3))
+        f = f.cut(devant(Z_SOL, HAUT + 1)).cut(pave(J1X - NICHE / 2, J1X + NICHE / 2, Y_EXT[0] - 1, -LY - MARGE - MUR, USB_Z - 5, USB_Z + 5)
+                                                 .edges('|Y and <Z').fillet(3).edges('|Y and >Z').chamfer(1.5))   # coins du haut a 45 degres, pont de 16 mm
     if FORME == 'bloc': f = f.cut(enveloppe(HAUT - 1, HAUT + 1).cut(pave(X_EXT[0] + .8, X_EXT[1] - .8, Y_EXT[0] + .8, Y_EXT[1] - .8, -50, 50)))      # joint creux
     if FORME == 'technique': f = f.union(nervures())
     f = f.cut(contour(0, Z_SOL, HAUT + 1))
