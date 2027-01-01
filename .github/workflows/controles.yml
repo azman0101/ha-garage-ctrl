@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
+      presentation: ${{ steps.tri.outputs.presentation }}
+      essais: ${{ steps.tri.outputs.essais }}
       trames: ${{ steps.tri.outputs.trames }}
       test_radio: ${{ steps.tri.outputs.test_radio }}
       passerelle: ${{ steps.tri.outputs.passerelle }}
       simulations: ${{ steps.tri.outputs.simulations }}
       fabrication: ${{ steps.tri.outputs.fabrication }}
-      presentation: ${{ steps.tri.outputs.presentation }}
-      essais: ${{ steps.tri.outputs.essais }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false, fetch-depth: 0}
@@ -77,37 +77,6 @@ jobs:
       - run: pip install -q pyyaml==6.0.3
       - run: python3 -m unittest discover -s scripts/tests
       - run: python3 scripts/verify_videos.py check
-
-  presentation:
-    name: Présentation
-    needs: changements
-    if: needs.changements.outputs.presentation == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with: {persist-credentials: false, fetch-depth: 0} # la page cite des commits
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with: {python-version: "3.13"}
-      - run: pip install -q pillow==13.0.0
-      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-dejavu-core
-      - run: python3 docs/presentation/outils/test_atelier.py
-      - run: python3 docs/presentation/outils/test_voix.py
-      - name: Chiffres retrouvés dans leur source, page à jour
-        run: python3 docs/presentation/outils/construire_page.py && git diff --exit-code docs/presentation/index.html
-      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node docs/presentation/outils/verifier.js
-
-  essais:
-    name: "Carnet d'essais"
-    needs: changements
-    if: needs.changements.outputs.essais == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with: {persist-credentials: false}
-      - run: python3 docs/essais/construire.py --verifier
 
   test-radio:
     name: Test radio ${{ matrix.cible }}
@@ -193,3 +162,34 @@ jobs:
       - name: Rapports en cas d'échec
         if: failure()
         run: cat hardware/fab/erc.rpt hardware/fab/drc.rpt
+
+  presentation:
+    name: Présentation
+    needs: changements
+    if: needs.changements.outputs.presentation == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false, fetch-depth: 0} # la page cite des commits
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q pillow==13.0.0
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-dejavu-core
+      - run: python3 docs/presentation/outils/test_atelier.py
+      - run: python3 docs/presentation/outils/test_voix.py
+      - name: Chiffres retrouvés dans leur source, page à jour
+        run: python3 docs/presentation/outils/construire_page.py && git diff --exit-code docs/presentation/index.html
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node docs/presentation/outils/verifier.js
+
+  essais:
+    name: "Carnet d'essais"
+    needs: changements
+    if: needs.changements.outputs.essais == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - run: python3 docs/essais/construire.py --verifier
