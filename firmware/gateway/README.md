@@ -67,6 +67,15 @@ esphome run devkit-h2.yaml             # câble sur le port USB natif du H2
 
 Home Assistant découvre ensuite l'appareil « Garage ». Sinon, l'ajouter dans l'intégration ESPHome avec la même `api_key`.
 
+**Ajouter les boutons.** Copier [`garage.yaml`](../../home-assistant/garage.yaml) dans le dossier `config/packages/` de Home Assistant, ajouter ces lignes à `configuration.yaml`, puis redémarrer Home Assistant :
+
+```yaml
+homeassistant:
+  packages: !include_dir_named packages
+```
+
+« Porte 1 » et « Porte 2 » apparaissent. S'ils restent indisponibles, vérifier que l'interrupteur « Mode mise à jour » s'appelle bien `switch.garage_mode_mise_a_jour`.
+
 ## Apprendre aux moteurs
 
 Suivre [l'essai sur la ZL56](../came-test/README.md#essai-sur-la-zl56) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. Cela marche sans réseau.
@@ -80,11 +89,22 @@ Actions dans Home Assistant (Outils de développement) :
 
 ## Utiliser
 
-- Latence attendue : ~1 s (réveil Thread chaque seconde).
-- **Un ordre donné pendant une coupure réseau peut arriver en retard**, au retour de la liaison. Regarder la porte avant de renvoyer un ordre.
+- Latence attendue : 2 à 3 s, deux allers-retours avec un réveil Thread chaque seconde (non mesurée).
+- **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Délai réglable : `order_max_age_ms` dans [`orders.yaml`](orders.yaml). Regarder la porte avant de réessayer.
+- Dans une automatisation, appuyer sur les boutons « Porte 1 » et « Porte 2 ». Ne pas appeler `door_press` directement avec un `elapsed_ms` inventé : la carte ne pourrait plus voir le retard.
 - Mise à jour sans fil : activer « Mode mise à jour » (15 min), puis `esphome run`.
 - Carte définitive : émission refusée sous 3,4 V sur batterie, puis veille profonde avec un nouvel essai chaque heure.
 
 ## Vérifier sur PC
 
-`python3 test/check.py` (demande `g++`).
+```bash
+python3 test/check.py         # émission radio (demande g++)
+python3 test/test_order.py    # âge et usage unique des ordres (demande g++)
+esphome compile test/host.yaml && python3.14 test/e2e.py   # vrai Home Assistant et coupures simulées (demande le paquet homeassistant)
+```
+
+## Pourquoi un ticket
+
+Le bouton d'ESPHome n'envoie [qu'un identifiant](https://github.com/esphome/esphome/blob/2026.12.3/esphome/components/api/api.proto), [sans date](https://github.com/esphome/aioesphomeapi/blob/v46.30.0/aioesphomeapi/client.py), et Home Assistant [n'attend pas de réponse](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/esphome/button.py). Pendant une coupure, TCP garde l'ordre et le renvoie ; la carte l'[exécute à l'arrivée](https://github.com/esphome/esphome/blob/2026.12.3/esphome/components/api/api_connection.cpp). Home Assistant ne ferme la connexion qu'[après 90 s sans réponse à un contrôle fait toutes les 20 s](https://github.com/esphome/aioesphomeapi/blob/v46.30.0/aioesphomeapi/connection.py), soit un retard possible de près de 2 min.
+
+Chaque appui demande donc un ticket à la carte, puis le renvoie avec le temps écoulé depuis l'appui. La carte ajoute l'âge du ticket et refuse au-delà de 5 s. Le ticket sert une seule fois et disparaît au redémarrage. Aucune heure n'est à synchroniser.

@@ -1,4 +1,7 @@
 # Partie commune a la carte et au montage d'essai. Ne pas compiler seule.
+packages:
+  orders: !include orders.yaml
+
 substitutions:
   rf_at_boot: "true"
 
@@ -112,22 +115,11 @@ script:
             - output.turn_on: led
             - lambda: |-
                 bool ok = came_transmit(door == 1 ? id(door1) : id(door2), GPIO_NUM_10, GPIO_NUM_11);
+                id(rf_ok) = ok;
                 ESP_LOGI("came", "Porte %d : %s", (int) door, ok ? "emis" : "ECHEC");
             - output.turn_off: led
           else:
             - logger.log: {level: ERROR, tag: came, format: "Emission refusee : batterie faible ou non mesuree"}
-
-button:
-  - platform: template
-    name: Porte 1
-    icon: mdi:garage
-    on_press:
-      - script.execute: {id: pulse, door: 1}
-  - platform: template
-    name: Porte 2
-    icon: mdi:garage
-    on_press:
-      - script.execute: {id: pulse, door: 2}
 
 switch:
   # La mise a jour sans fil ne marche pas entre deux reveils : radio active pendant 15 min.

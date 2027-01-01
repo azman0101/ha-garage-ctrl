@@ -1,0 +1,52 @@
+# Ordres recus de Home Assistant. Commun a la carte, au montage d'essai et au test sur PC (test/host.yaml).
+# Pas d'entite « button » : ESPHome n'y joint aucune date, un appui bloque par une coupure serait execute au retour du reseau.
+substitutions:
+  order_max_age_ms: "5000"  # age maximal d'un appui
+
+esphome:
+  includes:
+    - order.h
+
+globals:
+  - {id: rf_ok, type: bool, initial_value: "false"}  # ecrit par le script pulse
+
+api:
+  actions:
+    - action: door_ticket
+      supports_response: only
+      variables:
+        door: int
+      then:
+        - if:
+            condition:
+              lambda: return door == 1 || door == 2;
+            then:
+              - api.respond:
+                  data: !lambda |-
+                    root["ticket"] = came_ticket_new(came_tickets[door - 1], random_uint32(), millis());
+            else:
+              - api.respond: {success: false, error_message: "porte inconnue", data: !lambda "root[\"ticket\"] = 0;"}
+    - action: door_press
+      variables:
+        door: int
+        ticket: int
+        elapsed_ms: int
+      then:
+        - if:
+            condition:
+              lambda: |-
+                return (door == 1 || door == 2) &&
+                       came_order_ok(came_tickets[door - 1], ticket, elapsed_ms, millis(), ${order_max_age_ms});
+            then:
+              - lambda: id(rf_ok) = false;
+              - script.execute: {id: pulse, door: !lambda "return door;"}
+              - if:
+                  condition:
+                    lambda: return id(rf_ok);
+                  then:
+                    - api.respond: {success: true}
+                  else:
+                    - api.respond: {success: false, error_message: "aucune emission, voir le journal de la carte"}
+            else:
+              - logger.log: {level: WARN, tag: came, format: "Ordre refuse : trop ancien ou ticket deja utilise"}
+              - api.respond: {success: false, error_message: "ordre trop ancien, porte non commandee"}

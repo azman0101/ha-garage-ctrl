@@ -1,0 +1,26 @@
+# Meme gestion des ordres que la carte, compilee pour le PC. L'emission est remplacee par une ligne de journal.
+packages:
+  orders: !include ../orders.yaml
+esphome:
+  name: garage-gateway
+  friendly_name: Garage
+host:
+logger:
+api:
+  port: 16053
+script:
+  - id: pulse
+    parameters:
+      door: int
+    then:
+      - lambda: |-
+          id(rf_ok) = true;
+          printf("EMISSION %d\n", (int) door);
+          fflush(stdout);
+switch:
+  - {platform: template, name: Mode mise à jour, optimistic: true}
+button:  # l'ancien bouton, pour montrer le defaut
+  - platform: template
+    name: Ancien bouton
+    on_press:
+      - script.execute: {id: pulse, door: 9}

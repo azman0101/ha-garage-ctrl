@@ -56,7 +56,7 @@ Home Assistant (API ESPHome) → réseau local IPv6 → routeur de bordure Threa
 
 - Sur le [SMLIGHT SLZB-MR4U](https://smlight.tech/products/slzb-mr4u), relever le rôle des deux radios et la version de SLZB-OS. Conserver le coordinateur Zigbee existant. Si le CC2674P10 gère Zigbee et que l’EFR32MG26 est libre, ce dernier peut servir à Thread. Vérifier où tourne le service de routeur de bordure (OTBR) avant toute reconfiguration.
 - Dans [Home Assistant → Thread](https://www.home-assistant.io/integrations/thread/), identifier le réseau utilisé par le routeur de bordure. Vérifier IPv6 et la découverte mDNS. Utiliser le jeu de paramètres actif de ce réseau pour `thread_tlv`. L’intégration ESPHome utilise sa propre clé API.
-- Laisser le FS1000A débranché. Suivre le [guide du montage H2](../../firmware/gateway/README.md) avec `devkit-h2.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Un ordre peut arriver en retard après une coupure. Terminer ces essais avant de raccorder l’émetteur.
+- Laisser le FS1000A débranché. Suivre le [guide du montage H2](../../firmware/gateway/README.md) avec `devkit-h2.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Couper la liaison, appuyer, la rétablir après 10 s : l’appui doit être refusé (« ordre trop ancien »). Relever aussi la durée d’un appui normal, attendue sous 5 s. Terminer ces essais avant de raccorder l’émetteur.
 
 ### 2. Observer la trame du prototype
 

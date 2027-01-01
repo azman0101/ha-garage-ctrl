@@ -42,7 +42,7 @@ jobs:
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
           tri trames 'firmware/(came-test/(came\.h|test/)|gateway/(came_tx\.h|test/))'
           tri test_radio 'firmware/came-test/[^/]+$'
-          tri passerelle 'firmware/(gateway/[^/]+$|came-test/came\.h$)'
+          tri passerelle '(home-assistant/|firmware/(gateway/[^/]+$|came-test/came\.h$))'
           tri simulations 'hardware/sim/'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
 
@@ -71,6 +71,22 @@ jobs:
       - run: pip install -q pyyaml==6.0.3
       - run: python3 -m unittest discover -s scripts/tests
       - run: python3 scripts/verify_videos.py check
+
+  ordres:
+    name: Ordres en retard
+    needs: changements
+    if: needs.changements.outputs.passerelle == 'true' || needs.changements.outputs.trames == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.14"}
+      - run: python3 firmware/gateway/test/test_order.py
+      # Deux environnements : ESPHome et Home Assistant n'ont pas les memes versions de leurs dependances.
+      - run: python3 -m venv es && es/bin/pip install -q esphome==2026.12.3 && es/bin/esphome compile firmware/gateway/test/host.yaml
+      - run: python3 -m venv ha && ha/bin/pip install -q homeassistant==2026.12.4 uv && PATH="$PWD/ha/bin:$PATH" ha/bin/python firmware/gateway/test/e2e.py
 
   test-radio:
     name: Test radio ${{ matrix.cible }}

@@ -1,0 +1,32 @@
+# Boutons « Porte 1 » et « Porte 2 » de Home Assistant. Installation : firmware/gateway/README.md
+# Chaque appui demande un ticket a la carte, puis l'utilise. La carte refuse un appui de plus de 5 s.
+template:
+  - button:
+      - name: Porte 1
+        unique_id: garage_porte_1
+        icon: mdi:garage
+        availability: &disponible "{{ has_value('switch.garage_mode_mise_a_jour') }}"
+        press:
+          - variables: {debut: "{{ now().timestamp() }}"}
+          - action: esphome.garage_gateway_door_ticket
+            data: {door: 1}
+            response_variable: reponse
+          - action: esphome.garage_gateway_door_press
+            data:
+              door: 1
+              ticket: "{{ reponse.ticket }}"
+              elapsed_ms: "{{ ((now().timestamp() - debut) * 1000) | round(0, 'ceil') | int }}"
+      - name: Porte 2
+        unique_id: garage_porte_2
+        icon: mdi:garage
+        availability: *disponible
+        press:
+          - variables: {debut: "{{ now().timestamp() }}"}
+          - action: esphome.garage_gateway_door_ticket
+            data: {door: 2}
+            response_variable: reponse
+          - action: esphome.garage_gateway_door_press
+            data:
+              door: 2
+              ticket: "{{ reponse.ticket }}"
+              elapsed_ms: "{{ ((now().timestamp() - debut) * 1000) | round(0, 'ceil') | int }}"
