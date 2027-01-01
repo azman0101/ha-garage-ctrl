@@ -9,6 +9,9 @@ import sys
 
 import numpy as np
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from ouverture import PIVOT, ouverture
+
 SRC, IMG = sys.argv[1:3]
 BORNES = [int(x) for x in sys.argv[3:5]] or None
 code = (pathlib.Path(__file__).parent/'rendus.py').read_text().split("bpy.ops.mesh.primitive_cube_add")[0]
@@ -72,10 +75,10 @@ def image(t):
         for p, q in zip(s.points, f): p.co = (q[0] + c * (.75 + .25 * 1), q[1], q[2], 1)
     zc = 75 * (1 - doux(t, 11, 13.2)) + 4 * doux(t, 10.9, 11) * (1 - doux(t, 14, 14.7))
     c = O['couvercle']; c.hide_render = t < 11
-    bascule = -math.radians(2.5) * doux(t, 16.8, 17.8)
-    c.rotation_euler.y = bascule                                                 # pivote sur le petit cote oppose
-    pivot = V((-7, 0, 9.6)); c.location = V((0, 0, zc)) + pivot - c.rotation_euler.to_matrix() @ pivot
-    c.location.z += 45 * doux(t, 18, 19.5)
+    angle, levee = ouverture(t)
+    c.rotation_euler.y = -math.radians(angle)                                    # le cote droit monte ; pivot sur l'arete de la paroi opposee
+    pivot = V(PIVOT); c.location = V((0, 0, zc)) + pivot - c.rotation_euler.to_matrix() @ pivot
+    c.location.z += levee
     az, el = math.radians(-66 + 8 * math.sin(t / DUREE * math.tau)), math.radians(40 if t < 10 else 40 - 12 * doux(t, 10, 12))
     cible = V((50, -32, 2 + 10 * (1 - doux(t, 12, 14))))
     dist = 330 - 25 * doux(t, 5, 6) + 25 * doux(t, 10.5, 11.5)
