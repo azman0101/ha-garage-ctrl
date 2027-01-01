@@ -26,7 +26,7 @@ Les motifs diffèrent par leur rythme, pas par la couleur. Si plusieurs états s
 | 2 appuis courts | **Porte 2** |
 | Tenir 2 s ou plus | Affiche l'état. **Ne commande jamais une porte** |
 
-La commande part 1 s après le dernier relâchement. La LED est allumée pendant l'émission. Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED éteinte. Appuyer de nouveau sur RESET pour en sortir.
+Appuyer franchement : un appui de moins de 0,06 s peut être ignoré. Regarder la LED, puis recommencer. La commande part 1 s après le dernier relâchement. La LED est allumée pendant l'émission. Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED éteinte. Appuyer de nouveau sur RESET pour en sortir.
 
 ## Le parcours
 
@@ -47,7 +47,7 @@ La commande part 1 s après le dernier relâchement. La LED est allumée pendant
 | Situation | À faire | Retour |
 |---|---|---|
 | Commander une porte | Bouton dans Home Assistant | La LED reste éteinte. En cas de refus : message dans Home Assistant, et elle scintille |
-| Recharger | Brancher l'USB, tous les 5 à 7 mois (estimation) | D1 allumée pendant la charge |
+| Recharger | Brancher l'USB, tous les 2 à 4 mois (estimation) | D1 allumée pendant la charge |
 | **Changer de réseau Thread** | `python3 reseau.py` avec le nouveau code | « Terminé », LED allumée 2 s. Les codes des portes sont gardés |
 | Perte du réseau | Vérifier le routeur de bordure. La carte réessaie seule | Un éclat par seconde pendant 2 min, puis en tenant BOOT |
 | Batterie vide (moins de 3,4 V) | Recharger | Deux éclats trois fois, une fois par heure. Aucune porte ne répond |
@@ -80,4 +80,4 @@ Protections, toutes essayées sur PC :
 
 ## Coût de la LED
 
-Calculé, pour 1,5 mA dans la LED : environ **6 mAh par an, soit 0,4 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 10 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.
+Calculé, pour 1,5 mA dans la LED : environ **6 mAh par an, soit 0,2 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 10 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.

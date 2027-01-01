@@ -12,7 +12,7 @@ Une seule carte rev B.1 est équipée et mise en service. Les autres attendent c
 | Batterie seule, au repos | **≤ 180 µA** en moyenne sur 10 min | Revoir la veille du firmware, puis les fuites de la carte |
 | Radio | [20 réussites sur 20 par porte ; avec un VNA, S11 < −10 dB après réglage](#radio-43392-mhz) | Reprendre le réglage, puis essayer le fil (R18) |
 
-180 µA correspond à 6 mois avec 1000 mAh ([calcul](H-lipo-ou-aaa.md#autonomie)).
+180 µA correspond à 6 mois avec 1000 mAh ([calcul](H-lipo-ou-aaa.md#autonomie)). **L'estimation actuelle, 280 à 540 µA, dépasse cet objectif.** La mesure dira de combien ; refaire l'essai avec `loop_interval: 1s` donne la part de la boucle d'ESPHome (BOOT est alors inutilisable).
 
 **Point ouvert : U3 garantit 250 mA, Espressif en conseille 350.** La simulation passe, mais elle ne tranche pas : la première mesure le fera.
 

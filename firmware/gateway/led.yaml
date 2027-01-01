@@ -4,6 +4,9 @@ substitutions:
   led_search_s: "120"  # duree d'affichage au demarrage et apres une perte du reseau
 
 esphome:
+  # BOOT est lu a chaque tour. 16 ms par defaut : deux fois plus de reveils. 50 ms : un appui bref
+  # peut passer inapercu, et deux appuis commandent alors la porte 1. Tient lieu d'antirebond.
+  loop_interval: 30ms
   includes:
     - led.h
   on_boot:
