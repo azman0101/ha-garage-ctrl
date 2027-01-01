@@ -1,4 +1,4 @@
-"""Film du montage, 20 s. Demande Python 3.13, `pip install bpy==5.3.1 numpy` et ffmpeg. Les fils suivent la simulation de montage.py.
+"""Film du montage, 20 s. Demande Python 3.13, `pip install bpy==5.3.1 numpy` et ffmpeg. Fils dessines pour illustrer : leur mouvement n'est pas controle.
 
     python3 verifier.py /tmp/volumes && python3 montage.py /tmp/volumes/fils.npz
     python3 animation.py /tmp/volumes /tmp/images [debut fin] && ffmpeg -framerate 10 -i /tmp/images/%04d.png -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart img/montage.mp4

@@ -155,14 +155,14 @@ for L in (60, 75, 90, 110, 140):
     essais[L] = (rayon(x), ecart, x)
 ranges = [L for L, (r, e, _) in essais.items() if r >= R_MIN * .9 and e < .04]
 L_MIN = math.ceil(mini / 5) * 5
-dit(any(L >= L_MIN for L in ranges), f'fils : {L_MIN} mm au moins pour brancher hors du boîtier ; rangement possible à {ranges} mm')
+dit(any(L >= L_MIN for L in ranges), f'fils : {L_MIN} mm au moins pour brancher hors du boîtier (trajet calculé, sans marge) ; un fil seul, au repos, trouve une forme à {ranges} mm')
 L = min(x for x in ranges if x >= L_MIN)
 x = essais[L][2]
 t = tube(x[2:-2])
 v = [commun(t, o) for o in obstacles]
-dit(max(v) < .5, f'fils de {L} mm rangés : rayon {essais[L][0]:.1f} mm, aucune pièce traversée ({max(v):.2f} mm3)')
+dit(max(v) < .5, f'un fil de {L} mm, carte en place : rayon {essais[L][0]:.1f} mm, aucune pièce traversée ({max(v):.2f} mm3)')
 balaye = [commun(t, couvercle.translate((0, 0, float(z)))) for z in np.arange(0, 6, 1)]
-dit(max(balaye) < .01, 'fils : jamais pincés par le couvercle pendant sa descente')
+dit(max(balaye) < .01, f'un fil de {L} mm, immobile : non touché par le couvercle sur 5 mm de descente')
 encoche = pave(b.POCHE[0] + 1, b.POCHE[1] - 1, -LY - MARGE - b.POCHE[2], -LY - .5, b.Z_PLATEAU - 1, 0)
 passage = encoche.cut(plateau).val().BoundingBox()
 dit(passage.xlen >= 10 and commun(plateau, encoche) < .01, f'encoche du plateau : {passage.xlen:.0f} mm de large, ouverte vers l’extérieur')
@@ -172,6 +172,8 @@ en_place = place >= 6 + 2 * DOIGT
 print(f'     fiche à brancher AVANT de descendre le plateau : la poche fait {place} mm de large, deux doigts et la fiche en demandent {6 + 2 * DOIGT}' if not en_place else '     fiche accessible en place')
 pos1, pos2 = P['J2'][0], P['J2'][0] + 2
 dit(pos1 < pos2, f'polarité : + à gauche (x = {pos1:.1f}), − à droite (x = {pos2:.1f}), fiche vue de dessus, bord USB vers soi')
+
+print('     non contrôlé : les deux fils ensemble, leur mouvement, l’ouverture, la traction. Longueur à valider par un essai')
 
 # --- 3. Efforts. PETG imprime : module 1500 a 2100 MPa, allongement admis 2 % en usage repete, frottement 0,3
 E, NU, MU = (1500, 2100), .38, .3

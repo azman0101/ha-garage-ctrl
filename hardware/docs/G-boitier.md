@@ -16,7 +16,7 @@
 
 ## Adapter à la batterie
 
-LiPo protégée d'environ 1000 mAh, **35 × 53 × 6,5 mm au plus**, circuit compris, avec **75 à 140 mm de fil**. Exemple, à contrôler à la réception : [PR523450](https://www.gotronic.fr/art-accu-lipo-3-7-vcc-1000-mah-pr523450-5813.htm), 34,5 × 52,5 × 6,2 mm, câble d'environ 100 mm, fiche JST-PH. Sa polarité n'est pas indiquée : la contrôler au multimètre.
+LiPo protégée d'environ 1000 mAh, **35 × 53 × 6,5 mm au plus**, circuit compris. **Longueur de fil : pas encore validée** ([pourquoi](#fils-de-batterie)). Le calcul donne environ 75 mm au minimum pour brancher la fiche. Exemple, à contrôler à la réception : [PR523450](https://www.gotronic.fr/art-accu-lipo-3-7-vcc-1000-mah-pr523450-5813.htm), 34,5 × 52,5 × 6,2 mm, câble d'environ 100 mm, fiche JST-PH. Sa polarité n'est pas indiquée : la contrôler au multimètre.
 
 Pour une autre taille, changer `BATTERIE` en haut de [`boitier.py`](../boitier/boitier.py), puis :
 
@@ -46,21 +46,30 @@ Calculé et simulé, jamais mesuré. `montage.py` et `lumiere.py` refont tout et
 
 ![Batterie branchée, carte tenue au-dessus du fond](../boitier/img/montage.jpg)
 
-**[Film du montage, 20 s](../boitier/img/montage.mp4)**. Les fils y suivent la simulation.
+**[Film du montage, 20 s](../boitier/img/montage.mp4)**. Il montre l'ordre des gestes et le mouvement des pièces rigides. **Les fils y sont dessinés à titre d'illustration** : ils traversent parfois une paroi et semblent raccourcir.
 
 | Question | Résultat |
 |---|---|
-| Quelque chose touche-t-il en descendant ? | Non, ni batterie, ni carte, ni couvercle, sur 45 mm |
-| Longueur des fils | 75 mm au moins pour brancher, 140 mm au plus pour les ranger |
-| Courbure des fils | 3,9 mm de rayon au plus serré, soit 3 fois leur diamètre |
-| Fils pincés par le couvercle | Non, à chaque hauteur |
+| Les pièces rigides se touchent-elles en descendant ? | Non : batterie, carte, fiche et couvercle, sur 45 mm. Fils non compris |
+| Longueur des fils, courbure, pincement | **Non démontré**, voir ci-dessous |
 | Polarité | **Rouge (+) à gauche**, côté USB vers soi |
 | Force pour fermer | 70 à 100 N à deux mains (environ 10 kg), 33 N au plus par crochet |
 | Déformation des crochets | 0,3 %, pour une limite de 2 % : le boîtier se rouvre |
 | Ouvrir | Lame plate dans une encoche, un petit côté puis l'autre |
 | Appui sur BOOT | 2 à 3,5 N, languette déformée de 0,4 % |
 
-Hypothèses : PETG imprimé de 1500 à 2100 MPa, frottement de 0,3, parois parfaites. La force réelle peut facilement varier du simple au double.
+#### Fils de batterie
+
+Rien ne garantit encore que les fils se rangent sans être pincés ni tirés, quelle que soit leur longueur.
+
+- **Calculé** : il faut environ 75 mm pour brancher la fiche avec la carte tenue 40 mm au-dessus du fond. C'est un trajet sans marge, pas une longueur conseillée.
+- **Simulé, portée limitée** : un seul fil, au repos, trouve une forme possible dans la poche. Le contact avec les pièces n'est contrôlé que pour 75 mm, carte déjà en place.
+- **Pas contrôlé** : les deux fils ensemble, leur mouvement pendant la descente de la carte, la fermeture et l'ouverture, ni l'effort sur la fiche et la batterie.
+- Le rayon de 3,9 mm (3 fois le diamètre) est une hypothèse, à comparer au câble acheté.
+
+Seul un essai avec un vrai câble permettra de choisir la longueur. Le boîtier reste inchangé d'ici là.
+
+Hypothèses des efforts : PETG imprimé de 1500 à 2100 MPa, frottement de 0,3, parois parfaites. La force réelle peut facilement varier du simple au double.
 
 ### LED à travers la paroi
 
