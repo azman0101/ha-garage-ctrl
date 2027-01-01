@@ -19,9 +19,27 @@ L'estimation actuelle est celle de la [doc A](A-architecture-bom.md#budget-déne
 Pour tenir 6 mois, la carte doit consommer au plus **180 µA** avec la LiPo de 1000 mAh, et **141 µA** avec 3 AAA. À 540 µA, il faut une LiPo d'au moins 2970 mAh.
 <!-- limites:fin -->
 
-**Mesurer la consommation avant de promettre une durée.** Pour approcher 6 mois : réduire les réveils de la boucle d'ESPHome, passer le réveil Thread de 1 s à 3 s, ou prendre une LiPo plus grande : le boîtier accepte jusqu'à 43 × 54 mm.
+**Mesurer la consommation avant de promettre une durée.** Pour approcher 6 mois : réduire les réveils de la boucle d'ESPHome, ou prendre une LiPo plus grande : le boîtier accepte jusqu'à 43 × 54 mm. Espacer les réveils Thread reste une expérience, décrite ci-dessous.
 
 **Ne jamais brancher de piles NiMH sur la carte telle quelle :** l'USB les chargerait avec un chargeur pour lithium.
+
+## Réveil Thread à 3 s : une expérience
+
+**Garder 1 s (`poll_period: 1s`).** Passer à 3 s donnerait 1,2 à 1,4 fois plus d'autonomie, selon le calcul. Mais la carte pourrait refuser des ordres valables.
+
+Un bouton de Home Assistant demande deux échanges : la carte donne un ticket, puis reçoit l'ordre. Un message pour la carte attend chez son routeur Thread jusqu'au réveil suivant. Le ticket part à un réveil, l'ordre arrive en général au suivant : **entre une et deux périodes en tout**, selon le moment de l'appui. La carte refuse un ordre de plus de 5 s.
+
+| Réveil | Attente calculée, réseau parfait | Ordres refusés, même calcul |
+|---|---|---|
+| **1 s, la référence** | 1 à 2 s | Aucun |
+| 3 s | 3 à 6 s | Environ 1 sur 3 : quand l'appui tombe plus de 2 s avant le réveil |
+
+Ce calcul n'est pas une mesure. Le délai réel dépend d'[OpenThread](https://github.com/openthread/openthread/blob/main/src/core/mac/data_poll_sender.cpp) et du réseau :
+
+- **Plus court** : si la carte émet autre chose entre-temps et que son routeur signale un message en attente, elle le demande aussitôt.
+- **Plus long** : message perdu, réseau chargé. La carte compte aussi deux fois le retour du ticket, par prudence.
+
+**Ne pas augmenter la limite de 5 s pour compenser** : elle empêche une porte de bouger en retard. L'[essai de la doc F](F-mesures-prototype.md#réveil-thread--1-s-ou-3-s) tranchera.
 
 ## Hypothèses
 

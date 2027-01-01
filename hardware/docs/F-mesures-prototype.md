@@ -45,6 +45,60 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 
 Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revoir U3 ou le chemin d'alimentation avant toute autre fabrication.
 
+## Réveil Thread : 1 s ou 3 s
+
+**Le réglage de référence est 1 s.** Cet essai facultatif dit si 3 s économise vraiment la batterie, sans faire refuser d'ordres ([pourquoi ce risque](H-lipo-ou-aaa.md#réveil-thread-à-3-s--une-expérience)).
+
+- **Les 60 ordres** : seulement sur le montage DevKit, **FS1000A débranché**.
+- **Le courant** : seulement sur la carte rev B.1, au repos, sans envoyer d'ordre.
+
+1. Faire tout l'essai à 1 s, puis à 3 s. En local, changer les deux `1s` de `common.yaml` : `poll_period` et la fin du mode mise à jour. Garder la limite de 5 s.
+2. Courant : batterie seule, USB débranché, 10 min.
+3. Ordres : ajouter ce script à Home Assistant, puis le lancer. Il envoie un ordre toutes les 10 à 13 s, au hasard pour tomber à tous les moments du cycle. Un refus est noté et l'essai continue, **sans renvoyer l'ordre**. Fermer le journal sans fil de la carte : ses messages changent les réveils. Script essayé sur PC seulement, avec le vrai Home Assistant et une carte simulée.
+
+```yaml
+script:
+  essai_reveil_thread:
+    sequence:
+      - repeat:
+          count: 60
+          sequence:
+            - delay: {milliseconds: "{{ range(10000, 13001) | random }}"}
+            - variables: {debut: "{{ now().timestamp() }}", reponse: {ticket: 0}}
+            - action: esphome.garage_gateway_door_ticket
+              data: {door: 1}
+              response_variable: reponse
+              continue_on_error: true
+            - variables: {attente: "{{ ((now().timestamp() - debut) * 1000) | round(0, 'ceil') | int }}"}
+            - if: "{{ reponse.ticket > 0 }}"
+              then:
+                - action: esphome.garage_gateway_door_press
+                  data: {door: 1, ticket: "{{ reponse.ticket }}", elapsed_ms: "{{ attente }}"}
+                  continue_on_error: true
+            - action: system_log.write
+              data:
+                level: warning
+                message: "Essai {{ repeat.index }} : ticket {{ 'reçu' if reponse.ticket > 0 else 'absent' }} en {{ attente }} ms, fin à {{ ((now().timestamp() - debut) * 1000) | int }} ms"
+```
+
+4. Lire le journal de Home Assistant. Chaque essai y a sa ligne, précédée d'une erreur s'il a échoué :
+
+| Erreur juste avant la ligne | Résultat à noter |
+|---|---|
+| Aucune | Accepté |
+| « ordre trop ancien » | **Refus** |
+| « aucune emission » | Échec radio, à compter à part |
+| Autre erreur, ou ticket absent | Erreur de réseau, à compter à part |
+
+La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'attente du premier réveil. La durée totale comprend environ 1 s d'émission.
+
+| Réveil | Courant moyen | Durée totale, médiane et maximum | Refus, ticket reçu en moins de 1 s | Refus, 1 à 2 s | Refus, plus de 2 s | Refus / 60 | Échecs radio ou réseau |
+|---|---|---|---|---|---|---|---|
+| 1 s | | | | | | | |
+| 3 s | | | | | | | |
+
+**Au moindre refus à 3 s, garder 1 s.** Aucun refus sur 60 laisse encore possible un taux d'environ 5 %.
+
 ## Radio 433,92 MHz
 
 | Essai | À relever | Attendu |
