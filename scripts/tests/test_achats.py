@@ -58,10 +58,13 @@ class Achats(unittest.TestCase):
         usages = ' '.join(l[3] for titre in self.PANIERS for l in articles(titre)[0])
         for f in sorted((RACINE / 'docs/essais').glob('[1-5]-*.md')): self.assertIn(f.name, usages)
 
-    def test_port_gotronic_offert(self):
+    def test_port_gotronic(self):
+        """Offert dès 120 €, 5,90 € en dessous."""
         for titre in ('## Panier 1', '## Panier 2'):
-            somme = sum(euros(l[6]) for l in articles(titre)[0] if 'gotronic.fr' in l[0] and l[6])
-            self.assertGreaterEqual(somme, 12000, titre)
+            lignes = articles(titre)[0]
+            somme = sum(euros(l[6]) for l in lignes if 'gotronic.fr' in l[0] and l[6])
+            port = next(euros(l[6]) for l in lignes if l[0] == 'GoTronic')
+            self.assertEqual(port, 0 if somme >= 12000 else 590, titre)
 
     def test_liens_internes(self):
         for f in (ACHATS, RACINE / 'outils/mesures/README.md', RACINE / 'README.md'):

@@ -4,7 +4,7 @@ Le multimètre OWON XDM1041 est relié au Mac. Claude dit où poser les pointes,
 
 **État : essayé avec un appareil simulé, sous Linux.** Jamais essayé avec le vrai multimètre, ni sur un Mac.
 
-**Jamais de mesure sur le secteur ni dans les moteurs des portes.** Seulement la carte, le montage d'essai et la batterie : moins de 6 V.
+**Jamais de mesure sur le secteur ni dans les moteurs des portes.** Seulement le montage d'essai et la carte, alimentés en USB : moins de 6 V.
 
 ## Installer
 
@@ -63,14 +63,14 @@ Autres règles :
 - Une valeur nulle ne prouve rien si une pointe ne touche pas. Faire d'abord toucher les deux pointes, ou mesurer un point connu.
 - Le multimètre a l'heure et la valeur, pas l'endroit. Noter le point mesuré dans le tableau de l'essai.
 
-**Après toute mesure de courant : remettre le cordon rouge sur la borne tension.** Sur la borne courant, le multimètre est presque un fil : poser ses pointes sur une batterie fait un court-circuit.
+**Après toute mesure de courant : remettre le cordon rouge sur la borne tension.** Aucun déroulé ci-dessous n'en demande, mais sur la borne courant le multimètre est presque un fil : poser ses pointes entre 5 V et la masse fait un court-circuit.
 
-## 1 – Tension de l'essai 1
+## 1 – 5 V du kit
 
-Pour l'[étape 3 de l'essai 1](../../docs/essais/1-montage.md#étapes).
+Pour la mesure de l'[essai 1](../../docs/essais/1-montage.md#étapes), avec le kit **ESP32-C6-DevKitC-1**. Broches lues dans le [guide d'Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html), version 1.2 du kit.
 
 1. Émetteur **débranché**. Câble USB retiré. Cordon rouge : borne tension. Fonction : tension continue.
-2. Enfiler un fil femelle-femelle sur J1-14 (5V) et un autre sur J1-13 (G). Leurs bouts libres ne se touchent pas.
+2. Enfiler un fil femelle-femelle sur J1-14 (5V) et un autre sur J1-15 (G). Leurs bouts libres ne se touchent pas.
 3. Brancher l'USB. Pointe rouge dans le fil du 5V, noire dans celui de G.
 4. Attendu : environ 5 V.
 
@@ -80,96 +80,48 @@ Pour l'[étape 3 de l'essai 1](../../docs/essais/1-montage.md#étapes).
 
 Anormal : débrancher l'USB, ne pas relier l'émetteur, suivre « [En cas d'échec](../../docs/essais/1-montage.md#en-cas-déchec) ». Une valeur négative veut dire que les pointes sont inversées.
 
-## 2 – Polarité de la batterie
+## 2 – 3,3 V du kit
 
-Avant [l'étape 6](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension). **Batterie débranchée de la carte.**
+Même montage, pour s'exercer sur un point connu. **Débrancher l'USB avant de déplacer un fil.**
 
-1. Cordon rouge : **borne tension**, à dire à voix haute. Fonction : tension continue.
-2. Présenter la fiche devant J2 sans l'enfoncer. Repérer le contact qui arrivera du côté marqué « + » (broche 1).
-3. Pointe rouge sur ce contact, noire sur l'autre. **Les pointes ne se touchent jamais.**
-4. Attendu : entre 3,0 et 4,25 V, **positif**.
-
-```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction tension --min 3.0 --max 4.25
-```
-
-- **Négatif : fiche inversée, ne pas brancher.** La carte serait détruite.
-- Zéro : mauvais contact, ou protection de la batterie déclenchée. Ne pas brancher.
-
-## 3 – Régler la limite de courant
-
-Avant l'étape 4, **carte débranchée**. La limite passe par le multimètre, sans la carte.
-
-1. Alimentation éteinte, réglage du courant au minimum. La rallumer, rien en sortie. Régler 3,7 V, contrôler au multimètre en tension.
-
-```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction tension --min 3.6 --max 3.8
-```
-
-2. Éteindre l'alimentation. Cordon rouge : borne `µA mA`. Fonction : courant continu, gamme **500 mA**.
-3. Relier la sortie de l'alimentation aux deux cordons : tout le courant traverse le multimètre. Le rallumer et monter doucement jusqu'à 50 mA.
-
-```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction courant --min 0.03 --max 0.05
-```
-
-4. Éteindre. **Cordon rouge sur la borne tension.** Ne plus toucher au réglage.
-
-Impossible de descendre sous 50 mA : ne pas brancher la carte. Avant l'essai avec U1, refaire ces étapes pour 200 mA :
-
-```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction courant --min 0.16 --max 0.2
-```
-
-## 4 – Courts-circuits à froid
-
-Pour [l'étape 3](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension), puis de nouveau après la soudure de U1. **USB, batterie et alimentation débranchés.**
-
-Cordon rouge : borne tension et résistance. Fonction : continuité. Toucher d'abord les pointes entre elles : bip, et moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
-
-| Ligne | Où poser la pointe |
-|---|---|
-| VBUS | C1, côté opposé à la masse |
-| VBAT | J2, broche 1, marquée « + » |
-| 3V3 | C4, côté opposé à la masse |
-| GND | J2, broche 2 |
-
-Trouver d'abord le côté masse de C1 et C4 : celui qui bipe avec J2, broche 2. **Si les deux côtés bipent, c'est un court-circuit.** Puis essayer les six paires :
-
-| | VBAT | 3V3 | GND |
-|---|---|---|---|
-| **VBUS** | 1 | 2 | 3 |
-| **VBAT** | | 4 | 5 |
-| **3V3** | | | 6 |
-
-Garder les pointes 3 s. Attendu : pas de bip continu, et 50 Ω ou plus. « Hors gamme » est aussi un bon résultat ici.
-
-```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction continuite --min 50
-```
-
-Un bip bref vient d'un condensateur qui se charge. Bip continu ou moins de 50 Ω : **ne pas alimenter**, chercher le pont à la loupe.
-
-## 5 – 3,3 V, sans U1
-
-Pour [l'étape 4](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension). Mesures 3 et 4 réussies, **USB et batterie débranchés**.
-
-1. Alimentation **éteinte**. Son + sur J2 broche 1, son – sur J2 broche 2. Faire relire la polarité.
-2. Cordon rouge : borne tension. Fonction : tension continue. Noire sur la masse de C4, rouge de l'autre côté.
-3. Allumer. Attendu : environ 3,3 V, et un courant affiché proche de 0.
+1. Passer le fil du 5V sur J1-1 (3V3). Garder l'autre sur J1-15 (G).
+2. Rebrancher l'USB. Pointe rouge dans le fil du 3V3, noire dans celui de G.
+3. Attendu : environ 3,3 V.
 
 ```
 .venv/bin/python outils/mesures/mesures.py derniere --fonction tension --min 3.2 --max 3.4
 ```
 
-4. Autre valeur, limite atteinte ou pièce chaude : **éteindre aussitôt, ne pas souder U1**.
-5. Mesure bonne : éteindre, débrancher l'alimentation, attendre moins de 0,1 V sur C4. Garder les deux pointes posées depuis l'étape 3 : sinon, zéro ne prouve rien. Si la tension reste, relier les deux côtés de C4 par 1 kΩ.
+Anormal : débrancher l'USB, ne pas relier l'émetteur.
+
+## 3 – Courts-circuits de la carte USB, à froid
+
+Dès la réception des cartes, avant tout branchement. **Carte encore en conception : les points exacts seront donnés avec elle.** Sans eux, ne pas commencer.
+
+Cordon rouge : borne tension et résistance. Fonction : continuité. Toucher d'abord les pointes entre elles : bip, et moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
+
+Essayer les trois paires, **câble USB débranché** : 5 V et masse, 3,3 V et masse, 5 V et 3,3 V. Garder les pointes 3 s. Attendu : pas de bip continu, et 50 Ω ou plus. « Hors gamme » est aussi un bon résultat ici.
 
 ```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction tension --max 0.1
+.venv/bin/python outils/mesures/mesures.py derniere --fonction continuite --min 50
 ```
 
-Après U1 : refaire la mesure 4, puis celle-ci avec la limite à 200 mA.
+Un bip bref vient d'un condensateur qui se charge. Bip continu ou moins de 50 Ω : **ne pas alimenter**, chercher la cause à la loupe.
+
+## 4 – 3,3 V de la carte USB
+
+Mesure 3 réussie. Les points et le courant normal seront donnés avec la carte.
+
+1. Carte seule sur le tapis. Relier : hub, mesureur AT34, adaptateur, câble USB-C. Ne pas encore brancher la carte.
+2. Cordon rouge : borne tension. Fonction : tension continue.
+3. Brancher la carte, **regarder d'abord l'AT34**. Courant bien plus haut qu'annoncé, odeur ou pièce chaude : **débrancher aussitôt**. L'AT34 montre le courant, il ne le coupe pas.
+4. Pointe noire sur la masse, rouge sur le 3,3 V. Attendu : environ 3,3 V.
+
+```
+.venv/bin/python outils/mesures/mesures.py derniere --fonction tension --min 3.2 --max 3.4
+```
+
+Autre valeur : débrancher, ne pas programmer la carte, ne pas essayer la suivante.
 
 ## Comment ça marche
 

@@ -36,9 +36,9 @@ Toutes les autres, classées par étape : [guide vidéo](docs/training/GUIDE_VID
 
 ## Reste à acheter ou à concevoir
 
-**[Liste d'achats](docs/achats/README.md)** : trois paniers avec prix, outils compris, et ce qu'il faut pour les [cinq essais](docs/essais/README.md) ([à imprimer](docs/essais/carnet.pdf)). Commencer par le premier. Le multimètre se relie au Mac : [mesurer avec Claude](outils/mesures/README.md).
+**[Liste d'achats](docs/achats/README.md)** : trois paniers avec prix, pour la passerelle **alimentée par USB** et ses [cinq essais](docs/essais/README.md) ([à imprimer](docs/essais/carnet.pdf)). Le multimètre se relie au Mac : [mesurer avec Claude](outils/mesures/README.md).
 
-Ci-dessous, seulement ce que chaque pièce de la carte doit respecter.
+**La suite de cette section décrit la carte sur batterie B.1, en pause : ne rien en commander.**
 
 Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fournit et soude 49 pièces. Il reste à souder U1 et J2, puis à ajouter la batterie et le boîtier.
 

@@ -136,7 +136,7 @@ class Detail(unittest.TestCase):
     def test_commandes_du_guide(self):
         """Chaque commande écrite dans le guide doit être acceptée."""
         commandes = set(re.findall(r'mesures\.py (derniere[^`\n]*)', (ICI / 'README.md').read_text()))
-        self.assertGreater(len(commandes), 4)
+        self.assertGreater(len(commandes), 2)
         for c in commandes:
             with tempfile.TemporaryDirectory() as d:
                 c = re.sub(r'--attendre \d+', '--attendre 0', c)
