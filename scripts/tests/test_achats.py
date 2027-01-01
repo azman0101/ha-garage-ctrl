@@ -43,7 +43,7 @@ class Achats(unittest.TestCase):
                     continue
                 self.assertEqual(int(qte) * euros(prix), euros(total), nom)
                 somme += euros(total)
-                if nom not in ('GoTronic', 'Jeulin'):
+                if nom not in ('GoTronic', 'Jeulin') and euros(prix):
                     self.assertRegex(nom, r'\]\(https://', 'un prix vérifié doit avoir son lien')
             self.assertEqual(somme, annonce, titre)
             self.assertIn(f'{somme / 100:.2f} €'.replace('.', ','), recap, titre)
@@ -52,7 +52,11 @@ class Achats(unittest.TestCase):
         for titre in self.PANIERS:
             for l in articles(titre)[0]:
                 self.assertTrue(l[1], l[0])
-                if l[0] not in ('GoTronic', 'Jeulin'): self.assertTrue(l[3], l[0])
+                if l[0] not in ('GoTronic', 'Jeulin'): self.assertTrue(l[2] and l[3], f'autre choix et usage : {l[0]}')
+
+    def test_chaque_essai_a_son_materiel(self):
+        usages = ' '.join(l[3] for titre in self.PANIERS for l in articles(titre)[0])
+        for f in sorted((RACINE / 'docs/essais').glob('[1-5]-*.md')): self.assertIn(f.name, usages)
 
     def test_port_gotronic_offert(self):
         for titre in ('## Panier 1', '## Panier 2'):
