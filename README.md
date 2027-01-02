@@ -4,7 +4,7 @@ Passerelle Thread → CAME 433,92 MHz pour deux portes de garage.
 
 > **Carte sur batterie en pause : ne pas commander la rev B.1.** Ne pas acheter non plus sa batterie, ni le kit ESP32-H2. La nouvelle référence est la [carte USB](hardware/usb/README.md), sans batterie, en préparation.
 
-Matériel de la carte sur batterie (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Firmware ESPHome : [`firmware/gateway/`](firmware/gateway/README.md), compilé mais pas encore essayé sur une carte.
+Matériel de la carte sur batterie (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Firmware ESPHome de la carte USB : [`firmware/gateway/`](firmware/gateway/README.md), essayé sur PC mais pas encore sur une carte.
 
 Au quotidien : [utiliser la passerelle](docs/utilisation/README.md) et son [aide-mémoire](docs/utilisation/aide-memoire.pdf).
 

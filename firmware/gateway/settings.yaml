@@ -1,0 +1,279 @@
+# Reglages modifiables dans Home Assistant, gardes et controles par la carte (config.h). Commun a la carte et au test sur PC.
+# Les bornes de config.h font foi : test/test_config.py les compare a celles d'ici.
+# Aucune entite ne permet de lire ou de changer un code de porte : tout compte Home Assistant pourrait s'en servir.
+esphome:
+  includes:
+    - came.h
+    - config.h
+    - config_store.h
+  on_boot:
+    - priority: 850  # avant les entites
+      then:
+        - lambda: |-
+            settings.load();
+            doors.load(doors_first);
+            if (doors.created()) ESP_LOGW("came", "Nouveaux codes crees : apprentissage necessaire");
+            if (!doors.ready()) ESP_LOGE("came", "Configuration des portes illisible : emission bloquee, reconfigurer par USB (portes.py)");
+    - priority: -50  # Thread et l'API existent
+      then:
+        - script.execute: settings_apply
+        - script.execute: poll_chosen
+        - script.execute: settings_show
+
+globals:
+  - {id: rf_ok, type: bool, initial_value: "false"}  # ecrit par emit
+  - {id: rf_why, type: std::string, initial_value: ""}  # raison d'un refus, rendue a Home Assistant
+
+script:
+  - id: pulse  # seul chemin vers l'emission
+    mode: single
+    parameters:
+      door: int
+    then:
+      - lambda: |-
+          id(rf_ok) = false;
+          id(rf_why) = !doors.ready() ? "portes a reconfigurer par USB" : !doors.active(door) ? "porte desactivee" : "";
+      - if:
+          condition:
+            lambda: return id(rf_why).empty();
+          then:
+            - script.execute: {id: emit, door: !lambda "return door;"}
+            - lambda: |-
+                if (!id(rf_ok)) id(rf_why) = "echec de l'emetteur";
+      - lambda: |-
+          if (id(rf_ok)) ESP_LOGI("came", "Porte %d : emis", (int) door);
+          else ESP_LOGE("came", "Porte %d : aucune emission, %s", (int) door, id(rf_why).c_str());
+  - id: poll_chosen
+    then:
+      - script.execute: {id: thread_poll, ms: !lambda "return 1000 * settings[cfg::REACTIVITY];"}
+  - id: settings_apply  # ce qui n'est pas relu a chaque usage
+    then:
+      - script.execute: {id: thread_power, dbm: !lambda "return settings[cfg::THREAD_DBM];"}
+      - lambda: |-
+          static const uint8_t LEVELS[] = {ESPHOME_LOG_LEVEL_ERROR, ESPHOME_LOG_LEVEL_WARN, ESPHOME_LOG_LEVEL_INFO, ESPHOME_LOG_LEVEL_DEBUG};
+          logger::global_logger->set_log_level(LEVELS[settings[cfg::LOG_LEVEL]]);
+          api::global_api_server->set_reboot_timeout(settings[cfg::REBOOT_H] * 3600000u);
+  - id: setting  # un reglage change : accepte ou non, Home Assistant reaffiche la valeur de la carte
+    parameters:
+      key: int
+      value: int
+    then:
+      - lambda: |-
+          if (!settings.set((cfg::Key) key, value)) ESP_LOGW("reglages", "Valeur ou combinaison refusee, rien ne change");
+      - script.execute: settings_apply
+      - script.execute: settings_show
+  - id: settings_show
+    then:
+      - component.update: set_age
+      - component.update: set_reactivity
+      - component.update: set_repeats
+      - component.update: set_power
+      - component.update: set_boot1
+      - component.update: set_boot2
+      - component.update: set_show
+      - component.update: set_update
+      - component.update: set_reboot
+      - component.update: set_log
+
+number:
+  - platform: template
+    id: set_age
+    name: Âge maximal d'un ordre
+    icon: mdi:timer-alert-outline
+    entity_category: config
+    unit_of_measurement: s
+    min_value: 2
+    max_value: 5
+    step: 1
+    update_interval: never
+    lambda: return settings[cfg::AGE_S];
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::AGE_S;", value: !lambda "return lroundf(x);"}
+  - platform: template
+    id: set_repeats
+    name: Répétitions de la trame
+    icon: mdi:repeat
+    entity_category: config
+    min_value: 5
+    max_value: 40
+    step: 1
+    update_interval: never
+    lambda: return settings[cfg::REPEATS];
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::REPEATS;", value: !lambda "return lroundf(x);"}
+  - platform: template
+    id: set_power
+    name: Puissance Thread
+    icon: mdi:signal
+    entity_category: config
+    unit_of_measurement: dBm
+    min_value: 0
+    max_value: 10
+    step: 1
+    update_interval: never
+    lambda: return settings[cfg::THREAD_DBM];
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::THREAD_DBM;", value: !lambda "return lroundf(x);"}
+  - platform: template
+    id: set_show
+    name: Durée d'affichage de la LED
+    icon: mdi:led-on
+    entity_category: config
+    unit_of_measurement: s
+    min_value: 10
+    max_value: 600
+    step: 10
+    update_interval: never
+    lambda: return settings[cfg::SHOW_S];
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::SHOW_S;", value: !lambda "return lroundf(x);"}
+  - platform: template
+    id: set_update
+    name: Durée du mode mise à jour
+    icon: mdi:update
+    entity_category: config
+    unit_of_measurement: min
+    min_value: 5
+    max_value: 60
+    step: 1
+    update_interval: never
+    lambda: return settings[cfg::UPDATE_MIN];
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::UPDATE_MIN;", value: !lambda "return lroundf(x);"}
+  - platform: template
+    id: set_reboot
+    name: Redémarrage sans Home Assistant (0 = jamais)
+    icon: mdi:restart-alert
+    entity_category: config
+    unit_of_measurement: h
+    min_value: 0
+    max_value: 24
+    step: 1
+    update_interval: never
+    lambda: return settings[cfg::REBOOT_H];
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::REBOOT_H;", value: !lambda "return lroundf(x);"}
+
+select:
+  - platform: template
+    id: set_reactivity
+    name: Réactivité
+    icon: mdi:speedometer
+    entity_category: config
+    options: ["Immédiate", "Normale (1 s)", "Économe (2 s)"]  # rang = reveil en secondes
+    update_interval: never
+    lambda: return id(set_reactivity).at(settings[cfg::REACTIVITY]);
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::REACTIVITY;", value: !lambda "return id(set_reactivity).index_of(x.c_str()).value_or(99);"}
+      - if:
+          condition:
+            switch.is_off: update_mode  # sinon, applique a la fin du mode
+          then:
+            - script.execute: poll_chosen
+  - platform: template
+    id: set_log
+    name: Niveau du journal
+    icon: mdi:text-long
+    entity_category: config
+    options: ["Erreurs", "Alertes", "Infos", "Débogage"]
+    update_interval: never
+    lambda: return id(set_log).at(settings[cfg::LOG_LEVEL]);
+    set_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::LOG_LEVEL;", value: !lambda "return id(set_log).index_of(x.c_str()).value_or(99);"}
+  # Configuration de commande : refusee tant que les portes sont a reconfigurer.
+  - platform: template
+    id: set_boot1
+    name: BOOT, 1 appui
+    icon: mdi:gesture-tap
+    entity_category: config
+    options: &portes ["Rien", "Porte 1", "Porte 2"]
+    update_interval: never
+    lambda: return id(set_boot1).at(doors.boot(1));
+    set_action:
+      - lambda: |-
+          if (!doors.set_boot(1, id(set_boot1).index_of(x.c_str()).value_or(99))) ESP_LOGW("reglages", "Geste BOOT refuse, rien ne change");
+      - script.execute: settings_show
+  - platform: template
+    id: set_boot2
+    name: BOOT, 2 appuis
+    icon: mdi:gesture-double-tap
+    entity_category: config
+    options: *portes
+    update_interval: never
+    lambda: return id(set_boot2).at(doors.boot(2));
+    set_action:
+      - lambda: |-
+          if (!doors.set_boot(2, id(set_boot2).index_of(x.c_str()).value_or(99))) ESP_LOGW("reglages", "Geste BOOT refuse, rien ne change");
+      - script.execute: settings_show
+
+switch:
+  - platform: template
+    name: Porte 1 active
+    icon: mdi:garage-lock
+    entity_category: config
+    restore_mode: DISABLED
+    lambda: return doors.active(1);
+    turn_on_action:
+      - lambda: |-
+          if (!doors.set_active(1, true)) ESP_LOGW("reglages", "Porte 1 : refuse, rien ne change");
+    turn_off_action:
+      - lambda: |-
+          if (!doors.set_active(1, false)) ESP_LOGW("reglages", "Porte 1 : refuse, rien ne change");
+  - platform: template
+    name: Porte 2 active
+    icon: mdi:garage-lock
+    entity_category: config
+    restore_mode: DISABLED
+    lambda: return doors.active(2);
+    turn_on_action:
+      - lambda: |-
+          if (!doors.set_active(2, true)) ESP_LOGW("reglages", "Porte 2 : refuse, rien ne change");
+    turn_off_action:
+      - lambda: |-
+          if (!doors.set_active(2, false)) ESP_LOGW("reglages", "Porte 2 : refuse, rien ne change");
+  - platform: template
+    name: LED active
+    icon: mdi:led-outline
+    entity_category: config
+    restore_mode: DISABLED
+    lambda: return settings[cfg::LED_ON];
+    turn_on_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::LED_ON;", value: 1}
+    turn_off_action:
+      - script.execute: {id: setting, key: !lambda "return cfg::LED_ON;", value: 0}
+  - platform: template
+    id: update_mode
+    name: Mode mise à jour
+    entity_category: config
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - script.execute: {id: thread_poll, ms: 0}
+      - script.execute: {id: led_show, seconds: !lambda "return settings[cfg::UPDATE_MIN] * 60;"}
+      - delay: !lambda return settings[cfg::UPDATE_MIN] * 60000;
+      - switch.turn_off: update_mode
+    on_turn_off:
+      - script.execute: poll_chosen
+
+binary_sensor:
+  - platform: template
+    name: Portes à reconfigurer
+    device_class: problem
+    entity_category: diagnostic
+    lambda: return !doors.ready();
+
+button:
+  - platform: template
+    name: Réglages par défaut
+    icon: mdi:backup-restore
+    entity_category: config
+    on_press:  # ni les codes, ni les portes actives, ni BOOT, ni le reseau Thread
+      - lambda: |-
+          if (!settings.reset()) ESP_LOGE("reglages", "Enregistrement impossible, rien ne change");
+      - script.execute: settings_apply
+      - if:
+          condition:
+            switch.is_off: update_mode
+          then:
+            - script.execute: poll_chosen
+      - script.execute: settings_show

@@ -1,71 +1,100 @@
-# Carte definitive : ajoute la mesure de batterie et la detection USB.
+# Passerelle alimentee par USB : ESP32-C6-WROOM-1-N8. Meme firmware pour la carte et pour le kit ESP32-C6-DevKitC-1-N8.
 packages:
-  common: !include common.yaml
+  settings: !include settings.yaml
+  orders: !include orders.yaml
+  led: !include led.yaml
 
-substitutions:
-  rf_at_boot: "false"  # emission permise apres la premiere mesure de batterie
+external_components:
+  - source: {type: local, path: components}
 
-binary_sensor:
-  - platform: gpio
-    id: usb
-    name: USB branché
-    device_class: plug
-    entity_category: diagnostic
-    pin: GPIO3
-    use_interrupt: false
-    trigger_on_initial_state: true
-    on_state:
-      # Sans VBUS, la resistance de rappel USB realimenterait VBUS par la protection ESD.
-      - lambda: usb_serial_jtag_ll_phy_enable_pad(x);
-      - script.execute: measure
+esphome:
+  name: garage-gateway
+  friendly_name: Garage
+  includes:
+    - came.h
+    - came_tx.h
+  on_boot:
+    - priority: 950  # avant tout le reste : emetteur coupe
+      then:
+        - lambda: came_radio_off(GPIO_NUM_10, GPIO_NUM_11);
+    - priority: 750  # configuration lue (850), Thread pas encore demarre (250)
+      then:
+        - lambda: |-
+            usb->set_doors([](const char *line) { return doors.usb(line); });
+            openthread::global_openthread_component->set_output_power(settings[cfg::THREAD_DBM]);
+
+esp32:
+  variant: esp32c6
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+    advanced:
+      include_builtin_idf_components: [esp_driver_rmt]
+
+logger:
+  level: DEBUG
+  initial_level: INFO
+
+network:
+  enable_ipv6: true
+
+openthread:
+  device_type: MTD  # jamais relais pour les autres appareils
+  # « Aucun reseau » : cle publique, jamais utilisee. Le vrai reseau arrive par USB (reseau.py) et reste en memoire.
+  network_key: 0x00000000000000000000000000000000
+  ext_pan_id: 0xCA3E000000000000
+  channel: 15
+  pan_id: 0xFFFD
+  poll_period: 0s  # ecoute permanente, puis reglage « Reactivite »
+  output_power: 9dBm  # puis reglage « Puissance Thread »
+
+thread_usb:
+  id: usb
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+api:
+  encryption:
+    key: !secret api_key
+  reboot_timeout: 1h  # puis reglage « Redemarrage sans Home Assistant »
 
 output:
   - platform: gpio
-    id: vbat_en
-    pin: GPIO0
-
-sensor:
-  - platform: adc
-    id: vbat
-    name: Tension batterie
-    device_class: voltage
-    entity_category: diagnostic
-    pin: GPIO1
-    attenuation: 12db
-    samples: 8
-    update_interval: never
-    accuracy_decimals: 2
-    filters:
-      - multiply: 2.0
-    on_value:
-      - lambda: |-
-          id(rf_allowed) = id(usb).state || x >= 3.4f;
-          id(battery_low) = !id(usb).state && x < 3.5f;
-          if (!id(rf_allowed) && x > 2.5f) {
-            ESP_LOGE("vbat", "%.2f V : veille profonde, nouvel essai dans 1 h", x);
-            for (int i = 0; i < 12; i++) {  // trois fois le motif « batterie faible »
-              if (i % 2) id(led)->turn_off(); else id(led)->turn_on();
-              App.feed_wdt();
-              delay(led_step(LED_BATTERY, i % 4));
-            }
-            esp_sleep_enable_timer_wakeup(3600ULL * 1000000);
-            esp_deep_sleep_start();
-          }
+    id: led
+    pin: GPIO18
 
 script:
-  - id: measure
-    mode: restart
+  - id: thread_poll
+    parameters:
+      ms: int  # 0 = ecoute permanente
     then:
-      - output.turn_on: vbat_en
-      - lambda: esp_rom_delay_us(60000);  # attente active : la veille legere couperait VBAT_EN
-      - component.update: vbat
-      - output.turn_off: vbat_en
-
-interval:
-  - interval: 1h
+      - openthread.set_poll_period: !lambda return ms;
+  - id: thread_power
+    parameters:
+      dbm: int
     then:
-      - script.execute: measure
+      - lambda: |-
+          auto *thread = openthread::global_openthread_component;
+          thread->set_output_power(dbm);
+          if (!thread->is_lock_initialized()) return;  // applique au demarrage de Thread
+          auto lock = openthread::InstanceLock::acquire();
+          if (otPlatRadioSetTransmitPower(lock.get_instance(), dbm) != OT_ERROR_NONE) ESP_LOGE("thread", "Puissance refusee par la radio");
+  - id: emit
+    parameters:
+      door: int
+    then:
+      - lambda: id(rf_ok) = came_transmit(doors.get().code[door - 1], settings[cfg::REPEATS], GPIO_NUM_10, GPIO_NUM_11);
 
-esphome:
-  includes:
-    - board.h
+binary_sensor:
+  - platform: template
+    id: thread_link
+    internal: true
+    lambda: return openthread::global_openthread_component->is_connected();
+    filters:
+      - delayed_off: 10s
+  - platform: gpio  # rythmes des appuis : led.yaml
+    id: boot_button
+    internal: true
+    pin: {number: GPIO9, inverted: true, mode: {input: true, pullup: true}, ignore_strapping_warning: true}

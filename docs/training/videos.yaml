@@ -117,7 +117,7 @@ steps:
     coverage: covered
     videos: ["b5C9SPVlU4U"]
     references: [dronebot_433]
-    warning: "DATA sur GPIO10 du H2, module 433,92 MHz."
+    warning: "DATA sur GPIO10 du kit ESP32-C6, module 433,92 MHz."
   E4:
     title: "Lire le signal au Flipper Zero"
     phase: essai

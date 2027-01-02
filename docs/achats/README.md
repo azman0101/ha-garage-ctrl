@@ -46,7 +46,7 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 
 **Total du panier 1 : 237,85 €**
 
-- **Kit ESP32-C6** : le [carnet d'essais](../essais/README.md) et le firmware visent encore l'ancien kit ESP32-H2. Leur version ESP32-C6 est en préparation. Le kit est le bon : le [schéma de la carte USB](https://github.com/azman0101/ha-garage-ctrl/pull/47) utilise le même module. **Le commander est possible ; ne rien brancher** avant cette version du carnet, qui donnera les broches.
+- **Kit ESP32-C6** : le [carnet d'essais](../essais/README.md) donne ses broches et le [firmware](../../firmware/gateway/README.md) est prêt. La [carte USB](../../hardware/usb/README.md) utilise le même module. Sa LED ne montre pas l'état : suivre les essais à l'écran.
 - **Ne plus acheter le kit ESP32-H2-DevKitM-1.**
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre, photos de près), règle, cutter.
 

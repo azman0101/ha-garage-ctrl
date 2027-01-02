@@ -9,6 +9,7 @@ namespace esphome::thread_usb {
 
 class ThreadUsb final : public Component {
  public:
+  void set_doors(const char *(*doors)(const char *)) { this->reader_.doors = doors; }
   float get_setup_priority() const override { return setup_priority::LATE; }
 
   void loop() override {
@@ -31,7 +32,7 @@ class ThreadUsb final : public Component {
         action = this->reader_.feed(c, lock.get_instance());
       }
       if (action == usb_pairing::Action::NONE) continue;
-      this->send_(this->reader_.reply);
+      this->send_(this->reader_.reply, action == usb_pairing::Action::DOORS ? "DOORS" : "THREAD");
       if (action == usb_pairing::Action::REBOOT) this->reboot_();
       if (action == usb_pairing::Action::ERASE) this->erase_();
       if (this->rebooting_) return;
@@ -39,9 +40,9 @@ class ThreadUsb final : public Component {
   }
 
  protected:
-  void send_(const char *text) {
-    char b[48];
-    int n = snprintf(b, sizeof b, "\n!THREAD %s\n", text);
+  void send_(const char *text, const char *about = "THREAD") {
+    char b[56];
+    int n = snprintf(b, sizeof b, "\n!%s %s\n", about, text);
     logger::global_logger->console_write(reinterpret_cast<uint8_t *>(b), n);
   }
   void reboot_() {

@@ -279,7 +279,7 @@ Couverture : **couverte**. Dans le projet : [valider Thread sans émetteur](../.
 
 Couverture : **couverte**. Dans le projet : [montage d'essai](../../firmware/gateway/README.md#montage-dessai).
 
-**Attention :** DATA sur GPIO10 du H2, module 433,92 MHz.
+**Attention :** DATA sur GPIO10 du kit ESP32-C6, module 433,92 MHz.
 
 - **[Using Inexpensive 433 MHz RF Modules with Arduino](https://www.youtube.com/watch?v=b5C9SPVlU4U&t=237s) (DroneBot Workshop, EN, 29:50)**
   - Broches du module émetteur 433 MHz, fil quart d'onde d'environ 17,3 cm et principe de la modulation par tout ou rien.
