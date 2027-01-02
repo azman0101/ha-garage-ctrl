@@ -35,7 +35,8 @@ def net(s): return ''.join(x for x in s.upper() if x.isalnum())
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--depot', default='.'); a.add_argument('--cartes', type=int, default=5)
+    a.add_argument('--depot', default='.'); a.add_argument('--carte', choices=['usb', 'batterie'], default='usb')
+    a.add_argument('--cartes', type=int, default=5)
     a.add_argument('--chercher'); a.add_argument('-n', type=int, default=10)
     a = a.parse_args()
     if a.cartes < 1: sys.exit('--cartes : 1 ou plus')
@@ -43,7 +44,7 @@ def main():
         for c in chercher(a.chercher, a.n):
             print(f"C{c['lcsc']:<9} {c['mfr']:<26} {c['package']:<12} {categorie(c):<9} stock {c['stock']:<9} {c['price']} USD  {c['description'][:90]}")
         return 0
-    sys.path.insert(0, str(Path(a.depot)/'hardware/scripts')); sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(a.depot)/'hardware'/('usb/scripts' if a.carte == 'usb' else 'scripts'))); sys.dont_write_bytecode = True
     import circuit
     groupes = {}
     for c in circuit.MONTEES: groupes.setdefault((c['lcsc'], c['mpn']), []).append(c['ref'])
@@ -71,7 +72,7 @@ def main():
         if c.get('is_standard_only'): alertes.append(f'{nom} : impose l’assemblage « Standard », plus cher')
     print(f'\n{len(groupes)} références, {a.cartes} cartes. Pièces : environ {total:.2f} USD. Frais de chargement : {ext} extended × {FRAIS} = environ {ext * FRAIS} USD en assemblage « Economic », à confirmer dans le devis.')
     if vieux: alertes.append(f'relevés de plus de {AGE_MAX} jours, à confirmer sur jlcpcb.com : ' + ', '.join(vieux))
-    print('Hors liste : ' + ', '.join(sorted(circuit.MANUEL)) + ' (soudés à la main), à vérifier séparément.')
+    if circuit.MANUEL: print('Hors liste : ' + ', '.join(sorted(circuit.MANUEL)) + ' (soudés à la main), à vérifier séparément.')
     for titre, l in (('BLOQUANT', bloque), ('À surveiller', alertes)):
         for x in l: print(f'{titre} : {x}')
     return bool(bloque)

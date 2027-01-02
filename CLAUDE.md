@@ -19,6 +19,11 @@
 ## Décisions prises
 
 - **Commande par radio uniquement** : pas de relais ni de contact filaire.
+- **Carte de référence : alimentée par USB, sans batterie** (`hardware/usb/`). La carte sur batterie B.1 est en pause : ne pas la commander ni la faire évoluer.
+- **ESP32-C6, posé en usine.** Écoute Thread permanente, sans relais pour les autres appareils. Le Wi-Fi reste possible, non développé.
+- **Pas de valeur figée sans raison** : tout réglage utile se change dans Home Assistant et reste dans la carte, qui vérifie les bornes. Un ordre de plus de 5 s est toujours refusé.
+- **Codes des portes** : jamais dans un état, l'historique ou un journal de Home Assistant.
+- Aucune carte commandée avant qu'un kit ESP32-C6 ait réussi Thread et l'ouverture des deux portes.
 - **Home Assistant uniquement** : firmware ESPHome sur Thread, pas Matter.
 - La documentation donne la solution retenue et sa raison, pas l'historique des débats.
 - Documentation en français.
@@ -29,12 +34,13 @@
 - Toujours fournir la BOM et le CPL aux **deux formats, Seeed Fusion et JLCPCB**. Les Gerbers sont communs.
 - Ne pas mélanger les CPL : celui de JLCPCB a des rotations corrigées pour sa bibliothèque, celui de Seeed garde celles de KiCad.
 - Seeed : référence fabricant (MPN) dans la BOM. JLCPCB : référence LCSC.
-- U1 et J2 sont soudés à la main, donc absents des BOM et CPL.
-- Deux ZIP de Gerbers, qui ne diffèrent que par la pâte : `-gerbers.zip` (carte nue) et `-gerbers-assemblage.zip` (assemblage partiel, sans pâte sur U1 ni R18).
+- Carte USB : le fabricant pose tout. B.1 : U1 et J2 sont soudés à la main, donc absents des BOM et CPL.
+- B.1 : deux ZIP de Gerbers, qui ne diffèrent que par la pâte : `-gerbers.zip` (carte nue) et `-gerbers-assemblage.zip` (assemblage partiel, sans pâte sur U1 ni R18).
 - Archive complète : `/archive-fabrication` ou `hardware/scripts/archive_fab.sh`.
 
 ## Modifier la carte
 
+- Cette section décrit la B.1. Carte USB : [`hardware/usb/README.md`](hardware/usb/README.md), ERC attendu sans erreur ni avertissement.
 - `hardware/scripts/gen_pcb.py` réécrit toute la carte. Pour une retouche limitée (texte), modifier `garage-gateway.kicad_pcb` **et** le script de la même façon.
 - `B2-table-connexions.md`, `fab/BOM.csv`, les BOM/CPL et les empreintes de `lib/` sont générés : modifier le script, pas le fichier.
 - Exporter avec `hardware/scripts/export_fab.sh`, et vérifier son code de retour : si l'ERC ou le DRC échoue, il s'arrête et laisse **l'ancien ZIP** en place.

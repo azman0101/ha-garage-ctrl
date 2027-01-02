@@ -1,0 +1,100 @@
+# Carte USB : cahier des charges et schéma
+
+Nouvelle carte de référence, **sans batterie**. Elle remplace la [B.1](../README.md), en pause.
+
+**État : schéma seulement.** Pas de carte routée, rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
+
+Schéma : [PDF](docs/schema.pdf) · [toutes les liaisons](docs/table-connexions.md) · [BOM](fab/BOM.csv)
+
+```
+USB-C ─ F1 fusible ─ D3 surtension ─ U3 régulateur 3,3 V ─ U1 ESP32-C6 ─ Thread 2,4 GHz
+   └─ D+/D- ─ U4 protection ESD ────────────────────────────┘ │ ordre, alimentation
+                                                              ▼
+                                                 U5 émetteur 433,92 MHz ◄─ Q3
+                                                    ├─ antenne imprimée
+                                                    └─ fil de 17,3 cm (secours)
+```
+
+## Exigences
+
+| | Exigence | Vérifié par | Résultat |
+|---|---|---|---|
+| E1 | Fonctionne sur tout chargeur USB-C de 5 V et 0,5 A ou plus | Fiche du C6 : 382 mA au plus, et 15 mA pour l'émetteur et la LED | **397 mA** au plus |
+| E2 | Rail 3,3 V toujours au-dessus de 3,0 V, chargeur à 4,75 V et câble médiocre | `sim/alimentation.py` | **3,24 V** au pire |
+| E3 | Régulateur sous 125 °C dans un boîtier à 50 °C | Calcul, 120 °C/W | **72 °C** en écoute permanente |
+| E4 | Branchement à chaud sans dépasser 18 V à l'entrée du régulateur | `sim/alimentation.py` | **7,1 V** |
+| E5 | 10 µF au plus sur l'entrée USB | Schéma | **5,7 µF** |
+| E6 | Une porte ne bouge jamais seule, même à la mise sous tension | Schéma : R14 coupe l'émetteur, R15 garde l'ordre à 0 | À mesurer |
+| E7 | BOOT utilisable sans réseau ; réglages gardés après une coupure | Firmware | PR suivante |
+| E8 | Firmware récupérable même si l'USB ne répond plus | BOOT et RESET, puis J4 | Schéma fait |
+| E9 | Toutes les pièces posées en usine | Stock JLCPCB | **39 pièces, 28 références** |
+| E10 | Partie radio 433 MHz identique à la B.1 | Comparaison des deux listes, et `sim/check_sims.py` | 21 pièces identiques |
+
+**Coupure de courant** : la carte s'arrête, c'est accepté. La télécommande d'origine reste le secours.
+
+**Consommation** : environ 0,5 W en écoute permanente, soit 4 kWh par an, hors pertes du chargeur (calcul).
+
+## Choix des pièces
+
+| Pièce | Choix | Raison |
+|---|---|---|
+| U1 | ESP32-C6-WROOM-1-N8 | Thread, posé en usine, 2 272 en stock. La version de 4 Mo n'en a que 262. Wi-Fi possible plus tard, sans changer la carte |
+| U3 | LDL1117S33R | 1,2 A, chute de 0,6 V au plus, accepte 18 V. Un régulateur à découpage chaufferait moins mais ajouterait du bruit radio, pour 0,18 W à gagner |
+| F1 | Fusible réarmable 0,75 A | Coupe un court-circuit, puis se rétablit seul |
+| D3 | SMF5.0A | Absorbe la surtension du branchement |
+| U4 | USBLC6-2SC6 | Protège les données USB. Alimentée après F1 |
+| Q3 | AO3401A | Coupe l'émetteur entre deux ordres, comme sur la B.1 |
+
+**Un chargeur défectueux à 9 ou 12 V** devrait déclencher D3 puis F1. Ce n'est ni simulé ni essayé : ne pas compter dessus.
+
+Retirés : chargeur de batterie, connecteur J2, mesure de tension, détection USB et LED de charge.
+
+## Broches
+
+| Broche | Fonction | État au démarrage |
+|---|---|---|
+| IO10 | Signal de l'émetteur | Libre : R15 le tient à 0 |
+| IO11 | Alimentation de l'émetteur, active à 0 | Libre : R14 le tient à 1, émetteur coupé |
+| IO18 | LED de statut | Léger courant possible, sans effet |
+| IO9 | BOOT | R12 à 1 : démarrage normal. Appuyé : mode téléchargement |
+| IO8 | Aucune | R11 à 1 : exigé par le mode téléchargement |
+| IO12, IO13 | Données USB | Réservées à l'USB |
+| IO16, IO17 | UART de secours | Messages de démarrage |
+| EN | RESET | R20 et C17 retardent le démarrage d'environ 10 ms |
+| IO4, IO5, IO15 | Aucune | Broches de démarrage laissées libres : elles ne règlent que le mode SDIO et le JTAG, inutilisés |
+
+Source : [fiche du module](https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf) v1.4, chapitres 3, 4 et 9.
+
+## Recharger le firmware en secours
+
+1. **Câble USB**, cas normal.
+2. **USB muet** : maintenir BOOT, appuyer sur RESET, relâcher BOOT. Le chargeur interne répond alors, même si le firmware est cassé.
+3. **Prise USB abîmée** : souder J4 et brancher un adaptateur UART **3,3 V** sur GND, TX et RX. EN et BOOT y sont aussi. Alimenter par une seule source à la fois.
+
+## Pièces à surveiller
+
+Relevé du 1er janvier 2027 chez JLCPCB, pour 5 cartes : aucune rupture, environ 34 $ de pièces et 39 $ de frais de chargement, **hors circuits, pose, port et TVA**.
+
+| Pièce | Stock | Conséquence |
+|---|---|---|
+| **U5 MICRF113** | 67 | À recontrôler juste avant la commande. Aucun remplaçant en stock ; un autre modèle imposerait de refaire les essais radio |
+| C13, 1,8 pF | 636 | Suffisant, à recontrôler |
+
+## Avant le routage
+
+- Le schéma et les exigences ci-dessus doivent être validés par le propriétaire.
+- **Aucune carte ne sera commandée** tant qu'un kit ESP32-C6 n'a pas réussi Thread et l'ouverture des deux portes.
+- L'USB arrive du côté opposé à BOOT sur ce module : les boutons et la prise changeront de place par rapport à la B.1.
+
+## Régénérer
+
+Demande KiCad 9 et ngspice. `scripts/circuit.py` est la source unique.
+
+```bash
+cd hardware/usb
+python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py && python3 scripts/gen_docs.py
+kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o /tmp/erc.rpt
+python3 sim/alimentation.py && python3 sim/check_sims.py
+```
+
+Résultat attendu : 0 erreur, 0 avertissement.

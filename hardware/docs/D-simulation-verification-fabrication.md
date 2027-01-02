@@ -1,5 +1,7 @@
 # D – Simulation, vérification et fabrication
 
+> **Carte sur batterie en pause : ne pas commander la rev B.1.** La nouvelle référence est la [carte USB](../usb/README.md), sans batterie, en préparation.
+
 ## Simulations
 
 ```bash
@@ -75,7 +77,7 @@ Le script produit deux ZIP dans `fab/jlcpcb/`, identiques sauf le calque de pât
 
 ## Commande
 
-Carte à fabriquer : **rev B.1**, marquée au dos.
+**Commande suspendue** : la rev B.1 est en pause. Ce qui suit reste pour mémoire.
 
 **N'équiper et ne mettre en service qu'une seule carte** avant les [mesures du premier exemplaire](F-mesures-prototype.md#premier-exemplaire). Le minimum de commande est de 5 : garder les autres de côté et ne rien recommander d'ici là.
 

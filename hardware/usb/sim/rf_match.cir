@@ -1,0 +1,42 @@
+* Reseau de sortie MICRF113/SYN115 a 433,92 MHz -> 50 ohm (valeurs du circuit de test Microchip fig. 2)
+* PA modelise par une source de courant ; self avec Q et capacite parasite (SRF)
+.param f0=433.92meg
+I1 0 pa dc 0 ac 1
+Rpa pa 0 300
+Cpa pa 0 1p
+* choc 470nH, SRF ~ 375 MHz (AHW/LQW 0805) ; VDD_RF = masse RF
+L1 pa 0 470n
+Cl1 pa 0 0.38p
+Rl1 pa 0 15k
+C13 pa m 1.8p
+* 82nH : Rs=0.42 ohm DC, Q~55 a 434 MHz -> 4 ohm ; SRF 1.33 GHz -> 0.175 pF
+L2 m x 82n
+Rl2 x out 4
+Cl2 m out 0.175p
+* 6.8pF 0805 : ESL ~0.8 nH + via
+C14 out e 6.8p
+Le e 0 0.8n
+* Pi passe-bas 50 ohm (C15 5.6p, L3 15n, C16 5.6p) vers antenne
+C15 out e2 5.6p
+Le2 e2 0 0.8n
+L3 out y 15n
+Rl3 y ant 0.8
+C16 ant e3 5.6p
+Le3 e3 0 0.8n
+RL ant 0 50
+.ac lin 3101 100meg 3.2g
+.control
+run
+let pout=mag(v(ant))^2/50
+let pdb=10*log10(pout+1e-30)
+meas ac p1 find pdb at=433.92meg
+meas ac p2 find pdb at=867.84meg
+meas ac p3 find pdb at=1301.76meg
+let h2=p1-p2
+let h3=p1-p3
+print h2 h3
+let zl=v(m)
+meas ac ppk max pdb from=300meg to=600meg
+meas ac fpk when pdb=ppk
+.endc
+.end
