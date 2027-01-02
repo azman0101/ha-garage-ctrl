@@ -15,7 +15,7 @@ F=lambda n,g=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSa
 def corps(r,w,h,txt,dx=0,dy=0,c=(188,194,200,235)):
     q=b.FindFootprintByReference(r).GetPosition(); x,y=p.ToMM(q.x)+dx,p.ToMM(q.y)+dy
     d.rounded_rectangle((X(x-w/2),Y(y-h/2),X(x+w/2),Y(y+h/2)),8,fill=c,outline=(40,40,40,255),width=3); d.text((X(x),Y(y)),txt,fill='black',font=F(24),anchor='mm',align='center')
-corps('U1',19.5,18,'U1\nESP32-C6',-3); corps('U1',6,18,'antenne\nThread',9.75,c=(225,205,150,235)); corps('J1',8.9,7.35,'prise USB-C'); corps('Y1',4.1,7,'Y1')
+corps('U1',19.5,18,'U1\nESP32-C6',-3); corps('U1',6,18,'antenne\nThread\nWi-Fi',9.75,c=(225,205,150,235)); corps('J1',8.9,7.35,'prise USB-C'); corps('Y1',4.1,7,'Y1')
 def note(txt,x,haut,cible,c):
     """Etiquette hors de la carte, reliee a sa piece."""
     y=95 if haut else im.height-95; f=F(27); w=d.textbbox((0,0),txt,font=f,anchor='mm',align='center')
