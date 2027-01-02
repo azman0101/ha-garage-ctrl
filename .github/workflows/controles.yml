@@ -30,6 +30,7 @@ jobs:
       fabrication: ${{ steps.tri.outputs.fabrication }}
       boitier: ${{ steps.tri.outputs.boitier }}
       resistance: ${{ steps.tri.outputs.resistance }}
+      boitier_usb: ${{ steps.tri.outputs.boitier_usb }}
       ordres: ${{ steps.tri.outputs.ordres }}
       mesures: ${{ steps.tri.outputs.mesures }}
     steps:
@@ -64,6 +65,7 @@ jobs:
           tri appairage 'firmware/gateway/(components/|reseau\.py|portes\.py|(config|came)\.h|test/thread/)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri carte_usb 'hardware/(usb/|garage-gateway\.kicad_pcb$|scripts/(silk|gen_assemblage)\.py$|antenna/geometry\.py$)'
+          tri boitier_usb 'hardware/usb/(boitier/|garage-gateway-usb\.kicad_pcb$)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
           tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
 
@@ -269,6 +271,28 @@ jobs:
       - run: python3 hardware/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
         run: GUIDE=1 python3 hardware/boitier/boitier.py && GUIDE=1 python3 hardware/boitier/verifier.py
+
+  boitier_usb:
+    name: Boîtier de la carte USB, ${{ matrix.cas }}
+    needs: changements
+    if: needs.changements.outputs.boitier_usb == 'true'
+    strategy:
+      fail-fast: false
+      matrix: {cas: [formes, temoin, crochets, couvercle, prise, mur]}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - if: matrix.cas == 'formes'
+        run: pip install -q cadquery==2.8.0 numpy==2.5.3 && python3 hardware/usb/boitier/verifier.py
+      - if: matrix.cas != 'formes'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
+          pip install -q cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
+          python3 hardware/usb/boitier/resistance.py ${{ matrix.cas }}
 
   formes:
     name: Boîtier ${{ matrix.forme }}

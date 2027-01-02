@@ -115,6 +115,10 @@ Méthode : calcul du champ en 3D (FDTD), avec le tracé de l'antenne tiré du mo
 
 **Wi-Fi** : la carte et l'alimentation le permettent (E1, E2). Le firmware reste en Thread.
 
+## Boîtier
+
+[Deux pièces clipsées, 115 × 65 × 16,6 mm](boitier/README.md), à poser ou à visser au mur.
+
 ## Fabrication
 
 **Ne rien commander** tant qu'un kit ESP32-C6 n'a pas réussi Thread et l'ouverture des deux portes.
