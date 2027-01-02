@@ -1,3 +1,0 @@
-# Montage d'essai : ESP32-H2-DevKitM-1 et module FS1000A.
-packages:
-  common: !include common.yaml

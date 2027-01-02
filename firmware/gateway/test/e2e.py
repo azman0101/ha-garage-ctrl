@@ -133,13 +133,17 @@ async def main():
             await hass.services.async_call(dom, service, k, blocking=True); await asyncio.sleep(.3)
             return (carte.reveils[:], carte.reveils.clear())[0]
         choix, maj = 'select.garage_reactivite', 'switch.garage_mode_mise_a_jour'
-        depart = lambda: regle('select', 'select_option', entity_id=choix, option='Normale (1 s)')  # un essai precedent a pu l'enregistrer
+        depart = lambda: regle('select', 'select_option', entity_id=choix, option='Immédiate')  # un essai precedent a pu l'enregistrer
         await depart()
-        dit(await regle('select', 'select_option', entity_id=choix, option='Économe (2 s)') == [2000], 'reactivite : 2 s')
+        for nom, ms in (('Normale (1 s)', 1000), ('Immédiate', 0), ('Économe (2 s)', 2000)):
+            dit(await regle('select', 'select_option', entity_id=choix, option=nom) == [ms], f'reactivite : {nom}')
         dit(await regle('switch', 'turn_on', entity_id=maj) == [0], 'mode mise a jour : ecoute continue')
         dit(await depart() == [], 'reactivite changee pendant la mise a jour : attend la fin du mode')
-        dit(await regle('switch', 'turn_off', entity_id=maj) == [1000], 'fin du mode : reactivite choisie')
-        await regle('select', 'select_option', entity_id=choix, option='Économe (2 s)')
+        dit(await regle('switch', 'turn_off', entity_id=maj) == [0], 'fin du mode : reactivite choisie, immediate')
+        for nom, ms in (('Normale (1 s)', 1000), ('Économe (2 s)', 2000)):
+            await regle('select', 'select_option', entity_id=choix, option=nom)
+            await regle('switch', 'turn_on', entity_id=maj)
+            dit(await regle('switch', 'turn_off', entity_id=maj) == [ms], f'fin du mode : {nom}')
 
         # Redemarrage entre le ticket et l'ordre.
         tk = (await hass.services.async_call('esphome', 'garage_gateway_door_ticket', {'door': 1}, blocking=True, return_response=True))['ticket']
@@ -151,8 +155,13 @@ async def main():
             except HomeAssistantError as e: return str(e)
         dit('trop ancien' in (await presse(door=1, ticket=tk, elapsed_ms=0) or '') and nouveaux() == [], 'redemarrage : ancien ticket refuse, rien n’est emis')
         dit(await appuie() is None and nouveaux() == [1], 'redemarrage : un nouvel appui marche')
-        dit(etat(choix) == 'Économe (2 s)' and carte.reveils[-1:] == [2000], 'redemarrage : reactivite gardee')
-        await depart()
+        dit(etat(choix) == 'Économe (2 s)' and carte.reveils[-1:] == [2000], 'redemarrage : reactivite gardee, 2 s')
+        for nom, ms in (('Normale (1 s)', 1000), ('Immédiate', 0)):
+            await regle('select', 'select_option', entity_id=choix, option=nom)
+            await carte.arrete(); await jusqua(lambda: etat('button.porte_1') == 'unavailable')
+            carte.reveils.clear()
+            await carte.demarre(); await jusqua(pret, 120)
+            dit(etat(choix) == nom and carte.reveils[-1:] == [ms], f'redemarrage : reactivite gardee, {nom}')
     finally:
         relais.ouvre()
         if hass: await hass.async_stop(force=True)

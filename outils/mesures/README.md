@@ -96,7 +96,7 @@ Anormal : débrancher l'USB, ne pas relier l'émetteur.
 
 ## 3 – Courts-circuits de la carte USB, à froid
 
-Dès la réception des cartes, avant tout branchement. Points pris dans le [schéma](https://github.com/azman0101/ha-garage-ctrl/pull/47). **La carte n'est pas encore routée** : revoir cette liste avec le plan définitif avant de commencer.
+Dès la réception des cartes, avant tout branchement. Points pris dans le [schéma](../../hardware/usb/README.md). **La carte n'est pas encore routée** : revoir cette liste avec le plan définitif avant de commencer.
 
 Cordon rouge : borne tension et résistance. Fonction : **résistance, gamme automatique**. Toucher d'abord les pointes entre elles : moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
 

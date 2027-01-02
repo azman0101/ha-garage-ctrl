@@ -3,6 +3,8 @@ packages:
   common: !include common.yaml
 
 substitutions:
+  reactivites: ["Normale (1 s)", "Économe (2 s)"]
+  premiere: "1"
   rf_at_boot: "false"  # emission permise apres la premiere mesure de batterie
 
 binary_sensor:

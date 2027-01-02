@@ -107,7 +107,7 @@ Mettre à jour Home Assistant ou le routeur Thread ne demande rien sur la carte.
 
 Ces procédures utilisent des scripts et du matériel de mesure. **Elles ne servent pas à l'usage normal.**
 
-- [Carnet d'essais](../essais/README.md) : cinq essais sur le montage ESP32-H2-DevKitM-1, avant de commander les cartes. Ce montage a deux prises USB ; choisir la **native**, pas « UART ». La carte définitive n'en a qu'une.
+- [Carnet d'essais](../essais/README.md) : cinq essais sur le kit ESP32-C6-DevKitC-1-N8, avant de commander les cartes. Ce montage a deux prises USB ; choisir la **native**, pas « UART ». La carte définitive n'en a qu'une.
 - [Guide du firmware](../../firmware/gateway/README.md) : montage, codes des portes, essais sur PC.
 - [Mesures sur prototype](../../hardware/docs/F-mesures-prototype.md) : batterie, radio, réveil Thread.
 
