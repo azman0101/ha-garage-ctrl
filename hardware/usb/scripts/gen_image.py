@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/placement.png : vue de dessus annotee. KiCad n'a pas de modele 3D pour la prise, le quartz et le module : ils sont dessines ici."""
+"""docs/carte.png : vue de dessus annotee. KiCad n'a pas de modele 3D pour la prise, le quartz et le module : ils sont dessines ici."""
 import os,subprocess,tempfile
 from PIL import Image,ImageDraw,ImageFont
 import pcbnew as p
@@ -25,4 +25,4 @@ V,R,O=(11,86,58,255),(150,30,30,255),(125,75,10,255)
 note('Antenne 433 MHz imprimée\n(ordre aux portes)',17,True,(17.5,6),V); note('Émetteur 433 MHz\nmême dessin que la B.1',52,True,(64,9),V); note('Câble USB\npar ce bord',80,True,(80.2,1),R)
 note('Secours : port série',54,False,(55,45),O); note('BOOT\ncommande une porte',73,False,(75.6,47.5),R); note('RESET',91,False,(88.2,47.5),O); note('Régulateur 3,3 V',33,False,(60,33),O)
 d.text((im.width-12,M-14),'100 × 50 mm',fill=(60,60,60,255),font=F(24,False),anchor='rs')
-im.save(HW+'/docs/placement.png',optimize=True)
+im.save(HW+'/docs/carte.png',optimize=True)

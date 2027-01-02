@@ -5,6 +5,7 @@ fp-info-cache
 ~*.lck
 
 hardware/fab/garage-gateway-fabrication.zip
+hardware/usb/fab/garage-gateway-usb-fabrication.zip
 hardware/fab/*.rpt
 
 .esphome/

@@ -1,8 +1,8 @@
-# Carte USB : cahier des charges, schéma et placement
+# Carte USB (Rev D)
 
 Nouvelle carte de référence, **sans batterie**. Elle remplace la [B.1](../README.md), en pause.
 
-**État : schéma et placement des pièces.** Aucune piste, rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
+**État : carte dessinée, jamais fabriquée.** Rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
 
 Schéma : [PDF](docs/schema.pdf) · [toutes les liaisons](docs/table-connexions.md) · [BOM](fab/BOM.csv)
 
@@ -65,9 +65,9 @@ Retirés : chargeur de batterie, connecteur J2, mesure de tension, détection US
 
 Source : [fiche du module](https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf) v1.4, chapitres 3, 4 et 9.
 
-## Placement
+## Placement et pistes
 
-![Pièces sur la carte, vue de dessus](docs/placement.png)
+![Pièces sur la carte, vue de dessus](docs/carte.png)
 
 Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La prise, le quartz Y1 et le module sont dessinés en gris, faute de modèle 3D.
 
@@ -82,7 +82,31 @@ Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La p
 
 Vis en **nylon** à droite, près de l'antenne Thread.
 
-**Routable** : un essai de routage automatique, non gardé, a relié toutes les pièces sans erreur. Le vrai routage reste à faire.
+Pistes :
+
+| Choix | Raison |
+|---|---|
+| Rien au dos sous le quartz ni sous la ligne 433 MHz | Un ordre qui passerait là perturberait la fréquence ou l'antenne |
+| Aucune piste entre le module et son antenne | Garder l'antenne Thread dégagée |
+| 5 V et 3,3 V en 0,5 mm ou plus | Peu de chute de tension. Seule la sortie de la prise est plus fine, sur 3 mm |
+| Languette du régulateur soudée en plein sur 1 cm² de cuivre | Évacuer sa chaleur |
+
+`scripts/check_carte.py` contrôle ces choix.
+
+## Fabrication
+
+**Ne rien commander** tant qu'un kit ESP32-C6 n'a pas réussi Thread et l'ouverture des deux portes.
+
+| Fichier | Usage |
+|---|---|
+| `fab/jlcpcb/garage-gateway-usb-gerbers.zip` | Gerbers, communs aux deux fabricants |
+| `fab/jlcpcb/` : BOM et CPL | JLCPCB, rotations corrigées pour sa bibliothèque |
+| `fab/seeed/` : BOM et CPL | Seeed Fusion, rotations de KiCad |
+| [`docs/implantation.pdf`](docs/implantation.pdf) | Plan d'assemblage |
+
+Le fabricant pose les 39 pièces. J3, J4 et R18 restent vides. Options : 2 couches, FR-4 de 1,6 mm, cuivre 1 oz, finition ENIG, perçage mini 0,3 mm.
+
+Avant de payer, vérifier dans l'aperçu du fabricant : prise USB vers le bord, antenne de U1 vers la droite, broche 1 de U3, U4 et U5, sens de Q3, D2 et D3.
 
 ## Recharger le firmware en secours
 
@@ -111,8 +135,9 @@ Demande KiCad 9 et ngspice. `scripts/circuit.py` est la source unique.
 cd hardware/usb
 python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py && python3 scripts/gen_docs.py
 kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o /tmp/erc.rpt
-python3 scripts/gen_pcb.py && python3 scripts/check_placement.py && python3 scripts/gen_image.py
+python3 scripts/gen_pcb.py      # environ 1 min ; demande aussi numpy, numba, scipy et pillow
+python3 scripts/fabrication.py && python3 scripts/gen_image.py
 python3 sim/alimentation.py && python3 sim/check_sims.py
 ```
 
-Résultat attendu : 0 erreur, 0 avertissement à l'ERC. Le placement tolère un seul avertissement connu : le dessin de J1 dépasse le bord, c'est voulu.
+Résultat attendu : 0 erreur, 0 avertissement à l'ERC. Le DRC tolère un seul avertissement connu : le dessin de J1 dépasse le bord, c'est voulu.

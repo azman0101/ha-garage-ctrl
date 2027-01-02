@@ -3,7 +3,7 @@ name: archive-fabrication
 description: Génère et livre l'archive de fabrication complète de la carte (Gerbers, BOM et CPL Seeed et JLCPCB, plan d'assemblage). À utiliser quand on demande l'archive, le ZIP ou les fichiers à envoyer au fabricant.
 ---
 
-**La rev B.1, sur batterie, est en pause : le dire d'abord et ne pas livrer l'archive pour une commande.** La carte USB n'est pas encore routée.
+**La rev B.1, sur batterie, est en pause : le dire d'abord et ne pas livrer l'archive pour une commande.** Carte USB : `python3 hardware/usb/scripts/fabrication.py`, archive dans `hardware/usb/fab/`. **Ne pas la commander** avant la réussite des essais sur kit ESP32-C6. La suite décrit la B.1.
 
 1. Si `kicad-cli` manque, installer KiCad 9 (voir `hardware/README.md`).
 2. Lancer `./hardware/scripts/archive_fab.sh` depuis la racine du dépôt. Ne pas lancer `gen_pcb.py` : il réécrit la carte.

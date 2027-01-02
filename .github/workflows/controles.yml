@@ -63,7 +63,7 @@ jobs:
           tri ordres '(home-assistant/|firmware/gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$))'
           tri appairage 'firmware/gateway/(components/|reseau\.py|portes\.py|(config|came)\.h|test/thread/)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
-          tri carte_usb 'hardware/(usb/|garage-gateway\.kicad_pcb$|scripts/silk\.py$|antenna/geometry\.py$)'
+          tri carte_usb 'hardware/(usb/|garage-gateway\.kicad_pcb$|scripts/(silk|gen_assemblage)\.py$|antenna/geometry\.py$)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
           tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
 
@@ -219,7 +219,7 @@ jobs:
       - run: python3 hardware/usb/sim/check_sims.py
 
   schema_usb:
-    name: Carte USB, schéma et placement
+    name: Carte USB, schéma et fabrication
     needs: changements
     if: needs.changements.outputs.carte_usb == 'true'
     runs-on: ubuntu-24.04
@@ -242,11 +242,8 @@ jobs:
           git diff --exit-code
       - run: kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o "$RUNNER_TEMP/erc.rpt" || { cat "$RUNNER_TEMP/erc.rpt"; exit 1; }
         env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
-      - name: Placement
-        run: |
-          cp garage-gateway-usb.kicad_pcb "$RUNNER_TEMP/depot.kicad_pcb"
-          python3 scripts/gen_pcb.py && python3 scripts/check_placement.py "$RUNNER_TEMP/depot.kicad_pcb"
-          git diff --exit-code garage-gateway-usb.kicad_pro
+      - name: Carte et fichiers de fabrication
+        run: python3 scripts/fabrication.py --verifier
         env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
 
   boitier:
