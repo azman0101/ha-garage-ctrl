@@ -117,7 +117,7 @@ La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'atte
 
 ```text
 Home Assistant (API ESPHome) → réseau local IPv6 → routeur de bordure Thread
-    → ESP32-H2-DevKitM-1 → GPIO10 → FS1000A → 433,92 MHz → récepteur CAME
+    → ESP32-C6-DevKitC-1 → GPIO10 → FS1000A → 433,92 MHz → récepteur CAME
                                                   └──→ bladeRF x40 (RX) → PC
 ```
 
@@ -125,11 +125,11 @@ Home Assistant (API ESPHome) → réseau local IPv6 → routeur de bordure Threa
 
 - Sur le [SMLIGHT SLZB-MR4U](https://smlight.tech/products/slzb-mr4u), relever le rôle des deux radios et la version de SLZB-OS. Conserver le coordinateur Zigbee existant. Si le CC2674P10 gère Zigbee et que l’EFR32MG26 est libre, ce dernier peut servir à Thread. Vérifier où tourne le service de routeur de bordure (OTBR) avant toute reconfiguration.
 - Dans [Home Assistant → Thread](https://www.home-assistant.io/integrations/thread/), identifier le réseau utilisé par le routeur de bordure. Vérifier IPv6 et la découverte mDNS. Copier le code TLV du réseau actif et l'envoyer à la carte avec [`python3 reseau.py`](../../docs/utilisation/README.md). L’intégration ESPHome utilise sa propre clé API.
-- Laisser le FS1000A débranché. Suivre le [guide du montage H2](../../firmware/gateway/README.md) avec `devkit-h2.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Couper la liaison, appuyer, la rétablir après 10 s : l’appui doit être refusé (« ordre trop ancien »). Relever aussi la durée d’un appui normal, attendue sous 5 s. Terminer ces essais avant de raccorder l’émetteur.
+- Laisser le FS1000A débranché. Suivre le [guide du montage d'essai](../../firmware/gateway/README.md#montage-dessai) avec `devkit-c6.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Couper la liaison, appuyer, la rétablir après 10 s : l’appui doit être refusé (« ordre trop ancien »). Relever aussi la durée d’un appui normal, attendue sous 5 s. Terminer ces essais avant de raccorder l’émetteur.
 
 ### 2. Observer la trame du prototype
 
-Hors tension, relier VCC au 5 V, GND à la masse et DATA à GPIO10 du H2. Utiliser le FS1000A 433,92 MHz avec un fil droit de 17,3 cm sur ANT. Effectuer les essais de banc avant apprentissage avec deux codes d’essai distincts, inconnus des moteurs.
+Hors tension, relier VCC au 5 V, GND à la masse et DATA à GPIO10 du kit C6. Utiliser le FS1000A 433,92 MHz avec un fil droit de 17,3 cm sur ANT. Effectuer les essais de banc avant apprentissage avec deux codes d’essai distincts, inconnus des moteurs.
 
 Brancher la **Nuand bladeRF 1.0 x40** (FPGA 40 kLE) au PC par USB et une antenne 433 MHz à son entrée RX. Utiliser uniquement la réception par voie aérienne. **Ne jamais relier directement la sortie de l’émetteur à RX.** Commencer à quelques mètres, au gain manuel minimal. Éloigner le récepteur si le signal sature.
 

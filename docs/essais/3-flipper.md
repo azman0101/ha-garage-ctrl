@@ -30,7 +30,7 @@ CAME, 24 bits, et le même code que dans le journal pour la porte demandée. Deu
 
 | Problème | Essayer |
 |---|---|
-| Le Flipper ne reçoit rien | Vérifier DATA sur J3-4, le 5 V, et que le module est bien un 433,92 MHz |
+| Le Flipper ne reçoit rien | Vérifier DATA sur J1-10, le 5 V, et que le module est bien un 433,92 MHz |
 | Signal vu mais non décodé | Éloigner le Flipper à 3 m, redresser le fil d'antenne |
 | Un seul des deux boutons marche | Lire le journal : « emis » doit apparaître pour chaque porte |
 | Code différent de celui du journal | Arrêter. Ne pas faire l'essai 5 |

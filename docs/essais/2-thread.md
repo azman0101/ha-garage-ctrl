@@ -4,7 +4,7 @@
 
 ## Matériel
 
-- Carte de l'essai 1, alimentée à son emplacement prévu
+- Kit de l'essai 1, alimenté en USB à son emplacement prévu
 - Home Assistant et un routeur de bordure Thread, par exemple le SLZB-MR4U
 - Chronomètre
 
@@ -12,15 +12,15 @@
 
 1. Activer le mode Thread sur la radio **libre** du SLZB-MR4U. Ne pas toucher à celle qui gère Zigbee.
 2. Dans Home Assistant, vérifier que « Garage » est disponible et que « Porte 1 » et « Porte 2 » existent ([installation](../../firmware/gateway/README.md#installer)).
-3. À l'emplacement prévu, appuyer 10 fois. Le journal de la carte montre chaque ordre. Chronométrer.
-4. Redémarrer la carte. Attendre qu'elle revienne seule.
+3. Sur la page de « Garage », vérifier que « Réactivité » est sur « Immédiate ». À l'emplacement prévu, appuyer 10 fois. Le journal de la carte montre chaque ordre. Chronométrer.
+4. Refaire 3 appuis avec « Normale (1 s) », puis 3 avec « Économe (2 s) ». Redémarrer la carte : elle doit revenir seule, toujours sur 2 s. Remettre « Immédiate ».
 5. Couper le routeur de bordure, appuyer une fois, le rallumer après 10 s. Attendre 3 min en regardant le journal.
 
 ## Résultat attendu
 
-10 ordres sur 10, retour automatique, et **aucune émission** pour l'appui fait pendant la coupure.
+16 ordres sur 16, retour automatique, et **aucune émission** pour l'appui fait pendant la coupure.
 
-| Date | Ordres reçus / 10 | Délai le plus long | Retour après redémarrage | Émission tardive ? | Réussi ? |
+| Date | Ordres reçus / 16 | Délai le plus long | Retour après redémarrage | Émission tardive ? | Réussi ? |
 |---|---|---|---|---|---|
 | | | | | | |
 | | | | | | |

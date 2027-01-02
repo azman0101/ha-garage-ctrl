@@ -45,6 +45,8 @@ globals:
   - {id: panne, type: bool, initial_value: "false"}
 substitutions:
   led_search_s: "6"
+  reactivites: ["Immédiate", "Normale (1 s)", "Économe (2 s)"]  # comme le kit ESP32-C6
+  premiere: "0"
 output:
   - platform: template
     id: led

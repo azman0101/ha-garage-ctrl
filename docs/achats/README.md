@@ -46,7 +46,7 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 
 **Total du panier 1 : 237,85 €**
 
-- **Kit ESP32-C6** : le [carnet d'essais](../essais/README.md) et le firmware visent encore l'ancien kit ESP32-H2. Leur version ESP32-C6 est en préparation. Le kit est le bon : le [schéma de la carte USB](https://github.com/azman0101/ha-garage-ctrl/pull/47) utilise le même module. **Le commander est possible ; ne rien brancher** avant cette version du carnet, qui donnera les broches.
+- **Kit ESP32-C6** : même module que la [carte USB](../../hardware/usb/README.md). Le [carnet d'essais](../essais/README.md) donne ses broches. **Émetteur débranché jusqu'à la réussite de l'essai 2.**
 - **Ne plus acheter le kit ESP32-H2-DevKitM-1.**
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre, photos de près), règle, cutter.
 
@@ -66,7 +66,7 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ## Panier 2 : à la commande des cartes
 
-**Ne rien commander ici pour l'instant.** Le [schéma de la carte USB](https://github.com/azman0101/ha-garage-ctrl/pull/47) existe, mais pas encore la carte ni son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
+**Ne rien commander ici pour l'instant.** Le [schéma de la carte USB](../../hardware/usb/README.md) existe, mais pas encore la carte ni son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|

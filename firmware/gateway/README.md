@@ -1,17 +1,17 @@
 # Firmware de la passerelle (ESPHome)
 
-Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
+Home Assistant → Thread → ESP32-C6 → trame CAME 433,92 MHz.
 
-**État :** compile pour les deux configurations (38 % de l'espace programme). La trame, l'alimentation de l'émetteur, l'appairage Thread et la LED sont vérifiés sur PC. **Jamais essayé sur une carte.**
+**État :** compile pour le kit ESP32-C6 (18 % de l'espace programme) et pour la carte sur batterie (38 % de l'espace programme). La trame, l'alimentation de l'émetteur, l'appairage Thread et la LED sont vérifiés sur PC. **Jamais essayé sur une carte.**
 
 | Fichier | Usage |
 |---|---|
-| `devkit-h2.yaml` | Montage d'essai, avant de commander la carte |
-| `garage-gateway.yaml` | Carte définitive : ajoute batterie et détection USB |
+| `devkit-c6.yaml` | Montage d'essai ESP32-C6, avant de commander la carte USB |
+| `garage-gateway.yaml` | Carte sur batterie B.1 (ESP32-H2), en pause |
 | `common.yaml`, `came_tx.h`, `came.h` | Partie commune |
 | `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
 | `led.yaml`, `led.h` | LED de statut et bouton BOOT |
-| `reactivite.yaml` | Réglage « Réactivité » : réveil Thread de 1 ou 2 s |
+| `reactivite.yaml` | Réglage « Réactivité » : écoute Thread continue, ou réveil toutes les 1 ou 2 s |
 | `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus après 5 s |
 | `board.h` | Veille et port USB de la carte |
 
@@ -19,14 +19,16 @@ Home Assistant → Thread → ESP32-H2 → trame CAME 433,92 MHz.
 
 ## Montage d'essai
 
-ESP32-H2-DevKitM-1 et module FS1000A **433,92 MHz** :
+ESP32-C6-DevKitC-1-N8 et module FS1000A **433,92 MHz** :
 
-| FS1000A | ESP32-H2 |
+| FS1000A | Kit ESP32-C6 |
 |---|---|
 | VCC | 5V (J1, broche 14) |
-| GND | GND (J1, broche 13) |
-| DATA (ou ATAD) | GPIO10 (J3, broche 4) |
+| GND | GND (J1, broche 15) |
+| DATA (ou ATAD) | GPIO10 (J1, broche 10) |
 | ANT | fil droit de 17,3 cm |
+
+Broches du [guide d'Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html), version 1.2 du kit. GPIO10, GPIO11 et GPIO18 sont aussi celles de la [carte USB](../../hardware/usb/README.md#broches). **Ne rien relier à GPIO12 et GPIO13** : c'est le port USB.
 
 <!-- videos:montage:debut (généré, modifier docs/training/videos.yaml) -->
 
@@ -69,7 +71,7 @@ Sur un SMLIGHT de la série U (dont le SLZB-MR4U), avec SLZB-OS 3.5.0 ou plus : 
 pip install esphome==2026.12.3
 cd firmware/gateway
 cp secrets.example.yaml secrets.yaml        # puis remplir les deux valeurs
-esphome run garage-gateway.yaml --no-logs   # libère le port USB ensuite. Montage d'essai : devkit-h2.yaml, câble sur la prise USB native
+esphome run devkit-c6.yaml --no-logs        # libère le port USB ensuite. Câble sur la prise USB native, pas « UART »
 python3 reseau.py                           # colle le code du réseau Thread, sans l'afficher
 ```
 
@@ -99,12 +101,12 @@ Actions dans Home Assistant (Outils de développement) :
 
 ## Utiliser
 
-- **Délai attendu, non mesuré** : l'émission part 1 à 2 s après l'appui, et dure environ 1 s. Elle est donc terminée en 2 à 3 s.
-- **Réactivité** (page de l'appareil « Garage », Configuration) : « Normale (1 s) » ou « Économe (2 s) ». Avec 2 s, l'émission part en 2 à 4 s, pour [1,1 à 1,25 fois plus d'autonomie](../../hardware/docs/H-lipo-ou-aaa.md#réveil-thread--1-2-ou-3-s). Le choix est gardé après un redémarrage.
+- **Délai attendu, non mesuré** : avec « Normale (1 s) », l'émission part 1 à 2 s après l'appui, et dure environ 1 s. Elle est donc terminée en 2 à 3 s. Avec « Immédiate », elle part presque tout de suite.
+- **Réactivité** (page de l'appareil « Garage », Configuration) : « Immédiate », « Normale (1 s) » ou « Économe (2 s) ». Alimenté en USB, le kit écoute en continu : « Immédiate » par défaut. Sur batterie, « Immédiate » n'est pas proposée. Avec 2 s, l'émission part en 2 à 4 s, pour [1,1 à 1,25 fois plus d'autonomie](../../hardware/docs/H-lipo-ou-aaa.md#réveil-thread--1-2-ou-3-s). Le choix est gardé après un redémarrage.
 - **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Ne pas augmenter ce délai (`order_max_age_ms` dans [`orders.yaml`](orders.yaml)) pour cacher un réseau lent : il empêche une porte de bouger en retard. Regarder les deux portes, et réessayer seulement si aucune n'a bougé.
 - Dans une automatisation, appuyer sur les boutons « Porte 1 » et « Porte 2 ». Ne pas appeler `door_press` directement avec un `elapsed_ms` inventé : la carte ne pourrait plus voir le retard.
 - Mise à jour sans fil : activer « Mode mise à jour » (15 min), puis `esphome run` ([étapes](../../docs/utilisation/README.md#mettre-à-jour)).
-- Carte définitive : émission refusée sous 3,4 V sur batterie, puis veille profonde avec un nouvel essai chaque heure.
+- Carte sur batterie : émission refusée sous 3,4 V sur batterie, puis veille profonde avec un nouvel essai chaque heure.
 
 ## Vérifier sur PC
 

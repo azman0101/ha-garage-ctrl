@@ -7,8 +7,14 @@ packages:
 external_components:
   - source: {type: local, path: components}
 
+# Valeurs de la carte sur batterie (ESP32-H2). Le kit ESP32-C6 les remplace dans devkit-c6.yaml.
 substitutions:
   rf_at_boot: "true"
+  puce: esp32h2
+  flash: 4MB
+  led_pin: "12"
+  veille: "true"
+  reveil: 1s
 
 esphome:
   name: garage-gateway
@@ -21,7 +27,7 @@ esphome:
       then:
         - lambda: |-
             came_radio_off(GPIO_NUM_10, GPIO_NUM_11);
-            gpio_sleep_sel_dis(GPIO_NUM_12);  // la LED garde son etat en veille legere
+            gpio_sleep_sel_dis(GPIO_NUM_${led_pin});  // la LED garde son etat en veille legere
             uint32_t *door[2] = {&id(door1), &id(door2)};
             bool changed = false;
             for (int d = 0; d < 2; d++) {
@@ -42,8 +48,8 @@ esphome:
             }
 
 esp32:
-  variant: esp32h2
-  flash_size: 4MB
+  variant: ${puce}
+  flash_size: ${flash}
   framework:
     type: esp-idf
     advanced:
@@ -61,14 +67,14 @@ openthread:
   ext_pan_id: 0xCA3E000000000000
   channel: 15
   pan_id: 0xFFFD
-  poll_period: 1s  # au demarrage, puis reglage « Reactivite »
+  poll_period: ${reveil}  # au demarrage, puis reglage « Reactivite »
   output_power: 9dBm  # 60 mA au lieu de 108 mA a 18 dBm
 
 thread_usb:
 
 power_management:
   - platform: esp32_power_management
-    enable_light_sleep: true
+    enable_light_sleep: ${veille}
 
 ota:
   - platform: esphome
@@ -112,7 +118,7 @@ globals:
 output:
   - platform: gpio
     id: led
-    pin: GPIO12
+    pin: GPIO${led_pin}
 
 script:
   - id: thread_poll

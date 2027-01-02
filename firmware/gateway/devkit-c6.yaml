@@ -1,0 +1,13 @@
+# Montage d'essai : ESP32-C6-DevKitC-1-N8 et module FS1000A. Meme module et memes broches que la carte USB (hardware/usb/).
+# Alimente par USB : ecoute Thread continue et pas de veille.
+packages:
+  common: !include common.yaml
+
+substitutions:
+  puce: esp32c6
+  flash: 8MB
+  led_pin: "18"  # surtout pas 12 : avec 13, c'est le port USB du C6
+  veille: "false"
+  reveil: 0s
+  reactivites: ["Immédiate", "Normale (1 s)", "Économe (2 s)"]
+  premiere: "0"
