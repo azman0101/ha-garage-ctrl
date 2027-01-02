@@ -2,14 +2,13 @@
 
 Passerelle Thread → CAME 433,92 MHz pour deux portes de garage.
 
-> **Carte USB ESP32-C6 en préparation. La révision B.1 sur batterie est en pause. Ne commander ni cette carte ni le kit H2.**
-> Pour le [kit C6](docs/achats/README.md), attendre la confirmation du modèle et du brochage. Avant de commander la carte USB, valider Thread et l’ouverture des deux portes sur le kit.
-
 Matériel (KiCad, JLCPCB, documentation) : [`hardware/`](hardware/README.md). Firmware ESPHome : [`firmware/gateway/`](firmware/gateway/README.md), compilé mais pas encore essayé sur une carte.
 
 Au quotidien : [utiliser la passerelle](docs/utilisation/README.md) et son [aide-mémoire](docs/utilisation/aide-memoire.pdf).
 
 Pour débuter : [présentation du projet en sept niveaux](docs/presentation/README.md), avec film, quiz et images d'assemblage.
+
+**Carte sur batterie B.1 en pause : ne commander ni cette carte, ni le kit ESP32-H2.** La carte USB, avec un ESP32-C6, est en préparation : sa commande attend que le [kit ESP32-C6](docs/achats/README.md) ait réussi Thread et l'ouverture des deux portes.
 
 ## Anciennes étapes de la B.1 (suspendues)
 

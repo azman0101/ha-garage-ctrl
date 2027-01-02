@@ -7,7 +7,7 @@
     python3 mesures.py derniere --attendre 60     attend que les pointes soient posées, puis émet un bip
 
 Codes de sortie de « derniere » : 0 mesure stable, 1 hors des limites données, 2 commande mal écrite,
-3 hors gamme, 4 débranché, 5 muet, 6 instable, 7 lecteur arrêté, 8 mauvaise fonction, 9 rien touché.
+3 pas de valeur lisible, 4 débranché, 5 muet, 6 instable, 7 lecteur arrêté, 8 mauvaise fonction, 9 rien touché.
 """
 import argparse
 import datetime
@@ -128,10 +128,11 @@ class Multimetre:
         try:
             valeur = float(texte)
         except ValueError:
-            raise Muet('réponse incompréhensible du multimètre') from None
-        # Aucun marqueur de dépassement confirmé sur le XDM1041 à ce jour.
+            valeur = math.nan
+        # Pointes en l'air, gamme dépassée ou erreur : la réponse exacte du XDM1041 n'est pas confirmée.
+        # L'appareil répond, donc il n'est pas « muet », mais cette lecture ne valide jamais un contrôle.
         if not math.isfinite(valeur) or abs(valeur) > maximum * 1.1:
-            raise Muet("mesure invalide, vérifier l’écran du multimètre")
+            return dict(etat='invalide', fonction=nom, unite=unite)
         return dict(etat='ok', fonction=nom, unite=unite, valeur=valeur)
 
 
@@ -187,8 +188,8 @@ def lire(port, dossier, intervalle=0.25, sortie=sys.stdout):
             heure = noter(dossier, mesure)
             if mesure['etat'] == 'ok':
                 montrer(f'{heure}   {ecrire(mesure["valeur"], mesure["unite"]):>12}   {mesure["fonction"]}', (mesure['fonction'], mesure['valeur']))
-            elif mesure['etat'] == 'hors_gamme':
-                montrer(f'{heure}     hors gamme   {mesure["fonction"]}', (mesure['fonction'], None))
+            elif mesure['etat'] == 'invalide':
+                montrer(f'{heure}   pas de valeur   {mesure["fonction"]}', (mesure['fonction'], None))
             else:
                 montrer(f'{heure}   {mesure["detail"]}. Nouvel essai…', mesure['detail'])
             time.sleep(max(0, (intervalle if appareil else 1) - (time.monotonic() - debut)))
@@ -217,12 +218,10 @@ def juger(lignes, maintenant, fonction=None):
     fenetre = [x for x in lignes if x['t'] >= fin['t'] - FENETRE]
     if len(fenetre) < MINIMUM or fenetre[-1]['t'] - fenetre[0]['t'] < FENETRE * 0.6:
         return 6, None, 'Pas encore assez de mesures. Garder les pointes en place et recommencer.'
-    if fin['etat'] == 'hors_gamme':
-        if any(x['etat'] != 'hors_gamme' or x['fonction'] != nom for x in fenetre):
-            return 6, None, 'La mesure vient de changer. Garder les pointes en place et recommencer.'
-        return 3, None, "Hors gamme. Vérifier l’écran et le contact des pointes. Contrôle non validé."
-    if any(x['etat'] != 'ok' or x['fonction'] != nom for x in fenetre):
+    if any(x['etat'] != fin['etat'] or x['fonction'] != nom for x in fenetre):
         return 6, None, 'La mesure vient de changer. Garder les pointes en place et recommencer.'
+    if fin['etat'] != 'ok':
+        return 3, None, 'Pas de valeur lisible : pointes en l\'air, gamme dépassée ou erreur. Regarder l\'écran du multimètre. Contrôle NON validé.'
     v = [x['valeur'] for x in fenetre]
     milieu = statistics.median(v)
     if max(v) - min(v) > max(plancher, abs(milieu) * 0.005):
@@ -247,7 +246,7 @@ def derniere(dossier, fonction=None, mini=None, maxi=None, attendre=0):
         elif code in (4, 5, 8) or (code == 7 and maintenant - debut > FRAIS):
             break
         if maintenant - debut > attendre:
-            if repos: code, m, message = 9, None, f'Rien de mesuré en {attendre:g} s : {"hors gamme, contrôle non validé" if code == 3 else ecrire(m["valeur"], m["unite"])}. Soit les pointes ne touchent pas, soit la valeur est vraiment nulle ou ouverte.'
+            if repos: code, m, message = 9, None, f'Rien de mesuré en {attendre:g} s : {"pas de valeur lisible, contrôle NON validé" if code == 3 else ecrire(m["valeur"], m["unite"])}. Soit les pointes ne touchent pas, soit la valeur est vraiment nulle ou ouverte.'
             break
         time.sleep(0.2)
     if code: return code, message

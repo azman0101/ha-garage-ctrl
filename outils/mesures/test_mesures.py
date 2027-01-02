@@ -57,13 +57,23 @@ class Chaine(unittest.TestCase):
     def test_debranche_muet_hors_gamme(self):
         self.attendre(0)
         self.faux.fonction, self.faux.valeur = 'RES', '1.000000E+09'
-        self.assertIn('mesure invalide', self.attendre(5))
+        self.assertIn('NON validé', self.attendre(3, '--fonction', 'resistance', '--min', '50'))
         self.faux.muet = True
         self.assertIn('sans réponse', self.attendre(5))
         self.faux.muet, self.faux.valeur = False, 1000.0
         self.assertIn('1,000 kΩ', self.attendre(0))      # il reprend seul
         self.faux.debrancher()
         self.assertIn('introuvable', self.attendre(4))
+
+    def test_pointes_posees_apres_la_commande(self):
+        self.faux.fonction, self.faux.valeur = 'RES', '1.000000E+09'
+        self.attendre(3)
+        pose = threading.Timer(4, setattr, (self.faux, 'valeur', 1200.0))
+        pose.start()
+        self.addCleanup(pose.join)
+        code, texte = self.derniere('--fonction', 'resistance', '--min', '50', '--attendre', '15')
+        self.assertEqual((code, 'Conforme' in texte), (0, True), texte)
+        self.assertEqual(self.faux.recu.count('*IDN?'), 1)       # pas de reconnexion
 
     def test_instable(self):
         self.attendre(0)
@@ -105,11 +115,11 @@ class Detail(unittest.TestCase):
         for brut in ('ERROR', 'NaN', 'Inf', '-Inf', 'OL', '', '1.000000E+09'):
             with self.subTest(brut=brut):
                 m.demander = lambda cmd: 'CONT' if cmd == 'FUNC1?' else brut
-                with self.assertRaises(mesures.Muet):
-                    m.mesurer()
+                x = self.lignes([None] * 9, **m.mesurer())
+                self.assertEqual(mesures.juger(x, 2)[0], 3)      # jamais 0, donc jamais « Conforme »
 
-    def test_hors_gamme_ancien_journal(self):
-        x = self.lignes([None] * 9, etat='hors_gamme', fonction='continuité')
+    def test_sans_valeur(self):
+        x = self.lignes([None] * 9, etat='invalide', fonction='continuité')
         self.assertEqual(mesures.juger(x[:1], 0)[0], 6)
         self.assertEqual(mesures.juger(x[:4], 0.75)[0], 6)
         self.assertEqual(mesures.juger(x, 2)[0], 3)

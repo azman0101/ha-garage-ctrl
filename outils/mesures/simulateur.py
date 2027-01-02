@@ -4,7 +4,7 @@
     python3 simulateur.py        affiche un port, à donner à : python3 mesures.py lire --port …
 
 Puis taper : VOLT 3.3 | CURR 0.000182 | RES 1000 | RES ouvert | muet | parle | debranche
-Les réponses suivent la liste de commandes de TheHWcave. Celle du « hors gamme » est supposée.
+Les réponses suivent la liste de commandes de TheHWcave. Celle des pointes en l'air est supposée.
 """
 import os
 import select

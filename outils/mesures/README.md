@@ -57,7 +57,7 @@ Une mesure à la fois, dans cet ordre :
 
 Autres règles :
 
-- Code de sortie 0 : conforme. 1 : anormal. 3 : hors gamme dans un ancien journal, contrôle non validé. 4 à 8 : pas de mesure fiable, suivre le message. 9 : rien touché, ou valeur vraiment nulle.
+- Code de sortie 0 : conforme. 1 : anormal. 3 : pas de valeur lisible, **contrôle non validé**. 4 à 8 : pas de mesure fiable, suivre le message. 9 : rien touché, ou valeur vraiment nulle.
 - **Ne jamais inventer ni arrondir une valeur manquante.**
 - Le programme ne voit pas la borne du cordon rouge. La faire dire à voix haute avant chaque changement de fonction.
 - Une valeur nulle ne prouve rien si une pointe ne touche pas. Faire d'abord toucher les deux pointes, ou mesurer un point connu.
@@ -98,7 +98,7 @@ Anormal : débrancher l'USB, ne pas relier l'émetteur.
 
 Dès la réception des cartes, avant tout branchement. Points pris dans le [schéma](https://github.com/azman0101/ha-garage-ctrl/pull/47). **La carte n'est pas encore routée** : revoir cette liste avec le plan définitif avant de commencer.
 
-Cordon rouge : borne tension et résistance. Fonction : continuité. Toucher d'abord les pointes entre elles : bip, et moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
+Cordon rouge : borne tension et résistance. Fonction : **résistance, gamme automatique**. Toucher d'abord les pointes entre elles : moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
 
 **Câble USB débranché.** Garder les pointes 3 s sur chaque paire :
 
@@ -109,21 +109,14 @@ Cordon rouge : borne tension et résistance. Fonction : continuité. Toucher d'a
 | 3,3 V et masse | C4, côté 3,3 V | C4, côté masse |
 | 5 V et 3,3 V | C1, côté 5 V | C4, côté 3,3 V |
 
-Vérifier sur l’écran du multimètre que la valeur est stable, atteint au moins 50 Ω et concorde avec le lecteur. Il ne doit pas y avoir de bip continu.
-
-**Si la lecture est inconnue, hors gamme ou incohérente, ne pas alimenter.** Vérifier les contacts, puis refaire la mesure en mode résistance sur une gamme adaptée. Si la valeur reste indéterminée, suspendre l’essai. La réponse USB exacte du XDM1041 en dépassement de gamme reste à confirmer sur l’appareil.
-
-```
-.venv/bin/python outils/mesures/mesures.py derniere --fonction continuite --min 50
-```
-
-Pour la contre-mesure, garder la carte débranchée, retirer les pointes avant de passer en mode résistance, puis mesurer la même paire.
+Attendu : une valeur stable de 50 Ω ou plus, la même à l'écran et sur le Mac. Elle peut monter au début : les condensateurs se chargent, attendre.
 
 ```
 .venv/bin/python outils/mesures/mesures.py derniere --fonction resistance --min 50
 ```
 
-Un bip bref vient d'un condensateur qui se charge. Bip continu ou moins de 50 Ω : **ne pas alimenter**, chercher la cause à la loupe.
+- **Moins de 50 Ω** : ne pas alimenter, chercher la cause à la loupe.
+- **Pas de valeur, ou valeur qui ne se stabilise pas** : ne pas alimenter non plus. Vérifier le contact des pointes et l'écran, puis refaire. Si le doute reste, suspendre l'essai.
 
 ## 4 – 3,3 V de la carte USB
 
@@ -144,6 +137,6 @@ Autre valeur : débrancher, ne pas programmer la carte, ne pas essayer la suivan
 
 `lire` interroge l'appareil quatre fois par seconde et écrit le journal. `derniere` lit ce journal : la valeur est stable si elle a bougé de moins de 0,5 % pendant 2 s. Le programme n'envoie que des questions ; il ne change ni la fonction ni la gamme.
 
-**À confirmer à la réception** : la réponse exacte de l'appareil hors gamme, et le nom du port sur Mac. Les commandes viennent de la [liste de TheHWcave](https://github.com/TheHWcave/OWON-XDM1041), pas d'un document du fabricant.
+**À confirmer à la réception** : la réponse exacte de l'appareil pointes en l'air ou gamme dépassée, et le nom du port sur Mac. En attendant, une réponse inconnue ne valide jamais un contrôle. Les commandes viennent de la [liste de TheHWcave](https://github.com/TheHWcave/OWON-XDM1041), pas d'un document du fabricant.
 
 Essais : `python3 -m unittest discover -s outils/mesures`.
