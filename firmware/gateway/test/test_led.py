@@ -178,7 +178,8 @@ async def scenario():
         t = asyncio.create_task(f.vu(8)); await asyncio.sleep(8); await t
         t = asyncio.create_task(f.vu(5)); await asyncio.sleep(.05); await f.appui(.2)
         v, e = await t
-        dit(not e and pareil(v[-3:], M[3]), f'émission impossible : deux éclats, aucune porte {v}')
+        # v[:2] : LED allumee puis eteinte par l'appui. Le rappel des 30 s peut tomber apres les deux eclats : ne pas lire la fin.
+        dit(not e and pareil(v[2:], M[3]), f'émission impossible : deux éclats, aucune porte {v}')
         t = asyncio.create_task(f.vu(33))
         v, e = await t
         dit(pareil(v, M[3]), 'batterie faible : rappel toutes les 30 s')
