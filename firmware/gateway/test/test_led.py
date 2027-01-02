@@ -232,6 +232,8 @@ async def bloquee():
         for nom, x in (('Porte 1 active', True), ('BOOT, 1 appui', 'Porte 1')): await f.choisit(nom, x)
         await f.service(f.serv_appuis, dict(attente=100, un=200, creux=0, deux=0))
         dit(not (await f.vu(3))[1], 'mémoire abîmée : Home Assistant ne peut pas débloquer')
+        v, e = await f.vu(33)                                            # apres l'appui, plus rien ne s'affiche que le rappel
+        dit(contient(v, M[3]) and len(v) <= 2 * len(M[3]) and not e, f'mémoire abîmée : rappel toutes les 30 s {v}')
 
 
 # Un port fixe : l'un apres l'autre.
