@@ -80,7 +80,7 @@ Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La p
 | Régulateur au centre, loin du quartz | La grande zone de cuivre libre évacue la chaleur |
 | J4 en bas | Accès au fer à souder, en secours seulement |
 
-Vis en **nylon** à droite, près de l'antenne Thread.
+De chaque côté de la découpe reste une patte de 10 mm en haut et de 9 mm en bas, avec un trou M2,5. **Le boîtier tient la carte sans vis** : les quatre trous servent au gabarit d'essai, ou à fixer la carte sans boîtier. Dans ce cas, vis en **nylon** à droite, près de l'antenne Thread.
 
 Pistes :
 
@@ -95,7 +95,9 @@ Pistes :
 
 ## Antenne Thread et Wi-Fi
 
-L'antenne imprimée du module sert aux deux : même bande, de 2 400 à 2 484 MHz. **Elle convient, à condition de découper la carte autour.** Espressif le [recommande](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html) aussi.
+**Elle est déjà embarquée sur le module ESP32-C6**, imprimée par Espressif : nous n'avons pas à la dessiner, contrairement à l'antenne 433 MHz. La découpe retire la carte dessous, pas l'antenne, qui dépasse au-dessus du vide.
+
+Elle sert aux deux : même bande, de 2 400 à 2 484 MHz. **Elle convient, à condition de découper la carte autour.** Espressif le [recommande](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html) aussi.
 
 | Placement simulé | Perte au pire dans la bande |
 |---|---|
