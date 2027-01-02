@@ -20,6 +20,7 @@ RACINE = Path(__file__).resolve().parents[1]
 SOURCE = "docs/training/videos.yaml"
 TRANSCRIPTIONS = "docs/training/transcripts"
 GUIDE = "docs/training/GUIDE_VIDEO.md"
+GUIDE_ARCHIVE = "docs/archive-batterie/GUIDE_VIDEO.md"   # étapes de la phase « archive »
 ETAPES = "S1 S2 S3 S4 S5 S6 S7 S8 C1 C2 E1 E2 E3 E4 B1 B2 M1 M2 A1 A2 A3".split()
 PREUVES = {"metadata": "titre et chaîne", "chapters": "chapitres", "transcript": "transcription",
            "visual_sample": "quelques images", "full_review": "visionnage complet"}
@@ -156,11 +157,13 @@ def valider(d):
         if x.get("status") not in ("verified", "unverified"):
             err.append(f"référence {r} : statut inconnu")
         date(f"référence {r}", x.get("checked_on"))
-    for e in (d.get("priorities") or []):
+    if not d.get("priorities"):
+        err.append("priorités absentes")
+    for e in (l.get("step") for l in d.get("priorities") or []):
         if e not in etapes or not etapes[e].get("videos"):
             err.append(f"priorité {e} : étape sans vidéo")
-    if (d.get("priorities") or []) != ["S1", "S2", "S3", "S5", "S7"]:
-        err.append("priorités attendues : S1, S2, S3, S5, S7")
+        elif etapes[e].get("phase") == "archive":
+            err.append(f"priorité {e} : étape de l'ancienne carte")
     for b, x in (d.get("blocks") or {}).items():
         if x.get("style") not in STYLES:
             err.append(f"section {b} : style inconnu")
@@ -258,12 +261,44 @@ def rendre_sections(d, nom_fichier, texte):
     return BALISE.sub(f, texte)
 
 
+def fiches(d, phase):
+    """Fiches détaillées des étapes d'une phase."""
+    v, etapes, o = d["videos"], d["steps"], []
+    for e in [x for x in ETAPES if etapes[x]["phase"] == phase]:
+        s = etapes[e]
+        o += [f"### {e} – {s['title']}", "", f"Couverture : **{COUVERTURES[s['coverage']]}**. Dans le projet : [{s['doc']['label']}]({s['doc']['path']}).", ""]
+        if s.get("warning"):
+            o += [f"**Attention :** {s['warning']}", ""]
+        for i in s.get("videos") or []:
+            x = v[i]
+            o += [f"- **{lien(d, i)}**", f"  - {x['summary']}", f"  - Limites : {x['limits']}"]
+            for g in x.get("segments") or []:
+                fin = f"–{horodatage(g['end'])}" if g.get("end") else ""
+                o.append(f"  - Passage : [{horodatage(g['start'])}{fin}]({url(i, g['start'])}) {g['label']} ({ORIGINES[g['source']]})")
+            pub = x["published"].isoformat() if x["published"] else "date inconnue"
+            o.append(f"  - Contrôlé : {', '.join(PREUVES[k] for k in x['evidence'])}. Publiée : {pub}.")
+        if s.get("videos"):
+            o.append("")
+        if s.get("gap"):
+            o += [f"**Manque :** {s['gap']}", ""]
+        if s.get("references"):
+            o += ["À lire : " + ", ".join(reference(d, r) for r in s["references"]) + ".", ""]
+        if s.get("queries"):
+            o += ["À chercher sur YouTube : " + ", ".join(f"`{q}`" for q in s["queries"]) + ".", ""]
+    return o
+
+
+def rendre_guide_archive(d):
+    return "\n".join(["# Guide vidéo de l'ancienne carte", "", "> **Carte sur batterie, à ne pas commander.** Carte suivie : [guide vidéo de la Rev D](../training/GUIDE_VIDEO.md).", "",
+                      f"<!-- Fichier généré depuis {SOURCE} : python3 scripts/verify_videos.py generate -->", "", *fiches(d, "archive")])
+
+
 def rendre_guide(d):
-    v, etapes = d["videos"], d["steps"]
+    v = d["videos"]
     o = ["# Guide vidéo", "", f"<!-- Fichier généré depuis videos.yaml : python3 {Path('scripts/verify_videos.py')} generate -->", "",
          "Vidéos d'apprentissage, classées par phase du projet. **En cas de différence, suivre la documentation du projet.**", "",
-         "## À regarder avant de souder", ""]
-    b = next(x for x in d["blocks"].values() if x["style"] == "priorities")
+         "## À regarder d'abord", ""]
+    b = {"rows": d["priorities"], "style": "priorities"}
     o += style_priorites(d, b) + ["", mention(d, b), "", "## Lire les fiches", "",
           "**Aucune vidéo n'a été visionnée en entier.**" if not any("full_review" in x["evidence"] for x in v.values())
           else "Les vidéos visionnées en entier portent la mention « visionnage complet ».", "",
@@ -271,28 +306,8 @@ def rendre_guide(d):
           "- **~10 min** : durée annoncée, non confirmée. **9:47** : durée confirmée.",
           "- **Passage non confirmé** : repère issu de la recherche initiale, à ajuster.", ""]
     for p, titre in d["phases"].items():
-        o += [f"## {titre}", ""]
-        for e in [x for x in ETAPES if etapes[x]["phase"] == p]:
-            s = etapes[e]
-            o += [f"### {e} – {s['title']}", "", f"Couverture : **{COUVERTURES[s['coverage']]}**. Dans le projet : [{s['doc']['label']}]({s['doc']['path']}).", ""]
-            if s.get("warning"):
-                o += [f"**Attention :** {s['warning']}", ""]
-            for i in s.get("videos") or []:
-                x = v[i]
-                o += [f"- **{lien(d, i)}**", f"  - {x['summary']}", f"  - Limites : {x['limits']}"]
-                for g in x.get("segments") or []:
-                    fin = f"–{horodatage(g['end'])}" if g.get("end") else ""
-                    o.append(f"  - Passage : [{horodatage(g['start'])}{fin}]({url(i, g['start'])}) {g['label']} ({ORIGINES[g['source']]})")
-                pub = x["published"].isoformat() if x["published"] else "date inconnue"
-                o.append(f"  - Contrôlé : {', '.join(PREUVES[k] for k in x['evidence'])}. Publiée : {pub}.")
-            if s.get("videos"):
-                o.append("")
-            if s.get("gap"):
-                o += [f"**Manque :** {s['gap']}", ""]
-            if s.get("references"):
-                o += ["À lire : " + ", ".join(reference(d, r) for r in s["references"]) + ".", ""]
-            if s.get("queries"):
-                o += ["À chercher sur YouTube : " + ", ".join(f"`{q}`" for q in s["queries"]) + ".", ""]
+        if p != "archive":
+            o += [f"## {titre}", ""] + fiches(d, p)
     retirees = [(i, x) for i, x in v.items() if x["status"] != "active"]
     if retirees:
         o += ["## Vidéos écartées", "", "| Vidéo | Raison | Remplacée par |", "|---|---|---|"]
@@ -309,7 +324,7 @@ def rendre_guide(d):
 
 def generer(d, racine=RACINE):
     """Contenu attendu de chaque fichier généré."""
-    out = {GUIDE: rendre_guide(d)}
+    out = {GUIDE: rendre_guide(d), GUIDE_ARCHIVE: rendre_guide_archive(d)}
     for f in dict.fromkeys(b["file"] for b in d["blocks"].values()):
         out[f] = rendre_sections(d, f, (racine / f).read_text("utf-8"))
     return out
@@ -337,7 +352,7 @@ def controler(racine=RACINE):
     err += liens(racine, [str(p.relative_to(racine)) for p in suivis])
     for p in suivis:   # une vidéo ajoutée à la main échapperait à la maintenance
         f, texte = str(p.relative_to(racine)), p.read_text("utf-8")
-        hors = BALISE.sub("", texte) if f != GUIDE else ""
+        hors = BALISE.sub("", texte) if f not in (GUIDE, GUIDE_ARCHIVE) else ""
         err += [f"{f} : vidéo {i} hors section générée" for i in sorted(set(LIEN_YT.findall(hors)))]
     return err
 

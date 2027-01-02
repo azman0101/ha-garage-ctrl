@@ -42,7 +42,7 @@ Essai sur PC, avec un vrai Home Assistant et des réveils imités : 0 refus sur 
 - **Plus court** : si la carte émet autre chose entre-temps et que son routeur signale un message en attente, elle le demande aussitôt.
 - **Plus long** : message perdu, réseau chargé. La carte compte aussi deux fois le retour du ticket, par prudence.
 
-**Ne pas augmenter la limite de 5 s pour compenser** : elle empêche une porte de bouger en retard. L'[essai de la doc F](../../docs/F-mesures-prototype.md#réveil-thread--1-2-ou-3-s) tranchera.
+**Ne pas augmenter la limite de 5 s pour compenser** : elle empêche une porte de bouger en retard. L'[essai de la doc F](../../docs/F-mesures-prototype.md#réveil-thread--1-ou-2-s) tranchera.
 
 ## Hypothèses
 

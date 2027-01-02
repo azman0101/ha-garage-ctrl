@@ -6,6 +6,7 @@
 Puis taper : VOLT 3.3 | CURR 0.000182 | RES 1000 | RES ouvert | muet | parle | debranche
 Les réponses suivent la liste de commandes de TheHWcave. Celle des pointes en l'air est supposée.
 """
+import argparse
 import os
 import select
 import sys
@@ -54,6 +55,7 @@ class Faux:
 
 
 if __name__ == '__main__':
+    argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     f = Faux()
     print(f'Multimètre simulé. Dans une autre fenêtre :\n  python3 mesures.py lire --port {f.port}', flush=True)
     for mot in sys.stdin:

@@ -38,7 +38,7 @@ Le film s'adapte à la durée de chaque scène. La page ajoute alors les sous-ti
 
 `voix.py` cale chaque phrase sur les vraies pauses de la prise et ramène toutes les prises au même niveau (`NIVEAU`).
 
-**Le récit** : une vue par phrase, dans `RECIT` de `outils/timelapse.py`. Une étiquette dit toujours ce qu'on regarde : reconstitution, vrai état du projet, calcul, simulation ou essai sur ordinateur. Les courbes sont recalculées par `outils/courbes.py` à partir des simulations de la carte. Une nouvelle révision s'ajoute à sa date dans l'histoire, pas dans un chapitre à part. Pour voir une image par phrase sans monter le film : `PLANCHE=<dossier> outils/timelapse.py <dossier de travail> /dev/null`.
+**Le récit** : une vue par phrase, dans `RECIT` de `outils/timelapse.py`. Une étiquette dit toujours ce qu'on regarde : reconstitution, vrai état du projet, calcul, simulation, essai sur ordinateur, dessin à l'échelle ou image de synthèse. Les courbes sont recalculées par `outils/courbes.py` à partir des simulations de la carte. Une nouvelle révision s'ajoute à sa date dans l'histoire, pas dans un chapitre à part. Pour voir une image par phrase sans monter le film : `PLANCHE=<dossier> outils/timelapse.py <dossier de travail> /dev/null`.
 
 Un mot mal prononcé se corrige dans `voix/pronunciation.json`, après écoute seulement.
 
