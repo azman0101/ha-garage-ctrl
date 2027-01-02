@@ -8,9 +8,9 @@ Pour la **passerelle alimentée par USB**, avec un ESP32-C6 posé en usine. Poin
 |---|---|---|---|
 | [1. Maintenant](#panier-1--maintenant) | Kit ESP32-C6, essais 1 à 5 | **237,85 €**, port compris | Rien |
 | [2. À la commande des cartes](#panier-2--à-la-commande-des-cartes) | Contrôler la première carte, la mettre en boîte | **68,40 €**, port compris, **provisoire** | Visserie du boîtier |
-| [3. Facultatif, ou à emprunter](#panier-3--facultatif-ou-à-emprunter) | Matériel cher, peu utilisé | **49,90 €** si tout est acheté, sans le port | NanoVNA |
+| [3. Facultatif, ou à emprunter](#panier-3--facultatif-ou-à-emprunter) | Matériel cher, peu utilisé | **85,40 €** si tout est acheté, sans le port | NanoVNA |
 
-La carte arrive **déjà soudée**. Il ne reste à souder que l'antenne du montage d'essai : un seul fil, pas de petite pièce.
+La carte arrive **déjà soudée**. Il ne reste à souder que l'antenne du montage d'essai : un seul fil, pas de petite pièce. Seuls deux secours, si l'antenne imprimée ou l'USB déçoivent, demanderaient une autre soudure ([panier 3](#panier-3--facultatif-ou-à-emprunter)).
 
 Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, offert dès 120 €. Le multimètre vient de **Jeulin** (France) : port 12,50 €.
 
@@ -26,9 +26,9 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 | [Troisième main PCH4](https://www.gotronic.fr/art-support-articule-pch4-7122.htm), avec loupe de 60 mm | Tient l'émetteur et le fil pendant la soudure, et sert à la contrôler | SBLR1ECO, 11,90 €, sans loupe | [Essai 1](../essais/1-montage.md#matériel) | 1 | 6,50 | 6,50 |
 | [Pince HT318B](https://www.gotronic.fr/art-pince-a-denuder-ht318b-7108.htm) | Dénude dès 0,2 mm², la taille du fil d'antenne, et le coupe | Un cutter et une vieille pince coupante | [Essai 1](../essais/1-montage.md#matériel) | 1 | 17,40 | 17,40 |
 | **Essais** | | | | | | |
-| [ESP32-C6-DevKitC-1-N8](https://www.gotronic.fr/art-carte-esp32-c6-devkitc-1-n8-37657.htm) | Kit officiel d'Espressif, avec Thread, 8 Mo. **Attendre la confirmation ci-dessous** | ESP32-C6-DevKitM-1-N4, 13,50 €, 4 Mo | [Essais 1 à 5](../essais/README.md) | 1 | 14,50 | 14,50 |
+| [ESP32-C6-DevKitC-1-N8](https://www.gotronic.fr/art-carte-esp32-c6-devkitc-1-n8-37657.htm) | Kit officiel d'Espressif. **Même module que la future carte** : ESP32-C6-WROOM-1-N8 | ESP32-C6-DevKitM-1-N4, 13,50 € : même puce, autre module, 4 Mo | [Essais 1 à 5](../essais/README.md) | 1 | 14,50 | 14,50 |
 | [Kit 433 MHz TXRX433](https://www.gotronic.fr/art-kit-emetteur-recepteur-433-mhz-txrx433-36883.htm) | Émetteur MX-FS-03V, du type FS1000A, **433,92 MHz**. Un de réserve. Le récepteur ne sert pas | FS1000A seul, prix à vérifier. Ni 315 ni 868 MHz | [Essais 1 à 5](../essais/README.md) | 2 | 2,60 | 5,20 |
-| [Fil rigide MD500N](https://www.gotronic.fr/art-fil-de-cablage-md500n-257.htm), 1 m | Reste droit : antenne de 17,3 cm, à souder. Le reste servira d'antenne de secours pour la carte | Un fil de cuivre rigide récupéré | [Essai 1](../essais/1-montage.md#matériel) | 1 | 0,30 | 0,30 |
+| [Fil rigide MD500N](https://www.gotronic.fr/art-fil-de-cablage-md500n-257.htm), 1 m | Reste droit : antenne de 17,3 cm, à souder. | Un fil de cuivre rigide récupéré | [Essai 1](../essais/1-montage.md#matériel) | 1 | 0,30 | 0,30 |
 | [10 fils femelle-femelle BBJ15](https://www.gotronic.fr/art-pack-de-10-cables-de-connexion-f-f-bbj15-24396.htm), 15 cm | 3 pour l'émetteur, 2 pour mesurer sans toucher les broches voisines | BBJ5, 23 cm, 1,95 € | [Essai 1](../essais/1-montage.md#étapes) | 1 | 1,50 | 1,50 |
 | [Câble USB-C vers USB-C](https://www.gotronic.fr/art-cordon-1-m-usbcc-1-34550.htm), 1 m | **Avec données** (480 Mb/s annoncés), direct sur un MacBook | Un câble que tu as, s'il transporte les données | [Essai 1](../essais/1-montage.md#matériel), puis programmer la carte | 1 | 4,90 | 4,90 |
 | [Alimentation USB-C 5 V 3 A](https://www.gotronic.fr/art-alimentation-usb-type-c-30732.htm), Raspberry Pi officielle | Faite pour rester branchée, protégée contre les courts-circuits. Resservira pour la carte définitive | Un chargeur USB 5 V de marque que tu as déjà | Essais [2](../essais/2-thread.md#matériel) et [5](../essais/5-portes.md#matériel), à l'emplacement prévu | 1 | 12,50 | 12,50 |
@@ -46,7 +46,7 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 
 **Total du panier 1 : 237,85 €**
 
-- **Avant de commander** : le [carnet d'essais](../essais/README.md) et le firmware visent encore l'ancien kit ESP32-H2. Leur version ESP32-C6 est en préparation. Attendre qu'elle confirme ce kit et ses broches.
+- **Kit ESP32-C6** : le [carnet d'essais](../essais/README.md) et le firmware visent encore l'ancien kit ESP32-H2. Leur version ESP32-C6 est en préparation. Le kit est le bon : le [schéma de la carte USB](https://github.com/azman0101/ha-garage-ctrl/pull/47) utilise le même module. **Le commander est possible ; ne rien brancher** avant cette version du carnet, qui donnera les broches.
 - **Ne plus acheter le kit ESP32-H2-DevKitM-1.**
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre, photos de près), règle, cutter.
 
@@ -66,14 +66,14 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ## Panier 2 : à la commande des cartes
 
-**Ne rien commander ici pour l'instant.** La carte USB et son boîtier sont encore en conception : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
+**Ne rien commander ici pour l'instant.** Le [schéma de la carte USB](https://github.com/azman0101/ha-garage-ctrl/pull/47) existe, mais pas encore la carte ni son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|
 | **Contrôler la première carte** | | | | | | |
 | [Bracelet antistatique BAS1](https://www.gotronic.fr/art-bracelet-antistatique-bas1-7157.htm) | Protège la carte nue de l'électricité statique. Résistance de 1 MΩ intégrée | Toucher souvent un métal relié à la terre : moins sûr | Manipuler la carte nue | 1 | 3,90 | 3,90 |
 | [Cordons à pointes fines TL80](https://www.gotronic.fr/art-jeu-de-cordons-pointes-tl80-40075.htm) | Touchent un seul bout d'un petit composant | TL70 silicone, 22,90 € | [Courts-circuits](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-usb-à-froid), [3,3 V](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 13,95 | 13,95 |
-| [Mesureur USB AT34](https://www.gotronic.fr/art-appareil-de-mesure-usb-at34-31541.htm) | Montre le courant dès le branchement. **Il ne le limite pas** | TC66C, 39,90 €, en USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 15,95 | 15,95 |
+| [Mesureur USB AT34](https://www.gotronic.fr/art-appareil-de-mesure-usb-at34-31541.htm) | Montre le courant dès le branchement : 0,4 A au plus d'après le calcul. **Il ne le limite pas** | TC66C, 39,90 €, en USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 15,95 | 15,95 |
 | [Adaptateur USB-A vers USB-C](https://www.gotronic.fr/art-adaptateur-usb-a-vers-usb-type-c-39890.htm) | Relie l'AT34, en USB-A, au câble USB-C du panier 1 | Un câble USB-A vers USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 4,30 | 4,30 |
 | **Boîtier** | | | | | | |
 | [PETG bleu ciel](https://www.gotronic.fr/art-bobine-de-fil-petg-1-75-mm-petg175b-39212.htm), 750 g | Couvercle clair, sans carbone ni métal. Inutile si tu fais imprimer les pièces | Gris, 1 kg, 29,90 € | Imprimer le boîtier | 1 | 24,40 | 24,40 |
@@ -83,16 +83,20 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 **Total du panier 2 : 68,40 €**
 
-**Pas d'alimentation de labo pour l'instant** : la carte se branche sur un port USB, après le contrôle des courts-circuits. Si son schéma prévoit une première mise sous tension à courant limité, ajouter la GLPS3003 (80,90 €).
+**Pas d'alimentation de labo** : un fusible réarmable, à l'entrée de la carte, coupe un court-circuit. Le contrôle à froid passe quand même avant.
 
 ## Panier 3 : facultatif, ou à emprunter
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|
 | [Oscilloscope DSO-200](https://www.gotronic.fr/art-oscilloscope-portable-dso-200-38026.htm) | Le moins cher lu qui suffit : [pourquoi](#creux-du-33-v). Seulement si la carte redémarre seule | À emprunter dans un fablab, 20 MHz ou plus | Creux du 3,3 V | 1 | 49,90 | 49,90 |
+| [Fil émaillé de 1,0 mm](https://www.gotronic.fr/art-fil-emaille-1-0-mm-3562.htm), 16 m | Antenne de secours de 17,3 cm, si l'antenne imprimée ne suffit pas. Gratter l'émail au bout à souder | Un fil de cuivre rigide récupéré, 0,8 à 1 mm | Antenne de secours | 1 | 11,90 | 11,90 |
+| [Brucelles 7SA](https://www.gotronic.fr/art-brucelles-7sa-16959.htm) | Tiennent la petite pièce de 2 mm à déplacer pour choisir cette antenne (R17 vers R18) | Une pince à épiler fine | Antenne de secours | 1 | 4,70 | 4,70 |
+| [Flux sans nettoyage MOB39](https://www.gotronic.fr/art-flux-sans-nettoyage-mob39.htm), 5 cc | Aide à dessouder cette pièce sans arracher sa pastille. Poser avec un cure-dent | FLUX10, 5,90 € | Antenne de secours | 1 | 10,40 | 10,40 |
+| [Adaptateur USB vers UART CP2102N](https://www.gotronic.fr/art-convertisseur-usb-serie-cp2102n-35229.htm) | Recharge le firmware si la prise USB de la carte est abîmée. **Signaux en 3,3 V, jamais 5 V.** Connecteurs à souder, sur lui et sur la carte | DFR0065, 15,50 €, 3,3 ou 5 V | Secours du firmware | 1 | 8,50 | 8,50 |
 | NanoVNA | Accorde l'antenne. Seulement si la portée déçoit | À emprunter | Réglage de l'antenne 433 MHz | 1 | à vérifier | |
 
-**Total du panier 3 : 49,90 €**
+**Total du panier 3 : 85,40 €**
 
 ## Multimètre relié au MacBook
 
@@ -123,7 +127,7 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ### Creux du 3,3 V
 
-Le C6 et l'émetteur tirent des pics de courant pendant les émissions. Le DSO-200 suffit pour voir leur effet sur le 3,3 V : 200 kHz, 10 mV à 20 V par division, 10 µs par division, déclenchement unique. Il ne verra pas un creux plus court que quelques microsecondes : dans ce cas, emprunter un oscilloscope de 20 MHz ou plus.
+Le C6 et l'émetteur tirent des pics de courant pendant les émissions. La simulation de la carte USB donne 3,24 V au pire, pour 3,0 V exigés : à mesurer sur C4 et C5. Le DSO-200 suffit pour voir leur effet sur le 3,3 V : 200 kHz, 10 mV à 20 V par division, 10 µs par division, déclenchement unique. Il ne verra pas un creux plus court que quelques microsecondes : dans ce cas, emprunter un oscilloscope de 20 MHz ou plus.
 
 ## Quelle étape demande quoi ?
 

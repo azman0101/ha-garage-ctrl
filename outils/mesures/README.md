@@ -96,11 +96,20 @@ Anormal : débrancher l'USB, ne pas relier l'émetteur.
 
 ## 3 – Courts-circuits de la carte USB, à froid
 
-Dès la réception des cartes, avant tout branchement. **Carte encore en conception : les points exacts seront donnés avec elle.** Sans eux, ne pas commencer.
+Dès la réception des cartes, avant tout branchement. Points pris dans le [schéma](https://github.com/azman0101/ha-garage-ctrl/pull/47). **La carte n'est pas encore routée** : revoir cette liste avec le plan définitif avant de commencer.
 
 Cordon rouge : borne tension et résistance. Fonction : continuité. Toucher d'abord les pointes entre elles : bip, et moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
 
-Essayer les trois paires, **câble USB débranché** : 5 V et masse, 3,3 V et masse, 5 V et 3,3 V. Garder les pointes 3 s. Attendu : pas de bip continu, et 50 Ω ou plus. « Hors gamme » est aussi un bon résultat ici.
+**Câble USB débranché.** Garder les pointes 3 s sur chaque paire :
+
+| Paire | Pointe rouge | Pointe noire |
+|---|---|---|
+| Prise USB et masse | F1, côté prise USB | Coque de la prise USB |
+| 5 V après le fusible et masse | C1, côté 5 V | C1, côté masse |
+| 3,3 V et masse | C4, côté 3,3 V | C4, côté masse |
+| 5 V et 3,3 V | C1, côté 5 V | C4, côté 3,3 V |
+
+Attendu : pas de bip continu, et 50 Ω ou plus. « Hors gamme » est aussi un bon résultat ici.
 
 ```
 .venv/bin/python outils/mesures/mesures.py derniere --fonction continuite --min 50
@@ -110,12 +119,12 @@ Un bip bref vient d'un condensateur qui se charge. Bip continu ou moins de 50 Ω
 
 ## 4 – 3,3 V de la carte USB
 
-Mesure 3 réussie. Les points et le courant normal seront donnés avec la carte.
+Mesure 3 réussie.
 
 1. Carte seule sur le tapis. Relier : hub, mesureur AT34, adaptateur, câble USB-C. Ne pas encore brancher la carte.
 2. Cordon rouge : borne tension. Fonction : tension continue.
-3. Brancher la carte, **regarder d'abord l'AT34**. Courant bien plus haut qu'annoncé, odeur ou pièce chaude : **débrancher aussitôt**. L'AT34 montre le courant, il ne le coupe pas.
-4. Pointe noire sur la masse, rouge sur le 3,3 V. Attendu : environ 3,3 V.
+3. Brancher la carte, **regarder d'abord l'AT34**. Le calcul donne 0,4 A au plus. Plus de 0,5 A, odeur ou pièce chaude : **débrancher aussitôt**. L'AT34 montre le courant, il ne le coupe pas ; le fusible de la carte ne coupe qu'un fort court-circuit.
+4. Sur C4 : pointe noire côté masse, rouge côté 3,3 V. Attendu : environ 3,3 V.
 
 ```
 .venv/bin/python outils/mesures/mesures.py derniere --fonction tension --min 3.2 --max 3.4
