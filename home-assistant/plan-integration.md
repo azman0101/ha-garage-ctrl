@@ -35,7 +35,7 @@ Une PR par étape. Chacune est utile seule. **Les réglages sans secret ne sont 
 |---|---|---|
 | 1 | **Appairage** : détection USB, bouton « Ajouter », envoi du réseau, attente de la connexion, messages d'erreur clairs | Une carte neuve rejoint Thread sans ordinateur ni code copié. `reseau.py` reste pour le développement |
 | 2 | **Portes** : l'intégration crée « Porte 1 » et « Porte 2 » avec le même échange de ticket | `garage.yaml` n'est plus nécessaire. Les essais de coupure donnent les mêmes refus qu'aujourd'hui |
-| 3 | **Codes des portes** : page réservée aux administrateurs, code masqué par défaut | Aucun code dans les états, l'historique, les journaux ni les traces ([règles](configuration.md#les-codes-des-portes)) |
+| 3 | **Codes des portes** : page réservée aux administrateurs, code masqué par défaut | Lecture et changements refusés à un compte standard, même par l'API. Aucun code dans les états, l'historique, les journaux ni les traces ([règles](configuration.md#les-codes-des-portes)) |
 | 4 | **Firmware par navigateur** : fichier prêt à l'emploi, sans secret, chargé avec [ESP Web Tools](https://esphome.github.io/esp-web-tools/) | Une carte vide est installée sans ESPHome sur l'ordinateur |
 | 5 | **Mise à jour** : bouton dans Home Assistant, qui active le mode mise à jour et envoie le firmware | Une mise à jour complète par Thread réussit, et un envoi coupé laisse l'ancien firmware en marche |
 
