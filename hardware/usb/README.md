@@ -1,8 +1,8 @@
-# Carte USB : cahier des charges et schéma
+# Carte USB (Rev D)
 
 Nouvelle carte de référence, **sans batterie**. Elle remplace la [B.1](../README.md), en pause.
 
-**État : schéma seulement.** Pas de carte routée, rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
+**État : carte dessinée, jamais fabriquée.** Rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
 
 Schéma : [PDF](docs/schema.pdf) · [toutes les liaisons](docs/table-connexions.md) · [BOM](fab/BOM.csv)
 
@@ -65,6 +65,71 @@ Retirés : chargeur de batterie, connecteur J2, mesure de tension, détection US
 
 Source : [fiche du module](https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf) v1.4, chapitres 3, 4 et 9.
 
+## Placement et pistes
+
+![Pièces sur la carte, vue de dessus](docs/carte.png)
+
+Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La prise, le quartz Y1 et le module sont dessinés en gris, faute de modèle 3D.
+
+| Choix | Raison |
+|---|---|
+| Partie radio 433 MHz aux mêmes positions que la B.1, même surface de masse | Les calculs d'antenne restent la meilleure base. **L'antenne sera à accorder de nouveau** : les pièces voisines et le câble USB ont changé |
+| Module au bord droit, **carte découpée autour de son antenne** | Sans la découpe, l'antenne perdrait 10 dB : [simulation](#antenne-thread-et-wi-fi). Elle reste à 55 mm de l'antenne 433 MHz |
+| Prise USB en haut, boutons en bas | Les broches USB et BOOT sont sur des bords opposés du module. Des liaisons courtes, et un câble loin des doigts |
+| LED entre BOOT et RESET | Visible pendant qu'on tient BOOT pour lire l'état |
+| Régulateur au centre, loin du quartz | La grande zone de cuivre libre évacue la chaleur |
+| J4 en bas | Accès au fer à souder, en secours seulement |
+
+Vis en **nylon** à droite, près de l'antenne Thread.
+
+Pistes :
+
+| Choix | Raison |
+|---|---|
+| Rien au dos sous le quartz ni sous la ligne 433 MHz | Un ordre qui passerait là perturberait la fréquence ou l'antenne |
+| Aucune piste entre le module et son antenne | Garder l'antenne Thread dégagée |
+| 5 V et 3,3 V en 0,5 mm ou plus | Peu de chute de tension. Seule la sortie de la prise est plus fine, sur 3 mm |
+| Languette du régulateur soudée en plein sur 1 cm² de cuivre | Évacuer sa chaleur |
+
+`scripts/check_carte.py` contrôle ces choix.
+
+## Antenne Thread et Wi-Fi
+
+L'antenne imprimée du module sert aux deux : même bande, de 2 400 à 2 484 MHz. **Elle convient, à condition de découper la carte autour.** Espressif le [recommande](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html) aussi.
+
+| Placement simulé | Perte au pire dans la bande |
+|---|---|
+| Antenne hors de la carte, conseil d'Espressif | 0 dB (référence) |
+| Carte pleine sous l'antenne, même sans cuivre | **10,3 dB** : trois fois moins de portée à vue |
+| **Carte découpée, 6,5 mm de chaque côté (retenu)** | **0,0 dB** |
+| La même, dans le boîtier | 0,4 dB |
+| La même, avec câble USB, deux vis et un mur en plâtre | 1,4 dB |
+
+Méthode : calcul du champ en 3D (FDTD), avec le tracé de l'antenne tiré du modèle 3D officiel d'Espressif. Un dipôle témoin tombe à moins de 3 % de la théorie, et un maillage plus fin change la fréquence de 0,5 % et les pertes de moins de 0,1 dB.
+
+**Limites :**
+
+- **Simulé, pas mesuré.** Le circuit interne du module n'est pas publié : il est supposé réglé pour le placement conseillé. Les écarts entre placements sont plus sûrs que les valeurs seules.
+- Le boîtier laisse 5,5 mm autour de l'antenne, pour 15 mm conseillés. Le calcul donne une perte faible, à confirmer par les [mesures](../docs/F-mesures-prototype.md).
+- L'antenne 433 MHz, la main et les meubles ne sont pas dans le modèle. Un mur en béton armé ou une plaque de métal derrière la carte gênerait davantage.
+
+**Wi-Fi** : la carte et l'alimentation le permettent (E1, E2). Le firmware reste en Thread.
+
+## Fabrication
+
+**Ne rien commander** tant qu'un kit ESP32-C6 n'a pas réussi Thread et l'ouverture des deux portes.
+
+| Fichier | Usage |
+|---|---|
+| `fab/jlcpcb/garage-gateway-usb-gerbers.zip` | Gerbers, communs aux deux fabricants |
+| `fab/jlcpcb/` : BOM et CPL | JLCPCB, rotations corrigées pour sa bibliothèque |
+| `fab/seeed/` : BOM et CPL | Seeed Fusion, rotations de KiCad |
+| [`docs/implantation.pdf`](docs/implantation.pdf) | Plan d'assemblage |
+
+Le fabricant pose les 39 pièces. J3, J4 et R18 restent vides. Options : 2 couches, FR-4 de 1,6 mm, cuivre 1 oz, finition ENIG, perçage mini 0,3 mm.
+
+Avant de payer, vérifier dans l'aperçu du fabricant : prise USB vers le bord, antenne de U1 vers la droite, broche 1 de U3, U4 et U5, sens de Q3, D2 et D3.
+
 ## Recharger le firmware en secours
 
 1. **Câble USB**, cas normal.
@@ -80,11 +145,9 @@ Relevé du 1er janvier 2027 chez JLCPCB, pour 5 cartes : aucune rupture, environ
 | **U5 MICRF113** | 67 | À recontrôler juste avant la commande. Aucun remplaçant en stock ; un autre modèle imposerait de refaire les essais radio |
 | C13, 1,8 pF | 636 | Suffisant, à recontrôler |
 
-## Avant le routage
+## Avant la commande
 
-- Le schéma et les exigences ci-dessus doivent être validés par le propriétaire.
 - **Aucune carte ne sera commandée** tant qu'un kit ESP32-C6 n'a pas réussi Thread et l'ouverture des deux portes.
-- L'USB arrive du côté opposé à BOOT sur ce module : les boutons et la prise changeront de place par rapport à la B.1.
 
 ## Régénérer
 
@@ -94,7 +157,10 @@ Demande KiCad 9 et ngspice. `scripts/circuit.py` est la source unique.
 cd hardware/usb
 python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py && python3 scripts/gen_docs.py
 kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o /tmp/erc.rpt
+python3 scripts/gen_pcb.py      # environ 1 min ; demande aussi numpy, numba, scipy et pillow
+python3 scripts/fabrication.py && python3 scripts/gen_image.py
+python3 antenne/simuler.py && python3 antenne/bilan.py   # antenne 2,4 GHz, environ 3 min
 python3 sim/alimentation.py && python3 sim/check_sims.py
 ```
 
-Résultat attendu : 0 erreur, 0 avertissement.
+Résultat attendu : 0 erreur, 0 avertissement à l'ERC. Le DRC tolère un seul type d'avertissement : les dessins de J1 et de U1 dépassent le bord, c'est voulu.

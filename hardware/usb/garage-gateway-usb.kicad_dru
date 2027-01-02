@@ -1,0 +1,19 @@
+(version 1)
+# Isolation 433 MHz : aucune piste numerique/alim a moins de 1 mm de la ligne 50 ohm
+(rule "RF isolation"
+  (constraint clearance (min 1.0mm))
+  (condition "A.NetClass == 'RF50' && B.NetClass != 'RF50' && B.NetName != 'GND' && A.Type == 'Track' && B.Type == 'Track' && B.NetName != '/MATCH' && B.NetName != '/PA_OUT'"))
+# Pas de via sur une ligne 50 ohm (discontinuite d'impedance)
+(rule "RF sans via"
+  (constraint disallow via)
+  (condition "A.NetClass == 'RF50'"))
+# Trous de pastilles : 0,45 mm mini entre bords. Meme valeur chez les deux fabricants, pages lues le 2027-01-01 :
+#   JLCPCB, "Pad Hole-to-Hole Spacing" : https://jlcpcb.com/capabilities/pcb-capabilities
+#   Seeed, "Minimum distance between plated holes" : https://support.seeed.cc/portal/en/kb/articles/fusion-pcb-specification
+# Les vias gardent la limite du projet.
+# "severity error" est indispensable : le projet classe hole_to_hole en avertissement, que l'export ignore.
+# KiCad ne controle ici que les trous ronds, pas les fentes de J1.
+(rule "Trous de pastilles"
+  (severity error)
+  (constraint hole_to_hole (min 0.45mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'"))

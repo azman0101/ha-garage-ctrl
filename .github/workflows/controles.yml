@@ -63,7 +63,7 @@ jobs:
           tri ordres '(home-assistant/|firmware/gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$))'
           tri appairage 'firmware/gateway/(components/|reseau\.py|portes\.py|(config|came)\.h|test/thread/)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
-          tri carte_usb 'hardware/usb/'
+          tri carte_usb 'hardware/(usb/|garage-gateway\.kicad_pcb$|scripts/(silk|gen_assemblage)\.py$|antenna/geometry\.py$)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
           tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
 
@@ -217,9 +217,13 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ngspice=42+ds-3build1
       - run: python3 hardware/usb/sim/alimentation.py
       - run: python3 hardware/usb/sim/check_sims.py
+      - name: Antenne Thread et Wi-Fi
+        run: |
+          pip install -q --break-system-packages numpy==2.5.5 numba==0.68.1
+          python3 hardware/usb/antenne/simuler.py dipole conseil pleine decoupee-boitier complet && python3 hardware/usb/antenne/bilan.py
 
   schema_usb:
-    name: Carte USB, schéma
+    name: Carte USB, schéma et fabrication
     needs: changements
     if: needs.changements.outputs.carte_usb == 'true'
     runs-on: ubuntu-24.04
@@ -241,6 +245,9 @@ jobs:
           python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py && python3 scripts/gen_docs.py
           git diff --exit-code
       - run: kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o "$RUNNER_TEMP/erc.rpt" || { cat "$RUNNER_TEMP/erc.rpt"; exit 1; }
+        env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
+      - name: Carte et fichiers de fabrication
+        run: python3 scripts/fabrication.py --verifier
         env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
 
   boitier:
