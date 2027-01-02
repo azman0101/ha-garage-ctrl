@@ -183,40 +183,63 @@
  },
  {
   "scene": "dessin",
-  "duree": 34.82,
-  "gain": 0.5,
+  "duree": 28.3,
+  "gain": 0.6,
   "phrases": [
    [
     0,
     "Vient alors le dessin."
    ],
    [
-    1.87,
+    1.88,
     "La partie radio garde la place qu'elle avait sur la B.1 : les calculs d'antenne restent la meilleure base."
    ],
    [
-    8.63,
+    8.03,
     "Au bord droit, l'antenne Thread est à plus de cinq centimètres de l'autre antenne."
    ],
    [
-    13.58,
+    13.09,
     "La prise USB est en haut, les boutons en bas : le câble reste loin des doigts."
    ],
    [
-    19.23,
+    18.11,
     "Le régulateur, au centre, évacue sa chaleur dans le cuivre."
    ],
    [
-    22.89,
+    21.94,
     "Puis les pistes relient les pièces."
    ],
    [
-    25.78,
+    24.26,
     "Au dos, aucune ne passe sous le quartz, qui règle la fréquence de la radio."
+   ]
+  ]
+ },
+ {
+  "scene": "antenne",
+  "duree": 22.33,
+  "gain": 1.2,
+  "phrases": [
+   [
+    0,
+    "Mais une simulation réserve une surprise : la carte elle-même étouffe l'antenne Thread."
    ],
    [
-    30.51,
-    "Et à chaque modification, un contrôle automatique vérifie ces règles."
+    6.13,
+    "Sa portée à vue serait divisée par trois."
+   ],
+   [
+    9.34,
+    "On découpe donc la carte tout autour, et dans le calcul, la perte disparaît."
+   ],
+   [
+    14.22,
+    "Le Wi-Fi en profiterait aussi, car il utilise la même antenne."
+   ],
+   [
+    17.61,
+    "Et maintenant, à chaque modification, un contrôle automatique vérifie toutes ces règles."
    ]
   ]
  },

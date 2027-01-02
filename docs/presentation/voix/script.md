@@ -11,7 +11,7 @@ Une batterie promettait la liberté et imposait tout le reste ; la retirer donne
 | Promesse | `titre`, `batterie`, `historique` | Cette carte est prête. Pourquoi l'abandonner ? |
 | Bascule | `bascule` | Qu'est-ce que l'USB change ? |
 | Conséquences | `cerveau` | Un module plus gourmand : est-ce que ça tient ? |
-| Preuves | `simulations`, `dessin`, `essais` | Et dans la réalité ? |
+| Preuves | `simulations`, `dessin`, `antenne`, `essais` | Et dans la réalité ? |
 | Suite | `fin` | Aucune : on sait ce qu'il reste à faire. |
 
 ## Direction générale
@@ -103,7 +103,7 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 ## Scène 7 : `dessin`
 
 **Voix off**
-> Vient alors le dessin. La partie radio garde la place qu'elle avait sur la B.1 : les calculs d'antenne restent la meilleure base. Au bord droit, l'antenne Thread est à plus de cinq centimètres de l'autre antenne. La prise USB est en haut, les boutons en bas : le câble reste loin des doigts. Le régulateur, au centre, évacue sa chaleur dans le cuivre. Puis les pistes relient les pièces. Au dos, aucune ne passe sous le quartz, qui règle la fréquence de la radio. Et à chaque modification, un contrôle automatique vérifie ces règles.
+> Vient alors le dessin. La partie radio garde la place qu'elle avait sur la B.1 : les calculs d'antenne restent la meilleure base. Au bord droit, l'antenne Thread est à plus de cinq centimètres de l'autre antenne. La prise USB est en haut, les boutons en bas : le câble reste loin des doigts. Le régulateur, au centre, évacue sa chaleur dans le cuivre. Puis les pistes relient les pièces. Au dos, aucune ne passe sous le quartz, qui règle la fréquence de la radio.
 
 **À l'écran**
 - Les deux vrais états de la Rev D : pièces placées, puis pistes tracées. La caméra va à la zone dont parle la phrase.
@@ -112,7 +112,19 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 
 **À écouter** : B.1, cinq centimètres, quartz.
 
-## Scène 8 : `essais`
+## Scène 8 : `antenne`
+
+**Voix off**
+> Mais une simulation réserve une surprise : la carte elle-même étouffe l'antenne Thread. Sa portée à vue serait divisée par trois. On découpe donc la carte tout autour, et dans le calcul, la perte disparaît. Le Wi-Fi en profiterait aussi, car il utilise la même antenne. Et maintenant, à chaque modification, un contrôle automatique vérifie toutes ces règles.
+
+**À l'écran**
+- La Rev D tracée, caméra sur l'antenne du module ; puis la vraie version découpée, avec le même cadrage ; puis les règles contrôlées.
+
+**Intention** : le rebondissement. Surprise sincère sur « la carte elle-même », puis une solution toute simple. Garder « dans le calcul » bien audible.
+
+**À écouter** : Thread, Wi-Fi.
+
+## Scène 9 : `essais`
 
 **Voix off**
 > Le programme, lui, est déjà essayé sur un ordinateur, avec un vrai Home Assistant. On simule 147 coupures pendant l'enregistrement des réglages : on retrouve l'ancienne version ou la nouvelle, jamais un mélange. Et un ordre vieux de plus de cinq secondes est refusé : aucune porte ne doit s'ouvrir en retard.
@@ -124,7 +136,7 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 
 **À écouter** : Home Assistant, 147.
 
-## Scène 9 : `fin`
+## Scène 10 : `fin`
 
 **Voix off**
 > Reste le plus important : la réalité. Aucune carte n'est fabriquée, et rien n'est encore mesuré. Un kit ESP32-C6 devra d'abord réussir cinq essais, jusqu'à ouvrir les deux portes. Ensuite seulement, on commandera la révision D.

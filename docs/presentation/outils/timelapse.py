@@ -101,13 +101,21 @@ def reperes(f,L,des=0):
     return vue
 BAT=[(zone('J2'),'prise',1),(zone('U2'),'charge',1),((44.3,28,56,40),'mesure',1)]
 MAIN=[(zone('J2'),'J2 : batterie',1),(zone('U1'),'U1 : module',0)]
-P,R='4492132','754f174'   # Rev D : pieces placees, puis pistes tracees
+P,R,N_='4492132','754f174','e709b11'   # Rev D : pieces placees, pistes tracees, carte decoupee
 MOD=(73.9,15.4,99.9,35.3); RADIO=(38.6,1.6,74.4,24)
 def antennes(u,t):
     im,pt=rendu(P,LOIN,((.3,.6,37.9,49.4),(93.4,15.6,99.7,35.2))); d=ImageDraw.Draw(im); q=doux(t/1.1); (a,y),(b,_)=pt(38,39.5),pt(93.4,39.5); b=a+(b-a)*q
     d.line((a,y,b,y),fill=JAUNE,width=6)
     for x in (a,b): d.line((x,y-12,x,y+12),fill=JAUNE,width=6)
     if q>=1: etiquette(d,(a+b)/2,y,'55 mm',32)
+    return im
+ANT=(93.4,15.6,99.7,35.2); COIN=(84,25.5,40)
+def etouffe(u,t): return rendu(R,glisse(LOIN,COIN,t/1.5),(ANT,) if t>1.4 else ())[0]
+def perte(u,t):
+    im,_=rendu(R,COIN,(ANT,)); etiquette(ImageDraw.Draw(im),640,565,'carte pleine : 10 dB perdus',32,BLANC,ROUGE); return im
+def decoupe(u,t):
+    im=Image.blend(rendu(R,COIN)[0],rendu(N_,COIN)[0],doux((t-.3)/1))
+    if t>1.5: etiquette(ImageDraw.Draw(im),640,565,'carte découpée : 0 dB perdu',32,BLANC,OK)
     return im
 def regulateur(u,t): return rendu(P,glisse(LOIN,(62,30.5,44),t/1.4),((57,26.9,65.8,34.2),) if t>1 else ())[0]
 def pistes(u,t):
@@ -231,12 +239,12 @@ def plein(t,s,carte_=False):
         im=Image.new('RGBA',(W,H),VERT); d=ImageDraw.Draw(im); y=110 if carte_ else 260
         for l in t.split('\n'): d.text((90,y),l,BLANC,F(54,600),'lm'); y+=68
         for l in s.split('\n'): d.text((92,y+4),l,(214,228,219),F(27),'lm'); y+=40
-        if carte_: d.rounded_rectangle((330,300,950,620),16,fill=FOND); im.alpha_composite(rendu(R,LOIN,(),(350,318,580,290))[0])
+        if carte_: d.rounded_rectangle((330,300,950,620),16,fill=FOND); im.alpha_composite(rendu(N_,LOIN,(),(350,318,580,290))[0])
         return im
     return vue
 
 # ---- le recit : pour chaque scene de voix/script.md, son repere et une vue par phrase (etiquette, couleur, date, titre, sous-titre, vue)
-REC=('RECONSTITUTION DE LA B.1',BRUN,''); GIT=lambda h:('VRAI ÉTAT DU PROJET',VERT,date(h)); SCH=('VRAI SCHÉMA DE LA REV D',VERT,date('2f23d9a')); ILL=('ILLUSTRATION',DOUX,''); CAL=('CALCUL',BRUN,''); SIM=('SIMULATION NGSPICE',BRUN,''); PC=('ESSAI SUR ORDINATEUR',VERT,'')
+REC=('RECONSTITUTION DE LA B.1',BRUN,''); GIT=lambda h:('VRAI ÉTAT DU PROJET',VERT,date(h)); SCH=('VRAI SCHÉMA DE LA REV D',VERT,date('2f23d9a')); ILL=('ILLUSTRATION',DOUX,''); CAL=('CALCUL',BRUN,''); SIM=('SIMULATION NGSPICE',BRUN,''); SIM24=('SIMULATION À 2,4 GHz',BRUN,''); PC=('ESSAI SUR ORDINATEUR',VERT,'')
 RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie','',True))]),
 ('batterie','L’idée : une batterie',[
  (*REC,'Une carte sans aucun câble','Première idée : une batterie, et c’est tout.',lambda u,t:finie()),
@@ -284,15 +292,20 @@ RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie',''
  (*GIT(P),'Le câble en haut, les doigts en bas','La LED est entre les deux boutons.',reperes(P,[((74.9,.3,85.5,9),'câble USB',0),((71.8,42.8,92,48.4),'boutons',1)],.2)),
  (*GIT(P),'Le régulateur étale sa chaleur','Sa languette sera soudée sur 1 cm² de cuivre, loin du quartz.',regulateur),
  (*GIT(R),'Les pistes apparaissent','Les deux vrais états : pièces placées, puis carte tracée.',pistes),
- (*GIT(R),'Rien sous le quartz','Un signal qui passerait là perturberait la fréquence.',dos),
- (*GIT(R),'Des règles vérifiées à chaque modification','Le contrôle refuse la carte si une seule n’est pas tenue.',liste(('Aucune piste au dos du quartz','Masse continue sous la ligne radio','Aucun cuivre devant l’antenne Thread','Alimentations en pistes larges','Règles électriques de KiCad : 0 erreur'),OK,True,.4))]),
+ (*GIT(R),'Rien sous le quartz','Un signal qui passerait là perturberait la fréquence.',dos)]),
+('antenne','La surprise de l’antenne',[
+ (*GIT(R),'La carte gêne sa propre antenne','Même sans cuivre, la plaque sous l’antenne du module la dérègle.',etouffe),
+ (*SIM24,'10 dB perdus avec une carte pleine','Simulation 3D avec le tracé officiel de l’antenne.',perte),
+ (*GIT(N_),'On découpe la carte','En simulation : 0,4 dB de perte dans le boîtier, 1,4 dB avec câble, vis et mur en plâtre.',decoupe),
+ (*GIT(N_),'Une seule antenne pour Thread et Wi-Fi','Le Wi-Fi reste possible. Le programme ne l’utilise pas.',reperes(N_,[((93.9,15.6,99.8,35.2),'Thread, et Wi-Fi un jour',0)],.2)),
+ (*GIT(N_),'Des règles vérifiées à chaque modification','Le contrôle refuse la carte si une seule n’est pas tenue.',liste(('Aucune piste au dos du quartz','Masse continue sous la ligne radio','Carte découpée autour de l’antenne Thread','Alimentations en pistes larges','Règles électriques de KiCad : 0 erreur'),OK,True,.4))]),
 ('essais','Le programme, déjà à l’essai',[
  (*PC,'Le programme, sans la carte','Thread et la radio y sont imités : rien ne part vers une porte.',banc),
  (*PC,'147 coupures pendant l’enregistrement','Chaque carré : une coupure simulée, un octet plus loin que la précédente.',coupures),
  (*PC,'Jamais d’ouverture en retard','Cette limite de 5 secondes ne se règle pas plus haut.',age)]),
 ('fin','Ce qu’il reste à prouver',[
- (*GIT(R),'Reste la réalité','La Rev D telle qu’elle est dessinée aujourd’hui.',fixe(R)),
- (*GIT(R),'Jamais fabriquée, jamais mesurée','Antenne, portée, chaleur, délais : tout reste à vérifier.',fixe(R)),
+ (*GIT(N_),'Reste la réalité','La Rev D telle qu’elle est dessinée aujourd’hui.',fixe(N_)),
+ (*GIT(N_),'Jamais fabriquée, jamais mesurée','Antenne, portée, chaleur, délais : tout reste à vérifier.',fixe(N_)),
  ('À FAIRE',ROUGE,'','Cinq essais sur un kit ESP32-C6','Aucun n’est encore fait.',liste(('Câbler le montage d’essai','Recevoir un ordre par Thread','Lire le message au Flipper Zero','Mesurer les durées à la bladeRF','Ouvrir les deux portes, sous surveillance'),ROUGE,False)),
  (None,plein('D’abord les essais,\nensuite la commande.','Rien à acheter pour la Rev D aujourd’hui.'))])]
 
