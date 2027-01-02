@@ -2,6 +2,7 @@
 packages:
   orders: !include orders.yaml
   led: !include led.yaml
+  reactivite: !include reactivite.yaml
 
 external_components:
   - source: {type: local, path: components}
@@ -60,7 +61,7 @@ openthread:
   ext_pan_id: 0xCA3E000000000000
   channel: 15
   pan_id: 0xFFFD
-  poll_period: 1s
+  poll_period: 1s  # au demarrage, puis reglage « Reactivite »
   output_power: 9dBm  # 60 mA au lieu de 108 mA a 18 dBm
 
 thread_usb:
@@ -114,6 +115,11 @@ output:
     pin: GPIO12
 
 script:
+  - id: thread_poll
+    parameters:
+      ms: int  # 0 = ecoute continue
+    then:
+      - openthread.set_poll_period: !lambda return ms;
   - id: pulse
     mode: single
     parameters:
@@ -138,12 +144,12 @@ switch:
     optimistic: true
     restore_mode: ALWAYS_OFF
     on_turn_on:
-      - openthread.set_poll_period: 0s
+      - script.execute: {id: thread_poll, ms: 0}
       - script.execute: {id: led_show, seconds: 900}
       - delay: 15min
       - switch.turn_off: update_mode
     on_turn_off:
-      - openthread.set_poll_period: 1s
+      - script.execute: poll_chosen
     id: update_mode
 
 binary_sensor:

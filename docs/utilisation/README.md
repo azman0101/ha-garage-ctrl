@@ -14,6 +14,7 @@
 À garder près du boîtier : [aide-mémoire d'une page](aide-memoire.pdf).
 
 - **Commander une porte** : bouton « Porte 1 » ou « Porte 2 » dans Home Assistant. La LED reste éteinte. **En cas d'échec, c'est le message de Home Assistant qui compte** : la LED scintille seulement si l'ordre arrive trop tard, et reste éteinte si l'émission échoue.
+- **Économiser la batterie** : sur la page de l'appareil « Garage », régler « Réactivité » sur « Économe (2 s) ». Les ordres partent alors un peu plus tard, en 2 à 4 s au lieu de 1 à 2 s (calcul).
 - **Recharger** : brancher l'USB tous les 2 à 4 mois (estimation). D1 est allumée pendant la charge.
 
 ### Le bouton BOOT

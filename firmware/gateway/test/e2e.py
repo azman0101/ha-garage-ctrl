@@ -52,7 +52,7 @@ class Relais:
 
 
 class Carte:
-    def __init__(self, exe): self.exe, self.emis = exe, []
+    def __init__(self, exe): self.exe, self.emis, self.reveils = exe, [], []
 
     async def demarre(self):
         self.p = await asyncio.create_subprocess_exec(self.exe, stdout=asyncio.subprocess.PIPE)
@@ -61,6 +61,7 @@ class Carte:
     async def lit(self):
         async for l in self.p.stdout:
             if l.startswith(b'EMISSION'): self.emis.append(int(l.split()[1]))
+            if l.startswith(b'REVEIL'): self.reveils.append(int(l.split()[1]))
 
     async def arrete(self):
         self.p.kill(); await self.p.wait(); await self.t
@@ -128,6 +129,18 @@ async def main():
         await asyncio.sleep(7); relais.ouvre(); await asyncio.gather(*ts); await asyncio.sleep(.5)
         dit(nouveaux() == [], 'trois appuis pendant une coupure : aucune emission')
 
+        async def regle(dom, service, **k):
+            await hass.services.async_call(dom, service, k, blocking=True); await asyncio.sleep(.3)
+            return (carte.reveils[:], carte.reveils.clear())[0]
+        choix, maj = 'select.garage_reactivite', 'switch.garage_mode_mise_a_jour'
+        depart = lambda: regle('select', 'select_option', entity_id=choix, option='Normale (1 s)')  # un essai precedent a pu l'enregistrer
+        await depart()
+        dit(await regle('select', 'select_option', entity_id=choix, option='Économe (2 s)') == [2000], 'reactivite : 2 s')
+        dit(await regle('switch', 'turn_on', entity_id=maj) == [0], 'mode mise a jour : ecoute continue')
+        dit(await depart() == [], 'reactivite changee pendant la mise a jour : attend la fin du mode')
+        dit(await regle('switch', 'turn_off', entity_id=maj) == [1000], 'fin du mode : reactivite choisie')
+        await regle('select', 'select_option', entity_id=choix, option='Économe (2 s)')
+
         # Redemarrage entre le ticket et l'ordre.
         tk = (await hass.services.async_call('esphome', 'garage_gateway_door_ticket', {'door': 1}, blocking=True, return_response=True))['ticket']
         await carte.arrete(); await jusqua(lambda: etat('button.porte_1') == 'unavailable')
@@ -138,6 +151,8 @@ async def main():
             except HomeAssistantError as e: return str(e)
         dit('trop ancien' in (await presse(door=1, ticket=tk, elapsed_ms=0) or '') and nouveaux() == [], 'redemarrage : ancien ticket refuse, rien n’est emis')
         dit(await appuie() is None and nouveaux() == [1], 'redemarrage : un nouvel appui marche')
+        dit(etat(choix) == 'Économe (2 s)' and carte.reveils[-1:] == [2000], 'redemarrage : reactivite gardee')
+        await depart()
     finally:
         relais.ouvre()
         if hass: await hass.async_stop(force=True)
