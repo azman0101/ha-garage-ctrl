@@ -90,6 +90,7 @@ add('AE1','garage:ANT_IFA_433','IFA meandre 433,92','garage:ANT_IFA_Meander_433M
 add('J3','Connector:Conn_01x02_Pin','FIL 17,3 cm','garage:WirePad_1x02_GND',{1:'ANT_WIRE',2:G},'ANT','(fil cuivre 0,8-1 mm)','','Antenne filaire quart d onde / coax de mesure',True)
 BLOCKS={'USB':'USB-C, CC, ESD, DETECTION VBUS','CHG':'CHARGE LiPo 1S - 196 mA','LDO':'LDO 3V3','VSENSE':'MESURE BATTERIE (fuite nulle au repos)','MCU':'ESP32-H2-WROOM-02C','RF':'EMETTEUR OOK 433.92 MHz','ANT':'SELECTION ANTENNE + PI'}
 # --- assemblage JLCPCB ---
+NOM='garage-gateway'
 MANUEL={'U1','J2'}   # soudes a la main
 MONTEES=[c for c in P if c['lcsc'] and not c['dnp'] and c['ref'] not in MANUEL]   # posees par le fabricant : BOM, CPL, pochoir d'assemblage
 # L'orientation zero de JLCPCB differe de celle de KiCad pour certains boitiers : LCSC -> (rotation en degres sens trigo,
