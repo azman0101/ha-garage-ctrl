@@ -18,3 +18,7 @@ secrets.yaml
 *.cs16
 *.iq
 *.sub
+
+# Mesures du multimètre et environnement Python (outils/mesures)
+outils/mesures/journal/
+.venv/

@@ -8,7 +8,9 @@ Au quotidien : [utiliser la passerelle](docs/utilisation/README.md) et son [aide
 
 Pour débuter : [présentation du projet en sept niveaux](docs/presentation/README.md), avec film, quiz et images d'assemblage.
 
-## Étapes
+**Carte sur batterie B.1 en pause : ne commander ni cette carte, ni le kit ESP32-H2.** La carte USB, avec un ESP32-C6, est en préparation : sa commande attend que le [kit ESP32-C6](docs/achats/README.md) ait réussi Thread et l'ouverture des deux portes.
+
+## Anciennes étapes de la B.1 (suspendues)
 
 1. [ ] [Montage d'essai ESP32-H2](docs/essais/README.md) : cinq essais, jusqu'à ce que les deux portes répondent ([essais et mesures](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))
 2. [ ] Même montage vu par Home Assistant depuis l'emplacement prévu ([Thread avec le SLZB-MR4U](hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur))
@@ -36,6 +38,10 @@ Toutes les autres, classées par étape : [guide vidéo](docs/training/GUIDE_VID
 
 ## Reste à acheter ou à concevoir
 
+**[Liste d'achats](docs/achats/README.md)** : trois paniers avec prix, pour la passerelle **alimentée par USB** et ses [cinq essais](docs/essais/README.md) ([à imprimer](docs/essais/carnet.pdf)). Le multimètre se relie au Mac : [mesurer avec Claude](outils/mesures/README.md).
+
+**La suite de cette section décrit la carte sur batterie B.1, en pause : ne rien en commander.**
+
 Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fournit et soude 49 pièces. Il reste à souder U1 et J2, puis à ajouter la batterie et le boîtier.
 
 ### Composants
@@ -56,20 +62,6 @@ Hypothèse : **assemblage partiel par le fabricant** (JLCPCB ou Seeed). Il fourn
 
 **Vérifier la polarité au multimètre avant de brancher** : elle n'est pas normalisée. Sur la carte, le + est la broche 1 de J2, marquée « + ».
 
-### Outillage
-
-| | Outil | Usage |
-|---|---|---|
-| ☐ | Fer à souder réglable, panne fine | Bords de U1, J2 |
-| ☐ | Étain, flux, tresse à dessouder | Idem |
-| ☐ | Air chaud et pâte à souder | Pastille centrale de U1 ; sinon, la chauffer au fer par les 3 trous au dos |
-| ☐ | Multimètre | Courts-circuits, polarité, 3,3 V |
-| ☐ | Alimentation réglable, limitée à 50 mA | Première mise sous tension |
-| ☐ | Loupe, pince fine, protection antistatique | Contrôle des soudures |
-| ☐ | Cutter de précision et NanoVNA | Facultatif : accord de l'antenne |
-
-Pas besoin de pochoir : le fabricant s'en charge.
-
 ### Boîtier à imprimer en 3D
 
 ☐ **Modèle prêt, jamais imprimé** : [fichiers, réglages et montage](hardware/docs/G-boitier.md). Prévu pour une batterie de 35 × 53 × 6,5 mm. Longueur des fils à valider avec le [gabarit d'essai](hardware/boitier/gabarit-fils/README.md). Couvercle **clair**, pour voir les LED.
@@ -79,16 +71,3 @@ Pas besoin de pochoir : le fabricant s'en charge.
 | ☐ | Filament PETG ([ASA si le boîtier chauffe](hardware/docs/G-boitier.md#matériau-et-résistance)) | **Sans carbone ni charge métallique**, qui bloqueraient la radio |
 | ☐ | 4 vis M2.5 × 8 et 4 écrous M2.5, en nylon | Pas de métal près des antennes |
 | ☐ | Un peu de mousse fine | Caler la batterie sans la serrer |
-
-### Pour les essais avant commande
-
-Déroulé : [carnet d'essais](docs/essais/README.md), une page par essai, [à imprimer](docs/essais/carnet.pdf) ou à lire sur téléphone.
-
-| | Matériel | Remarque |
-|---|---|---|
-| ☐ | **ESP32-H2-DevKitM-1-N4S** | Pas l'ancienne « N4 », [déconseillée par Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32h2/esp32-h2-devkitm-1/user_guide.html) |
-| ☐ | Émetteur FS1000A **433,92 MHz**, 1 + 1 de réserve | Ni 315 ni 868. Le récepteur vendu avec ne sert pas |
-| ☐ | Fil de cuivre rigide, environ 20 cm | À couper à 17,3 cm, bien droit : antenne du FS1000A |
-| ☐ | 3 fils de liaison femelle-femelle, + réserve | VCC → J1-14 (5V), GND → J1-13 (G), DATA → J3-4 (GPIO10) |
-| ☐ | Câble USB-C **avec données** | Certains câbles ne font que charger |
-| ☐ | Routeur de bordure Thread | Par exemple SLZB-MR4U ou Connect ZBT-2 |

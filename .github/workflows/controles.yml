@@ -29,6 +29,7 @@ jobs:
       boitier: ${{ steps.tri.outputs.boitier }}
       resistance: ${{ steps.tri.outputs.resistance }}
       ordres: ${{ steps.tri.outputs.ordres }}
+      mesures: ${{ steps.tri.outputs.mesures }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false, fetch-depth: 0}
@@ -50,6 +51,7 @@ jobs:
           dossier essais 'docs/essais/'
           dossier simulations 'hardware/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
+          dossier mesures '(outils/mesures/|\.gitignore$)'
           # Aucun des contrôles suivants ne lit les .md.
           grep -vE '\.md$' "$RUNNER_TEMP/f" > "$RUNNER_TEMP/g" || true
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
@@ -60,6 +62,20 @@ jobs:
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
           tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
+
+  mesures:
+    name: Lecture du multimètre (simulé)
+    needs: changements
+    if: needs.changements.outputs.mesures == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q pyserial==3.5
+      - run: python3 -m unittest discover -s outils/mesures
 
   trames:
     name: Trames CAME
