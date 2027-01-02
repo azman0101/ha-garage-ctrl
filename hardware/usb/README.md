@@ -1,8 +1,8 @@
-# Carte USB : cahier des charges et schéma
+# Carte USB : cahier des charges, schéma et placement
 
 Nouvelle carte de référence, **sans batterie**. Elle remplace la [B.1](../README.md), en pause.
 
-**État : schéma seulement.** Pas de carte routée, rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
+**État : schéma et placement des pièces.** Aucune piste, rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
 
 Schéma : [PDF](docs/schema.pdf) · [toutes les liaisons](docs/table-connexions.md) · [BOM](fab/BOM.csv)
 
@@ -65,6 +65,25 @@ Retirés : chargeur de batterie, connecteur J2, mesure de tension, détection US
 
 Source : [fiche du module](https://documentation.espressif.com/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf) v1.4, chapitres 3, 4 et 9.
 
+## Placement
+
+![Pièces sur la carte, vue de dessus](docs/placement.png)
+
+Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La prise, le quartz Y1 et le module sont dessinés en gris, faute de modèle 3D.
+
+| Choix | Raison |
+|---|---|
+| Partie radio 433 MHz aux mêmes positions que la B.1, même surface de masse | Les calculs d'antenne restent la meilleure base. **L'antenne sera à accorder de nouveau** : les pièces voisines et le câble USB ont changé |
+| Module au bord droit, sans cuivre sous son antenne | Antennes Thread et 433 MHz séparées de 55 mm |
+| Prise USB en haut, boutons en bas | Les broches USB et BOOT sont sur des bords opposés du module. Des liaisons courtes, et un câble loin des doigts |
+| LED entre BOOT et RESET | Visible pendant qu'on tient BOOT pour lire l'état |
+| Régulateur au centre, loin du quartz | La grande zone de cuivre libre évacue la chaleur |
+| J4 en bas | Accès au fer à souder, en secours seulement |
+
+Vis en **nylon** à droite, près de l'antenne Thread.
+
+**Routable** : un essai de routage automatique, non gardé, a relié toutes les pièces sans erreur. Le vrai routage reste à faire.
+
 ## Recharger le firmware en secours
 
 1. **Câble USB**, cas normal.
@@ -80,11 +99,9 @@ Relevé du 1er janvier 2027 chez JLCPCB, pour 5 cartes : aucune rupture, environ
 | **U5 MICRF113** | 67 | À recontrôler juste avant la commande. Aucun remplaçant en stock ; un autre modèle imposerait de refaire les essais radio |
 | C13, 1,8 pF | 636 | Suffisant, à recontrôler |
 
-## Avant le routage
+## Avant la commande
 
-- Le schéma et les exigences ci-dessus doivent être validés par le propriétaire.
 - **Aucune carte ne sera commandée** tant qu'un kit ESP32-C6 n'a pas réussi Thread et l'ouverture des deux portes.
-- L'USB arrive du côté opposé à BOOT sur ce module : les boutons et la prise changeront de place par rapport à la B.1.
 
 ## Régénérer
 
@@ -94,7 +111,8 @@ Demande KiCad 9 et ngspice. `scripts/circuit.py` est la source unique.
 cd hardware/usb
 python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py && python3 scripts/gen_docs.py
 kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o /tmp/erc.rpt
+python3 scripts/gen_pcb.py && python3 scripts/check_placement.py && python3 scripts/gen_image.py
 python3 sim/alimentation.py && python3 sim/check_sims.py
 ```
 
-Résultat attendu : 0 erreur, 0 avertissement.
+Résultat attendu : 0 erreur, 0 avertissement à l'ERC. Le placement tolère un seul avertissement connu : le dessin de J1 dépasse le bord, c'est voulu.
