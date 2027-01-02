@@ -6,39 +6,44 @@
 # segments.source : transcript (passage lu dans transcripts/ID.txt), author_chapters, auto_chapters (calculés par YouTube), initial_research (non confirmé).
 
 phases:
-  soudure: "Soudure et mise en route"
+  soudure: "Souder l'antenne et mettre en route"
   commande: "Commande des cartes"
   essai: "Montage d'essai et Home Assistant"
   boitier: "Boîtier"
   mesures: "Mesures"
   antenne: "Antenne et radio"
+  archive: "Ancienne carte"   # fiches écrites dans docs/archive-batterie/GUIDE_VIDEO.md
 
-priorities: [S1, S2, S3, S5, S7]
+# Carte Rev D : en tête du guide
+priorities:
+  - {step: S1, label: "souder l'antenne du montage d'essai"}
+  - {step: S6, label: "contrôler la carte à froid"}
+  - {step: S7, label: "la brancher pour la première fois"}
 
 steps:
   S1:
     title: "Bases de la soudure au fer"
     phase: soudure
-    doc: {label: "assemblage", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "essai 1", path: "../essais/1-montage.md"}
     coverage: covered
     videos: ["6rmErwU5E-k", "DJH7VLGJ4fs"]
   S2:
     title: "Souder les bords de U1"
-    phase: soudure
+    phase: archive
     doc: {label: "assemblage, étape 5", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["rGvvwXrv310", "h9_0Os9QEY8"]
     references: [sparkfun_castellated]
   S3:
     title: "Souder la pastille centrale de U1"
-    phase: soudure
+    phase: archive
     doc: {label: "assemblage, étape 5", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["ADrIWwEWF44", "X3Rc1s6EpSI"]
     warning: "les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai."
   S4:
     title: "Souder le connecteur de batterie J2"
-    phase: soudure
+    phase: archive
     doc: {label: "assemblage, étape 2", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: partial
     videos: ["DJH7VLGJ4fs", "vAx89WhpZ3k"]
@@ -48,28 +53,28 @@ steps:
     warning: "souder J2 sans batterie branchée."
   S5:
     title: "Inspecter et retirer un pont"
-    phase: soudure
+    phase: archive
     doc: {label: "assemblage, étape 5", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["IjOh5ShVX_w", "L_zFn8HLNys"]
   S6:
     title: "Chercher un court-circuit"
     phase: soudure
-    doc: {label: "assemblage, étape 3", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "contrôle à froid", path: "../../outils/mesures/README.md#3--courts-circuits-de-la-carte-rev-d-à-froid"}
     coverage: covered
     videos: ["uUMINoNyQPQ", "EthBylwEhdI"]
-    warning: "carte hors tension, sans batterie ni USB."
+    warning: "câble USB débranché."
   S7:
     title: "Première mise sous tension"
     phase: soudure
-    doc: {label: "assemblage, étape 4", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "3,3 V de la carte", path: "../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d"}
     coverage: covered
     videos: ["M1B4t4Ukrwk", "IluZezVE9g0"]
     references: [altium_powerup]
-    warning: "3,7 V et 50 mA sur J2, USB débranché."
+    warning: "regarder d'abord le mesureur USB. Plus de 0,5 A, odeur ou pièce chaude : débrancher aussitôt."
   S8:
     title: "Batterie LiPo et polarité"
-    phase: soudure
+    phase: archive
     doc: {label: "assemblage, étape 6", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["hyN3iTemDf4", "Fj0XuYiE7HU"]
@@ -77,7 +82,7 @@ steps:
   C1:
     title: "Commander l'assemblage chez JLCPCB"
     phase: commande
-    doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb"}
+    doc: {label: "fabrication", path: "../../hardware/usb/README.md#fabrication"}
     coverage: covered
     videos: ["0RzE770XXYA", "ml03PUSPxDk"]
     references: [jlcpcb_bom]
@@ -85,7 +90,7 @@ steps:
   C2:
     title: "Commander l'assemblage chez Seeed Fusion"
     phase: commande
-    doc: {label: "assemblage partiel par Seeed Fusion", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion"}
+    doc: {label: "fabrication", path: "../../hardware/usb/README.md#fabrication"}
     coverage: partial
     videos: ["Azo8prJpH_Q", "V2rnSN_lwjM"]
     gap: "aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Aucune des deux ne montre le CPL dans ce formulaire, les rotations ou les pièces non montées."
@@ -129,15 +134,15 @@ steps:
   B1:
     title: "Concevoir le boîtier"
     phase: boitier
-    doc: {label: "boîtier", path: "../../hardware/archive-batterie/docs/G-boitier.md"}
+    doc: {label: "boîtier", path: "../../hardware/usb/boitier/README.md"}
     coverage: covered
     videos: ["A5-FEQfUw44", "7ax-VmkeHrE"]
   B2:
-    title: "Imprimer en PETG ou ASA"
+    title: "Imprimer en PETG"
     phase: boitier
-    doc: {label: "boîtier", path: "../../hardware/archive-batterie/docs/G-boitier.md#usage"}
+    doc: {label: "boîtier", path: "../../hardware/usb/boitier/README.md#imprimer-et-monter"}
     coverage: covered
-    videos: ["TEAD8yKPEkc", "HpgkXJZ2MtI"]
+    videos: ["TEAD8yKPEkc"]
   M1:
     title: "Mesurer le courant de veille"
     phase: mesures
@@ -153,14 +158,14 @@ steps:
   A1:
     title: "Étalonner le NanoVNA et mesurer le S11"
     phase: antenne
-    doc: {label: "réglage de l'antenne", path: "../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage"}
+    doc: {label: "mesures radio", path: "../../hardware/docs/F-mesures-prototype.md#radio-43392-mhz"}
     coverage: covered
     videos: ["4KMBHha5y0I", "hLPNOp0RXD8"]
     references: [tutoduino_nanovna]
   A2:
     title: "Accorder l'antenne"
     phase: antenne
-    doc: {label: "réglage de l'antenne", path: "../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage"}
+    doc: {label: "mesures radio", path: "../../hardware/docs/F-mesures-prototype.md#radio-43392-mhz"}
     coverage: covered
     videos: ["rbXq0ZwjETo", "x1m8G8MAeUQ"]
     warning: "couper le brin est irréversible : garder une carte intacte."
@@ -262,7 +267,7 @@ videos:
     evidence: [metadata, chapters, transcript, visual_sample]
     evidence_note: "Transcription lue. Une image toutes les 10 s, sur toute la durée : étamage, erreurs, fils, barrettes, carte sur carte, contrôle au multimètre."
     note: "les bases"
-    summary: "Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous, proche de notre pastille centrale."
+    summary: "Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous."
     limits: "300 à 325 °C avec une soudure au plomb. Pas de demi-trous."
     segments:
       - {start: 169, end: 256, source: transcript, label: "erreurs courantes : joint froid, excès de soudure"}
@@ -348,7 +353,7 @@ videos:
     evidence_note: "Transcription lue. Trois images fixes : station, éponge, barrette tenue dans une plaque d'essai."
     note: "le geste, en 4 minutes"
     summary: "Chauffer la pastille et la patte ensemble, apporter la soudure de l'autre côté, reconnaître un joint froid, retirer un excès, nettoyer."
-    limits: "Composants à longues pattes, pliées pour tenir ; J2 se maintient autrement. Ne pas insister : son boîtier est en plastique."
+    limits: "Composants à longues pattes, pliées pour tenir. Un fil d'antenne se tient autrement ; un connecteur en plastique fond si l'on insiste."
     segments:
       - {start: 62, end: 176, source: auto_chapters, label: "souder un composant et juger la soudure"}
   "vAx89WhpZ3k":
@@ -449,7 +454,7 @@ videos:
     evidence_note: "Transcription lue. Trois images fixes : présentateur au banc, alimentations, multimètre et caméra thermique."
     note: "première mise sous tension"
     summary: "Résistance de chaque ligne vers la masse (quelques centaines d'ohms ou moins : suspect), branchement sortie coupée, départ à 50-100 mA, puis vérification des tensions."
-    limits: "Caméra thermique facultative. Notre limite de 50 mA et l'ordre de nos étapes priment."
+    limits: "Caméra thermique facultative. L'ordre de nos étapes prime : la carte s'alimente par l'USB, avec un mesureur, sans alimentation de labo."
     segments:
       - {start: 43, end: 208, source: auto_chapters, label: "mesurer les résistances"}
       - {start: 208, end: 358, source: auto_chapters, label: "première alimentation"}
@@ -467,7 +472,7 @@ videos:
     evidence_note: "Transcription lue. Trois images fixes : réglages en façade d'une alimentation double."
     note: "régler la limite de courant"
     summary: "Réglage de la tension et de la limite de courant, juste au-dessus de la consommation attendue."
-    limits: "Le court-circuit qui sert au réglage se fait **aux bornes de l'alimentation, jamais sur la carte**. L'auteur laisse souvent 1 A et reconnaît que ce n'est pas la bonne pratique ; pour nous, 50 mA."
+    limits: "Le court-circuit qui sert au réglage se fait **aux bornes de l'alimentation, jamais sur la carte**. L'auteur laisse souvent 1 A et reconnaît que ce n'est pas la bonne pratique. Facultatif : la carte suivie s'alimente par l'USB."
     segments:
       - {start: 183, end: 256, source: transcript, label: "régler la limite"}
       - {start: 284, end: 391, source: transcript, label: "choisir sa valeur"}
@@ -663,7 +668,8 @@ videos:
     language: fr
     published: 2024-09-20
     duration_s: 1593
-    status: active
+    status: rejected
+    reason: "Le boîtier s'imprime en PETG : l'ASA manque de marge aux pattes."
     availability: available
     checked_on: 2026-12-31
     evidence: [metadata, chapters, transcript, visual_sample]

@@ -4,15 +4,13 @@
 
 Vidéos d'apprentissage, classées par phase du projet. **En cas de différence, suivre la documentation du projet.**
 
-## À regarder avant de souder
+## À regarder d'abord
 
-1. [Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11) : les bases
-2. [SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32) : les bords de U1
-3. [Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) (Kaamos Tech, EN, 19:13) : le dessous de U1
-4. [Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12) : retirer un pont
-5. [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38) : première mise sous tension
+1. [Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11) : souder l'antenne du montage d'essai
+2. [Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, 1:41) : contrôler la carte à froid
+3. [Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38) : la brancher pour la première fois
 
-*Vidéos non visionnées. Transcription lue : 5 sur 5. Les autres passages viennent des chapitres YouTube.*
+*Vidéos non visionnées. Transcription lue : 3 sur 3. Les autres passages viennent des chapitres YouTube.*
 
 ## Lire les fiches
 
@@ -22,14 +20,14 @@ Vidéos d'apprentissage, classées par phase du projet. **En cas de différence,
 - **~10 min** : durée annoncée, non confirmée. **9:47** : durée confirmée.
 - **Passage non confirmé** : repère issu de la recherche initiale, à ajuster.
 
-## Soudure et mise en route
+## Souder l'antenne et mettre en route
 
 ### S1 – Bases de la soudure au fer
 
-Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [essai 1](../essais/1-montage.md).
 
 - **[Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11)**
-  - Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous, proche de notre pastille centrale.
+  - Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous.
   - Limites : 300 à 325 °C avec une soudure au plomb. Pas de demi-trous.
   - Passage : [2:49–4:16](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) erreurs courantes : joint froid, excès de soudure (transcription)
   - Passage : [6:16–9:16](https://www.youtube.com/watch?v=6rmErwU5E-k&t=376s) fils et composants traversants (chapitres automatiques de YouTube)
@@ -37,95 +35,15 @@ Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/archive-
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-07-18.
 - **[How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47)**
   - Chauffer la pastille et la patte ensemble, apporter la soudure de l'autre côté, reconnaître un joint froid, retirer un excès, nettoyer.
-  - Limites : Composants à longues pattes, pliées pour tenir ; J2 se maintient autrement. Ne pas insister : son boîtier est en plastique.
+  - Limites : Composants à longues pattes, pliées pour tenir. Un fil d'antenne se tient autrement ; un connecteur en plastique fond si l'on insiste.
   - Passage : [1:02–2:56](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) souder un composant et juger la soudure (chapitres automatiques de YouTube)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-03-31.
-
-### S2 – Souder les bords de U1
-
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
-
-- **[SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32)**
-  - Demi-trous d'un module radio : étamer une pastille, aligner et fixer le module, souder le reste, nettoyer, puis retirer un pont à la tresse.
-  - Limites : Pastille centrale non traitée. Environ 370 °C (700 °F), en sans-plomb. **Son flux soluble à l'eau est corrosif et conducteur s'il reste sur la carte** : préférer un flux sans nettoyage.
-  - Passage : [5:07–7:04](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) aligner, fixer un coin et souder (transcription)
-  - Passage : [7:14–7:55](https://www.youtube.com/watch?v=rGvvwXrv310&t=434s) nettoyer le flux (transcription)
-  - Passage : [8:05–9:50](https://www.youtube.com/watch?v=rGvvwXrv310&t=485s) retirer un pont (transcription)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2015-05-13.
-- **[Detailed soldering and inspection of Espressif ESP32-WROOM](https://www.youtube.com/watch?v=h9_0Os9QEY8) (Refik Hadzialic, EN, 12:24)**
-  - Soudure au fer des bords d'un module ESP32-WROOM, sans air chaud ni four, avec flux, puis inspection des joints à la loupe.
-  - Limites : Module ESP32-WROOM d'origine, plus grand que le WROOM-02C ; soudure de la pastille centrale non constatée.
-  - Contrôlé : titre et chaîne, quelques images. Publiée : 2019-07-07.
-
-À lire : [SparkFun : souder des demi-trous](https://learn.sparkfun.com/tutorials/how-to-solder-castellated-mounting-holes/all).
-
-### S3 – Souder la pastille centrale de U1
-
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
-
-**Attention :** les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai.
-
-- **[Different Techniques of Soldering IC Thermal Pads](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) (Kaamos Tech, EN, 19:13)**
-  - Pastille thermique soudée au fer par le dos : un gros trou, puis des vias, avec flux et pré-étamage. Puis air chaud à 320 °C.
-  - Limites : Circuits bien plus petits que U1. L'auteur juge l'air chaud difficile à maîtriser : la pièce glisse et les composants voisins fondent ou s'envolent.
-  - Passage : [1:05–2:20](https://www.youtube.com/watch?v=ADrIWwEWF44&t=65s) par un gros trou, au dos (transcription)
-  - Passage : [2:26–8:35](https://www.youtube.com/watch?v=ADrIWwEWF44&t=146s) par des vias, au dos (transcription)
-  - Passage : [10:45–12:50](https://www.youtube.com/watch?v=ADrIWwEWF44&t=645s) air chaud, avec ses difficultés (transcription)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2019-04-13.
-- **[How to Solder QFN MLF Package by Hand (Using a Hot Air Rework Station) \| Digi-Key Electronics](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) (DigiKey, EN, 13:29)**
-  - Pré-étamage, flux, préchauffage vers 150 °C en 1 à 2 minutes, refusion, refroidissement lent, puis inspection et contrôle des ponts.
-  - Limites : Boîtier QFN de quelques millimètres, pas un module. Station réglée à 300 °C et environ 50 % de débit. L'auteur conseille un flux sans nettoyage, car on ne peut pas nettoyer sous la pièce.
-  - Passage : [3:52–6:11](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=232s) étamage des pastilles et flux (chapitres automatiques de YouTube)
-  - Passage : [7:44–10:37](https://www.youtube.com/watch?v=X3Rc1s6EpSI&t=464s) pose, chauffe et refroidissement (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2021-08-16.
-
-### S4 – Souder le connecteur de batterie J2
-
-Couverture : **partielle**. Dans le projet : [assemblage, étape 2](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
-
-**Attention :** souder J2 sans batterie branchée.
-
-- **[How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47)**
-  - Chauffer la pastille et la patte ensemble, apporter la soudure de l'autre côté, reconnaître un joint froid, retirer un excès, nettoyer.
-  - Limites : Composants à longues pattes, pliées pour tenir ; J2 se maintient autrement. Ne pas insister : son boîtier est en plastique.
-  - Passage : [1:02–2:56](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) souder un composant et juger la soudure (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2020-03-31.
-- **[SDG #066 Solder Through-hole Components - Soldering Techniques #02](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=26s) (SDG Electronics, EN, 4:50)**
-  - Traversant : geste de base, défauts, retrait de ponts, et pourquoi ne pas apporter la soudure avec la panne (le flux brûle avant).
-  - Limites : Composants génériques, pas de JST-PH.
-  - Passage : [0:26–1:15](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=26s) geste de base et manque de soudure (transcription)
-  - Passage : [2:45–3:00](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=165s) retirer un pont (transcription)
-  - Passage : [3:21–4:00](https://www.youtube.com/watch?v=vAx89WhpZ3k&t=201s) à ne pas faire : soudure apportée par la panne (transcription)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2019-03-22.
-
-**Manque :** aucune vidéo trouvée sur un JST-PH coudé ; le geste traversant est le même.
-
-À lire : [SparkFun : souder du traversant](https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering/all).
-
-À chercher sur YouTube : `JST PH S2B-PH-K-S solder through hole`, `souder connecteur JST PH coudé circuit imprimé`.
-
-### S5 – Inspecter et retirer un pont
-
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
-
-- **[Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12)**
-  - Couper un petit morceau de tresse, ajouter du flux, garder la panne étamée et assez large, ne jamais tirer sur une tresse collée.
-  - Limites : Jusqu'à 425 °C et plus sur des cartes à réparer : commencer plus bas. L'étain au plomb ajouté est inutile pour un simple pont. Publicité de 9:14 à 11:34.
-  - Passage : [1:27–2:37](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) couper la tresse (transcription)
-  - Passage : [11:34–14:50](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=694s) flux et étamage de la panne (transcription)
-  - Passage : [19:17–19:35](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=1157s) tresse collée : ne pas tirer (transcription)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-05-31.
-- **[Désoudage de composants électroniques #7](https://www.youtube.com/watch?v=L_zFn8HLNys&t=369s) (Olivier Becker, FR, 9:44)**
-  - Dessoudage à la pompe puis à la tresse, panne posée à plat, en coupant la tresse déjà chargée.
-  - Limites : Traversant sur carte simple face, fer à 350 °C. Les joints fins de U1 demandent une tresse étroite et du flux.
-  - Passage : [6:09–8:40](https://www.youtube.com/watch?v=L_zFn8HLNys&t=369s) tresse à dessouder (transcription)
-  - Contrôlé : titre et chaîne, transcription, quelques images. Publiée : 2018-10-01.
 
 ### S6 – Chercher un court-circuit
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [contrôle à froid](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-rev-d-à-froid).
 
-**Attention :** carte hors tension, sans batterie ni USB.
+**Attention :** câble USB débranché.
 
 - **[Board Bring-Up Checklist: Power On a New PCB Without Frying It](https://www.youtube.com/watch?v=uUMINoNyQPQ&t=33s) (LA New Product Development Team, EN, 1:41)**
   - Inspecter, mesurer chaque ligne vers la masse, alimenter à courant limité, puis essayer un bloc à la fois et tout noter.
@@ -141,49 +59,31 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardwar
 
 ### S7 – Première mise sous tension
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [3,3 V de la carte](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d).
 
-**Attention :** 3,7 V et 50 mA sur J2, USB débranché.
+**Attention :** regarder d'abord le mesureur USB. Plus de 0,5 A, odeur ou pièce chaude : débrancher aussitôt.
 
 - **[Safe Circuit Board Power-Up: Troubleshoot like a Pro](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) (Altium Academy, EN, 9:38)**
   - Résistance de chaque ligne vers la masse (quelques centaines d'ohms ou moins : suspect), branchement sortie coupée, départ à 50-100 mA, puis vérification des tensions.
-  - Limites : Caméra thermique facultative. Notre limite de 50 mA et l'ordre de nos étapes priment.
+  - Limites : Caméra thermique facultative. L'ordre de nos étapes prime : la carte s'alimente par l'USB, avec un mesureur, sans alimentation de labo.
   - Passage : [0:43–3:28](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=43s) mesurer les résistances (chapitres automatiques de YouTube)
   - Passage : [3:28–5:58](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=208s) première alimentation (chapitres automatiques de YouTube)
   - Passage : [7:43](https://www.youtube.com/watch?v=M1B4t4Ukrwk&t=463s) vérifier les tensions (chapitres automatiques de YouTube)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2023-03-29.
 - **[Cyrob : Utilisation basique des alimentations de labo](https://www.youtube.com/watch?v=IluZezVE9g0&t=183s) (Philippe Demerliac, FR, 10:46)**
   - Réglage de la tension et de la limite de courant, juste au-dessus de la consommation attendue.
-  - Limites : Le court-circuit qui sert au réglage se fait **aux bornes de l'alimentation, jamais sur la carte**. L'auteur laisse souvent 1 A et reconnaît que ce n'est pas la bonne pratique ; pour nous, 50 mA.
+  - Limites : Le court-circuit qui sert au réglage se fait **aux bornes de l'alimentation, jamais sur la carte**. L'auteur laisse souvent 1 A et reconnaît que ce n'est pas la bonne pratique. Facultatif : la carte suivie s'alimente par l'USB.
   - Passage : [3:03–4:16](https://www.youtube.com/watch?v=IluZezVE9g0&t=183s) régler la limite (transcription)
   - Passage : [4:44–6:31](https://www.youtube.com/watch?v=IluZezVE9g0&t=284s) choisir sa valeur (transcription)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2018-03-10.
 
 À lire : [Altium : première mise sous tension (article de la vidéo)](https://resources.altium.com/p/expert-tips-safely-powering-your-new-pcb-first-time).
 
-### S8 – Batterie LiPo et polarité
-
-Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
-
-**Attention :** mesurer la polarité au multimètre avant de brancher. Cellule avec circuit de protection.
-
-- **[Reversing the Polarity on LiPo Battery JST Connectors](https://www.youtube.com/watch?v=hyN3iTemDf4&t=14s) (PTSolns, EN, 6:07)**
-  - Les deux sens de câblage des fiches JST-PH 2 mm existent selon les vendeurs ; inverser les contacts sans abîmer le verrou.
-  - Limites : Ne remplace pas la mesure au multimètre. **La vidéo sort les deux contacts avant de les remettre : isoler le premier au ruban**, sinon ils peuvent mettre la batterie en court-circuit. Une ou deux fois au maximum par fiche.
-  - Passage : [0:14–1:17](https://www.youtube.com/watch?v=hyN3iTemDf4&t=14s) les deux conventions (transcription)
-  - Passage : [1:17–5:45](https://www.youtube.com/watch?v=hyN3iTemDf4&t=77s) inverser les contacts (transcription)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2025-10-21.
-- **[DIY LiPo Charge/Protect/5V Boost Circuit](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) (GreatScott!, EN, 11:31)**
-  - Rôle du chargeur (TP4056) et de la protection contre la décharge et le court-circuit (DW01).
-  - Limites : **Ne pas reproduire** : charge à 580 mA, sortie 5 V, première version ratée. Notre carte a son chargeur, et la batterie doit avoir sa propre protection. Vidéo parrainée par JLCPCB.
-  - Passage : [2:46–4:30](https://www.youtube.com/watch?v=Fj0XuYiE7HU&t=166s) charge et protection (chapitres automatiques de YouTube)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2017-09-10.
-
 ## Commande des cartes
 
 ### C1 – Commander l'assemblage chez JLCPCB
 
-Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb).
+Couverture : **couverte**. Dans le projet : [fabrication](../../hardware/usb/README.md#fabrication).
 
 **Attention :** envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos.
 
@@ -202,7 +102,7 @@ Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../.
 
 ### C2 – Commander l'assemblage chez Seeed Fusion
 
-Couverture : **partielle**. Dans le projet : [assemblage partiel par Seeed Fusion](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion).
+Couverture : **partielle**. Dans le projet : [fabrication](../../hardware/usb/README.md#fabrication).
 
 **Attention :** utiliser le CPL Seeed, jamais celui de JLCPCB.
 
@@ -313,7 +213,7 @@ Couverture : **couverte**. Dans le projet : [observer la trame](../../hardware/d
 
 ### B1 – Concevoir le boîtier
 
-Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/archive-batterie/docs/G-boitier.md).
+Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/usb/boitier/README.md).
 
 - **[Simple Electronic Enclosure in FreeCAD](https://www.youtube.com/watch?v=A5-FEQfUw44) (CAD CAM Lessons, EN, 13:01)**
   - Boîtier en deux parties dans FreeCAD : volume creusé, plots, puis feuillure pour emboîter le couvercle.
@@ -329,9 +229,9 @@ Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/archive-ba
   - Passage : [13:05–19:30](https://www.youtube.com/watch?v=7ax-VmkeHrE&t=785s) couvercle et vis (transcription)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2024-11-09.
 
-### B2 – Imprimer en PETG ou ASA
+### B2 – Imprimer en PETG
 
-Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/archive-batterie/docs/G-boitier.md#usage).
+Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/usb/boitier/README.md#imprimer-et-monter).
 
 - **[3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=514s) (ModBot, EN, 16:36)**
   - PETG à 240-245 °C, plateau vers 70 °C, ventilation à 50 % ; sécher la bobine à 65 °C pendant 2 h ou plus.
@@ -340,12 +240,6 @@ Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/archive-ba
   - Passage : [9:51–11:07](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=591s) séchage (transcription)
   - Passage : [11:08](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=668s) réglages du trancheur (chapitres automatiques de YouTube)
   - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2022-01-29.
-- **[Pourquoi et comment imprimer de l'ASA ?](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=602s) (Polyfab3D, FR, 26:33)**
-  - Propriétés de l'ASA, préchauffage, colle, radeau et ventilation coupée pour limiter le décollement des pièces.
-  - Limites : Imprimante fermée et pièce aérée : le styrène sent et a une toxicité. Sa grande pièce s'est décollée avec le plateau. Pour un boîtier en intérieur, le PETG est plus simple. Chaîne d'un vendeur de filament.
-  - Passage : [10:02–11:30](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=602s) préchauffage et colle (transcription)
-  - Passage : [17:30–20:30](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=1050s) radeau, ventilation et plateau (transcription)
-  - Contrôlé : titre et chaîne, chapitres, transcription, quelques images. Publiée : 2024-09-20.
 
 ## Mesures
 
@@ -386,7 +280,7 @@ Couverture : **couverte**. Dans le projet : [première carte Rev D](../../hardwa
 
 ### A1 – Étalonner le NanoVNA et mesurer le S11
 
-Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage).
+Couverture : **couverte**. Dans le projet : [mesures radio](../../hardware/docs/F-mesures-prototype.md#radio-43392-mhz).
 
 - **[Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I&t=22s) (S. P., FR, 3:54)**
   - Plage de fréquence, étalonnage ouvert, court-circuit et charge, sauvegarde, puis contrôle des trois points sur l'abaque de Smith.
@@ -405,7 +299,7 @@ Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardwa
 
 ### A2 – Accorder l'antenne
 
-Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage).
+Couverture : **couverte**. Dans le projet : [mesures radio](../../hardware/docs/F-mesures-prototype.md#radio-43392-mhz).
 
 **Attention :** couper le brin est irréversible : garder une carte intacte.
 
@@ -458,6 +352,7 @@ Couverture : **partielle**. Dans le projet : [observer la trame](../../hardware/
 
 | Vidéo | Raison | Remplacée par |
 |---|---|---|
+| [Pourquoi et comment imprimer de l'ASA ?](https://www.youtube.com/watch?v=HpgkXJZ2MtI&t=602s) (Polyfab3D, FR, 26:33) | Le boîtier s'imprime en PETG : l'ASA manque de marge aux pattes. | — |
 | [Comment souder (pour l'électronique) quand on débute ? TUTO](https://www.youtube.com/watch?v=V_HkMbssIGE) (Tom's Basement, FR, 9:32) | Montre la soudure posée d'abord sur la panne, puis portée sur la pièce : deux autres vidéos du guide expliquent que cela brûle le flux et donne des joints froids. L'auteur précise qu'il n'est pas un professionnel. Son flux (Griffon S39) n'est pas établi comme adapté à l'électronique. | [How to Solder Through-Hole Components - Another Teaching Moment \| DigiKey Electronics](https://www.youtube.com/watch?v=DJH7VLGJ4fs&t=62s) (DigiKey, EN, 3:47) |
 | [Tutorial: KiCAD export to JLCPCB PCB manufacturing and SMT assembly](https://www.youtube.com/watch?v=v9FglN80EMM) (Neumi, EN, 15:48) | De 2023 : la remplaçante montre des écrans de 2025, les pièces non montées et la rotation de U1. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |
 | [Save Money on PCB Assembly: KiCad Tips for JLC PCB](https://www.youtube.com/watch?v=OnsE6SVHsNc) (Playduino, EN, ~14 min) | Contenu non confirmé : images limitées au présentateur, chapitres non lus. | [Designing a PCB in KiCad for JLCPCB Assembly](https://www.youtube.com/watch?v=0RzE770XXYA&t=1441s) (Signal Drift, EN, 31:41) |

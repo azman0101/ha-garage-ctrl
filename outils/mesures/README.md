@@ -96,7 +96,7 @@ Anormal : débrancher l'USB, ne pas relier l'émetteur.
 
 ## 3 – Courts-circuits de la carte Rev D, à froid
 
-Dès la réception des cartes, avant tout branchement. Points pris dans le [schéma](../../hardware/usb/README.md). **La carte n'est pas encore routée** : revoir cette liste avec le plan définitif avant de commencer.
+Dès la réception des cartes, avant tout branchement. Repérer les pièces sur le [plan de pose](../../hardware/usb/docs/implantation.pdf).
 
 Cordon rouge : borne tension et résistance. Fonction : **résistance, gamme automatique**. Toucher d'abord les pointes entre elles : moins de 1 Ω. Sinon, les cordons ou la fonction sont en cause.
 

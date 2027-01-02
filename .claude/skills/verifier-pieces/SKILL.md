@@ -31,9 +31,9 @@ Code de retour 1 : au moins une ligne `BLOQUANT` (rupture, référence absente o
 
 - **Radio et antenne (U5, Y1, L1 à L3, C10 à C16)** : mêmes valeur, tolérance et diélectrique, et une bobine de facteur Q et de fréquence de résonance équivalents. Une valeur voisine désaccorde l'antenne. Sinon, ne pas remplacer.
 - **Résistances et condensateurs courants** : même valeur, même boîtier 0805, tension au moins égale ; à choix égal, préférer `basic`.
-- **U2, U3, U4, Q1 à Q3, D1, D2, J1** : brochage identique. Un nouveau code LCSC oblige aussi à revoir sa rotation, dans `JLC` de `circuit.py`.
+- **U3, U4, Q3, D2, D3, F1, J1** : brochage identique. Un nouveau code LCSC oblige aussi à revoir sa rotation, dans `JLC` de `circuit.py`.
 
-Ne rien modifier sans accord. Une fois d'accord, changer `circuit.py` puis relancer les commandes de `hardware/usb/README.md`, section « Régénérer » ; la BOM est générée. Ne pas importer de symbole ou d'empreinte du catalogue : celles du projet sont agrandies pour la soudure à la main.
+Ne rien modifier sans accord. Une fois d'accord, changer `circuit.py` puis relancer les commandes de `hardware/usb/README.md`, section « Régénérer » ; la BOM est générée. Ne pas importer de symbole ou d'empreinte du catalogue : le tracé de la carte est calé sur celles du projet.
 
 ## Répondre
 

@@ -112,7 +112,7 @@ Méthode : calcul du champ en 3D (FDTD), avec le tracé de l'antenne tiré du mo
 **Limites :**
 
 - **Simulé, pas mesuré.** Le circuit interne du module n'est pas publié : il est supposé réglé pour le placement conseillé. Les écarts entre placements sont plus sûrs que les valeurs seules.
-- Le boîtier laisse 5,5 mm autour de l'antenne, pour 15 mm conseillés. Le calcul donne une perte faible, à confirmer par les [mesures](../docs/F-mesures-prototype.md).
+- Le boîtier laisse 5 mm au moins autour de l'antenne, pour 15 mm conseillés. Le calcul donne une perte faible, à confirmer par les [mesures](../docs/F-mesures-prototype.md).
 - L'antenne 433 MHz, la main et les meubles ne sont pas dans le modèle. Un mur en béton armé ou une plaque de métal derrière la carte gênerait davantage.
 
 **Wi-Fi** : la carte et l'alimentation le permettent (E1, E2). Le firmware reste en Thread.

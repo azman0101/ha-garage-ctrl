@@ -26,13 +26,13 @@ La carte est dessinée, jamais fabriquée. Le jour venu, une seule est contrôl�
 
 <!-- videos:alimentation:fin -->
 
-## Réveil Thread : 1, 2 ou 3 s
+## Réveil Thread : 1 ou 2 s
 
 **Le réglage par défaut est « Immédiate »** : la carte écoute en permanence. Cet essai facultatif ne sert que si l'on veut espacer les écoutes pour soulager le réseau : il dit si des ordres sont alors refusés.
 
 **Seulement sur le kit ESP32-C6, FS1000A débranché.**
 
-1. Faire tout l'essai à 1 s, puis à 2 s, avec le réglage « Réactivité ». Pour 3 s, ajouter en local `"Essai (3 s)"` à la fin des options de `reactivite.yaml`. Garder la limite de 5 s.
+1. Faire tout l'essai à 1 s, puis à 2 s, avec le réglage « Réactivité ». Garder la limite de 5 s. Le firmware refuse un réveil plus lent : chaque ordre en attend deux, et 3 s dépasseraient cette limite.
 2. Ajouter ce script à Home Assistant, puis le lancer. Il envoie un ordre toutes les 10 à 13 s, au hasard pour tomber à tous les moments du cycle. Un refus est noté et l'essai continue, **sans renvoyer l'ordre**. Fermer le journal sans fil de la carte : ses messages changent les réveils. Script essayé sur PC seulement, avec le vrai Home Assistant et une carte simulée.
 
 ```yaml
@@ -75,9 +75,8 @@ La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'atte
 |---|---|---|---|---|---|---|
 | 1 s | | | | | | |
 | 2 s | | | | | | |
-| 3 s | | | | | | |
 
-**Au moindre refus à 2 s ou 3 s, revenir à « Immédiate ».** Aucun refus sur 60 laisse encore possible un taux d'environ 5 %.
+**Au moindre refus, revenir à « Immédiate ».** Aucun refus sur 60 laisse encore possible un taux d'environ 5 %.
 
 ## Radio 433,92 MHz
 

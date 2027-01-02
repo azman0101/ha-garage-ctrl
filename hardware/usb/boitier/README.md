@@ -14,7 +14,7 @@
 |---|---|
 | Quatre pattes longues dans le couvercle | Elles plient pour fermer. Deux encoches aux bouts du boîtier permettent de l'ouvrir avec une lame |
 | La carte est prise entre le fond et le couvercle | Des butées reprennent l'effort quand on branche le câble |
-| Paroi à 5 mm des antennes | Le plastique décale leur fréquence. Exception : deux appuis tiennent le bord gauche à 0,5 mm du cuivre 433 MHz |
+| Plastique à 5 mm au moins du cuivre des antennes | Le plastique décale leur fréquence. Exception : deux appuis tiennent le bord gauche à 0,5 mm du cuivre 433 MHz |
 | Languette BOOT, trou RESET de 2,2 mm | BOOT commande une porte et s'appuie au doigt ; RESET demande un trombone |
 | Paroi de 0,6 mm sur la LED | La lumière traverse un couvercle clair, sans trou |
 | Fentes sur les deux grands côtés | L'air circule, boîtier au mur comme sur une table |

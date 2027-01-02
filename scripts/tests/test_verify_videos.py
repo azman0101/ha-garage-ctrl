@@ -119,9 +119,15 @@ class Generation(unittest.TestCase):
             vv.rendre_sections(SOURCE, f, texte.replace(":fin -->", ":fini -->", 1))
 
     def test_toutes_les_videos_actives_dans_le_guide(self):
-        g = vv.rendre_guide(SOURCE)
+        g = vv.rendre_guide(SOURCE) + vv.rendre_guide_archive(SOURCE)
         for i, v in SOURCE["videos"].items():
             self.assertIn(i, g)
+
+    def test_ancienne_carte_hors_du_guide(self):
+        self.assertNotIn("archive-batterie", vv.rendre_guide(SOURCE))
+        self.d = copy.deepcopy(SOURCE)
+        self.d["priorities"] = [{"step": "S2", "label": "U1"}]
+        self.assertIn("priorité S2 : étape de l'ancienne carte", vv.valider(self.d))
 
     def test_horodatages(self):
         self.assertEqual([vv.horodatage(x) for x in (5, 65, 3767)], ["0:05", "1:05", "1:02:47"])

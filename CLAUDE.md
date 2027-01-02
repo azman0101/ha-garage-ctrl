@@ -48,7 +48,7 @@
 
 ## Vidéos
 
-- Source unique : `docs/training/videos.yaml`. Les sections entre balises `videos:` et `GUIDE_VIDEO.md` sont générés par `scripts/verify_videos.py`.
+- Source unique : `docs/training/videos.yaml`. Les sections entre balises `videos:` et les deux `GUIDE_VIDEO.md` sont générés par `scripts/verify_videos.py`.
 - Ne pas indiquer un niveau de preuve non obtenu. Inconnu = `null`.
 
 ## Site de présentation et film
