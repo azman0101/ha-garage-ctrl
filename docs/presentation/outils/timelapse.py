@@ -121,7 +121,7 @@ def antennes(u,t):
     for x in (a,b): d.line((x,y-12,x,y+12),fill=JAUNE,width=6)
     if q>=1: etiquette(d,(a+b)/2,y,'55 mm',32)
     return im
-ANT=(93.4,15.6,99.9,35.3); COIN=(65,25.5,72)   # le module et toute la decoupe, sans sortir de l'image (x < 101)
+ANT=(93.4,15.6,99.9,35.3); COIN=(65,25.5,72)   # le module, sans sortir de l'image (x < 101) ; coupe le haut et le bas de la carte : ne pas y montrer la decoupe
 def coin(f,a=1.,cadres=()):
     im,pt=rendu(f,COIN); module(im,pt,a); d=ImageDraw.Draw(im)
     for z in cadres: d.rounded_rectangle((*pt(*z[:2]),*pt(*z[2:])),8,outline=JAUNE,width=5)
@@ -140,8 +140,14 @@ def embarquee(*note):
 def perte(u,t):
     im,_=coin(R,1,(ANT,)); etiquette(ImageDraw.Draw(im),640,575,'carte pleine : 10 dB perdus',32,BLANC,ROUGE); return im
 def decoupe(u,t):
-    im=Image.blend(coin(R)[0],coin(N_)[0],doux((t-.5)/1.2))
-    if t>2: etiquette(ImageDraw.Draw(im),640,565,'carte découpée : 0 dB perdu',32,BLANC,OK)
+    """La camera recule d'abord : carte entiere, pour voir les deux pattes a leur vraie largeur."""
+    cam=glisse(COIN,LOIN,t/.9); a,pt=rendu(R,cam); im=Image.blend(a,rendu(N_,cam)[0],doux((t-1)/.9)); module(im,pt); d=ImageDraw.Draw(im)
+    if t>2:
+        for y0,y1 in ((0,10),(41,50)):   # pattes, d'apres le contour de gen_pcb.py
+            x,ya=pt(101.8,y0); yb=pt(0,y1)[1]; d.line((x,ya,x,yb),fill=ENCRE,width=4)
+            for y in (ya,yb): d.line((x-8,y,x+8,y),fill=ENCRE,width=4)
+            d.text((x+14,(ya+yb)/2),f'{y1-y0} mm',ENCRE,F(24,600),'lm')
+        etiquette(d,520,565,'carte découpée : 0 dB perdu',32,BLANC,OK)
     return im
 def profil(u,t):
     """Coupe de cote, a l'echelle : carte de 1,6 mm arretee a x = 93,6 mm, module de 0,86 mm, blindage jusqu'a 3,16 mm, antenne sur les 6 derniers mm."""

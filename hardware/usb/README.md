@@ -80,7 +80,7 @@ Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La p
 | Régulateur au centre, loin du quartz | La grande zone de cuivre libre évacue la chaleur |
 | J4 en bas | Accès au fer à souder, en secours seulement |
 
-Vis en **nylon** à droite, près de l'antenne Thread.
+De chaque côté de la découpe reste une patte de 10 mm en haut et de 9 mm en bas, avec un trou M2,5. **Le boîtier tient la carte sans vis** : les quatre trous servent au gabarit d'essai, ou à fixer la carte sans boîtier. Dans ce cas, vis en **nylon** à droite, près de l'antenne Thread.
 
 Pistes :
 

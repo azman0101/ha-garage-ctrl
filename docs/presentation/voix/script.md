@@ -119,7 +119,7 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 
 **À l'écran**
 - La Rev D tracée et son antenne 433 MHz. Puis le module ESP32-C6, dessiné à l'échelle sur le rendu, avec le vrai tracé de son antenne : sans lui, la découpe ressemble à une antenne retirée.
-- La vraie version découpée, avec le même cadrage ; une coupe de profil, antenne au-dessus du vide ; puis les règles contrôlées.
+- La caméra recule, puis la vraie version découpée : carte entière, avec la largeur des deux pattes qui restent ; une coupe de profil, antenne au-dessus du vide ; puis les règles contrôlées.
 
 **Intention** : le rebondissement. D'abord la différence entre les deux antennes, nette : « non ». Surprise sincère sur « notre carte », puis une solution toute simple. Garder « dans le calcul » bien audible, et rassurer sur « reste bien en place ».
 
