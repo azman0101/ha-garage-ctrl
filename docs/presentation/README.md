@@ -16,7 +16,7 @@
 
 ```bash
 outils/construire.sh          # la page seule : quelques secondes (demande Pillow)
-outils/construire.sh tout     # rendus, voix, film et page : environ 5 min
+outils/construire.sh tout     # rendus, voix, film et page : environ 12 min
 node outils/verifier.js       # contrôle dans Chromium, à 390 et 1440 px (demande Playwright)
 ```
 

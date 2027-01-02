@@ -2,5 +2,6 @@
  {"word": "3,24", "say": "trois virgule vingt-quatre"},
  {"word": "3,3", "say": "trois virgule trois"},
  {"word": "3,0", "say": "trois"},
- {"word": "7,1", "say": "sept virgule un"}
+ {"word": "7,1", "say": "sept virgule un"},
+ {"word": "16,6", "say": "seize virgule six"}
 ]

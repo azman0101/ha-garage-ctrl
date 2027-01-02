@@ -244,6 +244,41 @@
   ]
  },
  {
+  "scene": "boitier",
+  "duree": 27.49,
+  "gain": -1.6,
+  "phrases": [
+   [
+    0,
+    "Il reste à protéger la carte."
+   ],
+   [
+    2.15,
+    "L'ancien boîtier logeait la batterie dessous : il mesurait 28 millimètres d'épaisseur."
+   ],
+   [
+    6.95,
+    "Sans elle, le nouveau descend à 16,6 millimètres."
+   ],
+   [
+    10.77,
+    "La carte se pose au fond, puis le couvercle se ferme en quatre clics, sans une seule vis."
+   ],
+   [
+    15.57,
+    "Les parois gardent leurs distances avec les deux antennes, car le plastique décale leur fréquence."
+   ],
+   [
+    20.49,
+    "Un calcul vérifie que chaque pièce supporte au moins deux fois l'effort prévu."
+   ],
+   [
+    24.46,
+    "Mais ce boîtier, lui non plus, n'existe pas encore."
+   ]
+  ]
+ },
+ {
   "scene": "essais",
   "duree": 19.35,
   "gain": -1.0,

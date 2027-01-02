@@ -15,7 +15,7 @@ Pour débuter : [présentation du projet en cinq niveaux](docs/presentation/READ
 1. [ ] [Cinq essais sur un kit ESP32-C6](docs/essais/README.md), jusqu'à ce que les deux portes répondent ([achats](docs/achats/README.md), [mesures détaillées](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))
 2. [ ] [Carte Rev D](hardware/usb/README.md) commandée : **seulement après ces essais**
 3. [ ] Première carte contrôlée au [multimètre](outils/mesures/README.md), puis firmware validé
-4. [ ] Boîtier dessiné pour la Rev D, et imprimé
+4. [ ] [Boîtier de la Rev D](hardware/usb/boitier/README.md) imprimé
 5. [ ] Antenne accordée dans son boîtier, et portée mesurée
 
 ## Vidéos
@@ -26,7 +26,7 @@ Une sélection par étape, pour débuter : [guide vidéo](docs/training/GUIDE_VI
 
 **[Liste d'achats](docs/achats/README.md)** : trois paniers avec prix, pour la Rev D et ses [cinq essais](docs/essais/README.md) ([à imprimer](docs/essais/carnet.pdf)). Le multimètre se relie au Mac : [mesurer avec Claude](outils/mesures/README.md).
 
-Le deuxième panier attend la réussite des essais et le boîtier.
+Le deuxième panier attend la réussite des essais.
 
 ## Ancienne carte
 

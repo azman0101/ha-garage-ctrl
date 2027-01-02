@@ -7,7 +7,7 @@ Pour la **passerelle alimentée par USB**, avec un ESP32-C6 posé en usine. Poin
 | Panier | Quand | Total vérifié | Reste à chiffrer |
 |---|---|---|---|
 | [1. Maintenant](#panier-1--maintenant) | Kit ESP32-C6, essais 1 à 5 | **237,85 €**, port compris | Rien |
-| [2. À la commande des cartes](#panier-2--à-la-commande-des-cartes) | Contrôler la première carte, la mettre en boîte | **68,40 €**, port compris, **provisoire** | Visserie du boîtier |
+| [2. À la commande des cartes](#panier-2--à-la-commande-des-cartes) | Contrôler la première carte, la mettre en boîte | **68,40 €**, port compris, **provisoire** | Vis murales, si besoin |
 | [3. Facultatif, ou à emprunter](#panier-3--facultatif-ou-à-emprunter) | Matériel cher, peu utilisé | **85,40 €** si tout est acheté, sans le port | NanoVNA |
 
 La carte arrive **déjà soudée**. Il ne reste à souder que l'antenne du montage d'essai : un seul fil, pas de petite pièce. Seuls deux secours, si l'antenne imprimée ou l'USB déçoivent, demanderaient une autre soudure ([panier 3](#panier-3--facultatif-ou-à-emprunter)).
@@ -65,7 +65,7 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ## Panier 2 : à la commande des cartes
 
-**Ne rien commander ici pour l'instant.** La [Rev D](../../hardware/usb/README.md) est dessinée, mais pas son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
+**Ne rien commander ici pour l'instant.** La [Rev D](../../hardware/usb/README.md) et son [boîtier](../../hardware/usb/boitier/README.md) sont dessinés, mais rien n'est essayé : attendre la réussite des essais 1 à 5.
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 | [Adaptateur USB-A vers USB-C](https://www.gotronic.fr/art-adaptateur-usb-a-vers-usb-type-c-39890.htm) | Relie l'AT34, en USB-A, au câble USB-C du panier 1 | Un câble USB-A vers USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d) | 1 | 4,30 | 4,30 |
 | **Boîtier** | | | | | | |
 | [PETG bleu ciel](https://www.gotronic.fr/art-bobine-de-fil-petg-1-75-mm-petg175b-39212.htm), 750 g | Couvercle clair, sans carbone ni métal. Inutile si tu fais imprimer les pièces | Gris, 1 kg, 29,90 € | Imprimer le boîtier | 1 | 24,40 | 24,40 |
-| Vis et écrous en **nylon** | Pas de métal près des antennes. Taille et nombre fixés avec le nouveau boîtier | Assortiment nylon | Fermer le boîtier | 1 | à vérifier | |
+| Deux vis murales de 4 mm, **seulement pour le mur** | Le boîtier se ferme sans vis. Tête de 8 mm au plus et de 3 mm de haut | Le poser sur une table | Fixer le boîtier | 1 | à vérifier | |
 | **Port** | | | | | | |
 | GoTronic | Point relais, sous 120 € d'achats | | | 1 | 5,90 | 5,90 |
 

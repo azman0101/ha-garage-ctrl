@@ -11,7 +11,7 @@ Une batterie promettait la liberté et imposait tout le reste ; la retirer donne
 | Promesse | `titre`, `batterie`, `historique` | Cette carte est prête. Pourquoi l'abandonner ? |
 | Bascule | `bascule` | Qu'est-ce que l'USB change ? |
 | Conséquences | `cerveau` | Un module plus gourmand : est-ce que ça tient ? |
-| Preuves | `simulations`, `dessin`, `antenne`, `essais` | Et dans la réalité ? |
+| Preuves | `simulations`, `dessin`, `antenne`, `boitier`, `essais` | Et dans la réalité ? |
 | Suite | `fin` | Aucune : on sait ce qu'il reste à faire. |
 
 ## Direction générale
@@ -124,7 +124,20 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 
 **À écouter** : Thread, Wi-Fi.
 
-## Scène 9 : `essais`
+## Scène 9 : `boitier`
+
+**Voix off**
+> Il reste à protéger la carte. L'ancien boîtier logeait la batterie dessous : il mesurait 28 millimètres d'épaisseur. Sans elle, le nouveau descend à 16,6 millimètres. La carte se pose au fond, puis le couvercle se ferme en quatre clics, sans une seule vis. Les parois gardent leurs distances avec les deux antennes, car le plastique décale leur fréquence. Un calcul vérifie que chaque pièce supporte au moins deux fois l'effort prévu. Mais ce boîtier, lui non plus, n'existe pas encore.
+
+**À l'écran**
+- L'image de synthèse du boîtier, puis les deux épaisseurs à la même échelle.
+- La fermeture, animée à partir des vrais fichiers 3D ; la distance aux antennes ; les marges calculées.
+
+**Intention** : une récompense. La batterie est partie, et l'objet devient plus simple : laisser le plaisir s'entendre sur « 16,6 millimètres ». Redevenir sobre sur la dernière phrase.
+
+**À écouter** : 28 millimètres, 16,6 millimètres.
+
+## Scène 10 : `essais`
 
 **Voix off**
 > Le programme, lui, est déjà essayé sur un ordinateur, avec un vrai Home Assistant. On simule 147 coupures pendant l'enregistrement des réglages : on retrouve l'ancienne version ou la nouvelle, jamais un mélange. Et un ordre vieux de plus de cinq secondes est refusé : aucune porte ne doit s'ouvrir en retard.
@@ -136,7 +149,7 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 
 **À écouter** : Home Assistant, 147.
 
-## Scène 10 : `fin`
+## Scène 11 : `fin`
 
 **Voix off**
 > Reste le plus important : la réalité. Aucune carte n'est fabriquée, et rien n'est encore mesuré. Un kit ESP32-C6 devra d'abord réussir cinq essais, jusqu'à ouvrir les deux portes. Ensuite seulement, on commandera la révision D.

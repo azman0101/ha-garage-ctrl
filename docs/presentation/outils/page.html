@@ -134,7 +134,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <p class="intro">Toute l'histoire en @@DUREE@@. @@SON@@</p>
 <div class="tl"><video id="film" controls preload="metadata" playsinline poster="media/timelapse.webp" width="1280" height="720" src="media/timelapse.mp4" aria-describedby="resume"></video>
 <div class="rang" id="reperes">@@REPERES@@</div></div>@@TRANSCRIPTION@@
-<div class="duo" style="margin-top:34px"><div><h3>Ce qui est vrai, ce qui est rejoué</h3><p id="resume">Le film rejoue d'abord la pose des pièces et le tracé des pistes de l'ancienne carte, la B.1, dans un ordre choisi pour la vidéo. Les images datées sont les vrais états du projet. Les courbes viennent du simulateur, et les frises sont des illustrations : une étiquette en haut à gauche dit toujours ce que tu regardes.</p></div>
+<div class="duo" style="margin-top:34px"><div><h3>Ce qui est vrai, ce qui est rejoué</h3><p id="resume">Le film rejoue d'abord la pose des pièces et le tracé des pistes de l'ancienne carte, la B.1, dans un ordre choisi pour la vidéo. Les images datées sont les vrais états du projet. Les courbes viennent du simulateur, le boîtier est une image de synthèse et les frises sont des illustrations : une étiquette en haut à gauche dit toujours ce que tu regardes.</p></div>
 <div><h3>Les révisions</h3><table class="st"><thead><tr><th>Révision</th><th>Enregistrée le</th><th>Ce qu'elle est devenue</th></tr></thead><tbody>
 <tr><td data-l="Révision"><b>A</b></td><td data-l="Enregistrée le">{{git:c3dbd83}}</td><td data-l="Suite">Remplacée par la B : l'emplacement du quartz était trop grand.</td></tr>
 <tr><td data-l="Révision"><b>B</b></td><td data-l="Enregistrée le">{{git:ebeda90}}</td><td data-l="Suite">Remplacée par la B.1 : trois trous étaient trop serrés.</td></tr>
@@ -148,6 +148,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <tr><td data-l="Question">Le régulateur chauffe-t-il trop, enfermé à 50 °C ?</td><td data-l="Réponse">{{72 °C|cal|U#exigences}}, pour {{125 °C|con|U#exigences}} au plus</td><td data-l="Ne prouve pas">La température réelle dans le boîtier</td></tr>
 <tr><td data-l="Question">Les antennes sont-elles assez séparées ?</td><td data-l="Réponse">{{55 mm|con|U#placement-et-pistes}} entre elles, et aucune piste devant celle de Thread</td><td data-l="Ne prouve pas">La portée : elle se mesure sur place</td></tr>
 <tr><td data-l="Question">La carte gêne-t-elle l'antenne Thread et Wi-Fi ?</td><td data-l="Réponse">Pleine, oui : {{10,3 dB|sim|U#antenne-thread-et-wi-fi}} de perte. Découpée tout autour : {{0,0 dB|sim|U#antenne-thread-et-wi-fi}}, et {{0,4 dB|sim|U#antenne-thread-et-wi-fi}} dans le boîtier</td><td data-l="Ne prouve pas">Le résultat réel : le circuit interne du module n'est pas publié</td></tr>
+<tr><td data-l="Question">Le boîtier clipsé est-il assez solide ?</td><td data-l="Réponse">Marge de {{× 2,4|cal|B#contrôles}} sur les pattes, pour {{2|con|B#contrôles}} demandée</td><td data-l="Ne prouve pas">La tenue d'une vraie impression : rien n'est imprimé</td></tr>
 <tr><td data-l="Question">Le message pour la porte est-il bien formé ?</td><td data-l="Réponse">{{Oui|pc|FU#vérifier-sur-pc|trames relues par rtl_433}}, un logiciel indépendant le relit</td><td data-l="Ne prouve pas">Que le moteur l'accepte</td></tr></tbody></table>
 <form class="quiz" data-q="3"></form></section>
 
@@ -180,7 +181,7 @@ details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;alig
 <div><h3>3. Contrôler à froid</h3><p>Câble débranché, chercher un [[court-circuit]] au [[multimètre]] : {{50 Ω ou plus|con|M#3--courts-circuits-de-la-carte-rev-d-à-froid}} entre les alimentations et la masse. Sinon, ne rien brancher.</p></div>
 <div><h3>4. Brancher</h3><p>Un mesureur USB montre le courant. Plus de {{0,5 A|con|M#4--33-v-de-la-carte-rev-d}}, une odeur ou une pièce chaude : débrancher aussitôt. Puis vérifier {{3,3 V|att|M#4--33-v-de-la-carte-rev-d}}.</p></div>
 <div><h3>5. Essayer sur place</h3><p>Chaque porte doit répondre {{20/20|att|F#radio-43392-mhz}} depuis l'emplacement prévu, zone libre et surveillée.</p></div>
-<div><h3>6. Habiller</h3><p>Le boîtier sera dessiné pour la Rev D, en plastique <b>sans carbone ni métal</b> : ils bloqueraient les ondes. L'antenne se règle ensuite, carte dans son boîtier.</p></div></div>
+<div><h3>6. Habiller</h3><p>Le boîtier est dessiné : deux pièces clipsées, sans vis, {{16,6 mm|con|B#boîtier-de-la-rev-d}} d'épaisseur au lieu de {{28 mm|con|B#boîtier-de-la-rev-d}} avec la batterie. Il reste à l'imprimer, en plastique <b>sans carbone ni métal</b> : ils bloqueraient les ondes. L'antenne se règle ensuite, carte dans son boîtier. <a href="@/hardware/usb/boitier/README.md">Ses choix</a>.</p></div></div>
 <div class="duo" style="margin-top:34px">{{photo:carte-recue}}{{photo:premiere-tension}}</div>
 <form class="quiz" data-q="5"></form></section>
 

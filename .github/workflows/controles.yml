@@ -50,7 +50,7 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/(docs/|usb/(README\.md$|docs/))|outils/mesures/README\.md$|firmware/gateway/README\.md$|docs/essais/5-portes\.md$)'      # SRC de construire_page.py
+          dossier presentation '(docs/presentation/|hardware/(docs/|usb/(README\.md$|docs/|boitier/README\.md$))|outils/mesures/README\.md$|firmware/gateway/README\.md$|docs/essais/5-portes\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
           dossier simulations 'hardware/archive-batterie/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'

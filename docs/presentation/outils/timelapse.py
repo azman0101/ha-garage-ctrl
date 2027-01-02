@@ -234,6 +234,48 @@ def age(u,t):
     im,d=toile(); X=lambda s:160+s*120; y=330; d.rounded_rectangle((X(0),y-45,X(8),y+45),10,fill=(240,208,204)); d.rounded_rectangle((X(0),y-45,X(5),y+45),10,fill=OK); d.text((X(2.5),y),'accepté',BLANC,F(30,600),'mm'); d.text((X(6.5),y),'refusé',ROUGE,F(30,600),'mm')
     for s in range(0,9): d.text((X(s),y+75),f'{s} s',DOUX,F(22),'mm')
     s=7*doux((t-.3)/2.4); d.polygon([(X(s)-16,y-85),(X(s)+16,y-85),(X(s),y-52)],fill=ENCRE); d.text((X(s),y-110),'âge de l’ordre',ENCRE,F(26,600),'mm'); return im
+def photo3d(f,note=None):
+    def vue(u,t):
+        im,d=toile(); a=Image.open(f'{T}/boitier/{f}.jpg'); h=round(a.width*CADRE[3]/CADRE[2]); y=(a.height-h)//2; im.paste(a.crop((0,y,a.width,y+h)).resize(CADRE[2:],Image.LANCZOS),CADRE[:2])
+        if note and t>.5: etiquette(d,640,565,note,30,BLANC,ROUGE)
+        return im
+    return vue
+def ferme(u,t):
+    im=vide(); im.paste(Image.open(f'{T}/boitier/f{min(36,int(36*max(0,u-.04)/.8)):02}.jpg'),CADRE[:2]); return im
+def epaisseurs(neuf):
+    """Coupes simplifiees des deux boitiers, a la meme echelle. Cotes de hardware/archive-batterie/boitier/boitier.py et hardware/usb/boitier/boitier.py ; z = 0 sous la carte."""
+    def boite(d,x0,bas,z0,z1,lx,marge,mur,coul,bat):
+        k=3.9; X=lambda x:x0+(x+marge+mur)*k; Y=lambda z:bas-(z-z0)*k
+        d.rounded_rectangle((X(-marge-mur),Y(z1),X(lx+marge+mur),Y(z0)),10,fill=coul); d.rectangle((X(-marge),Y(z1-2),X(lx+marge),Y(z0+2)),fill=FOND)
+        if bat: d.rectangle((X(50),Y(-7.9),X(85),Y(-14.4)),fill=CUIVRE); d.text((X(67.5),Y(-11.2)),'batterie',ENCRE,F(20,600),'mm')
+        d.rectangle((X(0),Y(1.6),X(lx),Y(0)),fill=VERT); d.rectangle((X(74),Y(4.8),X(99),Y(1.6)),fill=GRIS)
+        return X(-marge-mur),X(lx+marge+mur),Y(z1),Y(z0)
+    def vue(u,t):
+        im,d=toile()
+        for i,(x0,c) in enumerate(((150,(140,-16.4,11.6,100,5,2,DOUX,True)),(690,(0,-7,9.6,100,5.5,2,OK,False)))):
+            if i and not neuf: break
+            if i and t<.5: break
+            a,b,h,bas=boite(d,x0,400,*c[1:]); s='28 mm' if not i else '16,6 mm'; d.line((a-24,h,a-24,bas),fill=ENCRE,width=5)
+            for y in (h,bas): d.line((a-34,y,a-14,y),fill=ENCRE,width=5)
+            etiquette(d,(a+b)/2,bas+56,s,36,BLANC if i else ENCRE,OK if i else GRIS); d.text(((a+b)/2,250),('Avec batterie','Sans batterie')[i],ENCRE,F(28,600),'mm')
+        return im
+    return vue
+def distances(u,t):
+    im,pt=rendu(N_,(50,25,102),(),(252,158,776,388)); d=ImageDraw.Draw(im); q=doux(t/.9); f=vide(); e=ImageDraw.Draw(f)
+    for m,c,w in ((5.5,DOUX,4),(7.5,DOUX,4)): a,b=pt(-m,-m),pt(100+m,50+m); e.rounded_rectangle((*a,*b),22,outline=c,width=w)
+    im.alpha_composite(f); z=[pt(*p) for p in ((.3,.6),(37.9,49.4),(93.4,15.6),(99.7,35.2))]
+    if t>1:
+        for a,b in ((z[0],z[1]),(z[2],z[3])): d.rounded_rectangle((*a,*b),6,outline=JAUNE,width=5)
+    if t>1.8:
+        for (a,b),x in (((pt(-5.5,25),pt(.3,25)),0),((pt(99.7,25),pt(105.5,25)),1)): d.line((*a,*b),fill=ROUGE,width=7)
+        y=pt(0,25)[1]; etiquette(d,pt(3,0)[0],y,'paroi à 5 mm',26,BLANC,ROUGE,'lm'); etiquette(d,pt(97,0)[0],y,'et ici aussi',26,BLANC,ROUGE,'rm')
+    return im
+def marges(u,t):
+    im,d=toile(); X=lambda v:470+v*78; L=(('Pattes, à la fermeture',2.4),('Une seule vis murale',2.5),('Appui fort sur le couvercle',3.0),('Branchement du câble',7.5))
+    for i,(n,v) in enumerate(L):
+        y=150+i*84; q=doux((t-.25*i)/.9); d.text((450,y),n,ENCRE,F(26,500),'rm'); d.rounded_rectangle((X(0),y-26,X(0)+max(8,v*78*q),y+26),4,fill=OK)
+        if q>=1: d.text((X(v)+14,y),f'× {v:.1f}'.replace('.',','),ENCRE,F(26,600),'lm')
+    d.line((X(2),104,X(2),446),fill=ROUGE,width=5); d.text((X(2),478),'demandé : × 2',ROUGE,F(26,600),'mm'); return im
 def plein(t,s,carte_=False):
     def vue(u,dt):
         im=Image.new('RGBA',(W,H),VERT); d=ImageDraw.Draw(im); y=110 if carte_ else 260
@@ -244,7 +286,7 @@ def plein(t,s,carte_=False):
     return vue
 
 # ---- le recit : pour chaque scene de voix/script.md, son repere et une vue par phrase (etiquette, couleur, date, titre, sous-titre, vue)
-REC=('RECONSTITUTION DE LA B.1',BRUN,''); GIT=lambda h:('VRAI ÉTAT DU PROJET',VERT,date(h)); SCH=('VRAI SCHÉMA DE LA REV D',VERT,date('2f23d9a')); ILL=('ILLUSTRATION',DOUX,''); CAL=('CALCUL',BRUN,''); SIM=('SIMULATION NGSPICE',BRUN,''); SIM24=('SIMULATION À 2,4 GHz',BRUN,''); PC=('ESSAI SUR ORDINATEUR',VERT,'')
+REC=('RECONSTITUTION DE LA B.1',BRUN,''); GIT=lambda h:('VRAI ÉTAT DU PROJET',VERT,date(h)); SCH=('VRAI SCHÉMA DE LA REV D',VERT,date('2f23d9a')); ILL=('ILLUSTRATION',DOUX,''); CAL=('CALCUL',BRUN,''); SIM=('SIMULATION NGSPICE',BRUN,''); SIM24=('SIMULATION À 2,4 GHz',BRUN,''); S3D=('IMAGE DE SYNTHÈSE',BRUN,''); ECH=('DESSIN À L’ÉCHELLE',DOUX,''); PC=('ESSAI SUR ORDINATEUR',VERT,'')
 RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie','',True))]),
 ('batterie','L’idée : une batterie',[
  (*REC,'Une carte sans aucun câble','Première idée : une batterie, et c’est tout.',lambda u,t:finie()),
@@ -299,6 +341,14 @@ RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie',''
  (*GIT(N_),'On découpe la carte','En simulation : 0,4 dB de perte dans le boîtier, 1,4 dB avec câble, vis et mur en plâtre.',decoupe),
  (*GIT(N_),'Une seule antenne pour Thread et Wi-Fi','Le Wi-Fi reste possible. Le programme ne l’utilise pas.',reperes(N_,[((93.9,15.6,99.8,35.2),'Thread, et Wi-Fi un jour',0)],.2)),
  (*GIT(N_),'Des règles vérifiées à chaque modification','Le contrôle refuse la carte si une seule n’est pas tenue.',liste(('Aucune piste au dos du quartz','Masse continue sous la ligne radio','Carte découpée autour de l’antenne Thread','Alimentations en pistes larges','Règles électriques de KiCad : 0 erreur'),OK,True,.4))]),
+('boitier','Un boîtier plus fin',[
+ (*S3D,'Il reste à protéger la carte','Le boîtier de la Rev D, câble USB branché.',photo3d('ferme')),
+ (*ECH,'L’ancien : 28 mm d’épaisseur','La batterie se logeait sous la carte.',epaisseurs(False)),
+ (*ECH,'Le nouveau : 16,6 mm','Les deux boîtiers sont dessinés à la même échelle.',epaisseurs(True)),
+ (*S3D,'Deux pièces, quatre clics','Une languette pour BOOT, un petit trou pour RESET, une prise pour le câble.',ferme),
+ (*ECH,'Du vide autour des antennes','Une exception : deux petits appuis au bord gauche, à 0,5 mm du cuivre.',distances),
+ (*CAL,'Des marges vérifiées','Calculé pour du PETG. Une vraie impression varie, surtout entre les couches.',marges),
+ (*S3D,'Dessiné, jamais imprimé','À essayer le jour où la carte existera.',photo3d('ferme','pas encore imprimé'))]),
 ('essais','Le programme, déjà à l’essai',[
  (*PC,'Le programme, sans la carte','Thread et la radio y sont imités : rien ne part vers une porte.',banc),
  (*PC,'147 coupures pendant l’enregistrement','Chaque carré : une coupure simulée, un octet plus loin que la précédente.',coupures),
@@ -319,7 +369,7 @@ DEB=[0]
 for s in TV: DEB.append(DEB[-1]+s['duree'])
 def monter(k):
     """Une scene : ses images, ou son morceau de film muet. Les images sont comptees depuis le debut du film, pour ne pas deriver."""
-    s,(nom,_,V),t0=TV[k],RECIT[k],DEB[k]; DB=[a for a,_ in s['phrases']]; n=round(t0*FPS); f=f'{OUT}.{k}.mp4'
+    s,(nom,_,V),t0=TV[k],RECIT[k],DEB[k]; DB=[a for a,_ in s['phrases']]; n=round(t0*FPS); f=f'{OUT}.{k:02}.mp4'; TEMOINS=[]
     ff=None if PLANCHE else sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-threads','2','-preset','slow','-crf','24','-pix_fmt','yuv420p','-map_metadata','-1',f],stdin=sp.PIPE)
     for j,(v,a,b) in enumerate(zip(V,DB,DB[1:]+[s['duree']])):
         du=b-a; N=max(1,round(du*12)); fond=cadre(*v[:5]) if v[0] else Image.new('RGB',(W,H),FOND)
@@ -328,13 +378,20 @@ def monter(k):
             if PLANCHE: im.save(f'{PLANCHE}/{nom}-{j+1}.png'); continue
             brut=im.tobytes(); cible=round((t0+a+du*(i+1)/N)*FPS)
             while n<cible: ff.stdin.write(brut); n+=1
+        if ff: TEMOINS.append((n-1,im.resize((160,90),Image.BOX).tobytes()))   # derniere image de la phrase
     if ff: ff.stdin.close(); assert ff.wait()==0
-    return f
+    return k,f,TEMOINS
 with Pool(min(4,os.cpu_count())) as p: F_=p.map(monter,sorted(range(len(TV)),key=lambda k:-TV[k]['duree']),chunksize=1)   # les plus longues d'abord
 if PLANCHE: sys.exit()
+F_.sort(); TEMOINS=dict(t for _,_,l in F_ for t in l); F_=[f for _,f,_ in F_]
 REPERES=[(round(a,1),r) for a,(_,r,_) in zip(DEB,RECIT)]; PH=[(round(t0+a,2),p) for t0,s in zip(DEB,TV) for a,p in s['phrases']]; n=round(DEB[-1]*FPS)
-MUET=OUT+'.muet.mp4' if AVEC else OUT; L=OUT+'.txt'; open(L,'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in sorted(F_)))
+MUET=OUT+'.muet.mp4' if AVEC else OUT; L=OUT+'.txt'; open(L,'w').write(''.join(f"file '{os.path.abspath(f)}'\n" for f in F_))
 sp.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',L,'-c','copy','-movflags','+faststart','-map_metadata','-1',MUET],check=True)
 for f in (*F_,L): os.remove(f)
 if AVEC: sp.run(['ffmpeg','-y','-loglevel','error','-i',MUET,'-i',VX+'/voiceover.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5','-ar','48000','-c:a','aac','-b:a','96k','-movflags','+faststart','-map_metadata','-1',OUT],check=True); os.remove(MUET)
-json.dump({'duree':round(n/FPS,1),'reperes':REPERES,'phrases':PH},open(os.path.splitext(OUT)[0]+'.json','w'),ensure_ascii=False); print(n/FPS,REPERES)
+# le film monte montre-t-il, a la fin de chaque phrase, l'image prevue ? Sinon les scenes sont melangees ou decalees de la voix
+vu=sp.run(['ffmpeg','-loglevel','error','-i',OUT,'-vf',"select='"+'+'.join(f'eq(n,{n_})' for n_ in sorted(TEMOINS))+"',scale=160:90:flags=area",'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=sp.PIPE,check=True).stdout
+assert len(vu)==len(TEMOINS)*43200,'images manquantes'
+ecart=lambda i,n_: sum(abs(a-b) for a,b in zip(vu[i*43200:(i+1)*43200:11],TEMOINS[n_][::11]))/3928
+for i,n_ in enumerate(sorted(TEMOINS)): assert ecart(i,n_)<=min(ecart(i,m) for m in TEMOINS)+.5,f'image inattendue a {n_/FPS:.1f} s'   # la plus proche doit etre la bonne
+print(len(TEMOINS),'phrases : image et voix calees'); json.dump({'duree':round(n/FPS,1),'reperes':REPERES,'phrases':PH},open(os.path.splitext(OUT)[0]+'.json','w'),ensure_ascii=False); print(n/FPS,REPERES)
