@@ -200,7 +200,11 @@ print('vias de couture',n)
 # ---------- contour, zones ----------
 def line(l,w,*q):
     s=p.PCB_SHAPE(b,p.SHAPE_T_SEGMENT); s.SetStart(V(*q[:2])); s.SetEnd(V(*q[2:])); s.SetLayer(l); s.SetWidth(MM(w)); b.Add(s)
-for q in((0,0,W,0),(W,0,W,H),(W,H,0,H),(0,H,0,0)): line(p.Edge_Cuts,.1,*q)
+# decoupe autour de l'antenne du module : 6,5 mm de chaque cote, angles rentrants de 1 mm de rayon (fraise). Sans elle, 10 dB de perte (antenne/)
+DX,DY0,DY1=XK+.35,UY-15.5,UY+15.5
+for q in((0,0,W,0),(W,0,W,DY0),(W,DY0,DX+1,DY0),(DX,DY0+1,DX,DY1-1),(DX+1,DY1,W,DY1),(W,DY1,W,H),(W,H,0,H),(0,H,0,0)): line(p.Edge_Cuts,.1,*q)
+for y,s in((DY0,1),(DY1,-1)):
+    a=p.PCB_SHAPE(b,p.SHAPE_T_ARC); c=1-math.sqrt(.5); a.SetArcGeometry(V(DX+1,y),V(DX+c,y+s*c),V(DX,y+s)); a.SetLayer(p.Edge_Cuts); a.SetWidth(MM(.1)); b.Add(a)
 def zone(l,net,pts,rule=False,name=''):
     z=p.ZONE(b); z.SetLayerSet(l) if rule else z.SetLayer(l); o=z.Outline(); o.NewOutline()
     for x,y in pts: o.Append(MM(x),MM(y))
@@ -227,7 +231,7 @@ for k in range(1,7): line(p.F_SilkS,.15,_xt+.3,49-2*k,_xt+1.3,49-2*k)
 txt('CUT HERE: +1 MHz/mm',_xt+2.3,37.5,.8,90)
 txt('CAME 433.92 MHz / Thread gateway - Rev D',66,25,1.2,0,p.B_SilkS); txt('NO COPPER UNDER ANTENNAS',18,25,1,90,p.B_SilkS)
 for f in b.GetFootprints(): f.Reference().SetTextSize(V(.8,.8)); f.Reference().SetTextThickness(MM(.12))
-import silk; silk.place(b,p,U1=(87.5,28.5))
+import silk; silk.place(b,p,U1=(87.5,28.5),interdit=[(DX-.3,DY0-.3,W,DY1+.3)])
 p.SaveBoard(N+'.kicad_pcb',b); b2=p.LoadBoard(N+'.kicad_pcb'); p.ZONE_FILLER(b2).Fill(b2.Zones()); p.SaveBoard(N+'.kicad_pcb',b2)
 # ---------- projet : pcbnew vient d'effacer les classes de pistes, on remet le fichier d'origine ----------
 PRO['board']['design_settings']['rules']['min_resolved_spokes']=1   # deux pastilles de masse de J1 n'ont qu'une branche thermique, comme sur la B.1

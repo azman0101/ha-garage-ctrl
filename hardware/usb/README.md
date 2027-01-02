@@ -74,7 +74,7 @@ Carte de 100 × 50 mm, 2 couches, pièces sur une seule face, 4 trous M2,5. La p
 | Choix | Raison |
 |---|---|
 | Partie radio 433 MHz aux mêmes positions que la B.1, même surface de masse | Les calculs d'antenne restent la meilleure base. **L'antenne sera à accorder de nouveau** : les pièces voisines et le câble USB ont changé |
-| Module au bord droit, sans cuivre sous son antenne | Antennes Thread et 433 MHz séparées de 55 mm |
+| Module au bord droit, **carte découpée autour de son antenne** | Sans la découpe, l'antenne perdrait 10 dB : [simulation](#antenne-thread-et-wi-fi). Elle reste à 55 mm de l'antenne 433 MHz |
 | Prise USB en haut, boutons en bas | Les broches USB et BOOT sont sur des bords opposés du module. Des liaisons courtes, et un câble loin des doigts |
 | LED entre BOOT et RESET | Visible pendant qu'on tient BOOT pour lire l'état |
 | Régulateur au centre, loin du quartz | La grande zone de cuivre libre évacue la chaleur |
@@ -92,6 +92,28 @@ Pistes :
 | Languette du régulateur soudée en plein sur 1 cm² de cuivre | Évacuer sa chaleur |
 
 `scripts/check_carte.py` contrôle ces choix.
+
+## Antenne Thread et Wi-Fi
+
+L'antenne imprimée du module sert aux deux : même bande, de 2 400 à 2 484 MHz. **Elle convient, à condition de découper la carte autour.** Espressif le [recommande](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html) aussi.
+
+| Placement simulé | Perte au pire dans la bande |
+|---|---|
+| Antenne hors de la carte, conseil d'Espressif | 0 dB (référence) |
+| Carte pleine sous l'antenne, même sans cuivre | **10,3 dB** : trois fois moins de portée à vue |
+| **Carte découpée, 6,5 mm de chaque côté (retenu)** | **0,0 dB** |
+| La même, dans le boîtier | 0,4 dB |
+| La même, avec câble USB, deux vis et un mur en plâtre | 1,4 dB |
+
+Méthode : calcul du champ en 3D (FDTD), avec le tracé de l'antenne tiré du modèle 3D officiel d'Espressif. Un dipôle témoin tombe à moins de 3 % de la théorie, et un maillage plus fin change la fréquence de 0,5 % et les pertes de moins de 0,1 dB.
+
+**Limites :**
+
+- **Simulé, pas mesuré.** Le circuit interne du module n'est pas publié : il est supposé réglé pour le placement conseillé. Les écarts entre placements sont plus sûrs que les valeurs seules.
+- Le boîtier laisse 5,5 mm autour de l'antenne, pour 15 mm conseillés. Le calcul donne une perte faible, à confirmer par les [mesures](../docs/F-mesures-prototype.md).
+- L'antenne 433 MHz, la main et les meubles ne sont pas dans le modèle. Un mur en béton armé ou une plaque de métal derrière la carte gênerait davantage.
+
+**Wi-Fi** : la carte et l'alimentation le permettent (E1, E2). Le firmware reste en Thread.
 
 ## Fabrication
 
@@ -137,7 +159,8 @@ python3 scripts/gen_footprints.py && python3 scripts/gen_schematic.py && python3
 kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o /tmp/erc.rpt
 python3 scripts/gen_pcb.py      # environ 1 min ; demande aussi numpy, numba, scipy et pillow
 python3 scripts/fabrication.py && python3 scripts/gen_image.py
+python3 antenne/simuler.py && python3 antenne/bilan.py   # antenne 2,4 GHz, environ 3 min
 python3 sim/alimentation.py && python3 sim/check_sims.py
 ```
 
-Résultat attendu : 0 erreur, 0 avertissement à l'ERC. Le DRC tolère un seul avertissement connu : le dessin de J1 dépasse le bord, c'est voulu.
+Résultat attendu : 0 erreur, 0 avertissement à l'ERC. Le DRC tolère un seul type d'avertissement : les dessins de J1 et de U1 dépassent le bord, c'est voulu.

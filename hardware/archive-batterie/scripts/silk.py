@@ -1,6 +1,6 @@
 """Place chaque reference de serigraphie hors des pastilles, vias NPTH, corps et autres textes."""
-def place(b,p,U1=(90.8,28.5)):
-    mm=p.FromMM; occ=[]
+def place(b,p,U1=(90.8,28.5),interdit=()):
+    mm=p.FromMM; occ=[p.BOX2I(p.VECTOR2I(mm(x),mm(y)),p.VECTOR2I(mm(z-x),mm(t-y))) for x,y,z,t in interdit]
     for f in b.GetFootprints():
         for q in f.Pads(): bb=q.GetBoundingBox(); bb.Inflate(mm(.12)); occ.append(bb)
         for g in f.GraphicalItems():

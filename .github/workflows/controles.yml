@@ -217,6 +217,10 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ngspice=42+ds-3build1
       - run: python3 hardware/usb/sim/alimentation.py
       - run: python3 hardware/usb/sim/check_sims.py
+      - name: Antenne Thread et Wi-Fi
+        run: |
+          pip install -q --break-system-packages numpy==2.5.5 numba==0.68.1
+          python3 hardware/usb/antenne/simuler.py dipole conseil pleine decoupee-boitier complet && python3 hardware/usb/antenne/bilan.py
 
   schema_usb:
     name: Carte Rev D, schéma et fabrication

@@ -8,12 +8,16 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run(['kicad-cli','pcb','drc',PCB,'--severity-all','--schematic-parity','--format','json','-o',d+'/r'],check=True,stdout=subprocess.DEVNULL); r=json.load(open(d+'/r'))
     subprocess.run([sys.executable,HW+'/scripts/gen_pcb.py','--placement',d+'/p.kicad_pcb'],check=True,stdout=subprocess.DEVNULL); ref=p.LoadBoard(d+'/p.kicad_pcb')
 b=p.LoadBoard(PCB); m=p.ToMM
-# le dessin de J1 depasse le bord : voulu
+# le dessin de J1 depasse le bord, et celui de U1 passe au-dessus de la decoupe : voulu
 v=[x['type']+' : '+' / '.join(i['description'] for i in x['items']) for x in r['violations']+r['unconnected_items']+r['schematic_parity']]
-v=[x for x in v if not (x.startswith('silk_edge_clearance') and 'of J1 ' in x)]
+v=[x for x in v if not (x.startswith('silk_edge_clearance') and ('of J1 ' in x or 'of U1 ' in x))]
 regle(not v,'DRC et accord avec le schema'+''.join('\n      '+x for x in v))
 pos=lambda c:{q.GetReference():(q.GetPosition().x,q.GetPosition().y,q.GetOrientationDegrees()) for q in c.GetFootprints()}
 A,B=pos(b),pos(ref); e=[k for k in sorted(A.keys()|B.keys()) if A.get(k)!=B.get(k)]; regle(not e,'positions de gen_pcb.py '+' '.join(e))
+o=p.SHAPE_POLY_SET(); b.GetBoardPolygonOutlines(o); u=b.FindFootprintByReference('U1').GetPosition(); u=(m(u.x),m(u.y))
+e=[(x,y) for x in (u[0]+7,u[0]+10,u[0]+12.6) for y in (u[1]-15,u[1]-9,u[1],u[1]+9,u[1]+15) if o.Contains(p.VECTOR2I_MM(x,y))]; regle(not e,'antenne Thread : carte decoupee dessous et sur 6 mm de chaque cote '+str(e or ''))
+X=[t for t in b.GetDrawings() if t.Type()==p.PCB_TEXT_T]+[f.Reference() for f in b.GetFootprints() if f.Reference().IsVisible()]
+e=[t.GetShownText(False) for t in X if t.GetLayer() in (p.F_SilkS,p.B_SilkS) for q in [t.GetBoundingBox()] if not all(o.Contains(p.VECTOR2I(x,y)) for x in (q.GetLeft(),q.GetRight()) for y in (q.GetTop(),q.GetBottom()))]; regle(not e,'aucun texte coupe par le bord '+' '.join(e))
 T=[]   # (net, face, largeur, points tous les 0,1 mm)
 for t in b.GetTracks():
     q,z=t.GetStart(),t.GetEnd(); n=int(m(t.GetLength())/.1)+1; via=t.Type()==p.PCB_VIA_T
