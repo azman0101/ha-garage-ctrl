@@ -2,7 +2,7 @@
 packages:
   orders: !include ../orders.yaml
   led: !include ../led.yaml
-  reactivite: !include ../reactivite.yaml
+  settings: !include ../settings.yaml
 esphome:
   name: garage-gateway
   friendly_name: Garage
@@ -10,15 +10,18 @@ host:
 logger:
 api:
   port: 16053
-  actions:  # commandes du test : bouton BOOT, reseau, batterie
+  actions:  # commandes du test : bouton BOOT, reseau, panne de l'emetteur, ordre recu par USB
     - action: simuler
-      variables: {boot: bool, reseau: bool, batterie: bool}
+      variables: {boot: bool, reseau: bool, panne: bool}
       then:
         - lambda: |-
             id(boot_tenu) = boot;
             id(thread_link).publish_state(reseau);
-            id(battery_low) = batterie;
-            id(panne) = batterie;
+            id(en_panne) = panne;
+    - action: usb
+      variables: {ligne: string}
+      then:
+        - lambda: printf("USB %s\n", doors.usb(std::string(ligne).c_str())); fflush(stdout);
     - action: appuis  # un ou deux appuis, en ms. Sans reseau pendant l'appui : il reveillerait la boucle
       variables: {attente: int, un: int, creux: int, deux: int}
       then:
@@ -42,11 +45,7 @@ globals:
   - {id: t_un_fin, type: uint32_t, initial_value: "0"}
   - {id: t_deux, type: uint32_t, initial_value: "0"}
   - {id: t_deux_fin, type: uint32_t, initial_value: "0"}
-  - {id: panne, type: bool, initial_value: "false"}
-substitutions:
-  led_search_s: "6"
-  reactivites: ["Immédiate", "Normale (1 s)", "Économe (2 s)"]  # comme le kit ESP32-C6
-  premiere: "0"
+  - {id: en_panne, type: bool, initial_value: "false"}
 output:
   - platform: template
     id: led
@@ -71,27 +70,23 @@ script:
       ms: int
     then:
       - lambda: printf("REVEIL %d\n", (int) ms); fflush(stdout);
-  - id: pulse
+  - id: thread_power
+    parameters:
+      dbm: int
+    then:
+      - lambda: printf("PUISSANCE %d\n", (int) dbm); fflush(stdout);
+  - id: emit
     parameters:
       door: int
     then:
       - lambda: |-
-          if (id(panne)) return;
+          if (id(en_panne)) return;
           id(rf_ok) = true;
           delay(200);  // l'emission bloque
-          printf("EMISSION %d\n", (int) door);
+          printf("EMISSION %d %d\n", (int) door, settings[cfg::REPEATS]);
           fflush(stdout);
-switch:
-  - platform: template
-    id: update_mode
-    name: Mode mise à jour
-    optimistic: true
-    on_turn_on:
-      - script.execute: {id: thread_poll, ms: 0}
-    on_turn_off:
-      - script.execute: poll_chosen
 button:  # l'ancien bouton, pour montrer le defaut
   - platform: template
     name: Ancien bouton
     on_press:
-      - script.execute: {id: pulse, door: 9}
+      - lambda: printf("EMISSION 9 0\n"); fflush(stdout);

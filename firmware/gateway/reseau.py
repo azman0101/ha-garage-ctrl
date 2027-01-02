@@ -49,17 +49,17 @@ def trouver_port():
     return p[0]
 
 
-def demander(port, ordre, attente=6):
+def demander(port, ordre, attente=6, sujet=b'THREAD'):
     """Envoie un ordre et rend la reponse, ou None. Les lignes du journal sont ignorees."""
     fin = time.monotonic() + attente
     with serial.Serial(port, 115200, timeout=.2, write_timeout=3, exclusive=True) as s:
-        s.write(b'\n!THREAD ' + ordre + b'\n')
+        s.write(b'\n!' + sujet + b' ' + ordre + b'\n')
         recu = b''
         while time.monotonic() < fin:
             recu += s.read(256)
             *lignes, recu = recu.split(b'\n')
             for l in lignes:
-                if l.startswith(b'!THREAD '): return l[8:].strip().decode('ascii', 'replace')
+                if l.startswith(b'!' + sujet + b' '): return l[len(sujet) + 2:].strip().decode('ascii', 'replace')
     return None
 
 

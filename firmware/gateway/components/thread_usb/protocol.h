@@ -1,4 +1,4 @@
-// Appairage Thread par USB. Ne depend que d'OpenThread : teste sur PC avec sa radio simulee (test/thread/).
+// Appairage Thread par USB, et relais des ordres « !DOORS » vers la configuration des portes. Ne depend que d'OpenThread : teste sur PC avec sa radio simulee (test/thread/).
 // Le reseau recu n'est jamais renvoye ni ecrit dans le journal, meme en cas d'erreur.
 #pragma once
 #include <openthread/dataset.h>
@@ -12,7 +12,7 @@ namespace usb_pairing {
 // Reseau inscrit dans le firmware : signifie « aucun reseau ». Cle publique, donc jamais utilise.
 static constexpr uint8_t EMPTY[8] = {0xCA, 0x3E, 0, 0, 0, 0, 0, 0};
 
-enum class Action : uint8_t { NONE, REPLY, REBOOT, ERASE };
+enum class Action : uint8_t { NONE, REPLY, REBOOT, ERASE, DOORS };
 
 inline bool has_network(otInstance *ot) {
   otExtendedPanId id;
@@ -64,6 +64,7 @@ inline bool erase(otInstance *ot) {
 class Reader {
  public:
   const char *reply{nullptr};
+  const char *(*doors)(const char *){nullptr};  // recoit la ligne sans « !DOORS », rend la reponse
 
   Action feed(uint8_t c, otInstance *ot) {
     if (c != '\n' && c != '\r') {
@@ -91,6 +92,7 @@ class Reader {
     return c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1;
   }
   Action run_(otInstance *ot) {
+    if (this->doors && !strncmp(this->line_, "!DOORS ", 7)) return this->reply = this->doors(this->line_ + 7), Action::DOORS;
     if (strncmp(this->line_, "!THREAD ", 8) != 0) return Action::NONE;
     const char *p = this->line_ + 8;
     if (!strcmp(p, "STATE")) return this->reply = state(ot), Action::REPLY;

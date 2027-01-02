@@ -105,7 +105,7 @@ La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'atte
 | Essai | À relever | Attendu |
 |---|---|---|
 | Début et fin d'émission, à l'oscilloscope | VDD_RF (côté C9) et RF_ASK | 5 ms entre l'alimentation et la trame ; RF_ASK à 0 avant et après |
-| Trame émise, lue au Flipper Zero | Protocole, longueur, code | CAME, 24 bits, le code affiché par `show_codes` |
+| Trame émise, lue au Flipper Zero | Protocole, longueur, code | CAME, 24 bits, le code affiché par `portes.py --afficher` |
 | S11 côté antenne de R17, carte dans son boîtier, batterie en place | S11 à 433,92 MHz, fréquence du minimum, valeurs de C15, L3 et C16 | < −10 dB après [réglage](C-routage-rf-antenne.md#réglage) |
 | Même essai avec le fil de 17,3 cm (R18, sans R17) | S11, portée | Comparaison avec l'antenne imprimée |
 | Puissance et harmoniques à 868 MHz et 1,30 GHz | Niveau, pour chaque antenne | Conforme au cadre de la doc C ; demande un analyseur de spectre |
@@ -125,7 +125,7 @@ Home Assistant (API ESPHome) → réseau local IPv6 → routeur de bordure Threa
 
 - Sur le [SMLIGHT SLZB-MR4U](https://smlight.tech/products/slzb-mr4u), relever le rôle des deux radios et la version de SLZB-OS. Conserver le coordinateur Zigbee existant. Si le CC2674P10 gère Zigbee et que l’EFR32MG26 est libre, ce dernier peut servir à Thread. Vérifier où tourne le service de routeur de bordure (OTBR) avant toute reconfiguration.
 - Dans [Home Assistant → Thread](https://www.home-assistant.io/integrations/thread/), identifier le réseau utilisé par le routeur de bordure. Vérifier IPv6 et la découverte mDNS. Copier le code TLV du réseau actif et l'envoyer à la carte avec [`python3 reseau.py`](../../docs/utilisation/README.md). L’intégration ESPHome utilise sa propre clé API.
-- Laisser le FS1000A débranché. Suivre le [guide du montage d'essai](../../firmware/gateway/README.md#montage-dessai) avec `devkit-c6.yaml`. Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Couper la liaison, appuyer, la rétablir après 10 s : l’appui doit être refusé (« ordre trop ancien »). Relever aussi la durée d’un appui normal, attendue sous 5 s. Terminer ces essais avant de raccorder l’émetteur.
+- Laisser le FS1000A débranché. Suivre le [guide du montage](../../firmware/gateway/README.md#montage-dessai). Vérifier que « Garage » et les deux boutons sont accessibles depuis l’emplacement prévu. Tester le redémarrage et la reconnexion. Couper la liaison, appuyer, la rétablir après 10 s : l’appui doit être refusé (« ordre trop ancien »). Relever aussi la durée d’un appui normal, attendue sous 5 s. Terminer ces essais avant de raccorder l’émetteur.
 
 ### 2. Observer la trame du prototype
 
@@ -173,7 +173,7 @@ python3 scripts/analyse_capture.py porte1.sc16q11 porte2.sc16q11
 
 Le script compare chaque capture au tableau ci-dessus : porteuse, 320 µs, période, 20 répétitions, durée visible, séquence en trop, écrêtage. Il distingue une capture tronquée d'une émission incomplète et dit si les deux portes ont des codes différents, sans jamais les afficher. Testé sur des signaux synthétiques seulement, jamais sur une vraie capture. **Les fichiers `.sc16q11` contiennent le code : ne pas les partager.**
 
-**Lire le code** — Flipper Zero : Sub-GHz → *Read*, 433,92 MHz, AM650. Il doit afficher CAME, 24 bits et le code donné par `show_codes` pour la porte demandée. La bladeRF sert aux durées, aux répétitions et aux niveaux.
+**Lire le code** — Flipper Zero : Sub-GHz → *Read*, 433,92 MHz, AM650. Il doit afficher CAME, 24 bits et le code donné par `portes.py --afficher` pour la porte demandée. La bladeRF sert aux durées, aux répétitions et aux niveaux.
 
 <!-- videos:radio:debut (généré, modifier docs/training/videos.yaml) -->
 

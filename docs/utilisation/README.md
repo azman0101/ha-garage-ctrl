@@ -14,15 +14,15 @@
 À garder près du boîtier : [aide-mémoire d'une page](aide-memoire.pdf).
 
 - **Commander une porte** : bouton « Porte 1 » ou « Porte 2 » dans Home Assistant. La LED reste éteinte. **En cas d'échec, c'est le message de Home Assistant qui compte** : la LED scintille seulement si l'ordre arrive trop tard, et reste éteinte si l'émission échoue.
-- **Économiser la batterie** : sur la page de l'appareil « Garage », régler « Réactivité » sur « Économe (2 s) ». Les ordres partent alors un peu plus tard, en 2 à 4 s au lieu de 1 à 2 s (calcul).
-- **Recharger** : brancher l'USB tous les 2 à 4 mois (estimation). D1 est allumée pendant la charge.
+- **Alimentation** : la carte reste branchée en USB. Après une coupure de courant, elle revient seule et **aucune porte ne bouge**.
+- **Régler** : page de l'appareil « Garage » dans Home Assistant, partie « Configuration » ([détail](../../firmware/gateway/README.md#régler)).
 
 ### Le bouton BOOT
 
 | Geste | Effet |
 |---|---|
-| 1 appui court | **Porte 1** |
-| 2 appuis courts | **Porte 2** |
+| 1 appui court | **Porte 1**, réglable |
+| 2 appuis courts | **Porte 2**, réglable |
 | Tenir 2 s ou plus | Affiche l'état. **Ne commande jamais une porte** |
 
 Appuyer franchement : un appui de moins de 0,06 s peut être ignoré. La commande part 1 s après le dernier relâchement. La LED est allumée pendant l'émission radio, environ 1 s : **elle ne dit pas si la porte a bougé**.
@@ -36,23 +36,23 @@ Ne pas tenir BOOT en appuyant sur RESET : la carte attendrait un firmware, LED �
 
 ### La LED de statut (D2)
 
-Éteinte en usage normal. Elle parle au démarrage, en cas de panne, ou quand on **tient BOOT 2 s**. D1 est à part : elle signale seulement la charge.
+Éteinte en usage normal. Elle parle au démarrage, en cas de panne, ou quand on **tient BOOT 2 s**. Si « LED active » est arrêté, seul ce dernier cas l'allume.
 
 | Motif | Sens | Que faire |
 |---|---|---|
 | Allumée 2 s, puis éteinte | Connectée | Rien |
 | Un éclat par seconde | Ne trouve pas le réseau Thread | Vérifier que le routeur Thread est allumé, attendre 2 min. Sinon, appeler l'installateur |
-| Scintille 2 s | Ordre de Home Assistant arrivé trop tard, ou émission impossible après un appui sur BOOT | Regarder les deux portes. Réessayer une fois, seulement si aucune n'a bougé |
-| Deux éclats, pause | Batterie faible (moins de 3,5 V) | Brancher l'USB |
-| Allumée, brefs creux | Mode mise à jour | Rien : il s'arrête seul après 15 min |
+| Scintille 2 s | Ordre de Home Assistant arrivé trop tard, ou porte désactivée ou en panne après un appui sur BOOT | Regarder les deux portes. Réessayer une fois, seulement si aucune n'a bougé |
+| Deux éclats, pause | Portes à reconfigurer : la carte n'émet plus | Appeler l'installateur ([par USB](../../firmware/gateway/README.md#codes-des-portes)) |
+| Allumée, brefs creux | Mode mise à jour | Rien : il s'arrête seul, après 15 min par défaut |
 
-Les motifs diffèrent par leur rythme, pas par la couleur. Si plusieurs états s'appliquent : mise à jour, puis batterie, puis réseau.
+Les motifs diffèrent par leur rythme, pas par la couleur. Si plusieurs états s'appliquent : mise à jour, puis portes à reconfigurer, puis réseau.
 
 ### Rien ne répond
 
 | Situation | Que faire |
 |---|---|
-| Aucune lumière en tenant BOOT | Batterie vide : brancher l'USB, attendre 10 min |
+| Aucune lumière en tenant BOOT | Vérifier le chargeur, le câble et la prise |
 | Boutons grisés dans Home Assistant | La carte et Home Assistant ne se parlent pas. Tenir BOOT 2 s et lire la LED. Si elle dit « connectée », redémarrer Home Assistant. Sinon, appeler l'installateur |
 | La LED s'allume après l'appui sur BOOT, la porte ne bouge pas | Essayer la télécommande d'origine. Si elle marche, rapprocher la passerelle de la porte. Sinon, le moteur est en cause |
 | Panne du routeur ou du courant | Rien : la carte se reconnecte seule |
@@ -89,12 +89,11 @@ Le code de l'étape 4 se trouve dans Home Assistant : Paramètres > Appareils et
 
 **Oui, sans câble (OTA).** C'est prévu dans le firmware, mais pas encore essayé sur une carte : la durée par Thread reste à mesurer. Garder un câble USB sous la main la première fois.
 
-1. Brancher la carte sur un chargeur USB : la radio reste allumée pendant la mise à jour.
-2. Dans Home Assistant, activer « Mode mise à jour » sur l'appareil Garage. La LED reste allumée, avec de brefs creux.
-3. Aussitôt, sur l'ordinateur de l'installation : récupérer la nouvelle version du dépôt, puis `esphome run garage-gateway.yaml --no-logs`. Choisir l'envoi par le réseau.
-4. La carte redémarre. Vérifier la LED (allumée 2 s), puis chaque porte, en la regardant.
+1. Dans Home Assistant, activer « Mode mise à jour » sur l'appareil Garage. La LED reste allumée, avec de brefs creux.
+2. Aussitôt, sur l'ordinateur de l'installation : récupérer la nouvelle version du dépôt, puis `esphome run garage-gateway.yaml --no-logs`. Choisir l'envoi par le réseau.
+3. La carte redémarre. Vérifier la LED (allumée 2 s), puis chaque porte, en la regardant.
 
-Le mode s'arrête seul après 15 min. Le réseau Thread et les codes des portes sont gardés.
+Le mode s'arrête seul après 15 min, réglable de 5 à 60. Le réseau Thread, les réglages et les codes des portes sont gardés.
 
 | Problème | Que faire |
 |---|---|
@@ -109,7 +108,7 @@ Ces procédures utilisent des scripts et du matériel de mesure. **Elles ne serv
 
 - [Carnet d'essais](../essais/README.md) : cinq essais sur le kit ESP32-C6-DevKitC-1-N8, avant de commander les cartes. Ce montage a deux prises USB ; choisir la **native**, pas « UART ». La carte définitive n'en a qu'une.
 - [Guide du firmware](../../firmware/gateway/README.md) : montage, codes des portes, essais sur PC.
-- [Mesures sur prototype](../../hardware/docs/F-mesures-prototype.md) : batterie, radio, réveil Thread.
+- [Mesures sur prototype](../../hardware/docs/F-mesures-prototype.md) : radio et Thread ; la partie batterie concerne l'ancienne carte.
 
 ### Limites connues
 
@@ -132,7 +131,3 @@ Protections, toutes essayées sur PC :
 - Un code abîmé ou incomplet est refusé, et le réseau en place reste inchangé.
 - La carte quitte l'ancien réseau **avant** d'enregistrer le nouveau. Sinon, si son redémarrage tardait de plus de 5 s, elle l'enverrait à l'ancien routeur.
 - Sans réseau enregistré, la radio Thread reste coupée.
-
-### Coût de la LED
-
-Calculé, pour 1,5 mA dans la LED : environ **6 mAh par an, soit 0,2 % de la consommation au repos**. La moitié vient du mode mise à jour. Le rappel « batterie faible » ajoute 10 µA tant que la batterie n'est pas rechargée. Détail : `python3 firmware/gateway/test/test_led.py --motifs`.

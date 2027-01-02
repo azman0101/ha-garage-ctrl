@@ -7,7 +7,7 @@ packages:
 external_components:
   - source: {type: local, path: components}
 
-# Valeurs de la carte sur batterie (ESP32-H2). Le kit ESP32-C6 les remplace dans devkit-c6.yaml.
+# Valeurs de la carte sur batterie (ESP32-H2).
 substitutions:
   rf_at_boot: "true"
   puce: esp32h2

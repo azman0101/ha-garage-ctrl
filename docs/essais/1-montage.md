@@ -19,9 +19,9 @@
 | GND | J1, broche 15 (G) | |
 | DATA | J1, broche 10 (marquée 10) | |
 
-2. Suivre [« Installer »](../../firmware/gateway/README.md#installer) avec `devkit-c6.yaml`. Câble sur la prise USB **native**, pas « UART ».
+2. Suivre [« Installer »](../../firmware/gateway/README.md#installer). Câble sur la prise marquée « USB », pas « UART ».
 3. Au multimètre, mesurer la tension entre J1-14 et J1-15, avec le câble utilisé ensuite ([guide](../../outils/mesures/README.md#1--5-v-du-kit)).
-4. Ouvrir le journal : `esphome logs devkit-c6.yaml`.
+4. Ouvrir le journal : `esphome logs garage-gateway.yaml`.
 
 ## Résultat attendu
 

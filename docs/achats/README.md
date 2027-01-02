@@ -46,7 +46,7 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 
 **Total du panier 1 : 237,85 €**
 
-- **Kit ESP32-C6** : même module que la [carte USB](../../hardware/usb/README.md). Le [carnet d'essais](../essais/README.md) donne ses broches. **Émetteur débranché jusqu'à la réussite de l'essai 2.**
+- **Kit ESP32-C6** : même module que la [carte USB](../../hardware/usb/README.md). Le [carnet d'essais](../essais/README.md) donne ses broches. Sa LED ne montre pas l'état : suivre les essais à l'écran. **Émetteur débranché jusqu'à la réussite de l'essai 2.**
 - **Ne plus acheter le kit ESP32-H2-DevKitM-1.**
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre, photos de près), règle, cutter.
 
