@@ -37,7 +37,7 @@
 - Ne pas mélanger les CPL : celui de JLCPCB a des rotations corrigées pour sa bibliothèque, celui de Seeed garde celles de KiCad.
 - Seeed : référence fabricant (MPN) dans la BOM. JLCPCB : référence LCSC.
 - Le fabricant pose tout : rien à souder à la main.
-- La Rev D n'est pas tracée : aucun fichier à envoyer. Ceux de `archive-batterie/` ne sont pas à commander.
+- La Rev D est tracée : ses fichiers sont dans `hardware/usb/fab/`. Ne pas les envoyer avant la réussite des cinq essais. Ceux de `archive-batterie/` ne sont pas à commander.
 
 ## Modifier la carte
 

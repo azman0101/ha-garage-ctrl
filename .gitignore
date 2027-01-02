@@ -6,6 +6,7 @@ fp-info-cache
 
 hardware/archive-batterie/fab/garage-gateway-fabrication.zip
 hardware/archive-batterie/fab/*.rpt
+hardware/usb/fab/garage-gateway-usb-fabrication.zip
 
 .esphome/
 secrets.yaml

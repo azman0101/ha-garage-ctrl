@@ -30,6 +30,7 @@ jobs:
       fabrication: ${{ steps.tri.outputs.fabrication }}
       boitier: ${{ steps.tri.outputs.boitier }}
       resistance: ${{ steps.tri.outputs.resistance }}
+      boitier_usb: ${{ steps.tri.outputs.boitier_usb }}
       ordres: ${{ steps.tri.outputs.ordres }}
       mesures: ${{ steps.tri.outputs.mesures }}
     steps:
@@ -49,7 +50,7 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/(docs/|usb/(README\.md$|docs/))|outils/mesures/README\.md$|firmware/gateway/README\.md$|docs/essais/5-portes\.md$)'      # SRC de construire_page.py
+          dossier presentation '(docs/presentation/|hardware/(docs/|usb/(README\.md$|docs/|boitier/README\.md$))|outils/mesures/README\.md$|firmware/gateway/README\.md$|docs/essais/5-portes\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
           dossier simulations 'hardware/archive-batterie/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
@@ -63,9 +64,10 @@ jobs:
           tri ordres '(home-assistant/|firmware/gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$))'
           tri appairage 'firmware/gateway/(components/|reseau\.py|portes\.py|(config|came)\.h|test/thread/)'
           tri fabrication 'hardware/archive-batterie/([^/]+$|docs/|fab/|lib/|scripts/)'
-          tri carte_usb 'hardware/usb/'
+          tri carte_usb 'hardware/(usb/|archive-batterie/(garage-gateway\.kicad_pcb$|scripts/(silk|gen_assemblage)\.py$|antenna/geometry\.py$))'
           tri boitier 'hardware/archive-batterie/(boitier/|garage-gateway\.kicad_pcb$)'
           tri resistance 'hardware/archive-batterie/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
+          tri boitier_usb 'hardware/usb/(boitier/|garage-gateway-usb\.kicad_pcb$)'
 
   mesures:
     name: Lecture du multimètre (simulé)
@@ -217,9 +219,13 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ngspice=42+ds-3build1
       - run: python3 hardware/usb/sim/alimentation.py
       - run: python3 hardware/usb/sim/check_sims.py
+      - name: Antenne Thread et Wi-Fi
+        run: |
+          pip install -q --break-system-packages numpy==2.5.5 numba==0.68.1
+          python3 hardware/usb/antenne/simuler.py dipole conseil pleine decoupee-boitier complet && python3 hardware/usb/antenne/bilan.py
 
   schema_usb:
-    name: Carte Rev D, schéma
+    name: Carte Rev D, schéma et fabrication
     needs: changements
     if: needs.changements.outputs.carte_usb == 'true'
     runs-on: ubuntu-24.04
@@ -242,6 +248,9 @@ jobs:
           git diff --exit-code
       - run: kicad-cli sch erc garage-gateway-usb.kicad_sch --severity-all --exit-code-violations -o "$RUNNER_TEMP/erc.rpt" || { cat "$RUNNER_TEMP/erc.rpt"; exit 1; }
         env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
+      - name: Carte et fichiers de fabrication
+        run: python3 scripts/fabrication.py --verifier
+        env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
 
   boitier:
     name: Archive batterie, boîtier
@@ -262,6 +271,28 @@ jobs:
       - run: python3 hardware/archive-batterie/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
         run: GUIDE=1 python3 hardware/archive-batterie/boitier/boitier.py && GUIDE=1 python3 hardware/archive-batterie/boitier/verifier.py
+
+  boitier_usb:
+    name: Boîtier de la Rev D, ${{ matrix.cas }}
+    needs: changements
+    if: needs.changements.outputs.boitier_usb == 'true'
+    strategy:
+      fail-fast: false
+      matrix: {cas: [formes, temoin, crochets, couvercle, prise, mur]}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - if: matrix.cas == 'formes'
+        run: pip install -q cadquery==2.8.0 numpy==2.5.3 && python3 hardware/usb/boitier/verifier.py
+      - if: matrix.cas != 'formes'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
+          pip install -q cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
+          python3 hardware/usb/boitier/resistance.py ${{ matrix.cas }}
 
   formes:
     name: Archive batterie, boîtier ${{ matrix.forme }}

@@ -48,14 +48,15 @@ def simplify(pts):
     for a,b,c in zip(pts,pts[1:],pts[2:]):
         if (b[0]-a[0],b[1]-a[1],b[2]-a[2])!=(c[0]-b[0],c[1]-b[1],c[2]-b[2]): o.append(b)
     return o+[pts[-1]]
-def route(g,net,src,dst,w,clr,via_d=0.6,cv=25,cb=1.6,keep=None,edge=0.5,fine_y=None,nov=None):
+def route(g,net,src,dst,w,clr,via_d=0.6,cv=25,cb=1.6,keep=None,edge=0.5,fine_y=None,nov=None,fin=None):
     """src,dst : masques (2,ny,nx). retourne la liste de (l,x,y)"""
     d0,d1=g.dist(0,net),g.dist(1,net); r=np.full(d0.shape,w/2+clr+0.075)
     if fine_y: r[int(fine_y/S):]-=0.045   # pas fin du connecteur USB : marge de grille reduite
+    if fin: r[int(fin[0]/S):int(fin[1]/S)]-=0.045   # idem, entre deux ordonnees
     ok0,ok1=d0>=r,d1>=r; rv=via_d/2+clr+0.075; okv=(d0>=rv)&(d1>=rv)
     H,W=ok0.shape; e=int((edge+w/2)/S)
     for m in(ok0,ok1,okv): m[:e]=0;m[-e:]=0;m[:,:e]=0;m[:,-e:]=0
-    if keep is not None: ok0&=~keep; ok1&=~keep; okv&=~keep
+    if keep is not None: k0,k1=keep if keep.ndim==3 else (keep,keep); ok0&=~k0; ok1&=~k1; okv&=~(k0|k1)   # un masque par face, ou un seul pour les deux
     if nov is not None: okv&=~nov
     # sortie de pastille : autorise dans la pastille elle-meme si le centre respecte clr
     src=src.copy(); dst=dst.copy()

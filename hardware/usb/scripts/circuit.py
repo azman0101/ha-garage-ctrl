@@ -77,6 +77,10 @@ add('J3','Connector:Conn_01x02_Pin','FIL 17,3 cm','garage:WirePad_1x02_GND',{1:'
 BLOCKS={'USB':'USB-C, FUSIBLE, SURTENSION, ESD','LDO':'5 V VERS 3,3 V','MCU':'ESP32-C6-WROOM-1','RF':'EMETTEUR OOK 433.92 MHz','ANT':'SELECTION ANTENNE + PI'}
 MANUEL=set()                                                       # le fabricant pose tout
 MONTEES=[c for c in P if c['lcsc'] and not c['dnp']]   # BOM et CPL
+NOM='garage-gateway-usb'
+# Correction JLCPCB : LCSC -> (rotation en degres sens trigo, decalage x, decalage y en mm dans le repere de l'empreinte).
+# Releve le 2027-01-02 en superposant les pastilles KiCad a celles de la bibliotheque JLCEDA/EasyEDA. U1 : origine decalee de 3 mm.
+JLC={'C165948':(0,0,1.575),'C2827654':(270,0,0),'C15127':(180,0,0),'C481380':(180,0,0),'C435835':(180,0,0),'C5366877':(0,0,-2.995)}
 def uid(s):
     """UUID stable : relie chaque empreinte de la carte a son symbole du schema."""
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'ha-garage-usb/'+s))
