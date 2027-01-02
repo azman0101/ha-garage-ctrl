@@ -73,21 +73,22 @@ def attendre(f, s):
     return False
 
 
-def outil(carte, *args, saisie='', attente=40):
-    """Lance reseau.py dans un vrai terminal : (code de retour, tout ce qui s'affiche)."""
+def outil(carte, *args, saisie='', attente=40, script=OUTIL):
+    """Lance reseau.py, ou portes.py, dans un vrai terminal : (code de retour, tout ce qui s'affiche)."""
     pid, fd = pty.fork()
-    if not pid: os.execv(sys.executable, [sys.executable, str(OUTIL), '--port', carte.port, '--attente', str(attente), *args])
-    vu, envoye, fin = b'', False, time.monotonic() + attente + 30
+    if not pid: os.execv(sys.executable, [sys.executable, str(script), '--port', carte.port, *(['--attente', str(attente)] if script == OUTIL else []), *args])
+    a_dire, lu = [saisie] if isinstance(saisie, str) else list(saisie), 0
+    vu, fin = b'', time.monotonic() + attente + 30
     while time.monotonic() < fin:
         if select.select([fd], [], [], .2)[0]:
             try: d = os.read(fd, 4096)
             except OSError: break
             if not d: break
             vu += d
-        if not envoye and saisie and (b'Entr' in vu or b'[o/N]' in vu):
+        if a_dire and a_dire[0] and any(x in vu[lu:] for x in (b'Entr', b'[o/N]', b'pas) :')):
             time.sleep(.2)
-            os.write(fd, saisie.encode() + b'\n')
-            envoye = True
+            lu = len(vu)
+            os.write(fd, a_dire.pop(0).encode() + b'\n')
     texte = vu.decode(errors='replace')
     tout.append(texte)
     return os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), texte
@@ -176,6 +177,30 @@ try:
     dit(r == 0 and attendre(lambda: a.enfants() >= 1, 5), 'correction : elle rejoint A')
 
     dit(not a.changements(), "A n'a jamais changé de réseau")
+
+    # Codes des portes, fictifs : portes.py, protocol.h et config.h.
+    portes = lambda *args, saisie='': outil(c, *args, saisie=saisie, script=OUTIL.parent/'portes.py')
+    lire = lambda: re.findall(r'Porte \d : ([0-9A-F]+)', portes('--afficher', saisie='o')[1])
+    r, t = portes()
+    dit(r == 0 and '24 bits (porte 1), 24 bits (porte 2)' in t and 'A1B2C4' not in t, 'portes : état sans les codes')
+    dit(lire() == ['A1B2C4', 'D1E2F4'], 'portes : codes affichés sur demande')
+    dit(portes('--nouveau', '1', saisie='n')[0] == 1 and lire() == ['A1B2C4', 'D1E2F4'], 'portes : sans confirmation, rien ne change')
+    r, t = portes('--nouveau', '1', saisie='o'); n = lire()
+    dit(r == 0 and n[0] != 'A1B2C4' and len(n[0]) == 6 and n[1] == 'D1E2F4' and n[0] not in t, 'portes : nouveau code pour la porte 1 seulement')
+    r, t = portes('--nouveau', '2', '--bits', '12', saisie='o')
+    dit(r == 0 and [len(x) for x in lire()] == [6, 3], 'portes : code de 12 bits')
+    r, t = portes('--imposer', '2', saisie=['o', 'b0c1d4'])
+    dit(r == 0 and lire() == [n[0], 'B0C1D4'] and 'b0c1d4' not in t.lower(), 'portes : code imposé, jamais affiché')
+    r, t = portes('--imposer', '1', saisie=['o', 'B0C1D4'])
+    dit(r == 1 and "l'autre porte" in t and lire() == [n[0], 'B0C1D4'], "portes : code de l'autre porte refusé")
+    r, t = portes('--imposer', '1', saisie=['o', '12345'])
+    dit(r == 1 and 'hexadécimaux' in t and '12345' not in t, 'portes : mauvaise longueur refusée')
+    c.coupure(); dit(attendre(lambda: lire() == [n[0], 'B0C1D4'], 20), 'portes : codes gardés après une coupure')
+    for k in ('portes_a', 'portes_b'): (pathlib.Path(T.name)/k).write_bytes(b'abime')
+    c.coupure(); time.sleep(1)
+    dit('à reconfigurer' in portes()[1] and portes('--afficher')[0] == 1, 'portes : mémoire abîmée, bloquées')
+    r, t = portes('--reconfigurer', saisie='o'); m = lire()
+    dit(r == 0 and len(m) == 2 and not set(m) & {n[0], 'B0C1D4'}, 'portes : reconfigurées avec deux nouveaux codes')
 
     for mauvais, mot in ((a.code[:-2], 'incomplet'), ('zz' + a.code, 'chiffres'), ('000300000f', 'clé')):
         r, t = outil(c, saisie=mauvais)

@@ -4,7 +4,7 @@ import os, subprocess as sp, tempfile
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = tempfile.mkdtemp()
 for d in ('driver',): os.mkdir(f'{T}/{d}')
-for h in ('driver/gpio.h', 'driver/rmt_encoder.h', 'driver/rmt_tx.h', 'esp_rom_sys.h', 'bootloader_random.h'):
+for h in ('driver/gpio.h', 'driver/rmt_encoder.h', 'driver/rmt_tx.h', 'esp_rom_sys.h'):
     open(f'{T}/{h}', 'w').write('#pragma once\n#include "fake.h"\n')
 open(T + '/fake.h', 'w').write('''#pragma once
 #include <cstdint>
@@ -37,11 +37,11 @@ inline int rmt_disable(int *) { F("disable"); }
 inline int rmt_del_channel(int *) { F("delch"); }
 inline int rmt_del_encoder(int *) { F("delenc"); }
 ''')
-open(T + '/m.cpp', 'w').write('#include "came_tx.h"\nint main(int c,char**v){return came_transmit(came_pack(strtoul(v[1],0,16),atoi(v[2])),10,11)?0:1;}')
+open(T + '/m.cpp', 'w').write('#include "came_tx.h"\nint main(int c,char**v){return came_transmit(came_pack(strtoul(v[1],0,16),atoi(v[2])),atoi(v[3]),10,11)?0:1;}')
 sp.run(['g++', '-std=c++20', '-Wall', '-Werror', '-I', T, '-I', H, T + '/m.cpp', '-o', T + '/m'], check=True)
 
-def run(code, bits, fail=''):
-    r = sp.run([T + '/m', code, str(bits)], capture_output=True, text=True, env={'FAIL': fail})
+def run(code, bits, fail='', fois=20):
+    r = sp.run([T + '/m', code, str(bits), str(fois)], capture_output=True, text=True, env={'FAIL': fail})
     return r.returncode, r.stdout.splitlines()
 
 OFF = ['gpio 10 0', 'gpio 11 1']
@@ -55,6 +55,12 @@ for code, bits in (('A5C3F4', 24), ('000004', 24), ('FFFFFF', 24), ('A53', 12)):
     assert rc == 0 and seg == want * 20, code
     assert order == OFF + ['new', 'enc', 'enable', 'gpio 11 0', 'wait 5000', 'tx', 'done', 'disable', 'delch', 'delenc'] + OFF, order
     print('ok', code, bits, 'bits,', sum(u for _, u in seg) / 1000, 'ms')
+for fois in (5, 40):
+    rc, out = run('FFFFFF', 24, fois=fois)
+    duree = sum(int(l.split()[2]) for l in out if l.startswith('seg'))
+    assert rc == 0 and duree == fois * 47680 <= 2e6, (fois, duree)
+for fois in (0, -1, 41, 1000):
+    assert run('FFFFFF', 24, fois=fois) == (1, []), fois
 for f in ('new', 'enc', 'enable', 'tx', 'done'):
     rc, out = run('A5C3F4', 24, f)
     assert rc == 1 and out[-2:] == OFF, f

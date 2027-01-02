@@ -24,6 +24,7 @@ jobs:
       appairage: ${{ steps.tri.outputs.appairage }}
       trames: ${{ steps.tri.outputs.trames }}
       passerelle: ${{ steps.tri.outputs.passerelle }}
+      archive: ${{ steps.tri.outputs.archive }}
       simulations: ${{ steps.tri.outputs.simulations }}
       carte_usb: ${{ steps.tri.outputs.carte_usb }}
       fabrication: ${{ steps.tri.outputs.fabrication }}
@@ -48,7 +49,7 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/gateway/README\.md$|docs/essais/5-portes\.md$|README\.md$)'      # SRC de construire_page.py
+          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/(archive-batterie|gateway)/README\.md$|docs/essais/5-portes\.md$|README\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
           dossier simulations 'hardware/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
@@ -56,10 +57,11 @@ jobs:
           # Aucun des contrôles suivants ne lit les .md.
           grep -vE '\.md$' "$RUNNER_TEMP/f" > "$RUNNER_TEMP/g" || true
           tri() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/g"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          tri trames 'firmware/gateway/(came(_tx)?\.h|test/[^/]+$)'
+          tri trames 'firmware/gateway/([^/]+\.(h|yaml)$|test/[^/]+$)'
           tri passerelle 'firmware/gateway/([^/]+\.(yaml|h)$|components/)'
+          tri archive 'firmware/archive-batterie/'
           tri ordres '(home-assistant/|firmware/gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$))'
-          tri appairage 'firmware/gateway/(components/|reseau\.py|test/thread/)'
+          tri appairage 'firmware/gateway/(components/|reseau\.py|portes\.py|(config|came)\.h|test/thread/)'
           tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri carte_usb 'hardware/(usb/|garage-gateway\.kicad_pcb$|scripts/silk\.py$|antenna/geometry\.py$)'
           tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
@@ -91,6 +93,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends rtl-433=23.11-1build1
       - run: python3 firmware/gateway/test/check_came.py
       - run: python3 firmware/gateway/test/check.py
+      - run: python3 firmware/gateway/test/test_config.py
 
   videos:
     name: Scripts et guide vidéo
@@ -106,7 +109,7 @@ jobs:
       - run: python3 scripts/verify_videos.py check
 
   ordres:
-    name: Ordres en retard, LED et BOOT
+    name: Ordres, réglages, LED et BOOT
     needs: changements
     if: needs.changements.outputs.ordres == 'true'
     runs-on: ubuntu-24.04
@@ -144,15 +147,11 @@ jobs:
       - run: python3 firmware/gateway/test/thread/test_appairage.py "$RUNNER_TEMP/b"
 
   passerelle:
-    name: Passerelle ${{ matrix.config }}
+    name: Passerelle USB, ESP32-C6
     needs: changements
     if: needs.changements.outputs.passerelle == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        config: [devkit-c6, garage-gateway]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false}
@@ -166,8 +165,30 @@ jobs:
             echo "api_key: \"$(openssl rand -base64 32)\""
             echo "ota_password: \"$(openssl rand -hex 16)\""
           } > secrets.yaml
-      - run: esphome compile ${{ matrix.config }}.yaml
+      - run: esphome compile garage-gateway.yaml
         working-directory: firmware/gateway
+
+  archive:
+    name: Archive batterie, carte B.1
+    needs: changements
+    if: needs.changements.outputs.archive == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.13"}
+      - run: pip install -q esphome==2026.12.3
+      - name: Secrets factices
+        working-directory: firmware/archive-batterie
+        run: |
+          {
+            echo "api_key: \"$(openssl rand -base64 32)\""
+            echo "ota_password: \"$(openssl rand -hex 16)\""
+          } > secrets.yaml
+      - run: esphome compile garage-gateway.yaml
+        working-directory: firmware/archive-batterie
 
   simulations:
     name: Simulations

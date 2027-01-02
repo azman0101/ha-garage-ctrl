@@ -4,7 +4,7 @@
 
 Projet KiCad (format 8, vérifié avec 9.0.9), 100 × 50 mm, 2 couches, soudable à la main.
 
-**État : prototype jamais fabriqué ni mesuré.** ERC et DRC sans erreur, simulations faites, antenne à accorder, firmware [compilé mais non essayé](../firmware/gateway/README.md).
+**État : prototype jamais fabriqué ni mesuré.** ERC et DRC sans erreur, simulations faites, antenne à accorder, firmware [compilé mais non essayé](../firmware/archive-batterie/README.md).
 
 Code fixe CAME 12/24 bits uniquement, deux portes, émission seule.
 

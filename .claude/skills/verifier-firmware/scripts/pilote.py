@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Firmware compile pour PC et vrai Home Assistant, pilotes par l'API web. Emploi : voir SKILL.md.
 
-    pilote.py gestes | ordres [periode de reveil en s]
+    pilote.py gestes | ordres [periode de reveil en s] | secrets
 """
-import asyncio, json, os, pathlib, re, secrets, shutil, sys, tempfile, time
+import asyncio, json, os, pathlib, re, secrets, shutil, struct, sys, tempfile, time
 import aiohttp
 
 RACINE = pathlib.Path(__file__).resolve().parents[4]
 EXE = RACINE/'firmware/gateway/test/.esphome/build/garage-gateway/.pioenvs/garage-gateway/program'
 HA = 'http://127.0.0.1:8123'
 MODE, PERIODE = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 0
+journal = []                                               # tout ce que dit la carte
 vus = []                                                   # (instant, ligne) : LED, EMISSION, REVEIL
 
 
@@ -25,6 +26,63 @@ async def relais(r, w):
     await asyncio.gather(copie(r, w2, True), copie(r2, w, False), return_exceptions=True)
 
 
+def codes(d):
+    """Codes des deux portes, lus dans la memoire de la carte : format, numero, code 1, code 2."""
+    return [f'{c & 0xFFFFFF:06X}' for c in struct.unpack_from('<4I', (d/'memoire/portes_a').read_bytes())[2:]]
+
+
+async def sans_trace(d, s, post):
+    """Un compte standard essaie tout. Puis les codes sont cherches partout dans Home Assistant."""
+    avant, ok = codes(d), True
+    def dit(bon, texte):
+        nonlocal ok
+        ok &= bon; print('ok   ' if bon else 'ECHEC', texte, flush=True)
+    ws = await s.ws_connect(HA + '/api/websocket'); n = 0
+    await ws.receive_json(); await ws.send_json(dict(type='auth', access_token=s.headers['Authorization'][7:])); await ws.receive_json()
+    async def commande(**k):
+        nonlocal n
+        n += 1; await ws.send_json(dict(id=n, **k))
+        return await ws.receive_json()
+    passe = secrets.token_hex()
+    u = (await commande(type='config/auth/create', name='Standard', group_ids=['system-users']))['result']['user']
+    await commande(type='config/auth_provider/homeassistant/create', user_id=u['id'], username='standard', password=passe)
+    _, f = await post('/auth/login_flow', json=dict(client_id=HA + '/', handler=['homeassistant', None], redirect_uri=HA + '/'))
+    _, f = await post('/auth/login_flow/' + f['flow_id'], json=dict(client_id=HA + '/', username='standard', password=passe))
+    _, x = await post('/auth/token', data=dict(client_id=HA + '/', grant_type='authorization_code', code=f['result']))
+    std = {'Authorization': 'Bearer ' + x['access_token']}
+    async with s.post(HA + '/api/config/config_entries/flow', json=dict(handler='esphome'), headers=std) as r: dit(r.status in (401, 403), f'compte standard, sans droits d’administrateur : {r.status}')
+    async with s.get(HA + '/api/services', headers=std) as r: actions = next(x['services'] for x in await r.json() if x['domain'] == 'esphome')
+    async with s.get(HA + '/api/states', headers=std) as r: etats = await r.json()
+    print('     actions :', ', '.join(sorted(a.removeprefix('garage_gateway_') for a in actions)))
+    for nom, k in (('set_code', dict(door=1, code='A1B2C4')), ('show_codes', {}), ('new_code', dict(door=1))):
+        async with s.post(f'{HA}/api/services/esphome/garage_gateway_{nom}', json=k, headers=std) as r: dit(r.status == 400, f'compte standard, action {nom} : refusee ({r.status})')
+    faits = 0
+    for e in etats:                                        # il actionne tout ce qui lui est permis
+        i = e['entity_id']; dom = i.split('.')[0]
+        suite = {'button': [('press', {})], 'switch': [('turn_off', {}), ('turn_on', {})],
+                 'number': [('set_value', {'value': e['attributes'].get(m)}) for m in ('min', 'max')],
+                 'select': [('select_option', {'option': o}) for o in e['attributes'].get('options', [])]}.get(dom, [])
+        for service, k in suite:
+            async with s.post(f'{HA}/api/services/{dom}/{service}', json=dict(entity_id=i, **k), headers=std) as r: faits += 1
+    await asyncio.sleep(2)
+    dit(faits > 30 and codes(d) == avant, f'compte standard : {faits} commandes envoyees, codes de la carte inchanges')
+    async with s.get(HA + '/api/config/config_entries/entry') as r: entree = next(x['entry_id'] for x in await r.json() if x['domain'] == 'esphome')
+    async with s.get(f'{HA}/api/diagnostics/config_entry/{entree}') as r: diag = await r.text(); dit(r.status == 200, 'diagnostic lu')
+    async with s.get(HA + '/api/states') as r: diag += await r.text()
+    (d/'diagnostic.json').write_text(diag); (d/'carte.txt').write_bytes(b''.join(journal))
+    formes = [f for c in avant for f in (c, str(int(c, 16)), str(24 << 24 | int(c, 16)))]
+    lus = [p for p in d.rglob('*') if p.is_file() and 'memoire' not in p.parts]
+    assert any(p.name.startswith('home-assistant_v2.db') and p.stat().st_size for p in lus)
+    def contient(p, f): return f.lower().encode() in p.read_bytes().lower()
+    temoin = [p.name for p in lus if contient(p, 'garage_gateway') or contient(p, 'porte_1')]
+    trouves = sorted({p.name for p in lus for f in formes if contient(p, f)})
+    dit(not trouves and {'sortie.txt', 'diagnostic.json'} <= set(temoin) and any('.db' in x for x in temoin),
+        f'codes cherches dans {len(lus)} fichiers (base, journaux, diagnostic, etats) : {trouves or "aucun"}')
+    await ws.close()
+    if not ok: raise SystemExit('ECHEC')
+    print('TOUT EST BON')
+
+
 async def main():
     d = pathlib.Path(tempfile.mkdtemp(prefix='ha-pilote-')); print('dossier', d)
     shutil.copy(RACINE/'home-assistant/garage.yaml', d)
@@ -35,11 +93,15 @@ async def main():
         essai = essai.replace(a, b)
     (d/'essai.yaml').write_text(essai)
     (d/'configuration.yaml').write_text('homeassistant:\n  packages:\n    garage: !include garage.yaml\n    essai: !include essai.yaml\n'
+                                        'http:\napi:\nconfig:\nonboarding:\nsystem_log:\nlogbook:\nhistory:\ndiagnostics:\nlogger:\n  default: debug\nrecorder:\n  commit_interval: 0\n'
+                                        if MODE == 'secrets' else 'homeassistant:\n  packages:\n    garage: !include garage.yaml\n    essai: !include essai.yaml\n'
                                         'http:\napi:\nconfig:\nonboarding:\nsystem_log:\nlogger:\n  default: warning\n')
-    carte = await asyncio.create_subprocess_exec(EXE, stdout=-1, stderr=-3)
+    (d/'memoire').mkdir()
+    carte = await asyncio.create_subprocess_exec(EXE, stdout=-1, stderr=-2, env=os.environ | {'GARAGE_MEMOIRE': str(d/'memoire'), 'ESPHOME_PREFDIR': str(d/'memoire')})
     async def lit():
         async for l in carte.stdout:
             if l.startswith((b'EMISSION', b'LED', b'REVEIL')): vus.append((time.monotonic(), l.decode().strip()))
+            journal.append(l)
     lecture = asyncio.create_task(lit())
     serveur = await asyncio.start_server(relais, '127.0.0.1', 16054)
     bin_ = pathlib.Path(sys.executable).parent
@@ -78,10 +140,12 @@ async def main():
                         print(' ', m[1], ': REFUS' if erreur else ': accepté'); refus += erreur; total += 1; erreur = False
                 return print(f'réveil {PERIODE:g} s : {refus} refus sur {total}, {sum("EMISSION" in l for _, l in vus[n:])} émissions')
 
+            if MODE == 'secrets': return await sans_trace(d, s, post)
+
             serv = lambda nom, dom='esphome', **k: post(f'/api/services/{dom}/{nom}', json=k)
             appuis = lambda un, creux=0, deux=0: serv('garage_gateway_appuis', attente=100, un=un, creux=creux, deux=deux)
             porte = lambda n: serv('press', 'button', entity_id=f'button.porte_{n}')
-            await serv('garage_gateway_simuler', boot=False, reseau=True, batterie=False); await asyncio.sleep(3)
+            await serv('garage_gateway_simuler', boot=False, reseau=True, panne=False); await asyncio.sleep(3)
             for nom, *suite in (
                     ('Bouton Porte 1', porte(1)), ('Bouton Porte 2', porte(2)),
                     ('BOOT, 1 appui', appuis(120)), ('BOOT, 2 appuis', appuis(120, 150, 120)), ('BOOT, 30 ms', appuis(30)),
@@ -93,7 +157,8 @@ async def main():
                     ('Réactivité inconnue', serv('select_option', 'select', entity_id='select.garage_reactivite', option='3 s')),
                     ('Mode mise à jour', serv('turn_on', 'switch', entity_id='switch.garage_mode_mise_a_jour')),
                     ('Fin du mode', serv('turn_off', 'switch', entity_id='switch.garage_mode_mise_a_jour')),
-                    ('Réactivité 1 s', serv('select_option', 'select', entity_id='select.garage_reactivite', option='Normale (1 s)'))):
+                    ('Réactivité 1 s', serv('select_option', 'select', entity_id='select.garage_reactivite', option='Normale (1 s)')),
+                    ('Porte 2 désactivée', serv('turn_off', 'switch', entity_id='switch.garage_porte_2_active'), porte(2), serv('turn_on', 'switch', entity_id='switch.garage_porte_2_active'))):
                 n, t, rep = len(vus), time.monotonic(), []
                 for x in suite:
                     if isinstance(x, float): await asyncio.sleep(x)
@@ -107,5 +172,5 @@ async def main():
         serveur.close(); carte.kill(); ha.terminate(); await ha.wait(); lecture.cancel()
 
 
-if MODE not in ('gestes', 'ordres'): sys.exit(__doc__)
+if MODE not in ('gestes', 'ordres', 'secrets'): sys.exit(__doc__)
 asyncio.run(main())

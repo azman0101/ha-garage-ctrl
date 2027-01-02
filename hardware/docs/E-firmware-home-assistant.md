@@ -1,6 +1,6 @@
 # E – Contrat firmware, CAME et Home Assistant
 
-> Firmware ESPHome : [`firmware/gateway/`](../../firmware/gateway/README.md). Cette page fixe ce qu'il doit faire. **Compilé, jamais essayé sur une carte.**
+> Firmware ESPHome de la carte USB : [`firmware/gateway/`](../../firmware/gateway/README.md). Cette page fixe ce qu'il doit faire. **Essayé sur PC, jamais sur une carte.**
 
 ## Limites
 
@@ -22,10 +22,10 @@ Bit de poids fort en premier, au moins 5 répétitions. Une trame de 24 bits dur
 
 ## Deux portes indépendantes
 
-- Mémoire non volatile : `door1` et `door2` = {code, 12 ou 24 bits}.
+- Mémoire non volatile : codes (12 ou 24 bits), portes actives et gestes BOOT, **en deux copies contrôlées**. Aucune copie valide : rien n'est émis avant une reconfiguration par USB.
 - Au premier démarrage, un code aléatoire **différent** pour chaque porte.
-- **Deux boutons** dans Home Assistant (« Porte 1 », « Porte 2 »), définis dans [`home-assistant/garage.yaml`](../../home-assistant/garage.yaml). Chaque appui porte un ticket à usage unique, refusé au-delà de 5 s : un ordre bloqué par une coupure ne part pas plus tard.
-- Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, pour l'apprentissage sans réseau. Tenu 2 s : affiche l'état sur la LED, sans commander de porte.
+- **Deux boutons** dans Home Assistant (« Porte 1 », « Porte 2 »), définis dans [`home-assistant/garage.yaml`](../../home-assistant/garage.yaml). Chaque appui porte un ticket à usage unique, refusé au-delà d'une limite réglable, 5 s au plus : un ordre bloqué par une coupure ne part pas plus tard.
+- Bouton BOOT : 1 appui = porte 1, 2 appuis = porte 2, réglable, pour l'apprentissage sans réseau. Tenu 2 s : affiche l'état sur la LED, sans commander de porte.
 - Réseau Thread reçu par USB, gardé en mémoire, jamais affiché : [parcours et LED](../../docs/utilisation/README.md).
 
 ### Installation de référence

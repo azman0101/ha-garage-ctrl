@@ -1,34 +1,36 @@
 # Firmware de la passerelle (ESPHome)
 
-Home Assistant → Thread → ESP32-C6 → trame CAME 433,92 MHz.
+Home Assistant → Thread → ESP32-C6 → trame CAME 433,92 MHz. Pour la [carte USB](../../hardware/usb/README.md), sans batterie.
 
-**État :** compile pour le kit ESP32-C6 (18 % de l'espace programme) et pour la carte sur batterie (38 % de l'espace programme). La trame, l'alimentation de l'émetteur, l'appairage Thread et la LED sont vérifiés sur PC. **Jamais essayé sur une carte.**
+**État : compilé, essayé sur PC.** La radio, l'émetteur et le port USB y sont simulés. **Jamais essayé sur une carte ni sur un kit.**
 
 | Fichier | Usage |
 |---|---|
-| `devkit-c6.yaml` | Montage d'essai ESP32-C6, avant de commander la carte USB |
-| `garage-gateway.yaml` | Carte sur batterie B.1 (ESP32-H2), en pause |
-| `common.yaml`, `came_tx.h`, `came.h` | Partie commune |
-| `reseau.py`, `components/thread_usb/` | Réseau Thread envoyé par USB |
+| `garage-gateway.yaml` | Le firmware, **le même pour le kit ESP32-C6-DevKitC-1-N8 et pour la carte** |
+| `settings.yaml`, `config.h`, `config_store.h` | Réglages : affichage, bornes, mémoire |
+| `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus des retards |
 | `led.yaml`, `led.h` | LED de statut et bouton BOOT |
-| `reactivite.yaml` | Réglage « Réactivité » : écoute Thread continue, ou réveil toutes les 1 ou 2 s |
-| `orders.yaml`, `order.h` | Ordres de Home Assistant : ticket, refus après 5 s |
-| `board.h` | Veille et port USB de la carte |
+| `came.h`, `came_tx.h` | Trame et émission |
+| `reseau.py`, `portes.py`, `components/thread_usb/` | Par USB : réseau Thread et codes des portes |
 
-**Ce guide est pour l'installateur et le développeur.** Usage quotidien, ordre des étapes d'installation et mise à jour : [utiliser la passerelle](../../docs/utilisation/README.md).
+L'ancien firmware, pour batterie et ESP32-H2, est [archivé](../archive-batterie/README.md).
+
+**Ce guide est pour l'installateur et le développeur.** Usage quotidien et ordre des étapes : [utiliser la passerelle](../../docs/utilisation/README.md).
 
 ## Montage d'essai
 
 ESP32-C6-DevKitC-1-N8 et module FS1000A **433,92 MHz** :
 
-| FS1000A | Kit ESP32-C6 |
+| FS1000A | ESP32-C6 |
 |---|---|
 | VCC | 5V (J1, broche 14) |
-| GND | GND (J1, broche 15) |
+| GND | G (J1, broche 15) |
 | DATA (ou ATAD) | GPIO10 (J1, broche 10) |
 | ANT | fil droit de 17,3 cm |
 
-Broches du [guide d'Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html), version 1.2 du kit. GPIO10, GPIO11 et GPIO18 sont aussi celles de la [carte USB](../../hardware/usb/README.md#broches). **Ne rien relier à GPIO12 et GPIO13** : c'est le port USB.
+Broches lues dans le [guide d'Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html), version 1.2 du kit. **Le kit n'a pas de LED de statut** : le firmware utilise GPIO18, et la LED du kit est sur GPIO8.
+
+**Ne rien relier à GPIO12 et GPIO13** : c'est le port USB.
 
 <!-- videos:montage:debut (généré, modifier docs/training/videos.yaml) -->
 
@@ -71,7 +73,7 @@ Sur un SMLIGHT de la série U (dont le SLZB-MR4U), avec SLZB-OS 3.5.0 ou plus : 
 pip install esphome==2026.12.3
 cd firmware/gateway
 cp secrets.example.yaml secrets.yaml        # puis remplir les deux valeurs
-esphome run devkit-c6.yaml --no-logs        # libère le port USB ensuite. Câble sur la prise USB native, pas « UART »
+esphome run garage-gateway.yaml --no-logs   # libère le port USB ensuite. Kit : câble sur la prise marquée « USB », pas « UART »
 python3 reseau.py                           # colle le code du réseau Thread, sans l'afficher
 ```
 
@@ -88,25 +90,44 @@ homeassistant:
 
 « Porte 1 » et « Porte 2 » apparaissent. S'ils restent indisponibles, vérifier que l'interrupteur « Mode mise à jour » s'appelle bien `switch.garage_mode_mise_a_jour`.
 
+## Régler
+
+Tout est sur la page de l'appareil « Garage », dans « Configuration ». **La carte garde les réglages et vérifie les bornes** : une valeur refusée ne change rien, et l'ancienne reste affichée. Liste, bornes et raisons : [configuration](../../home-assistant/configuration.md).
+
+- **Réactivité** : « Immédiate » par défaut. « Normale (1 s) » et « Économe (2 s) » espacent les écoutes ; utile seulement si l'écoute permanente gêne le réseau.
+- **Âge maximal d'un ordre** : 2 à 5 s, **jamais plus**. Ne pas chercher à cacher un réseau lent : cette limite empêche une porte de bouger en retard.
+- **Répétitions** : 20 par défaut, soit environ 1 s. Avec 40, l'émission dure 1,91 s.
+- **Porte active** : arrêtée, la porte refuse Home Assistant et BOOT.
+- **Réglages par défaut** : ne touche ni aux codes, ni aux portes actives, ni à BOOT, ni au réseau Thread.
+
+**« Portes à reconfigurer »** : la mémoire des portes est illisible. La carte n'émet plus, même après un redémarrage. Brancher l'USB et lancer `python3 portes.py --reconfigurer`, puis réapprendre les deux moteurs. Sans ce blocage, une porte désactivée pourrait se réactiver seule.
+
+**Limite** : si toute la mémoire est illisible, ESPHome l'efface au démarrage. La carte repart alors comme neuve : plus de réseau Thread, et deux nouveaux codes que les moteurs ne connaissent pas. Aucune porte ne peut bouger avant un nouvel apprentissage.
+
+## Codes des portes
+
+**Par câble USB seulement**, depuis `firmware/gateway`. Home Assistant garderait un code dans son historique, et tout compte pourrait le changer.
+
+| Commande | Effet |
+|---|---|
+| `python3 portes.py` | Longueur des codes, sans les montrer |
+| `python3 portes.py --nouveau 1` | Nouveau code au hasard, porte 1. Ajouter `--bits 12` pour un ancien moteur TOP |
+| `python3 portes.py --imposer 1` | Code choisi, saisi sans être affiché |
+| `python3 portes.py --afficher` | Montre les deux codes. **Ne jamais les publier** |
+
+Au premier démarrage, la carte tire elle-même un code de 24 bits par porte. Changer un code demande de réapprendre le moteur.
+
 ## Apprendre aux moteurs
 
-Suivre l'[essai 5](../../docs/essais/5-portes.md) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2**, émission 1 s après le dernier relâchement. [En cas de doute](../../docs/utilisation/README.md#le-bouton-boot), ne pas appuyer de nouveau tout de suite. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
-
-Actions dans Home Assistant (Outils de développement) :
-
-| Action | Effet |
-|---|---|
-| `esphome.garage_gateway_show_codes` | affiche les codes dans le journal de l'appareil. **Notez-les, ne les publiez pas** |
-| `esphome.garage_gateway_set_code` | impose un code : `door: 1`, `code: "A1B2C4"` |
+Suivre l'[essai 5](../../docs/essais/5-portes.md) et ses consignes de sécurité. BOOT : **1 appui = porte 1, 2 appuis = porte 2** par défaut, émission 1 s après le dernier relâchement. [En cas de doute](../../docs/utilisation/README.md#le-bouton-boot), ne pas appuyer de nouveau tout de suite. Tenir 2 s affiche seulement l'état. Cela marche sans réseau.
 
 ## Utiliser
 
-- **Délai attendu, non mesuré** : avec « Normale (1 s) », l'émission part 1 à 2 s après l'appui, et dure environ 1 s. Elle est donc terminée en 2 à 3 s. Avec « Immédiate », elle part presque tout de suite.
-- **Réactivité** (page de l'appareil « Garage », Configuration) : « Immédiate », « Normale (1 s) » ou « Économe (2 s) ». Alimenté en USB, le kit écoute en continu : « Immédiate » par défaut. Sur batterie, « Immédiate » n'est pas proposée. Avec 2 s, l'émission part en 2 à 4 s, pour [1,1 à 1,25 fois plus d'autonomie](../../hardware/docs/H-lipo-ou-aaa.md#réveil-thread--1-2-ou-3-s). Le choix est gardé après un redémarrage.
-- **Un appui de plus de 5 s est refusé**, et Home Assistant affiche « ordre trop ancien ». Ne pas augmenter ce délai (`order_max_age_ms` dans [`orders.yaml`](orders.yaml)) pour cacher un réseau lent : il empêche une porte de bouger en retard. Regarder les deux portes, et réessayer seulement si aucune n'a bougé.
+- **Délai attendu, non mesuré** : émission presque aussitôt avec « Immédiate », 1 à 2 s après l'appui avec « Normale », 2 à 4 s avec « Économe ».
+- **Un appui trop vieux est refusé**, et Home Assistant affiche « ordre trop ancien ». Regarder les deux portes, et réessayer seulement si aucune n'a bougé.
 - Dans une automatisation, appuyer sur les boutons « Porte 1 » et « Porte 2 ». Ne pas appeler `door_press` directement avec un `elapsed_ms` inventé : la carte ne pourrait plus voir le retard.
-- Mise à jour sans fil : activer « Mode mise à jour » (15 min), puis `esphome run` ([étapes](../../docs/utilisation/README.md#mettre-à-jour)).
-- Carte sur batterie : émission refusée sous 3,4 V sur batterie, puis veille profonde avec un nouvel essai chaque heure.
+- **Coupure de courant** : aucune porte ne bouge au retour, et les réglages sont gardés.
+- Mise à jour sans fil : activer « Mode mise à jour », puis `esphome run` ([étapes](../../docs/utilisation/README.md#mettre-à-jour)).
 
 ## Vérifier sur PC
 
@@ -114,9 +135,12 @@ Actions dans Home Assistant (Outils de développement) :
 python3 test/check_came.py    # trames relues par rtl_433, un outil indépendant (demande gcc et rtl_433)
 python3 test/check.py         # émission radio (demande g++)
 python3 test/test_order.py    # âge et usage unique des ordres (demande g++)
-esphome compile test/host.yaml && python3 test/test_led.py   # motifs, BOOT et coût de la LED (Python d'ESPHome)
-esphome compile test/host.yaml && python3.14 test/e2e.py   # vrai Home Assistant et coupures simulées (demande le paquet homeassistant)
+python3 test/test_config.py   # bornes, mémoire abîmée, coupure à chaque octet écrit (demande g++)
+esphome compile test/host.yaml && python3 test/test_led.py   # LED, BOOT et mémoire abîmée (Python d'ESPHome)
+esphome compile test/host.yaml && python3.14 test/e2e.py     # vrai Home Assistant : réglages, coupures, redémarrages (demande le paquet homeassistant)
 ```
+
+Recherche d'un code dans la base et les journaux de Home Assistant, avec un compte standard : mode `secrets` de la [skill verifier-firmware](../../.claude/skills/verifier-firmware/SKILL.md).
 
 Appairage complet, avec le code d'OpenThread et un routeur simulé (demande CMake, Ninja et pyserial) :
 
@@ -131,4 +155,4 @@ python3 test/thread/test_appairage.py /tmp/ot-build
 
 Le bouton d'ESPHome n'envoie [qu'un identifiant](https://github.com/esphome/esphome/blob/2026.12.3/esphome/components/api/api.proto), [sans date](https://github.com/esphome/aioesphomeapi/blob/v46.30.0/aioesphomeapi/client.py), et Home Assistant [n'attend pas de réponse](https://github.com/home-assistant/core/blob/2026.12.4/homeassistant/components/esphome/button.py). Pendant une coupure, TCP garde l'ordre et le renvoie ; la carte l'[exécute à l'arrivée](https://github.com/esphome/esphome/blob/2026.12.3/esphome/components/api/api_connection.cpp). Home Assistant ne ferme la connexion qu'[après 90 s sans réponse à un contrôle fait toutes les 20 s](https://github.com/esphome/aioesphomeapi/blob/v46.30.0/aioesphomeapi/connection.py), soit un retard possible de près de 2 min.
 
-Chaque appui demande donc un ticket à la carte, puis le renvoie avec le temps écoulé depuis l'appui. La carte ajoute l'âge du ticket et refuse au-delà de 5 s. Le ticket sert une seule fois et disparaît au redémarrage. Aucune heure n'est à synchroniser.
+Chaque appui demande donc un ticket à la carte, puis le renvoie avec le temps écoulé depuis l'appui. La carte ajoute l'âge du ticket et refuse au-delà de la limite choisie, 5 s au plus. Le ticket sert une seule fois et disparaît au redémarrage. Aucune heure n'est à synchroniser.

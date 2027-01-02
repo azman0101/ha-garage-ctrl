@@ -4,6 +4,7 @@
     esphome compile test/host.yaml && python3 test/test_led.py     # avec le Python d'ESPHome
 """
 import asyncio
+import os
 import pathlib
 import subprocess as sp
 import sys
@@ -11,9 +12,7 @@ import tempfile
 
 ICI = pathlib.Path(__file__).resolve().parent
 PROGRAMME = ICI/'.esphome/build/garage-gateway/.pioenvs/garage-gateway/program'
-NOMS = ['recherche', 'connecté', 'refusé', 'batterie faible', 'mise à jour']
-COURANT = (3.3 - 1.8) / 1000       # A : R13 = 1 kohm, LED rouge ~1,8 V a ce courant, comme hardware/boitier/lumiere.py
-REPOS = 410e-6                     # A : milieu du budget de la doc A
+NOMS = ['recherche', 'connecté', 'refusé', 'à reconfigurer', 'mise à jour']
 echecs = 0
 
 
@@ -41,7 +40,7 @@ int main() {
 
 M, ETATS = motifs()
 dit(len(M) == 5 and all(M), '5 motifs, pas un de plus')
-dit(ETATS == [0, 1, 3, 3, 4, 4, 4, 4], 'priorité : mise à jour, batterie faible, puis réseau')
+dit(ETATS == [0, 1, 3, 3, 4, 4, 4, 4], 'priorité : mise à jour, portes à reconfigurer, puis réseau')
 # Sans couleur : nombre d'eclats d'affilee (pause de moins de 0,5 s) sur 4 s, et part du temps allumee.
 def signature(m):
     n, suite = 0, (m * 8)[:40] if len(m) % 2 == 0 else m
@@ -58,13 +57,19 @@ dit(min(x for m in M for x in m[::2]) >= 100, 'aucun éclat de moins de 100 ms')
 
 
 class Firmware:
+    def __init__(self, abimee=False):
+        self.memoire = tempfile.TemporaryDirectory()
+        if abimee:
+            for k in ('portes_a', 'portes_b'): (pathlib.Path(self.memoire.name)/k).write_bytes(b'abime')
+
     async def __aenter__(self):
         try: return await self._demarre()
         except BaseException: self.p.kill(); raise
 
     async def _demarre(self):
         import aioesphomeapi
-        self.p = await asyncio.create_subprocess_exec(PROGRAMME, stdout=sp.PIPE, stderr=sp.DEVNULL)
+        self.p = await asyncio.create_subprocess_exec(PROGRAMME, stdout=sp.PIPE, stderr=sp.DEVNULL,
+                                                      env=os.environ | {'GARAGE_MEMOIRE': self.memoire.name, 'ESPHOME_PREFDIR': self.memoire.name})
         self.lignes, self.t0 = [], asyncio.get_running_loop().time()
         self.tache = asyncio.create_task(self._lire())
         self.c = aioesphomeapi.APIClient('127.0.0.1', 16053, None)
@@ -76,8 +81,8 @@ class Firmware:
         self.serv_appuis = next(s for s in serv if s.name == 'appuis')
         self.serv_rebond = next(s for s in serv if s.name == 'rebond')
         self.serv_ordre = next(s for s in serv if s.name == 'door_press')
-        self.maj = next(e for e in ent if 'mise' in e.name.lower())
-        self.etat = dict(boot=False, reseau=False, batterie=False)
+        self.ent = {e.name: e for e in ent}
+        self.etat = dict(boot=False, reseau=False, panne=False)
         return self
 
     async def _lire(self):
@@ -97,6 +102,11 @@ class Firmware:
     async def regle(self, **k):
         self.etat |= k
         await self.service(self.serv, self.etat)
+
+    async def choisit(self, nom, valeur):
+        e = self.ent[nom]
+        (self.c.switch_command if type(valeur) is bool else self.c.select_command if type(valeur) is str else self.c.number_command)(e.key, valeur)
+        await asyncio.sleep(.3)
 
     async def appui(self, duree):
         await self.regle(boot=True); await asyncio.sleep(duree); await self.regle(boot=False)
@@ -118,12 +128,18 @@ def pareil(vu, motif, fois=1):
     return len(vu) >= len(attendu) and all(abs(a - b) <= 60 for a, b in zip(vu, attendu))
 
 
+def contient(vu, motif):
+    """Le motif apparait, meme si la mesure a commence au milieu d'un autre."""
+    return any(pareil(vu[i:], motif) for i in range(0, len(vu), 2))
+
+
 async def scenario():
     async with Firmware() as f:
-        await f.regle()
+        await f.choisit("Durée d'affichage de la LED", 10.)
+        await f.regle(reseau=True); await f.regle(reseau=False)         # une perte du reseau : affichage de 10 s
         v, e = await f.vu(4)
         dit(pareil(v, M[0], 2), f'démarrage sans réseau : recherche {v[:4]}')
-        v, e = await f.vu(4)
+        v, e = await f.vu(8)
         v, e = await f.vu(2.5)
         dit(not v and not e, 'réseau introuvable : éteinte à la fin du délai')
         await f.regle(reseau=True)
@@ -169,41 +185,62 @@ async def scenario():
         await f.regle(reseau=False)
         v, e = await f.vu(3)
         dit(pareil(v, M[0], 2), 'réseau perdu : recherche')
-        await asyncio.sleep(5); await f.regle(reseau=True); await asyncio.sleep(3)
+        await asyncio.sleep(8); await f.regle(reseau=True); await asyncio.sleep(3)
 
-        await f.regle(batterie=True)
-        t = asyncio.create_task(f.vu(6)); await asyncio.sleep(.05); await f.appui(2.5)
-        v, e = await t
-        dit(pareil(v, M[3], 2), f'batterie faible : deux éclats {v[:6]}')
-        t = asyncio.create_task(f.vu(8)); await asyncio.sleep(8); await t
+        await f.regle(panne=True)
         t = asyncio.create_task(f.vu(5)); await asyncio.sleep(.05); await f.appui(.2)
         v, e = await t
-        # v[:2] : LED allumee puis eteinte par l'appui. Le rappel des 30 s peut tomber apres les deux eclats : ne pas lire la fin.
-        dit(not e and pareil(v[2:], M[3]), f'émission impossible : deux éclats, aucune porte {v}')
-        t = asyncio.create_task(f.vu(33))
-        v, e = await t
-        dit(pareil(v, M[3]), 'batterie faible : rappel toutes les 30 s')
-        await f.regle(batterie=False)
+        dit(not e and pareil(v[-19:], M[2]), 'émetteur en panne : scintille, aucune porte')
+        await f.regle(panne=False)
 
-        f.c.switch_command(f.maj.key, True)
+        async def boot(un, creux=0, deux=0):
+            await f.service(f.serv_appuis, dict(attente=100, un=un, creux=creux, deux=deux))
+            return await f.vu(4.5)
+        await f.choisit('BOOT, 1 appui', 'Porte 2'); await f.choisit('BOOT, 2 appuis', 'Rien')
+        v, e = await boot(200)
+        dit(e == [2], f'BOOT réglé, 1 appui : porte 2 {e}')
+        v, e = await boot(200, 200, 200)
+        dit(not e and not v, 'BOOT réglé sur « Rien » : rien')
+        await f.choisit('Porte 2 active', False)
+        v, e = await boot(200)
+        dit(not e and pareil(v, M[2]), 'porte désactivée : scintille, aucune émission')
+        await f.choisit('Porte 2 active', True)
+        await f.choisit('LED active', False)
+        v, e = await boot(200)
+        dit(e == [2] and not v, 'LED arrêtée : la porte marche, rien ne s’allume')
+        t = asyncio.create_task(f.vu(6)); await asyncio.sleep(.05); await f.appui(2.5)
+        v, e = await t
+        dit(pareil(v, M[1]) and not e, f'LED arrêtée, BOOT tenu : état affiché quand même {v}')
+        await f.choisit('LED active', True)
+
+        f.c.switch_command(f.ent['Mode mise à jour'].key, True)
         v, e = await f.vu(.1)
         t = asyncio.create_task(f.vu(5)); await asyncio.sleep(.05); await f.appui(2.5)
         v, e = await t
-        dit(pareil(v[2:], M[4], 1), f'mise à jour : allumée, brefs creux {v[:6]}')
+        dit(contient(v, M[4] * 2), f'mise à jour : allumée, brefs creux {v[:6]}')
 
 
-if sys.argv[1:] != ['--motifs']: asyncio.run(scenario())
+async def bloquee():
+    async with Firmware(abimee=True) as f:
+        await f.regle(reseau=True)
+        v, e = await f.vu(5)
+        dit(contient(v, M[3]), f'mémoire abîmée : deux éclats {v[:6]}')
+        for un, creux, deux in ((200, 0, 0), (200, 200, 200)):
+            await f.service(f.serv_appuis, dict(attente=100, un=un, creux=creux, deux=deux))
+            v, e = await f.vu(4)
+            dit(not e, 'mémoire abîmée, BOOT : aucune émission')
+        for nom, x in (('Porte 1 active', True), ('BOOT, 1 appui', 'Porte 1')): await f.choisit(nom, x)
+        await f.service(f.serv_appuis, dict(attente=100, un=200, creux=0, deux=0))
+        dit(not (await f.vu(3))[1], 'mémoire abîmée : Home Assistant ne peut pas débloquer')
+        v, e = await f.vu(33)                                            # apres l'appui, plus rien ne s'affiche que le rappel
+        dit(contient(v, M[3]) and len(v) <= 2 * len(M[3]) and not e, f'mémoire abîmée : rappel toutes les 30 s {v}')
 
-# --- Cout : calcule, rien n'est mesure
-mah = lambda m, n=1: n * sum(M[m][::2]) / 1000 * COURANT / 3.6
-an = {'deux redémarrages par mois, 2 min de recherche': mah(0, 24 * 120), 'une perte de réseau par jour, 2 min de recherche': mah(0, 365 * 120),
-      'un état demandé par jour': mah(1, 365), '20 ordres refusés par mois': mah(2, 240), 'une mise à jour par mois, 15 min': mah(4, 12 * 900)}
-total = sum(an.values())
-part = total / (REPOS * 1000 * 8760)
-print('\nCoût calculé sur un an (LED seule, 1,5 mA) :')
-for n, x in an.items(): print(f'  {x:5.1f} mAh  {n}')
-print(f'  {total:5.1f} mAh  total, soit {100 * part:.1f} % de la consommation au repos')
-print(f'  rappel « batterie faible » : {sum(M[3][::2]) / 30000 * COURANT * 1e6:.0f} µA en moyenne tant qu’elle est faible')
-dit(part < .03, 'la LED coûte moins de 3 % de l’autonomie')
+
+# Un port fixe : l'un apres l'autre.
+async def tout():
+    await scenario()
+    await bloquee()
+
+if sys.argv[1:] != ['--motifs']: asyncio.run(tout())
 print('TOUT EST BON' if not echecs else f'{echecs} ECHEC(S)')
 sys.exit(bool(echecs))
