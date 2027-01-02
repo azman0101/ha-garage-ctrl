@@ -57,7 +57,7 @@ Une mesure à la fois, dans cet ordre :
 
 Autres règles :
 
-- Code de sortie 0 : conforme. 1 : anormal. 3 : hors gamme. 4 à 8 : pas de mesure fiable, suivre le message. 9 : rien touché, ou valeur vraiment nulle.
+- Code de sortie 0 : conforme. 1 : anormal. 3 : hors gamme dans un ancien journal, contrôle non validé. 4 à 8 : pas de mesure fiable, suivre le message. 9 : rien touché, ou valeur vraiment nulle.
 - **Ne jamais inventer ni arrondir une valeur manquante.**
 - Le programme ne voit pas la borne du cordon rouge. La faire dire à voix haute avant chaque changement de fonction.
 - Une valeur nulle ne prouve rien si une pointe ne touche pas. Faire d'abord toucher les deux pointes, ou mesurer un point connu.
@@ -109,10 +109,18 @@ Cordon rouge : borne tension et résistance. Fonction : continuité. Toucher d'a
 | 3,3 V et masse | C4, côté 3,3 V | C4, côté masse |
 | 5 V et 3,3 V | C1, côté 5 V | C4, côté 3,3 V |
 
-Attendu : pas de bip continu, et 50 Ω ou plus. « Hors gamme » est aussi un bon résultat ici.
+Vérifier sur l’écran du multimètre que la valeur est stable, atteint au moins 50 Ω et concorde avec le lecteur. Il ne doit pas y avoir de bip continu.
+
+**Si la lecture est inconnue, hors gamme ou incohérente, ne pas alimenter.** Vérifier les contacts, puis refaire la mesure en mode résistance sur une gamme adaptée. Si la valeur reste indéterminée, suspendre l’essai. La réponse USB exacte du XDM1041 en dépassement de gamme reste à confirmer sur l’appareil.
 
 ```
 .venv/bin/python outils/mesures/mesures.py derniere --fonction continuite --min 50
+```
+
+Pour la contre-mesure, garder la carte débranchée, retirer les pointes avant de passer en mode résistance, puis mesurer la même paire.
+
+```
+.venv/bin/python outils/mesures/mesures.py derniere --fonction resistance --min 50
 ```
 
 Un bip bref vient d'un condensateur qui se charge. Bip continu ou moins de 50 Ω : **ne pas alimenter**, chercher la cause à la loupe.

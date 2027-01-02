@@ -57,7 +57,7 @@ class Chaine(unittest.TestCase):
     def test_debranche_muet_hors_gamme(self):
         self.attendre(0)
         self.faux.fonction, self.faux.valeur = 'RES', '1.000000E+09'
-        self.assertIn('rien ne passe', self.attendre(3))
+        self.assertIn('mesure invalide', self.attendre(5))
         self.faux.muet = True
         self.assertIn('sans réponse', self.attendre(5))
         self.faux.muet, self.faux.valeur = False, 1000.0
@@ -99,6 +99,22 @@ class Chaine(unittest.TestCase):
 class Detail(unittest.TestCase):
     def lignes(self, valeurs, **k):
         return [dict(dict(t=i * 0.25, heure='12:00:00', etat='ok', fonction='tension continue', unite='V', valeur=v), **k) for i, v in enumerate(valeurs)]
+
+    def test_continuite_reponse_inconnue(self):
+        m = mesures.Multimetre.__new__(mesures.Multimetre)
+        for brut in ('ERROR', 'NaN', 'Inf', '-Inf', 'OL', '', '1.000000E+09'):
+            with self.subTest(brut=brut):
+                m.demander = lambda cmd: 'CONT' if cmd == 'FUNC1?' else brut
+                with self.assertRaises(mesures.Muet):
+                    m.mesurer()
+
+    def test_hors_gamme_ancien_journal(self):
+        x = self.lignes([None] * 9, etat='hors_gamme', fonction='continuité')
+        self.assertEqual(mesures.juger(x[:1], 0)[0], 6)
+        self.assertEqual(mesures.juger(x[:4], 0.75)[0], 6)
+        self.assertEqual(mesures.juger(x, 2)[0], 3)
+        x[3]['etat'] = 'ok'
+        self.assertEqual(mesures.juger(x, 2)[0], 6)
 
     def test_ecriture(self):
         for v, u, attendu in ((3.2984, 'V', '3,298 V'), (182e-6, 'A', '182,0 µA'), (0, 'V', '0,0 V'), (-3.7, 'V', '-3,700 V'), (47e3, 'Ω', '47,00 kΩ'), (0.5, 'Ω', '500,0 mΩ')):
