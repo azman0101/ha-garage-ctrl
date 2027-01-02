@@ -1,4 +1,4 @@
-"""Carte USB : source unique des composants, des liaisons et de la BOM.
+"""Carte Rev D : source unique des composants, des liaisons et de la BOM.
 La partie radio (RF, ANT) garde les reperes et les valeurs de la carte B.1."""
 import uuid
 R='Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'

@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as T:
     os.makedirs('fab/jlcpcb',exist_ok=True); L=sorted(f for f in os.listdir(T) if re.search(r'\.(g\w\w|drl)$',f))
     ok({f[len(N)+1:] for f in L}=={'F_Cu.gtl','B_Cu.gbl','F_Mask.gts','B_Mask.gbs','F_Paste.gtp','F_Silkscreen.gto','B_Silkscreen.gbo','Edge_Cuts.gm1','PTH.drl','NPTH.drl'},f'calques inattendus {L}')
     with zipfile.ZipFile(G,'w',zipfile.ZIP_DEFLATED) as z: [z.write(f'{T}/{f}',f) for f in L]
-run(sys.executable,'../scripts/gen_assemblage.py','scripts')
+run(sys.executable,'../archive-batterie/scripts/gen_assemblage.py','scripts')
 run('kicad-cli','pcb','export','pdf',N+'.kicad_pcb','-o','docs/implantation.pdf','--layers','F.Fab,F.Mask,F.Silkscreen,Edge.Cuts','--mode-single','--black-and-white')
 lit=lambda f:list(csv.DictReader(open(f))); R=[sorted(r for l in lit(f) for r in l['Designator'].split(',')) for f in CSV]
 ok(all(r==R[0] and len(set(r))==len(r) for r in R),'les BOM et CPL ne listent pas les memes pieces')
@@ -29,7 +29,7 @@ git=lambda *a: sp.run(['git',*a],capture_output=True,text=True).stdout.strip()
 D={os.path.basename(G):G,**{f.split('/',1)[1]:f for f in CSV},f'{N}-assembly-drawing.pdf':'docs/implantation.pdf'}; D={k:open(f,'rb').read() for k,f in D.items()}
 m=f'''Archive de fabrication {N}, Rev D
 NE PAS COMMANDER avant qu'un kit ESP32-C6 ait reussi Thread et l'ouverture des deux portes.
-Version git : {git('rev-parse','--short','HEAD') or 'inconnue'}{' + modifications non enregistrees' if git('status','--porcelain','--','.','../scripts') else ''}
+Version git : {git('rev-parse','--short','HEAD') or 'inconnue'}{' + modifications non enregistrees' if git('status','--porcelain','--','.','../archive-batterie/scripts') else ''}
 
 {len(R[0])} pieces, toutes posees par le fabricant. J3, J4 et R18 restent vides.
 Decompresser cette archive, puis envoyer les Gerbers, et la BOM et le CPL du dossier jlcpcb/ ou seeed/, sans melanger les deux.

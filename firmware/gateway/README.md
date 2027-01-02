@@ -1,6 +1,6 @@
 # Firmware de la passerelle (ESPHome)
 
-Home Assistant → Thread → ESP32-C6 → trame CAME 433,92 MHz. Pour la [carte USB](../../hardware/usb/README.md), sans batterie.
+Home Assistant → Thread → ESP32-C6 → trame CAME 433,92 MHz. Pour la [carte Rev D](../../hardware/usb/README.md), sans batterie.
 
 **État : compilé, essayé sur PC.** La radio, l'émetteur et le port USB y sont simulés. **Jamais essayé sur une carte ni sur un kit.**
 

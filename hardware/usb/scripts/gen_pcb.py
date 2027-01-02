@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Genere la carte USB : contour, placement, pistes, plans de masse, serigraphie.
+"""Genere la carte Rev D : contour, placement, pistes, plans de masse, serigraphie.
 Echoue si une regle de placement n'est pas respectee, ou si une liaison manque.
 Necessite le python de KiCad 9 (module pcbnew) + numpy numba scipy pillow. Avec --placement SORTIE : les pieces seules, sans ces quatre modules."""
 import sys,os,json,math,subprocess,tempfile,xml.etree.ElementTree as ET
 import pcbnew as p
-HERE=os.path.dirname(os.path.abspath(__file__)); HW=os.path.dirname(HERE); sys.path[:0]=[HW+'/../antenna',HERE]
+HERE=os.path.dirname(os.path.abspath(__file__)); HW=os.path.dirname(HERE); sys.path[:0]=[HW+'/../archive-batterie/antenna',HERE]
 import circuit as K, geometry as G
 PLACEMENT=sys.argv[2] if sys.argv[1:2]==['--placement'] else None
 FPD=os.environ.get('KICAD9_FOOTPRINT_DIR','/usr/share/kicad/footprints'); N=HW+'/garage-gateway-usb'
 MM=p.FromMM; V=lambda x,y:p.VECTOR2I(MM(float(x)),MM(float(y))); W,H=G.BOARD[2:]; GX=G.GX; XK=93.4   # cuivre de GX a XK, comme la B.1
 PRO=json.load(open(N+'.kicad_pro'))
 # Partie radio : positions lues dans la B.1, pour garder le meme dessin.
-B1=p.LoadBoard(HW+'/../garage-gateway.kicad_pcb')
+B1=p.LoadBoard(HW+'/../archive-batterie/garage-gateway.kicad_pcb')
 RADIO='AE1 C16 L3 C15 R17 C14 L2 C13 R18 J3 U5 L1 R16 C10 C9 Q3 R14 Y1 C11 C12'.split()
 def lu(r): f=B1.FindFootprintByReference(r); q=f.GetPosition(); return p.ToMM(q.x),p.ToMM(q.y),f.GetOrientationDegrees()
 POS={r:lu(r) for r in RADIO}
@@ -68,7 +68,7 @@ for t,v,lo,hi in REGLES: ok=lo<=v<=hi; ko+=not ok; print('ok   ' if ok else 'ECH
 if ko: sys.exit(f'{ko} regle(s) non respectee(s), carte non ecrite')
 if PLACEMENT: p.SaveBoard(PLACEMENT,b); sys.exit()
 # ---------- routage : methode et largeurs de la B.1 ----------
-import numpy as np; sys.path.insert(0,HW+'/../scripts'); import router as R
+import numpy as np; sys.path.insert(0,HW+'/../archive-batterie/scripts'); import router as R
 g=R.Grid(W,H); s_=R.S; YL=G.FINAL['yf']+.5
 def polys(sh,layer):
     s=p.SHAPE_POLY_SET(); sh(s,layer); o=[]

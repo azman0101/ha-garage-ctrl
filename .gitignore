@@ -4,9 +4,9 @@ __pycache__/
 fp-info-cache
 ~*.lck
 
-hardware/fab/garage-gateway-fabrication.zip
+hardware/archive-batterie/fab/garage-gateway-fabrication.zip
+hardware/archive-batterie/fab/*.rpt
 hardware/usb/fab/garage-gateway-usb-fabrication.zip
-hardware/fab/*.rpt
 
 .esphome/
 secrets.yaml

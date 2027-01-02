@@ -19,27 +19,27 @@ steps:
   S1:
     title: "Bases de la soudure au fer"
     phase: soudure
-    doc: {label: "assemblage", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["6rmErwU5E-k", "DJH7VLGJ4fs"]
   S2:
     title: "Souder les bords de U1"
     phase: soudure
-    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 5", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["rGvvwXrv310", "h9_0Os9QEY8"]
     references: [sparkfun_castellated]
   S3:
     title: "Souder la pastille centrale de U1"
     phase: soudure
-    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 5", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["ADrIWwEWF44", "X3Rc1s6EpSI"]
     warning: "les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai."
   S4:
     title: "Souder le connecteur de batterie J2"
     phase: soudure
-    doc: {label: "assemblage, étape 2", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 2", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: partial
     videos: ["DJH7VLGJ4fs", "vAx89WhpZ3k"]
     gap: "aucune vidéo trouvée sur un JST-PH coudé ; le geste traversant est le même."
@@ -49,20 +49,20 @@ steps:
   S5:
     title: "Inspecter et retirer un pont"
     phase: soudure
-    doc: {label: "assemblage, étape 5", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 5", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["IjOh5ShVX_w", "L_zFn8HLNys"]
   S6:
     title: "Chercher un court-circuit"
     phase: soudure
-    doc: {label: "assemblage, étape 3", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 3", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["uUMINoNyQPQ", "EthBylwEhdI"]
     warning: "carte hors tension, sans batterie ni USB."
   S7:
     title: "Première mise sous tension"
     phase: soudure
-    doc: {label: "assemblage, étape 4", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 4", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["M1B4t4Ukrwk", "IluZezVE9g0"]
     references: [altium_powerup]
@@ -70,14 +70,14 @@ steps:
   S8:
     title: "Batterie LiPo et polarité"
     phase: soudure
-    doc: {label: "assemblage, étape 6", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
+    doc: {label: "assemblage, étape 6", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension"}
     coverage: covered
     videos: ["hyN3iTemDf4", "Fj0XuYiE7HU"]
     warning: "mesurer la polarité au multimètre avant de brancher. Cellule avec circuit de protection."
   C1:
     title: "Commander l'assemblage chez JLCPCB"
     phase: commande
-    doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb"}
+    doc: {label: "assemblage partiel par JLCPCB", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb"}
     coverage: covered
     videos: ["0RzE770XXYA", "ml03PUSPxDk"]
     references: [jlcpcb_bom]
@@ -85,7 +85,7 @@ steps:
   C2:
     title: "Commander l'assemblage chez Seeed Fusion"
     phase: commande
-    doc: {label: "assemblage partiel par Seeed Fusion", path: "../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion"}
+    doc: {label: "assemblage partiel par Seeed Fusion", path: "../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion"}
     coverage: partial
     videos: ["Azo8prJpH_Q", "V2rnSN_lwjM"]
     gap: "aucune vidéo trouvée de moins de deux ans sur la commande chez Seeed ; celle de 2021 est gardée car elle vient de Seeed et montre son formulaire. Aucune des deux ne montre le CPL dans ce formulaire, les rotations ou les pièces non montées."
@@ -129,38 +129,38 @@ steps:
   B1:
     title: "Concevoir le boîtier"
     phase: boitier
-    doc: {label: "boîtier", path: "../../hardware/docs/G-boitier.md"}
+    doc: {label: "boîtier", path: "../../hardware/archive-batterie/docs/G-boitier.md"}
     coverage: covered
     videos: ["A5-FEQfUw44", "7ax-VmkeHrE"]
   B2:
     title: "Imprimer en PETG ou ASA"
     phase: boitier
-    doc: {label: "boîtier", path: "../../hardware/docs/G-boitier.md#usage"}
+    doc: {label: "boîtier", path: "../../hardware/archive-batterie/docs/G-boitier.md#usage"}
     coverage: covered
     videos: ["TEAD8yKPEkc", "HpgkXJZ2MtI"]
   M1:
     title: "Mesurer le courant de veille"
     phase: mesures
-    doc: {label: "alimentation et charge", path: "../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge"}
+    doc: {label: "première carte Rev D", path: "../../hardware/docs/F-mesures-prototype.md#première-carte-rev-d"}
     coverage: covered
     videos: ["D_GeCXIrokI", "LUB8RWzzLWc"]
   M2:
     title: "Oscilloscope : chute de tension et trame"
     phase: mesures
-    doc: {label: "alimentation et charge", path: "../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge"}
+    doc: {label: "première carte Rev D", path: "../../hardware/docs/F-mesures-prototype.md#première-carte-rev-d"}
     coverage: covered
     videos: ["tSFLTRMYXEA", "j2vch6wAddc"]
   A1:
     title: "Étalonner le NanoVNA et mesurer le S11"
     phase: antenne
-    doc: {label: "réglage de l'antenne", path: "../../hardware/docs/C-routage-rf-antenne.md#réglage"}
+    doc: {label: "réglage de l'antenne", path: "../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage"}
     coverage: covered
     videos: ["4KMBHha5y0I", "hLPNOp0RXD8"]
     references: [tutoduino_nanovna]
   A2:
     title: "Accorder l'antenne"
     phase: antenne
-    doc: {label: "réglage de l'antenne", path: "../../hardware/docs/C-routage-rf-antenne.md#réglage"}
+    doc: {label: "réglage de l'antenne", path: "../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage"}
     coverage: covered
     videos: ["rbXq0ZwjETo", "x1m8G8MAeUQ"]
     warning: "couper le brin est irréversible : garder une carte intacte."
@@ -196,7 +196,7 @@ references:
 # Sections générées dans les documents, entre les balises <!-- videos:NOM:debut --> et <!-- videos:NOM:fin -->.
 blocks:
   avant-de-souder:
-    file: README.md
+    file: hardware/archive-batterie/README.md
     style: priorities
     rows:
       - {step: S1, label: "les bases"}
@@ -213,19 +213,19 @@ blocks:
     style: list
     rows: [{step: E2}, {step: E1}]
   antenne:
-    file: hardware/docs/C-routage-rf-antenne.md
+    file: hardware/archive-batterie/docs/C-routage-rf-antenne.md
     style: list
     rows: [{step: A1}, {step: A2}]
   jlcpcb:
-    file: hardware/docs/D-simulation-verification-fabrication.md
+    file: hardware/archive-batterie/docs/D-simulation-verification-fabrication.md
     style: list
     rows: [{step: C1}]
   seeed:
-    file: hardware/docs/D-simulation-verification-fabrication.md
+    file: hardware/archive-batterie/docs/D-simulation-verification-fabrication.md
     style: list
     rows: [{step: C2}]
   assemblage:
-    file: hardware/docs/D-simulation-verification-fabrication.md
+    file: hardware/archive-batterie/docs/D-simulation-verification-fabrication.md
     style: table
     rows:
       - {step: S1, label: "Avant de commencer"}
@@ -245,7 +245,7 @@ blocks:
     style: list
     rows: [{step: E4}, {step: A3}]
   boitier:
-    file: hardware/docs/G-boitier.md
+    file: hardware/archive-batterie/docs/G-boitier.md
     style: list
     rows: [{step: B1}, {step: B2}]
 

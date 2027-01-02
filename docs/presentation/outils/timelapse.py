@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Monte media/timelapse.mp4 : reconstitution, vrai historique git, puis animation d'assemblage.
-Usage : timelapse.py geo.json dossier_rendus_kicad dossier_animation sortie.mp4   (demande Pillow et ffmpeg)
+"""Monte media/timelapse.mp4 : reconstitution de la premiere carte, puis vrai historique git jusqu'au schema de la Rev D.
+Usage : timelapse.py geo.json dossier_rendus_kicad sortie.mp4   (demande Pillow et ffmpeg)
 Si la voix off existe (voix/voiceover.wav et timings.json, voir voix.py), chaque partie du film prend la duree de sa scene.
-dossier_rendus_kicad : <commit>.png et <commit>-b.png, produits par construire.sh."""
+dossier_rendus_kicad : <commit>.png et <commit>-b.png, et rev-d.png (le schema), produits par construire.sh."""
 import json,os,subprocess as sp,sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from PIL import Image,ImageDraw,ImageFont
-GEO,REN,ANI,OUT=sys.argv[1:5]; ICI=os.path.dirname(os.path.abspath(__file__)); D=json.load(open(GEO)); W,H,FPS=1280,720,24
+GEO,REN,OUT=sys.argv[1:4]; ICI=os.path.dirname(os.path.abspath(__file__)); D=json.load(open(GEO)); W,H,FPS=1280,720,24
 FOND,ENCRE,VERT,CUIVRE,ROUGE,BLANC,DOUX=(238,242,236),(14,36,27),(11,86,58),(216,142,74),(205,42,32),(255,255,255),(88,108,98)
 def F(t,g=400,_c={}):
     if (t,g) not in _c: f=ImageFont.truetype(ICI+'/../media/lexend.woff2',t); f.set_variation_by_axes([g]); _c[t,g]=f
@@ -15,8 +15,9 @@ def F(t,g=400,_c={}):
 JOURS=lambda iso:(d:=datetime.fromisoformat(iso).astimezone(ZoneInfo('Europe/Paris'))) and f"{'1er' if d.day==1 else d.day} {('janvier','décembre')[d.month==12]} {d.year}, {d:%H:%M}"
 log=[l.split('\t') for l in sp.run(['git','log','--reverse','--no-merges','--author-date-order','--format=%h\t%aI\t%s','325b8db'],cwd=ICI,capture_output=True,text=True,check=True).stdout.splitlines()]
 C={h[:7]:(JOURS(d),m) for h,d,m in log}
+for h in ('ed5f1cc','2f23d9a','5c8cfb1','14f9198','d517155'): C[h]=JOURS(sp.run(['git','show','-s','--format=%aI',h],cwd=ICI,capture_output=True,text=True,check=True).stdout.strip()),''   # apres la B.1 ; ed5f1cc : PR 26, fermee
 VX=os.environ.get('VOIX') or ICI+'/../voix'; TV=json.load(open(VX+'/timings.json')) if os.path.exists(VX+'/voiceover.wav') else []
-SCENES=[('titre',3),('pieces',14.8),('pistes',9.3),('historique',43),('reste',8.55),('assemblage',9.42),('fin',3)]   # durees sans voix
+SCENES=[('titre',3),('pieces',14.8),('pistes',9.3),('historique',57.3),('reste',8.55),('fin',3)]   # durees sans voix
 assert not TV or [s['scene'] for s in TV]==[s for s,_ in SCENES],'scenes de la voix et parties du film differentes'
 MUET=OUT+'.muet.mp4' if TV else OUT
 ff=sp.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','slow','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','-map_metadata','-1',MUET],stdin=sp.PIPE)
@@ -44,7 +45,7 @@ def plein(t,s,coul,duree):
     image(im,duree)
 
 # ---- 1. titre
-repere('Titre'); plein('Une carte prend forme','Du premier fichier à la carte prête à commander.\nDu 30 décembre 2026 au 1er janvier 2027',VERT,3)
+repere('Titre'); plein('Une carte prend forme','De la révision A à la révision D.\nDu 30 décembre 2026 au 2 janvier 2027',VERT,3)
 
 # ---- 2. reconstitution depuis le fichier final
 K=10.4; OX,OY=120,96; q=lambda x,y:(OX+x*K,OY+y*K); SS=2
@@ -70,7 +71,7 @@ def carte(pistes=0,vias=0,zones=0,refs=(),actif=(),pads=None):
     return im.resize((W,H),Image.LANCZOS)
 def pose(base,badge,date,t,s,duree=1/FPS):
     im,_=cadre(badge,CUIVRE_F,date,t,s); im.paste(base,(0,0),base); image(im,duree)
-CUIVRE_F=(158,84,22); B='RECONSTITUTION'; ENTRE='30 décembre 2026, 15:39 à 16:14'
+CUIVRE_F=(158,84,22); B='RECONSTITUTION DE LA B.1, ARCHIVÉE'; ENTRE='30 décembre 2026, 15:39 à 16:14'
 repere('Reconstitution : pièces'); d0=C['d0af46e'][0]; assert d0.endswith('15:39') and C['c3dbd83'][0].endswith('16:14')
 pose(carte(),B,ENTRE,'Le contour','100 × 50 mm. Étapes rejouées depuis la carte finale, dans un ordre choisi pour la vidéo.',2.2)
 NOMS=[('EMETTEUR',"L'émetteur 433,92 MHz",'U5 fabrique le signal radio des portes.'),('SELECTION',"L'antenne et son filtre",'Le long ruban de cuivre, à gauche, rayonne le signal.'),('ESP32',"Le cerveau : U1, l'ESP32-H2",'Il parle Thread et commande l’émetteur.'),('LDO','Le régulateur 3,3 V','U3 donne une tension stable.'),('CHARGE','La charge de la batterie','U2 recharge la batterie branchée sur J2.'),('USB','La prise USB-C','J1 charge la batterie et le programme.'),('MESURE','La mesure de batterie','Coupée au repos pour ne rien consommer.')]
@@ -126,26 +127,42 @@ def paire(g,d_,lg,ld,cg=ENCRE,cd=ENCRE):
     for x,v,l,c in ((120,g,lg,cg),(650,d_,ld,cd)):
         if v: r=rendu(*v,(x,90,510,455))[0]; im.alpha_composite(r); d.rounded_rectangle((x,553,x+510,607),8,fill=c); d.text((x+255,580),l,BLANC,F(25,600),'mm')
     return im
-def controle(u,t): return paire(('c30471a-b',(*TROUS,5),()),('325b8db-b',(*TROUS,5),()) if t>1.1 else None,'Rev B : 0,40 mm, refusée','Rev B.1 : 0,50 mm, acceptée',(178,36,28),VERIF)
 def reperes_b1(u,t):
     if u<.53: return paire(('325b8db',(71.4,44,13),((70.6,48.2,72.2,49.8),)),('325b8db',(72,27.5,13),((71.2,24.8,72.8,26.4),)),'D1 : LED de charge','D2 : LED d’état')
     return rendu('325b8db-b',glisse(LOIN,(63,25,46),(u-.53)*5),(REV,) if u>.68 else ())[0]
 REV=(40.8,23.6,48.3,26.4)
-def montage(u,t):
-    Z=[D['pieces'][r][2:6] for r in ('J2','C4','U1')]; k=1+(u>.38)+(u>.68); im,pt=rendu('325b8db',LOIN,Z[:k]); d=ImageDraw.Draw(im)
-    for z,l,(dx,dy) in zip(Z[:k],('1. J2','2. C4 : 3,3 V ?','3. U1'),((0,-30),(0,-30),(0,-30))): x,y=pt((z[0]+z[2])/2,z[1]); etiquette(d,x+dx,y+dy,l,24)
+def archives(u,t):
+    Z=[D['pieces'][r][2:6] for r in ('J2','U1')]; im,pt=rendu('325b8db',LOIN,Z if u>.55 else ()); d=ImageDraw.Draw(im)
+    if u>.55:
+        for z,l in zip(Z,('J2 : batterie','U1')): x,y=pt((z[0]+z[2])/2,z[1]); etiquette(d,x,y-30,l,24)
     return im
+# Schema de la Rev D : camera (centre x, y et largeur), en pixels d'une page de 1819 de large
+PAGE,S_USB,S_U1,S_RF,S_REV=(910,643,2548),(480,300,900),(412,800,620),(1290,760,900),(1535,1165,520); _D=[]
+def schema(a,b=None):
+    def vue(u,t):
+        if not _D: _D.append(Image.open(f'{REN}/rev-d.png').convert('RGB'))
+        g=_D[0]; k=g.width/1819; cx,cy,l=glisse(a,b or a,t/1.1); X,Y,LA,HA=CADRE; h=l*HA/LA
+        im=Image.new('RGBA',(W,H),(0,0,0,0)); z=Image.new('RGB',(LA,HA),g.getpixel((4,4))); e=LA/l
+        x0,y0=max(0,cx-l/2),max(0,cy-h/2); x1,y1=min(g.width/k,cx+l/2),min(g.height/k,cy+h/2)
+        z.paste(g.resize((round((x1-x0)*e),round((y1-y0)*e)),Image.LANCZOS,box=(x0*k,y0*k,x1*k,y1*k)),(round((x0-cx+l/2)*e),round((y0-cy+h/2)*e)))
+        im.paste(z,(X,Y)); ImageDraw.Draw(im).rectangle((X,Y,X+LA-1,Y+HA-1),outline=VERT,width=3); return im
+    return vue
 ETATS=[('c3dbd83','Première carte : révision A','Tout est placé et relié.',fixe('c3dbd83'),2.6),
  ('c3dbd83','Première carte : révision A','Tout est placé et relié.',fixe('c3dbd83'),2.7),
  ('ebeda90','Révision B : le quartz Y1 était trop grand','Son empreinte est corrigée avant toute commande.',fixe('ebeda90',((62.5,2.35,83.2,23.6),)),3.3),
  ('aa0a1aa','Les textes passent en anglais','« FIL » devient « WIRE ». Même travail au dos. Le cuivre ne bouge pas.',lambda u,t:(fixe('aa0a1aa',((3.9,30,6.4,46.6),(46,.3,61.5,2.6),(48,19,64.4,21.5))) if u<.5 else fixe('aa0a1aa-b',((41.2,23.5,89.3,30.9),(16.9,13,19.4,38))))(u,t),2.6),
- ('c30471a','Relecture avant la commande','Au dos de la révision B, sous le module U1 : trois trous métallisés.',relecture,5.9),
- ('c30471a','Révision B : des trous trop serrés','L’écart se mesure entre les bords des perçages.',serres,5.2),
- ('325b8db','Révision B.1 : les trous s’écartent','Chaque trou extérieur recule de 0,10 mm. Celui du centre reste en place.',ecartes,3.7),
- ('325b8db','Le contrôle automatique veille','Un écart sous 0,45 mm arrête maintenant la création des fichiers.',controle,4.5),
- ('325b8db','Révision B.1 : la carte se lit mieux','« K » marque la cathode de D1 et D2. Au dos, « rev B.1 ».',reperes_b1,4.7),
- ('325b8db','Un nouvel ordre de montage','J2 d’abord, puis la mesure du 3,3 V sur C4. U1 en dernier.',montage,4.9),
- ('325b8db','Révision B.1 : la carte à commander','Même circuit, mêmes composants, même antenne.',fixe('325b8db'),2.9)]
+ ('ed5f1cc','Révision C : rejetée','Quatre couches de cuivre au lieu de deux. Étudiée, jamais retenue.',fixe('ed5f1cc'),4),
+ ('c30471a','Révision B : un défaut trouvé à la relecture','Au dos, sous le module U1 : trois trous métallisés.',relecture,4.6),
+ ('c30471a','Révision B : des trous trop serrés','L’écart se mesure entre les bords des perçages.',serres,5.9),
+ ('325b8db','Révision B.1 : les trous s’écartent','Chaque trou extérieur recule de 0,10 mm. Celui du centre reste en place.',ecartes,3.9),
+ ('325b8db','Révision B.1 : la carte se lit mieux','« K » marque la cathode de D1 et D2. Au dos, « rev B.1 ».',reperes_b1,5),
+ ('325b8db','Révision B.1 : archivée, à ne pas commander','Une batterie à recharger, et deux pièces à souder à la main : J2 et U1.',archives,5.7),
+ ('2f23d9a','Révision D : la carte suivie','Le vrai schéma KiCad.',schema(PAGE),1.6),
+ ('2f23d9a','Révision D : alimentée par USB','Ni batterie, ni chargeur. Un fusible et une protection à l’entrée.',schema(PAGE,S_USB),2.7),
+ ('2f23d9a','Révision D : un ESP32-C6','Il écoute le réseau Thread en permanence.',schema(S_USB,S_U1),4.1),
+ ('2f23d9a','Révision D : la radio de la B.1','Mêmes pièces, mêmes valeurs.',schema(S_U1,S_RF),3),
+ ('2f23d9a','Révision D : rien à souder','Toutes les pièces sont posées par le fabricant.',schema(S_RF,PAGE),2),
+ ('2f23d9a','Révision D : un schéma, pas encore une carte','Rien à commander avant les essais sur le kit ESP32-C6.',schema(PAGE,S_REV),3.5)]
 if TV: V=TV[3]; assert len(V['phrases'])==len(ETATS),'une vue par phrase de la scene historique'; DB=[a for a,_ in V['phrases']]; facteur=1; DU=[b-a for a,b in zip(DB,DB[1:]+[V['duree']])]
 else: DU=[e[4] for e in ETATS]
 for (h,t,s,vue,_),du in zip(ETATS,DU):
@@ -154,17 +171,12 @@ for (h,t,s,vue,_),du in zip(ETATS,DU):
         im=fond.copy(); r=vue(i/N,du*i/N); im.paste(r,(0,0),r); image(im,du/N)
 
 # ---- 4. le reste du projet
-repere('Le reste du projet'); suite=[('4c56c1f','Programme de test radio CAME'),('0f8fd2f','Fichiers pour Seeed Fusion'),('91cf81a','Archive de fabrication en une commande'),('0583244','Firmware ESPHome pour l’ESP32-H2'),('71b7124','Gerbers pour l’assemblage partiel'),('20ce3f4','Contrôles automatiques'),('16aba61','Banc d’essai Thread et bladeRF'),('397e74a','Liste d’achats et cahier des charges du boîtier'),('17691ee','Vidéos pour apprendre à souder'),('a162014','Contrôles limités aux fichiers modifiés')]
+repere('Le reste du projet'); suite=[('4c56c1f','Programme de test radio CAME'),('20ce3f4','Contrôles automatiques'),('16aba61','Banc d’essai Thread et bladeRF'),('5c8cfb1','Liste d’achats et mesures guidées'),('14f9198','Carnet d’essais pour le kit ESP32-C6'),('d517155','Firmware de la Rev D')]
 for i in range(len(suite)):
     im,d=cadre(B,VERT,C[suite[i][0]][0],'Autour de la carte','Le programme, les contrôles et la documentation.')
-    for j,(h,t) in enumerate(suite[:i+1]): y=112+j*50; d.ellipse((60,y-8,76,y+8),fill=CUIVRE if j==i else VERT); d.text((100,y),C[h][0].replace(' décembre 2026',' déc.'),DOUX,F(22,400),'lm'); d.text((290,y),t,ENCRE,F(26,600 if j==i else 400),'lm')
-    image(im,.75 if i<len(suite)-1 else 1.8)
+    for j,(h,t) in enumerate(suite[:i+1]): y=112+j*50; d.ellipse((60,y-8,76,y+8),fill=CUIVRE if j==i else VERT); d.text((100,y),C[h][0].replace(' décembre 2026',' déc.').replace(' janvier 2027',' janv.'),DOUX,F(22,400),'lm'); d.text((290,y),t,ENCRE,F(26,600 if j==i else 400),'lm')
+    image(im,1.25 if i<len(suite)-1 else 2.3)
 
-# ---- 5. assemblage a venir
-repere('Assemblage à venir'); fs=sorted(f for f in os.listdir(ANI) if f.endswith('.png')); assert len(fs)==84,len(fs)
-for i,f in enumerate(fs):
-    a=Image.new('RGB',(W,H),FOND); a.paste(Image.open(f'{ANI}/{f}').convert('RGB').resize((920,518),Image.LANCZOS),(180,86)); d=ImageDraw.Draw(a); t='IMAGE DE SYNTHÈSE'; w=d.textlength(t,F(22,600)); d.rounded_rectangle((36,26,68+w,68),8,fill=ENCRE); d.text((52,47),t,BLANC,F(22,600),'lm'); d.text((W-36,47),'Date à venir',ENCRE,F(22,500),'rm')
-    d.text((36,640),'Et ensuite : la vraie carte',ENCRE,F(30,600),'lm'); d.text((36,682),'Aucune carte n’est encore fabriquée. J2, puis U1, seront soudés à la main.',DOUX,F(22,400),'lm'); image(a,2/FPS if i<83 else 2.5)
 repere('Fin'); plein('À toi de jouer','Rien n’est encore fabriqué ni mesuré.\nPremière étape : tester sur un montage d’essai.',VERT,3)
 repere(None); ff.stdin.close(); assert ff.wait()==0
 if TV: sp.run(['ffmpeg','-y','-loglevel','error','-i',MUET,'-i',VX+'/voiceover.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5','-ar','48000','-c:a','aac','-b:a','96k','-movflags','+faststart','-map_metadata','-1',OUT],check=True); os.remove(MUET)

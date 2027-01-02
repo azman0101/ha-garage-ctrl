@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Alimentation de la carte USB : rail 3,3 V, branchement a chaud et echauffement du regulateur.
+"""Alimentation de la carte Rev D : rail 3,3 V, branchement a chaud et echauffement du regulateur.
 Modele comportemental, d'apres les fiches : ce n'est pas une mesure. Code de retour 1 si une limite est depassee."""
 import re,subprocess as sp,sys,tempfile
 bad=False

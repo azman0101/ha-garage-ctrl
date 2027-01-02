@@ -94,7 +94,7 @@ Même montage, pour s'exercer sur un point connu. **Débrancher l'USB avant de d
 
 Anormal : débrancher l'USB, ne pas relier l'émetteur.
 
-## 3 – Courts-circuits de la carte USB, à froid
+## 3 – Courts-circuits de la carte Rev D, à froid
 
 Dès la réception des cartes, avant tout branchement. Points pris dans le [schéma](../../hardware/usb/README.md). **La carte n'est pas encore routée** : revoir cette liste avec le plan définitif avant de commencer.
 
@@ -118,7 +118,7 @@ Attendu : une valeur stable de 50 Ω ou plus, la même à l'écran et sur le Mac
 - **Moins de 50 Ω** : ne pas alimenter, chercher la cause à la loupe.
 - **Pas de valeur, ou valeur qui ne se stabilise pas** : ne pas alimenter non plus. Vérifier le contact des pointes et l'écran, puis refaire. Si le doute reste, suspendre l'essai.
 
-## 4 – 3,3 V de la carte USB
+## 4 – 3,3 V de la carte Rev D
 
 Mesure 3 réussie.
 

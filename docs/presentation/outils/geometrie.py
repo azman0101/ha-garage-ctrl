@@ -4,7 +4,7 @@ Usage : geometrie.py sortie.json"""
 import json,os,re,sys
 import pcbnew as p
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../..'))
-b=p.LoadBoard(R+'/hardware/garage-gateway.kicad_pcb'); bb=b.GetBoardEdgesBoundingBox(); X,Y=bb.GetX()+50000,bb.GetY()+50000
+b=p.LoadBoard(R+'/hardware/archive-batterie/garage-gateway.kicad_pcb'); bb=b.GetBoardEdgesBoundingBox(); X,Y=bb.GetX()+50000,bb.GetY()+50000
 pt=lambda q:[round((q.x-X)/1e6,3),round((q.y-Y)/1e6,3)]
 def polys(s): return [[pt(c.CPoint(i)) for i in range(c.PointCount())] for c in (s.Outline(k) for k in range(s.OutlineCount()))]
 D={'pads':{},'pieces':{},'pistes':[],'vias':[],'zones':[]}
@@ -25,7 +25,7 @@ for z in b.Zones():
     for l,n in ((p.F_Cu,'F'),(p.B_Cu,'B')):
         if z.IsOnLayer(l): D['zones']+=[[n,q] for q in polys(z.GetFilledPolysList(l))]
 bloc=None; D['blocs']=[]
-for l in open(R+'/hardware/docs/B2-table-connexions.md'):
+for l in open(R+'/hardware/archive-batterie/docs/B2-table-connexions.md'):
     if l.startswith('### '): D['blocs'].append([l[4:].strip(),[]])
     elif l.startswith('## Par net'): break
     elif (m:=re.match(r'\| ([A-Z]+\d+)\b',l)) and D['blocs']: D['blocs'][-1][1].append(m[1])

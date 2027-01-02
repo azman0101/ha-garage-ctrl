@@ -4,7 +4,7 @@
 
 **But** : installer **et régler** la carte sans ligne de commande, sans code à copier et sans fichier à modifier. Détail des réglages : [configuration](configuration.md).
 
-**Carte visée** : la nouvelle carte USB, avec un ESP32-C6. La carte sur batterie est en pause.
+**Carte visée** : la Rev D, sur USB, avec un ESP32-C6.
 
 ## Parcours visé
 
@@ -23,13 +23,13 @@
 |---|---|
 | Recevoir le réseau par USB, le vérifier, le garder | Le [protocole de la carte](../firmware/gateway/components/thread_usb/protocol.h), utilisé par `reseau.py` |
 | Connaître le réseau Thread | L'intégration [Thread](https://www.home-assistant.io/integrations/thread/) de Home Assistant garde le réseau préféré |
-| Détecter une carte USB | La [découverte USB](https://developers.home-assistant.io/docs/creating_integration_manifest/#usb) des intégrations |
+| Détecter une carte branchée en USB | La [découverte USB](https://developers.home-assistant.io/docs/creating_integration_manifest/#usb) des intégrations |
 | Parler à la carte une fois connectée | L'intégration ESPHome, conservée |
 | Refuser un ordre en retard | Ticket et limite dans le firmware. La limite devient réglable de 2 à 5 s, **jamais plus** |
 
 ## Étapes
 
-Une PR par étape. Chacune est utile seule. **Les réglages sans secret ne sont pas dans cette liste** : ESPHome suffit, ils arrivent avec le firmware de la carte USB ([partage](configuration.md#qui-fait-quoi)).
+Une PR par étape. Chacune est utile seule. **Les réglages sans secret ne sont pas dans cette liste** : ESPHome suffit, ils arrivent avec le firmware de la Rev D ([partage](configuration.md#qui-fait-quoi)).
 
 | | Étape | Terminée quand |
 |---|---|---|

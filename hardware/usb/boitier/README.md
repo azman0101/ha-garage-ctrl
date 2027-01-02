@@ -1,4 +1,4 @@
-# Boîtier de la carte USB (Rev D)
+# Boîtier de la Rev D
 
 **115 × 65 × 16,6 mm, deux pièces clipsées, sans vis.** L'ancien boîtier sur batterie faisait 28 mm d'épaisseur. Conçu et contrôlé par calcul : **rien n'est encore imprimé.**
 

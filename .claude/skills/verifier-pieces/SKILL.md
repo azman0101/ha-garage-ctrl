@@ -15,13 +15,13 @@ Depuis la racine du dépôt, le script étant dans le dossier de cette skill :
 python3 .claude/skills/verifier-pieces/scripts/pieces.py --depot . --cartes 5
 ```
 
-Par défaut, le script contrôle la **carte USB** : il lit `hardware/usb/scripts/circuit.py`, la source de sa BOM. `--carte batterie` lit la B.1, en pause. Il interroge `jlcsearch.tscircuit.com`, un catalogue public non officiel. Il n'envoie que des références de pièces. Prendre le nombre de cartes **à équiper**, pas le nombre de circuits nus. S'il n'est pas donné, utiliser 5 et le dire.
+Par défaut, le script contrôle la **carte Rev D** : il lit `hardware/usb/scripts/circuit.py`, la source de sa BOM. `--carte batterie` lit l'ancienne carte, archivée. Il interroge `jlcsearch.tscircuit.com`, un catalogue public non officiel. Il n'envoie que des références de pièces. Prendre le nombre de cartes **à équiper**, pas le nombre de circuits nus. S'il n'est pas donné, utiliser 5 et le dire.
 
 Code de retour 1 : au moins une ligne `BLOQUANT` (rupture, référence absente ou différente, catalogue muet). Une panne du catalogue n'est pas une rupture : le dire ainsi.
 
 ## Compléter
 
-- **Carte USB : aucune pièce hors liste**, le fabricant pose tout. Sur la B.1, U1 et J2 étaient soudés à la main.
+- **Carte Rev D : aucune pièce hors liste**, le fabricant pose tout.
 - **Lignes bloquantes, faibles ou au relevé ancien** : confirmer sur `https://jlcpcb.com/partdetail/<code LCSC>`. Si la page est illisible, demander au propriétaire de regarder.
 - **Seeed** commande par référence fabricant (MPN), pas par code LCSC : ce relevé ne prouve rien sur son stock ni sur ses frais.
 
@@ -33,7 +33,7 @@ Code de retour 1 : au moins une ligne `BLOQUANT` (rupture, référence absente o
 - **Résistances et condensateurs courants** : même valeur, même boîtier 0805, tension au moins égale ; à choix égal, préférer `basic`.
 - **U2, U3, U4, Q1 à Q3, D1, D2, J1** : brochage identique. Un nouveau code LCSC oblige aussi à revoir sa rotation, dans `JLC` de `circuit.py`.
 
-Ne rien modifier sans accord. Une fois d'accord, changer `circuit.py` puis exporter avec `hardware/scripts/export_fab.sh` ; les BOM et CPL sont générés. Ne pas importer de symbole ou d'empreinte du catalogue : celles du projet sont agrandies pour la soudure à la main.
+Ne rien modifier sans accord. Une fois d'accord, changer `circuit.py` puis relancer les commandes de `hardware/usb/README.md`, section « Régénérer » ; la BOM est générée. Ne pas importer de symbole ou d'empreinte du catalogue : celles du projet sont agrandies pour la soudure à la main.
 
 ## Répondre
 
