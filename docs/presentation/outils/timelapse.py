@@ -3,7 +3,7 @@
 Usage : timelapse.py dossier_de_travail sortie.mp4   (demande Pillow et ffmpeg)
 Le dossier, rempli par construire.sh, contient geo.json (reconstitution), courbes.json (ngspice) et h/ : <commit>.png, <commit>-b.png et rev-d.png (le schema).
 Avec la voix (voix/voiceover.wav et timings.json, voir voix.py), chaque vue dure autant que sa phrase. Sans elle, la duree est estimee."""
-import json,os,subprocess as sp,sys
+import ast,json,os,re,subprocess as sp,sys
 from datetime import datetime
 from multiprocessing import Pool
 from zoneinfo import ZoneInfo
@@ -67,7 +67,7 @@ def rendu(f,cam=(50,24.9,102),cadres=(),boite=CADRE):
         if len(_R)>1: del _R[next(iter(_R))]   # deux rendus en memoire au plus
         a=Image.open(f'{REN}/{f}.png').convert('RGBA'); _R[f]=a,a.getbbox()
     a,b=_R[f]; k=(b[2]-b[0])/100; dos=f.endswith('-b'); X,Y,LA,HA=boite; cx,cy,l=cam; e=LA/l
-    u=lambda x:100-x if dos else x; x0=u(cx)-l/2; y0=cy-HA/e/2
+    u=lambda x:100-x if dos else x; x0=u(cx)-l/2; y0=cy-HA/e/2; assert min(b[0]+x0*k,b[1]+y0*k,a.width-b[0]-(x0+l)*k,a.height-b[1]-(y0+HA/e)*k)>-2,('camera hors du rendu : image etiree',f,cam)
     m=a.resize((LA,HA),Image.LANCZOS if l>30 else Image.BICUBIC,box=(max(0,b[0]+x0*k),max(0,b[1]+y0*k),min(a.width,b[0]+(x0+l)*k),min(a.height,b[1]+(y0+HA/e)*k)))
     im=Image.new('RGBA',(W,H),(0,0,0,0)); im.paste(m,(X,Y),m); d=ImageDraw.Draw(im); pt=lambda x,y:(X+(u(x)-x0)*e,Y+(y-y0)*e)
     for z in cadres: (xa,ya),(xb,yb)=pt(*z[:2]),pt(*z[2:]); d.rounded_rectangle((min(xa,xb),ya,max(xa,xb),yb),8,outline=JAUNE,width=5)
@@ -102,20 +102,54 @@ def reperes(f,L,des=0):
 BAT=[(zone('J2'),'prise',1),(zone('U2'),'charge',1),((44.3,28,56,40),'mesure',1)]
 MAIN=[(zone('J2'),'J2 : batterie',1),(zone('U1'),'U1 : module',0)]
 P,R,N_='4492132','754f174','e709b11'   # Rev D : pieces placees, pistes tracees, carte decoupee
+MX,MY=74.15,16.5   # coin du module U1 sur la carte ; son antenne est a droite
+TRACE=ast.literal_eval(re.search(r'^ANTENNE = (\[.*?\])$',open(ICI+'/../../../hardware/usb/antenne/fdtd24.py').read(),re.M|re.S)[1])   # vrai trace, modele 3D d'Espressif
+def module(im,pt,a=1.):
+    """Pose le module ESP32-C6 sur un rendu, a l'echelle : KiCad n'en a pas le modele 3D. a : opacite."""
+    c=Image.new('RGBA',im.size,(0,0,0,0)); d=ImageDraw.Draw(c); r=lambda x0,y0,x1,y1:(*pt(MX+x0,MY+y0),*pt(MX+x1,MY+y1))
+    d.rounded_rectangle(r(0,0,25.5,18),4,fill=(24,27,31),outline=(120,126,132),width=2); d.polygon([pt(MX+y,MY+x) for x,y in TRACE],fill=(240,178,96))
+    d.rounded_rectangle(r(1.05,1.22,18.65,17.02),5,fill=(196,201,206),outline=(150,156,162),width=2); g=r(1.05,1.22,18.65,17.02); d.text(((g[0]+g[2])/2,(g[1]+g[3])/2),'ESP32-C6',ENCRE,F(max(16,round((g[2]-g[0])/7)),600),'mm')
+    if a<1: c.putalpha(c.getchannel('A').point(lambda v:round(v*a)))
+    im.alpha_composite(c); return im
+def avec_module(f): return lambda u,t:module(*rendu(f,LOIN))
 MOD=(73.9,15.4,99.9,35.3); RADIO=(38.6,1.6,74.4,24)
 def antennes(u,t):
-    im,pt=rendu(P,LOIN,((.3,.6,37.9,49.4),(93.4,15.6,99.7,35.2))); d=ImageDraw.Draw(im); q=doux(t/1.1); (a,y),(b,_)=pt(38,39.5),pt(93.4,39.5); b=a+(b-a)*q
+    im,pt=rendu(P,LOIN); module(im,pt); d=ImageDraw.Draw(im); q=doux(t/1.1)
+    for z in ((.3,.6,37.9,49.4),ANT): d.rounded_rectangle((*pt(*z[:2]),*pt(*z[2:])),8,outline=JAUNE,width=5)
+    (a,y),(b,_)=pt(38,39.5),pt(93.4,39.5); b=a+(b-a)*q
     d.line((a,y,b,y),fill=JAUNE,width=6)
     for x in (a,b): d.line((x,y-12,x,y+12),fill=JAUNE,width=6)
     if q>=1: etiquette(d,(a+b)/2,y,'55 mm',32)
     return im
-ANT=(93.4,15.6,99.7,35.2); COIN=(84,25.5,40)
-def etouffe(u,t): return rendu(R,glisse(LOIN,COIN,t/1.5),(ANT,) if t>1.4 else ())[0]
+ANT=(93.4,15.6,99.9,35.3); COIN=(65,25.5,72)   # le module et toute la decoupe, sans sortir de l'image (x < 101)
+def coin(f,a=1.,cadres=()):
+    im,pt=rendu(f,COIN); module(im,pt,a); d=ImageDraw.Draw(im)
+    for z in cadres: d.rounded_rectangle((*pt(*z[:2]),*pt(*z[2:])),8,outline=JAUNE,width=5)
+    return im,pt
+def dessinee(u,t):
+    im,pt=rendu(R,LOIN,((.3,.6,37.9,49.4),)); etiquette(ImageDraw.Draw(im),pt(19,0)[0],565,'dessinée sur notre carte',28); return im
+def approche(u,t):
+    """La camera s'approche et le module se pose."""
+    im,pt=rendu(R,glisse(LOIN,COIN,t/1.2)); return module(im,pt,doux((t-.4)/.8))
+def embarquee(*note):
+    def vue(u,t):
+        im,_=coin(R,1,(ANT,))
+        if note and t>.3: etiquette(ImageDraw.Draw(im),640,565,note[0],30,*note[1:])
+        return im
+    return vue
 def perte(u,t):
-    im,_=rendu(R,COIN,(ANT,)); etiquette(ImageDraw.Draw(im),640,565,'carte pleine : 10 dB perdus',32,BLANC,ROUGE); return im
+    im,_=coin(R,1,(ANT,)); etiquette(ImageDraw.Draw(im),640,575,'carte pleine : 10 dB perdus',32,BLANC,ROUGE); return im
 def decoupe(u,t):
-    im=Image.blend(rendu(R,COIN)[0],rendu(N_,COIN)[0],doux((t-.3)/1))
-    if t>1.5: etiquette(ImageDraw.Draw(im),640,565,'carte découpée : 0 dB perdu',32,BLANC,OK)
+    im=Image.blend(coin(R)[0],coin(N_)[0],doux((t-.5)/1.2))
+    if t>2: etiquette(ImageDraw.Draw(im),640,565,'carte découpée : 0 dB perdu',32,BLANC,OK)
+    return im
+def profil(u,t):
+    """Coupe de cote, a l'echelle : carte de 1,6 mm arretee a x = 93,6 mm, module de 0,86 mm, blindage jusqu'a 3,16 mm, antenne sur les 6 derniers mm."""
+    im,d=toile(); k=24; X=lambda x:330+(x-72)*k; Y=lambda z:380-z*k; b=lambda x0,x1,z0,z1,c:d.rectangle((X(x0),Y(z1),X(x1),Y(z0)),fill=c)
+    d.rectangle((120,Y(0),X(93.6),Y(-1.6)),fill=VERT); d.text((225,Y(-.8)),'notre carte',BLANC,F(24,600),'mm')
+    b(MX,MX+25.5,0,.86,(24,27,31)); b(MX+1.05,MX+18.65,.86,3.16,(196,201,206)); d.text((X(MX+9.85),Y(2)),'module ESP32-C6',ENCRE,F(26,600),'mm'); b(MX+19.4,MX+25.1,.86,1.16,(240,178,96))
+    x=X(MX+22.2); etiquette(d,x-30,210,'son antenne, toujours là',28); d.line((x,236,x,Y(1.3)),fill=ENCRE,width=4)
+    if t>1.4: d.rounded_rectangle((X(93.9),Y(-.25),X(99.9),Y(-5)),8,outline=ROUGE,width=4); d.text((X(96.9),Y(-2.6)),'vide',ROUGE,F(30,600),'mm')
     return im
 def regulateur(u,t): return rendu(P,glisse(LOIN,(62,30.5,44),t/1.4),((57,26.9,65.8,34.2),) if t>1 else ())[0]
 def pistes(u,t):
@@ -286,7 +320,7 @@ def plein(t,s,carte_=False):
     return vue
 
 # ---- le recit : pour chaque scene de voix/script.md, son repere et une vue par phrase (etiquette, couleur, date, titre, sous-titre, vue)
-REC=('RECONSTITUTION DE LA B.1',BRUN,''); GIT=lambda h:('VRAI ÉTAT DU PROJET',VERT,date(h)); SCH=('VRAI SCHÉMA DE LA REV D',VERT,date('2f23d9a')); ILL=('ILLUSTRATION',DOUX,''); CAL=('CALCUL',BRUN,''); SIM=('SIMULATION NGSPICE',BRUN,''); SIM24=('SIMULATION À 2,4 GHz',BRUN,''); S3D=('IMAGE DE SYNTHÈSE',BRUN,''); ECH=('DESSIN À L’ÉCHELLE',DOUX,''); PC=('ESSAI SUR ORDINATEUR',VERT,'')
+REC=('RECONSTITUTION DE LA B.1',BRUN,''); GIT=lambda h:('VRAI ÉTAT DU PROJET',VERT,date(h)); POSE=lambda h:('VRAI ÉTAT, MODULE DESSINÉ DESSUS',VERT,date(h)); SCH=('VRAI SCHÉMA DE LA REV D',VERT,date('2f23d9a')); ILL=('ILLUSTRATION',DOUX,''); CAL=('CALCUL',BRUN,''); SIM=('SIMULATION NGSPICE',BRUN,''); SIM24=('SIMULATION À 2,4 GHz',BRUN,''); S3D=('IMAGE DE SYNTHÈSE',BRUN,''); ECH=('DESSIN À L’ÉCHELLE',DOUX,''); PC=('ESSAI SUR ORDINATEUR',VERT,'')
 RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie','',True))]),
 ('batterie','L’idée : une batterie',[
  (*REC,'Une carte sans aucun câble','Première idée : une batterie, et c’est tout.',lambda u,t:finie()),
@@ -330,16 +364,20 @@ RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie',''
 ('dessin','Le dessin de la Rev D',[
  (*GIT(P),'La Rev D prend forme','Même format que la B.1 : 100 × 50 mm, deux couches, une seule face de pièces.',fixe(P)),
  (*GIT(P),'La radio ne bouge pas','Mêmes pièces, mêmes positions. L’antenne devra tout de même être réglée.',fixe(P,(RADIO,))),
- (*GIT(P),'Deux antennes, deux bords','À gauche, celle des portes. À droite, celle du module.',antennes),
+ (*POSE(P),'Deux antennes, deux bords','À gauche, celle des portes. À droite, celle du module.',antennes),
  (*GIT(P),'Le câble en haut, les doigts en bas','La LED est entre les deux boutons.',reperes(P,[((74.9,.3,85.5,9),'câble USB',0),((71.8,42.8,92,48.4),'boutons',1)],.2)),
  (*GIT(P),'Le régulateur étale sa chaleur','Sa languette sera soudée sur 1 cm² de cuivre, loin du quartz.',regulateur),
  (*GIT(R),'Les pistes apparaissent','Les deux vrais états : pièces placées, puis carte tracée.',pistes),
  (*GIT(R),'Rien sous le quartz','Un signal qui passerait là perturberait la fréquence.',dos)]),
 ('antenne','La surprise de l’antenne',[
- (*GIT(R),'La carte gêne sa propre antenne','Même sans cuivre, la plaque sous l’antenne du module la dérègle.',etouffe),
+ (*GIT(R),'Première antenne : celle des portes','433 MHz. C’est à nous de la dessiner, puis de la régler.',dessinee),
+ (*POSE(R),'Deuxième antenne : Thread et Wi-Fi','2,4 GHz. Celle-là, nous n’avons pas à la dessiner.',approche),
+ (*POSE(R),'Elle est embarquée sur le module','Espressif l’a imprimée sur son ESP32-C6. Elle arrive avec lui.',embarquee('déjà sur le module ESP32-C6',ENCRE,JAUNE)),
+ (*POSE(R),'Une surprise, en simulation','L’antenne est bonne. C’est l’endroit où on la pose qui compte.',embarquee()),
+ (*POSE(R),'Notre carte gêne l’antenne du module','Même sans cuivre, la plaque placée dessous la dérègle.',embarquee('sous l’antenne : notre carte',BLANC,ROUGE)),
  (*SIM24,'10 dB perdus avec une carte pleine','Simulation 3D avec le tracé officiel de l’antenne.',perte),
- (*GIT(N_),'On découpe la carte','En simulation : 0,4 dB de perte dans le boîtier, 1,4 dB avec câble, vis et mur en plâtre.',decoupe),
- (*GIT(N_),'Une seule antenne pour Thread et Wi-Fi','Le Wi-Fi reste possible. Le programme ne l’utilise pas.',reperes(N_,[((93.9,15.6,99.8,35.2),'Thread, et Wi-Fi un jour',0)],.2)),
+ (*POSE(N_),'On découpe la carte, pas l’antenne','En simulation : 0,4 dB de perte dans le boîtier, 1,4 dB avec câble, vis et mur en plâtre.',decoupe),
+ (*ECH,'Vue de côté : l’antenne dépasse','Le Wi-Fi utiliserait la même antenne. Le programme ne s’en sert pas.',profil),
  (*GIT(N_),'Des règles vérifiées à chaque modification','Le contrôle refuse la carte si une seule n’est pas tenue.',liste(('Aucune piste au dos du quartz','Masse continue sous la ligne radio','Carte découpée autour de l’antenne Thread','Alimentations en pistes larges','Règles électriques de KiCad : 0 erreur'),OK,True,.4))]),
 ('boitier','Un boîtier plus fin',[
  (*S3D,'Il reste à protéger la carte','Le boîtier de la Rev D, câble USB branché.',photo3d('ferme')),
@@ -354,8 +392,8 @@ RECIT=[('titre','Titre',[(None,plein('Pourquoi la carte\na perdu sa batterie',''
  (*PC,'147 coupures pendant l’enregistrement','Chaque carré : une coupure simulée, un octet plus loin que la précédente.',coupures),
  (*PC,'Jamais d’ouverture en retard','Cette limite de 5 secondes ne se règle pas plus haut.',age)]),
 ('fin','Ce qu’il reste à prouver',[
- (*GIT(N_),'Reste la réalité','La Rev D telle qu’elle est dessinée aujourd’hui.',fixe(N_)),
- (*GIT(N_),'Jamais fabriquée, jamais mesurée','Antenne, portée, chaleur, délais : tout reste à vérifier.',fixe(N_)),
+ (*POSE(N_),'Reste la réalité','La Rev D telle qu’elle est dessinée aujourd’hui.',avec_module(N_)),
+ (*POSE(N_),'Jamais fabriquée, jamais mesurée','Antenne, portée, chaleur, délais : tout reste à vérifier.',avec_module(N_)),
  ('À FAIRE',ROUGE,'','Cinq essais sur un kit ESP32-C6','Aucun n’est encore fait.',liste(('Câbler le montage d’essai','Recevoir un ordre par Thread','Lire le message au Flipper Zero','Mesurer les durées à la bladeRF','Ouvrir les deux portes, sous surveillance'),ROUGE,False)),
  (None,plein('D’abord les essais,\nensuite la commande.','Rien à acheter pour la Rev D aujourd’hui.'))])]
 

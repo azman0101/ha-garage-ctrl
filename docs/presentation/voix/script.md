@@ -115,14 +115,15 @@ Les intentions par scène ne sont pas envoyées : changer le style à chaque sc�
 ## Scène 8 : `antenne`
 
 **Voix off**
-> Mais une simulation réserve une surprise : la carte elle-même étouffe l'antenne Thread. Sa portée à vue serait divisée par trois. On découpe donc la carte tout autour, et dans le calcul, la perte disparaît. Le Wi-Fi en profiterait aussi, car il utilise la même antenne. Et maintenant, à chaque modification, un contrôle automatique vérifie toutes ces règles.
+> L'antenne des portes, on la dessine nous-mêmes, dans le cuivre de la carte. Celle de Thread et du Wi-Fi, non. Elle est déjà embarquée sur le module ESP32-C6. Mais une simulation réserve une surprise. Juste en dessous, notre carte étouffe cette antenne. Sa portée à vue serait divisée par trois. On enlève donc le morceau de carte qui se trouve dessous, et dans le calcul, la perte disparaît. L'antenne, elle, reste bien en place sur le module, au-dessus du vide. Et maintenant, à chaque modification, un contrôle automatique vérifie toutes ces règles.
 
 **À l'écran**
-- La Rev D tracée, caméra sur l'antenne du module ; puis la vraie version découpée, avec le même cadrage ; puis les règles contrôlées.
+- La Rev D tracée et son antenne 433 MHz. Puis le module ESP32-C6, dessiné à l'échelle sur le rendu, avec le vrai tracé de son antenne : sans lui, la découpe ressemble à une antenne retirée.
+- La vraie version découpée, avec le même cadrage ; une coupe de profil, antenne au-dessus du vide ; puis les règles contrôlées.
 
-**Intention** : le rebondissement. Surprise sincère sur « la carte elle-même », puis une solution toute simple. Garder « dans le calcul » bien audible.
+**Intention** : le rebondissement. D'abord la différence entre les deux antennes, nette : « non ». Surprise sincère sur « notre carte », puis une solution toute simple. Garder « dans le calcul » bien audible, et rassurer sur « reste bien en place ».
 
-**À écouter** : Thread, Wi-Fi.
+**À écouter** : Thread, Wi-Fi, ESP32-C6.
 
 ## Scène 9 : `boitier`
 

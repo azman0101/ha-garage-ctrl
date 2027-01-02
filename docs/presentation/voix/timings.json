@@ -218,27 +218,43 @@
  },
  {
   "scene": "antenne",
-  "duree": 22.33,
-  "gain": 1.2,
+  "duree": 30.17,
+  "gain": 0.2,
   "phrases": [
    [
     0,
-    "Mais une simulation réserve une surprise : la carte elle-même étouffe l'antenne Thread."
+    "L'antenne des portes, on la dessine nous-mêmes, dans le cuivre de la carte."
    ],
    [
-    6.13,
+    3.33,
+    "Celle de Thread et du Wi-Fi, non."
+   ],
+   [
+    5.18,
+    "Elle est déjà embarquée sur le module ESP32-C6."
+   ],
+   [
+    8.46,
+    "Mais une simulation réserve une surprise."
+   ],
+   [
+    11.14,
+    "Juste en dessous, notre carte étouffe cette antenne."
+   ],
+   [
+    14.32,
     "Sa portée à vue serait divisée par trois."
    ],
    [
-    9.34,
-    "On découpe donc la carte tout autour, et dans le calcul, la perte disparaît."
+    17.68,
+    "On enlève donc le morceau de carte qui se trouve dessous, et dans le calcul, la perte disparaît."
    ],
    [
-    14.22,
-    "Le Wi-Fi en profiterait aussi, car il utilise la même antenne."
+    22.51,
+    "L'antenne, elle, reste bien en place sur le module, au-dessus du vide."
    ],
    [
-    17.61,
+    25.79,
     "Et maintenant, à chaque modification, un contrôle automatique vérifie toutes ces règles."
    ]
   ]

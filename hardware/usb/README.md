@@ -95,7 +95,9 @@ Pistes :
 
 ## Antenne Thread et Wi-Fi
 
-L'antenne imprimée du module sert aux deux : même bande, de 2 400 à 2 484 MHz. **Elle convient, à condition de découper la carte autour.** Espressif le [recommande](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html) aussi.
+**Elle est déjà embarquée sur le module ESP32-C6**, imprimée par Espressif : nous n'avons pas à la dessiner, contrairement à l'antenne 433 MHz. La découpe retire la carte dessous, pas l'antenne, qui dépasse au-dessus du vide.
+
+Elle sert aux deux : même bande, de 2 400 à 2 484 MHz. **Elle convient, à condition de découper la carte autour.** Espressif le [recommande](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/pcb-layout-design.html) aussi.
 
 | Placement simulé | Perte au pire dans la bande |
 |---|---|
