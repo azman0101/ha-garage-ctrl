@@ -1,6 +1,6 @@
 # Plan : tout régler depuis Home Assistant
 
-**Statut : réglages faits dans le [firmware de la carte USB](../firmware/gateway/README.md#régler)**, essayés sur PC, pas sur une carte. La colonne « Aujourd'hui, figé » décrit l'ancien firmware. L'intégration dédiée reste à faire. Il complète le [plan d'installation](plan-integration.md).
+**Statut : réglages faits dans le [firmware de la Rev D](../firmware/gateway/README.md#régler)**, essayés sur PC, pas sur une carte. La colonne « Aujourd'hui, figé » décrit l'ancien firmware. L'intégration dédiée reste à faire. Il complète le [plan d'installation](plan-integration.md).
 
 **Règle** : une valeur est réglable, sauf si la changer casse le protocole, met une porte en danger ou demande un fer à souder. Chaque exception a sa raison ci-dessous.
 
@@ -118,7 +118,7 @@ Règles pour l'intégration :
 | Boutons « Porte 1 » et « Porte 2 » sans `garage.yaml` | Non : le ticket demande un échange | **Nécessaire** |
 | Guider l'apprentissage pas à pas | Non | **Nécessaire** |
 
-La première colonne est faite, dans le firmware de la carte USB.
+La première colonne est faite, dans le firmware de la Rev D.
 
 ## Terminé quand
 

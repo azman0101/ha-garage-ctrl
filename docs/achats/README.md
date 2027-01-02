@@ -46,8 +46,7 @@ Presque tout vient de **GoTronic** (France) : port 5,90 € en point relais, off
 
 **Total du panier 1 : 237,85 €**
 
-- **Kit ESP32-C6** : même module que la [carte USB](../../hardware/usb/README.md). Le [carnet d'essais](../essais/README.md) donne ses broches. Sa LED ne montre pas l'état : suivre les essais à l'écran. **Émetteur débranché jusqu'à la réussite de l'essai 2.**
-- **Ne plus acheter le kit ESP32-H2-DevKitM-1.**
+- **Kit ESP32-C6** : même module que la [carte Rev D](../../hardware/usb/README.md). Le [carnet d'essais](../essais/README.md) donne ses broches. Sa LED ne montre pas l'état : suivre les essais à l'écran. **Émetteur débranché jusqu'à la réussite de l'essai 2.**
 - **Déjà chez toi** : ordinateur, téléphone (chronomètre, photos de près), règle, cutter.
 
 ### Soudure sans plomb
@@ -66,15 +65,15 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ## Panier 2 : à la commande des cartes
 
-**Ne rien commander ici pour l'instant.** Le [schéma de la carte USB](../../hardware/usb/README.md) existe, mais pas encore la carte ni son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
+**Ne rien commander ici pour l'instant.** Le [schéma de la Rev D](../../hardware/usb/README.md) existe, mais pas encore la carte ni son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|
 | **Contrôler la première carte** | | | | | | |
 | [Bracelet antistatique BAS1](https://www.gotronic.fr/art-bracelet-antistatique-bas1-7157.htm) | Protège la carte nue de l'électricité statique. Résistance de 1 MΩ intégrée | Toucher souvent un métal relié à la terre : moins sûr | Manipuler la carte nue | 1 | 3,90 | 3,90 |
-| [Cordons à pointes fines TL80](https://www.gotronic.fr/art-jeu-de-cordons-pointes-tl80-40075.htm) | Touchent un seul bout d'un petit composant | TL70 silicone, 22,90 € | [Courts-circuits](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-usb-à-froid), [3,3 V](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 13,95 | 13,95 |
-| [Mesureur USB AT34](https://www.gotronic.fr/art-appareil-de-mesure-usb-at34-31541.htm) | Montre le courant dès le branchement : 0,4 A au plus d'après le calcul. **Il ne le limite pas** | TC66C, 39,90 €, en USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 15,95 | 15,95 |
-| [Adaptateur USB-A vers USB-C](https://www.gotronic.fr/art-adaptateur-usb-a-vers-usb-type-c-39890.htm) | Relie l'AT34, en USB-A, au câble USB-C du panier 1 | Un câble USB-A vers USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-usb) | 1 | 4,30 | 4,30 |
+| [Cordons à pointes fines TL80](https://www.gotronic.fr/art-jeu-de-cordons-pointes-tl80-40075.htm) | Touchent un seul bout d'un petit composant | TL70 silicone, 22,90 € | [Courts-circuits](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-rev-d-à-froid), [3,3 V](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d) | 1 | 13,95 | 13,95 |
+| [Mesureur USB AT34](https://www.gotronic.fr/art-appareil-de-mesure-usb-at34-31541.htm) | Montre le courant dès le branchement : 0,4 A au plus d'après le calcul. **Il ne le limite pas** | TC66C, 39,90 €, en USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d) | 1 | 15,95 | 15,95 |
+| [Adaptateur USB-A vers USB-C](https://www.gotronic.fr/art-adaptateur-usb-a-vers-usb-type-c-39890.htm) | Relie l'AT34, en USB-A, au câble USB-C du panier 1 | Un câble USB-A vers USB-C | [Première mise sous tension](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d) | 1 | 4,30 | 4,30 |
 | **Boîtier** | | | | | | |
 | [PETG bleu ciel](https://www.gotronic.fr/art-bobine-de-fil-petg-1-75-mm-petg175b-39212.htm), 750 g | Couvercle clair, sans carbone ni métal. Inutile si tu fais imprimer les pièces | Gris, 1 kg, 29,90 € | Imprimer le boîtier | 1 | 24,40 | 24,40 |
 | Vis et écrous en **nylon** | Pas de métal près des antennes. Taille et nombre fixés avec le nouveau boîtier | Assortiment nylon | Fermer le boîtier | 1 | à vérifier | |
@@ -127,7 +126,7 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ### Creux du 3,3 V
 
-Le C6 et l'émetteur tirent des pics de courant pendant les émissions. La simulation de la carte USB donne 3,24 V au pire, pour 3,0 V exigés : à mesurer sur C4 et C5. Le DSO-200 suffit pour voir leur effet sur le 3,3 V : 200 kHz, 10 mV à 20 V par division, 10 µs par division, déclenchement unique. Il ne verra pas un creux plus court que quelques microsecondes : dans ce cas, emprunter un oscilloscope de 20 MHz ou plus.
+Le C6 et l'émetteur tirent des pics de courant pendant les émissions. La simulation de la Rev D donne 3,24 V au pire, pour 3,0 V exigés : à mesurer sur C4 et C5. Le DSO-200 suffit pour voir leur effet sur le 3,3 V : 200 kHz, 10 mV à 20 V par division, 10 µs par division, déclenchement unique. Il ne verra pas un creux plus court que quelques microsecondes : dans ce cas, emprunter un oscilloscope de 20 MHz ou plus.
 
 ## Quelle étape demande quoi ?
 
@@ -138,5 +137,5 @@ Le C6 et l'émetteur tirent des pics de courant pendant les émissions. La simul
 | [Essai 3](../essais/3-flipper.md), Flipper Zero | 1 |
 | [Essai 4](../essais/4-bladerf.md), bladeRF | 1 |
 | [Essai 5](../essais/5-portes.md), portes | 1 |
-| Contrôle et mise sous tension de la carte USB | 1 (multimètre, hub, câble) et 2 |
+| Contrôle et mise sous tension de la carte Rev D | 1 (multimètre, hub, câble) et 2 |
 | Boîtier | 2 |

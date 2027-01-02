@@ -1,6 +1,6 @@
 # E – Contrat firmware, CAME et Home Assistant
 
-> Firmware ESPHome de la carte USB : [`firmware/gateway/`](../../firmware/gateway/README.md). Cette page fixe ce qu'il doit faire. **Essayé sur PC, jamais sur une carte.**
+> Firmware ESPHome de la carte Rev D : [`firmware/gateway/`](../../firmware/gateway/README.md). Cette page fixe ce qu'il doit faire. **Essayé sur PC, jamais sur une carte.**
 
 ## Limites
 

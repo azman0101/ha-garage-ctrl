@@ -1,34 +1,34 @@
 [
  {
   "scene": "titre",
-  "duree": 4.81,
-  "gain": -3.7,
+  "duree": 4.97,
+  "gain": -2.4,
   "phrases": [
    [
     0,
-    "Voici comment une carte électronique prend forme, du premier fichier à la commande."
+    "Voici comment la carte de la passerelle a pris forme, de la révision A à la révision D."
    ]
   ]
  },
  {
   "scene": "pieces",
-  "duree": 15.4,
-  "gain": -1.4,
+  "duree": 17.33,
+  "gain": -0.3,
   "phrases": [
    [
     0,
-    "Ceci est une reconstitution."
+    "Ceci est une reconstitution de la première carte, aujourd'hui archivée."
    ],
    [
-    1.95,
+    3.76,
     "On pose d'abord l'émetteur, puis l'antenne et son filtre."
    ],
    [
-    5.64,
-    "Voici le cerveau : un ESP32-H2."
+    7.55,
+    "Voici son cerveau : un ESP32-H2."
    ],
    [
-    8.8,
+    10.71,
     "Viennent ensuite le régulateur, la charge de la batterie, la prise USB-C, et la mesure de batterie."
    ]
   ]
@@ -54,52 +54,72 @@
  },
  {
   "scene": "historique",
-  "duree": 46.09,
-  "gain": -1.7,
+  "duree": 60.86,
+  "gain": -1.6,
   "phrases": [
    [
     0,
     "Voici maintenant les vrais états du projet."
    ],
    [
-    2.62,
+    2.5,
     "La révision A place et relie tout."
    ],
    [
-    5.55,
+    5.39,
     "La révision B corrige le quartz, dessiné trop grand."
    ],
    [
-    8.84,
+    8.5,
     "Puis les textes passent en anglais, des deux côtés."
    ],
    [
-    12.08,
-    "Avant de commander, une relecture trouve un défaut sous le module U1 : trois trous trop serrés."
+    11.39,
+    "La révision C essaie quatre couches de cuivre : elle est rejetée."
    ],
    [
-    18.02,
+    15.45,
+    "On revient donc à la B, et une relecture trouve un défaut sous le module U1 : trois trous trop serrés."
+   ],
+   [
+    21.78,
     "Il reste 0,40 millimètre entre leurs bords, et le fabricant en demande 0,45."
    ],
    [
-    23.9,
+    27.93,
     "La révision B.1 les écarte à 0,50 millimètre."
    ],
    [
-    28.38,
-    "Désormais, un contrôle automatique bloque ce défaut avant la fabrication."
-   ],
-   [
-    32.42,
+    32.02,
     "Un K repère aussi la cathode des deux LED, et le dos porte le nom de la révision."
    ],
    [
-    37.59,
-    "Enfin, le montage change d'ordre : on teste l'alimentation avant de souder U1."
+    37.26,
+    "Mais la B.1 part aux archives : elle dépendait d'une batterie, et il restait deux pièces à souder à la main."
    ],
    [
-    42.81,
-    "Le circuit, les composants et l'antenne, eux, ne bougent pas."
+    42.78,
+    "Voici la révision D."
+   ],
+   [
+    44.4,
+    "Plus de batterie : elle reste branchée en USB."
+   ],
+   [
+    47.44,
+    "Son cerveau est un ESP32-C6, toujours à l'écoute du réseau Thread."
+   ],
+   [
+    52.34,
+    "L'émetteur et son filtre viennent de la B.1."
+   ],
+   [
+    55.22,
+    "Le fabricant posera toutes les pièces."
+   ],
+   [
+    57.22,
+    "Pour l'instant, seul son schéma existe : la carte reste à dessiner."
    ]
   ]
  },
@@ -111,21 +131,6 @@
    [
     0,
     "Autour de la carte, il y a aussi un programme, des contrôles automatiques et de la documentation."
-   ]
-  ]
- },
- {
-  "scene": "assemblage",
-  "duree": 10.07,
-  "gain": 0.7,
-  "phrases": [
-   [
-    0,
-    "La suite est une image de synthèse, car aucune carte n'est encore fabriquée."
-   ],
-   [
-    4.36,
-    "Tu souderas deux pièces à la main : la prise de batterie, J2, puis le module U1."
    ]
   ]
  },

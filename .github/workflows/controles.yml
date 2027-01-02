@@ -49,9 +49,9 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/(archive-batterie|gateway)/README\.md$|docs/essais/5-portes\.md$|README\.md$)'      # SRC de construire_page.py
+          dossier presentation '(docs/presentation/|hardware/(docs/|usb/(README\.md$|docs/))|outils/mesures/README\.md$|firmware/gateway/README\.md$|docs/essais/5-portes\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
-          dossier simulations 'hardware/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
+          dossier simulations 'hardware/archive-batterie/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
           dossier mesures '(outils/mesures/|\.gitignore$)'
           # Aucun des contrôles suivants ne lit les .md.
@@ -62,10 +62,10 @@ jobs:
           tri archive 'firmware/archive-batterie/'
           tri ordres '(home-assistant/|firmware/gateway/([^/]+\.(yaml|h)$|components/|test/[^/]+$))'
           tri appairage 'firmware/gateway/(components/|reseau\.py|portes\.py|(config|came)\.h|test/thread/)'
-          tri fabrication 'hardware/([^/]+$|docs/|fab/|lib/|scripts/)'
+          tri fabrication 'hardware/archive-batterie/([^/]+$|docs/|fab/|lib/|scripts/)'
           tri carte_usb 'hardware/usb/'
-          tri boitier 'hardware/(boitier/|garage-gateway\.kicad_pcb$)'
-          tri resistance 'hardware/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
+          tri boitier 'hardware/archive-batterie/(boitier/|garage-gateway\.kicad_pcb$)'
+          tri resistance 'hardware/archive-batterie/(boitier/(boitier|resistance)\.py$|garage-gateway\.kicad_pcb$)'
 
   mesures:
     name: Lecture du multimètre (simulé)
@@ -169,7 +169,7 @@ jobs:
         working-directory: firmware/gateway
 
   archive:
-    name: Archive batterie, carte B.1
+    name: Archive batterie, firmware
     needs: changements
     if: needs.changements.outputs.archive == 'true'
     runs-on: ubuntu-24.04
@@ -191,7 +191,7 @@ jobs:
         working-directory: firmware/archive-batterie
 
   simulations:
-    name: Simulations
+    name: Archive batterie, simulations
     needs: changements
     if: needs.changements.outputs.simulations == 'true'
     runs-on: ubuntu-24.04
@@ -200,13 +200,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false}
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ngspice=42+ds-3build1
-      - run: python3 hardware/sim/check_sims.py
-      - run: python3 hardware/sim/check_ldo.py
-      - run: python3 hardware/sim/pi_antenne.py
-      - run: python3 hardware/sim/autonomie.py --verifier
+      - run: python3 hardware/archive-batterie/sim/check_sims.py
+      - run: python3 hardware/archive-batterie/sim/check_ldo.py
+      - run: python3 hardware/archive-batterie/sim/pi_antenne.py
+      - run: python3 hardware/archive-batterie/sim/autonomie.py --verifier
 
   carte_usb:
-    name: Carte USB, alimentation et radio
+    name: Carte Rev D, alimentation et radio
     needs: changements
     if: needs.changements.outputs.carte_usb == 'true'
     runs-on: ubuntu-24.04
@@ -219,7 +219,7 @@ jobs:
       - run: python3 hardware/usb/sim/check_sims.py
 
   schema_usb:
-    name: Carte USB, schéma
+    name: Carte Rev D, schéma
     needs: changements
     if: needs.changements.outputs.carte_usb == 'true'
     runs-on: ubuntu-24.04
@@ -244,7 +244,7 @@ jobs:
         env: {KICAD9_SYMBOL_DIR: /usr/share/kicad/symbols, KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints}
 
   boitier:
-    name: Boîtier
+    name: Archive batterie, boîtier
     needs: changements
     if: needs.changements.outputs.boitier == 'true'
     runs-on: ubuntu-24.04
@@ -255,16 +255,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with: {python-version: "3.13"}
       - run: pip install -q cadquery==2.8.0 numpy==2.5.3
-      - run: python3 hardware/boitier/verifier.py
-      - run: python3 hardware/boitier/montage.py
-      - run: python3 hardware/boitier/lumiere.py
-      - run: python3 hardware/boitier/ouverture.py
-      - run: python3 hardware/boitier/gabarit-fils/gabarit_fils.py --verifier
+      - run: python3 hardware/archive-batterie/boitier/verifier.py
+      - run: python3 hardware/archive-batterie/boitier/montage.py
+      - run: python3 hardware/archive-batterie/boitier/lumiere.py
+      - run: python3 hardware/archive-batterie/boitier/ouverture.py
+      - run: python3 hardware/archive-batterie/boitier/gabarit-fils/gabarit_fils.py --verifier
       - name: Variante à couvercle foncé, avec guides de lumière
-        run: GUIDE=1 python3 hardware/boitier/boitier.py && GUIDE=1 python3 hardware/boitier/verifier.py
+        run: GUIDE=1 python3 hardware/archive-batterie/boitier/boitier.py && GUIDE=1 python3 hardware/archive-batterie/boitier/verifier.py
 
   formes:
-    name: Boîtier ${{ matrix.forme }}
+    name: Archive batterie, boîtier ${{ matrix.forme }}
     needs: changements
     if: needs.changements.outputs.boitier == 'true'
     strategy:
@@ -279,13 +279,13 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with: {python-version: "3.13"}
       - run: pip install -q cadquery==2.8.0 numpy==2.5.3
-      - run: python3 hardware/boitier/verifier.py
-      - run: python3 hardware/boitier/montage.py
-      - run: python3 hardware/boitier/lumiere.py
-      - run: python3 hardware/boitier/ouverture.py
+      - run: python3 hardware/archive-batterie/boitier/verifier.py
+      - run: python3 hardware/archive-batterie/boitier/montage.py
+      - run: python3 hardware/archive-batterie/boitier/lumiere.py
+      - run: python3 hardware/archive-batterie/boitier/ouverture.py
 
   resistance:
-    name: Résistance du boîtier ${{ matrix.forme }}
+    name: Archive batterie, résistance du boîtier ${{ matrix.forme }}
     needs: changements
     if: needs.changements.outputs.resistance == 'true'
     strategy:
@@ -300,11 +300,11 @@ jobs:
         with: {python-version: "3.13"}
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends libglu1-mesa libxcursor1 libxft2 libxinerama1 libxrender1
       - run: pip install -q cadquery==2.8.0 numpy==2.5.3 gmsh==5.0.0 scikit-fem==13.1.0 scipy==1.18.1 pypardiso==0.4.7
-      - run: python3 hardware/boitier/resistance.py
+      - run: python3 hardware/archive-batterie/boitier/resistance.py
         env: {FORME: "${{ matrix.forme }}"}
 
   fabrication:
-    name: Fabrication
+    name: Archive batterie, fabrication
     needs: changements
     if: needs.changements.outputs.fabrication == 'true'
     runs-on: ubuntu-24.04
@@ -320,11 +320,11 @@ jobs:
         run: |
           mkdir -p "$HOME/.config/kicad/9.0"
           cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/9.0/"
-      - run: ./hardware/scripts/archive_fab.sh
-      - run: /usr/bin/python3 hardware/scripts/check_fab.py
+      - run: ./hardware/archive-batterie/scripts/archive_fab.sh
+      - run: /usr/bin/python3 hardware/archive-batterie/scripts/check_fab.py
       - name: Rapports en cas d'échec
         if: failure()
-        run: cat hardware/fab/erc.rpt hardware/fab/drc.rpt
+        run: cat hardware/archive-batterie/fab/erc.rpt hardware/archive-batterie/fab/drc.rpt
 
   presentation:
     name: Présentation
@@ -339,9 +339,7 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install -q pillow==13.0.0
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg fonts-dejavu-core
-      - run: python3 docs/presentation/outils/test_atelier.py
       - run: python3 docs/presentation/outils/test_voix.py
-      - run: python3 docs/presentation/outils/test_boitier.py
       - name: Chiffres retrouvés dans leur source, page à jour
         run: python3 docs/presentation/outils/construire_page.py && git diff --exit-code docs/presentation/index.html
       - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium

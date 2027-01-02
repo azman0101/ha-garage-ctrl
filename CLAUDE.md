@@ -19,7 +19,9 @@
 ## Décisions prises
 
 - **Commande par radio uniquement** : pas de relais ni de contact filaire.
-- **Carte de référence : alimentée par USB, sans batterie** (`hardware/usb/`). La carte sur batterie B.1 est en pause : ne pas la commander ni la faire évoluer.
+- **Carte suivie : la Rev D**, alimentée par USB, sans batterie (`hardware/usb/`).
+- **Révisions : une lettre par conception, un numéro par retouche** (D, puis D.1). Une lettre n'est jamais réutilisée. A, B et B.1 (batterie) sont archivées, C est rejetée (PR 26). Le nom figure dans le schéma, la page et le film.
+- **Ancienne carte : seulement dans les dossiers `archive-batterie/`** de `hardware/`, `firmware/` et `docs/`. Ne pas la commander ni la faire évoluer. Ailleurs, ne la nommer que pour dire l'origine de la partie radio ou l'historique des révisions ; `scripts/tests/test_revision.py` le contrôle.
 - **ESP32-C6, posé en usine.** Écoute Thread permanente, sans relais pour les autres appareils. Le Wi-Fi reste possible, non développé.
 - **Pas de valeur figée sans raison** : tout réglage utile se change dans Home Assistant et reste dans la carte, qui vérifie les bornes. Un ordre de plus de 5 s est toujours refusé.
 - **Codes des portes** : jamais dans un état, l'historique ou un journal de Home Assistant.
@@ -34,18 +36,14 @@
 - Toujours fournir la BOM et le CPL aux **deux formats, Seeed Fusion et JLCPCB**. Les Gerbers sont communs.
 - Ne pas mélanger les CPL : celui de JLCPCB a des rotations corrigées pour sa bibliothèque, celui de Seeed garde celles de KiCad.
 - Seeed : référence fabricant (MPN) dans la BOM. JLCPCB : référence LCSC.
-- Carte USB : le fabricant pose tout. B.1 : U1 et J2 sont soudés à la main, donc absents des BOM et CPL.
-- B.1 : deux ZIP de Gerbers, qui ne diffèrent que par la pâte : `-gerbers.zip` (carte nue) et `-gerbers-assemblage.zip` (assemblage partiel, sans pâte sur U1 ni R18).
-- Archive complète : `/archive-fabrication` ou `hardware/scripts/archive_fab.sh`.
+- Le fabricant pose tout : rien à souder à la main.
+- La Rev D n'est pas tracée : aucun fichier à envoyer. Ceux de `archive-batterie/` ne sont pas à commander.
 
 ## Modifier la carte
 
-- Cette section décrit la B.1. Carte USB : [`hardware/usb/README.md`](hardware/usb/README.md), ERC attendu sans erreur ni avertissement.
-- `hardware/scripts/gen_pcb.py` réécrit toute la carte. Pour une retouche limitée (texte), modifier `garage-gateway.kicad_pcb` **et** le script de la même façon.
-- `B2-table-connexions.md`, `fab/BOM.csv`, les BOM/CPL et les empreintes de `lib/` sont générés : modifier le script, pas le fichier.
-- Exporter avec `hardware/scripts/export_fab.sh`, et vérifier son code de retour : si l'ERC ou le DRC échoue, il s'arrête et laisse **l'ancien ZIP** en place.
-- Résultat attendu : 0 erreur, et 3 avertissements connus (ERC : symbole BSS138 ; DRC : sérigraphie de J1 au bord, deux fois).
-- Après une modification, comparer les anciens et nouveaux Gerbers calque par calque et dire si le fichier déjà envoyé au fabricant doit être remplacé.
+- Commandes : [`hardware/usb/README.md`](hardware/usb/README.md#régénérer). ERC attendu : 0 erreur, 0 avertissement.
+- Schéma, table des connexions, BOM et empreintes sont générés : modifier `hardware/usb/scripts/`, pas le fichier.
+- Après une modification des fichiers de fabrication, comparer les anciens et nouveaux Gerbers calque par calque et dire si le fichier déjà envoyé au fabricant doit être remplacé.
 - Ne pas présenter comme testé ce qui n'est que simulé ou compilé.
 
 ## Vidéos

@@ -26,7 +26,7 @@ Vidéos d'apprentissage, classées par phase du projet. **En cas de différence,
 
 ### S1 – Bases de la soudure au fer
 
-Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 - **[Soldering Crash Course: Basic Techniques, Tips and Advice!](https://www.youtube.com/watch?v=6rmErwU5E-k&t=169s) (wermy, EN, 16:11)**
   - Principe : chauffer les deux pièces, puis apporter la soudure ; erreurs courantes, traversant, étamage des fils, et soudure de deux cartes par des trous, proche de notre pastille centrale.
@@ -43,7 +43,7 @@ Couverture : **couverte**. Dans le projet : [assemblage](../../hardware/docs/D-s
 
 ### S2 – Souder les bords de U1
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 - **[SparkFun: How to Solder Castellated Vias](https://www.youtube.com/watch?v=rGvvwXrv310&t=307s) (SparkFun Electronics, EN, 10:32)**
   - Demi-trous d'un module radio : étamer une pastille, aligner et fixer le module, souder le reste, nettoyer, puis retirer un pont à la tresse.
@@ -61,7 +61,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardwar
 
 ### S3 – Souder la pastille centrale de U1
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** les pièces voisines de U1 sont déjà soudées. Les protéger de l'air chaud et s'entraîner sur une carte d'essai.
 
@@ -81,7 +81,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardwar
 
 ### S4 – Souder le connecteur de batterie J2
 
-Couverture : **partielle**. Dans le projet : [assemblage, étape 2](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **partielle**. Dans le projet : [assemblage, étape 2](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** souder J2 sans batterie branchée.
 
@@ -106,7 +106,7 @@ Couverture : **partielle**. Dans le projet : [assemblage, étape 2](../../hardwa
 
 ### S5 – Inspecter et retirer un pont
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 - **[Life Changing Tips for Wicking Solder](https://www.youtube.com/watch?v=IjOh5ShVX_w&t=87s) (nanofix, EN, 21:12)**
   - Couper un petit morceau de tresse, ajouter du flux, garder la panne étamée et assez large, ne jamais tirer sur une tresse collée.
@@ -123,7 +123,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 5](../../hardwar
 
 ### S6 – Chercher un court-circuit
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** carte hors tension, sans batterie ni USB.
 
@@ -141,7 +141,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 3](../../hardwar
 
 ### S7 – Première mise sous tension
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** 3,7 V et 50 mA sur J2, USB débranché.
 
@@ -163,7 +163,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 4](../../hardwar
 
 ### S8 – Batterie LiPo et polarité
 
-Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
+Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-et-première-mise-sous-tension).
 
 **Attention :** mesurer la polarité au multimètre avant de brancher. Cellule avec circuit de protection.
 
@@ -183,7 +183,7 @@ Couverture : **couverte**. Dans le projet : [assemblage, étape 6](../../hardwar
 
 ### C1 – Commander l'assemblage chez JLCPCB
 
-Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb).
+Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#assemblage-partiel-par-jlcpcb).
 
 **Attention :** envoyer les fichiers du dépôt, pas ceux recréés dans les vidéos.
 
@@ -202,7 +202,7 @@ Couverture : **couverte**. Dans le projet : [assemblage partiel par JLCPCB](../.
 
 ### C2 – Commander l'assemblage chez Seeed Fusion
 
-Couverture : **partielle**. Dans le projet : [assemblage partiel par Seeed Fusion](../../hardware/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion).
+Couverture : **partielle**. Dans le projet : [assemblage partiel par Seeed Fusion](../../hardware/archive-batterie/docs/D-simulation-verification-fabrication.md#option--assemblage-partiel-par-seeed-fusion).
 
 **Attention :** utiliser le CPL Seeed, jamais celui de JLCPCB.
 
@@ -313,7 +313,7 @@ Couverture : **couverte**. Dans le projet : [observer la trame](../../hardware/d
 
 ### B1 – Concevoir le boîtier
 
-Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boitier.md).
+Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/archive-batterie/docs/G-boitier.md).
 
 - **[Simple Electronic Enclosure in FreeCAD](https://www.youtube.com/watch?v=A5-FEQfUw44) (CAD CAM Lessons, EN, 13:01)**
   - Boîtier en deux parties dans FreeCAD : volume creusé, plots, puis feuillure pour emboîter le couvercle.
@@ -331,7 +331,7 @@ Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boi
 
 ### B2 – Imprimer en PETG ou ASA
 
-Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boitier.md#usage).
+Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/archive-batterie/docs/G-boitier.md#usage).
 
 - **[3d Printing PETG For Beginners! Great For Functional Parts](https://www.youtube.com/watch?v=TEAD8yKPEkc&t=514s) (ModBot, EN, 16:36)**
   - PETG à 240-245 °C, plateau vers 70 °C, ventilation à 50 % ; sécher la bobine à 65 °C pendant 2 h ou plus.
@@ -351,7 +351,7 @@ Couverture : **couverte**. Dans le projet : [boîtier](../../hardware/docs/G-boi
 
 ### M1 – Mesurer le courant de veille
 
-Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge).
+Couverture : **couverte**. Dans le projet : [première carte Rev D](../../hardware/docs/F-mesures-prototype.md#première-carte-rev-d).
 
 - **[Nordic PPK2 First Look: Does My ESP32 Match the Spec Sheet?](https://www.youtube.com/watch?v=D_GeCXIrokI&t=281s) (Nerdy Exile, EN, 9:59)**
   - ESP32-C6 au PPK2 en mode source, USB débranché : câblage, lecture d'une courbe, veille à 13 µA, puis estimation d'autonomie.
@@ -368,7 +368,7 @@ Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardw
 
 ### M2 – Oscilloscope : chute de tension et trame
 
-Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardware/docs/F-mesures-prototype.md#alimentation-et-charge).
+Couverture : **couverte**. Dans le projet : [première carte Rev D](../../hardware/docs/F-mesures-prototype.md#première-carte-rev-d).
 
 - **[Using Rigol Oscilloscope Trigger to detect voltage drop](https://www.youtube.com/watch?v=tSFLTRMYXEA&t=98s) (Louie Earle, EN, 3:10)**
   - Rigol : source, front descendant, seuil, puis « Single » pour attraper une seule chute de tension.
@@ -386,7 +386,7 @@ Couverture : **couverte**. Dans le projet : [alimentation et charge](../../hardw
 
 ### A1 – Étalonner le NanoVNA et mesurer le S11
 
-Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/docs/C-routage-rf-antenne.md#réglage).
+Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage).
 
 - **[Calibration du NanoVNA pour une mesure S11](https://www.youtube.com/watch?v=4KMBHha5y0I&t=22s) (S. P., FR, 3:54)**
   - Plage de fréquence, étalonnage ouvert, court-circuit et charge, sauvegarde, puis contrôle des trois points sur l'abaque de Smith.
@@ -405,7 +405,7 @@ Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardwa
 
 ### A2 – Accorder l'antenne
 
-Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/docs/C-routage-rf-antenne.md#réglage).
+Couverture : **couverte**. Dans le projet : [réglage de l'antenne](../../hardware/archive-batterie/docs/C-routage-rf-antenne.md#réglage).
 
 **Attention :** couper le brin est irréversible : garder une carte intacte.
 

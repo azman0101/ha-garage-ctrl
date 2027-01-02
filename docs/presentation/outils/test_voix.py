@@ -28,7 +28,7 @@ def options(**k): return argparse.Namespace(**{'scene':None,'no_cache':False,'br
 class Texte(unittest.TestCase):
     def test_extraction(self): self.assertEqual(V.scenes(MD),[('intro','Un Pod et kubectl get pods en deux lignes, snake_case_ok.\n\nSecond paragraphe.','Pod'),('fin','Fini.','')])
     def test_script_du_film(self):
-        self.assertEqual([n for n,_,_ in V.scenes(open(V.DOSSIER+'/script.md').read())],['titre','pieces','pistes','historique','reste','assemblage','fin'])
+        self.assertEqual([n for n,_,_ in V.scenes(open(V.DOSSIER+'/script.md').read())],['titre','pieces','pistes','historique','reste','fin'])
     def test_graphies_mot_entier_et_casse(self): self.assertEqual(V.graphies('Pod Pods pod (Pod)',[{'word':'Pod','say':'Podd'}]),'Podd Pods pod (Podd)')
     def test_phrases_calees_sur_les_pauses(self):
         ps=[(0,'A.'),(4.3,'B.'),(12.8,'C.')]

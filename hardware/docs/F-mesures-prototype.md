@@ -2,33 +2,16 @@
 
 **Aucune mesure n'est faite à ce stade.** Noter les résultats ici.
 
-## Premier exemplaire
+## Première carte Rev D
 
-Une seule carte rev B.1 est équipée et mise en service. Les autres attendent ces trois résultats :
+La carte n'est pas encore tracée. Le jour venu, une seule est contrôlée d'abord : [courts-circuits](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-rev-d-à-froid), puis [3,3 V](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d). Les autres attendent ces résultats :
 
-| Mesure | Seuil | Si le seuil n'est pas tenu |
+| Mesure | Attendu | Sinon |
 |---|---|---|
-| 3,3 V sur C5, J2 à 3,4 V, USB débranché, Thread et 433 MHz en même temps | Minimum **> 3,0 V**, aucun redémarrage | Revoir U3 ou le chemin d'alimentation |
-| Batterie seule, au repos | **≤ 180 µA** en moyenne sur 10 min | Revoir la veille du firmware, puis les fuites de la carte |
-| Radio | [20 réussites sur 20 par porte ; avec un VNA, S11 < −10 dB après réglage](#radio-43392-mhz) | Reprendre le réglage, puis essayer le fil (R18) |
-
-180 µA correspond à 6 mois avec 1000 mAh ([calcul](H-lipo-ou-aaa.md#autonomie)). **L'estimation actuelle, 280 à 540 µA, dépasse cet objectif.** La mesure dira de combien ; refaire l'essai avec `loop_interval: 1s` donne la part de la boucle d'ESPHome (BOOT est alors inutilisable).
-
-**Point ouvert : U3 garantit 250 mA, Espressif en conseille 350.** La simulation passe, mais elle ne tranche pas : la première mesure le fera.
-
-## Alimentation et charge
-
-Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur injecter son courant dans une alimentation de laboratoire. La LED de charge ne donne pas le courant de la cellule : intercaler un ampèremètre côté J2.
-
-| Essai | À relever | Attendu |
-|---|---|---|
-| J2 à 3,4 V, USB débranché, émission 433 MHz et Thread en même temps | Minimum du 3,3 V à l'oscilloscope, sur C5 | > 3,0 V, aucun redémarrage |
-| Batterie seule, au repos, 10 min | Courant moyen | ≤ 180 µA |
-| Batterie, USB sur chargeur | Courant de la cellule, température de U2 | ~196 mA, U2 stable |
-| Fin de charge, USB sur chargeur puis sur ordinateur | LED, tension et courant de la cellule | 4,20 V, LED éteinte sur chargeur |
-| Branchement et retrait de l'USB pendant une émission | Minimum du 3,3 V, redémarrages | Aucun redémarrage |
-| Batterie seule, USB débranché | VBUS résiduel, état de « USB branché » | Proche de 0 V, « débranché » |
-| USB seul, sans batterie | Démarrage, ondulation de VBAT | Non garanti |
+| Minimum du 3,3 V à l'oscilloscope, sur C4 puis C5, Thread et 433 MHz en même temps | **> 3,0 V**, aucun redémarrage ([calcul : 3,24 V](../usb/README.md#exigences)) | Revoir U3 et l'entrée USB |
+| Courant au mesureur USB, au repos puis en émission | 0,4 A au plus | Débrancher au-delà de 0,5 A |
+| Mise sous tension et coupures répétées, USB débranché puis rebranché | Aucune émission 433 MHz sans ordre | Revoir R14, R15 et Q3 |
+| Radio | [20 réussites sur 20 par porte](#radio-43392-mhz) | Reprendre le réglage, puis essayer le fil (R18) |
 
 <!-- videos:alimentation:debut (généré, modifier docs/training/videos.yaml) -->
 
@@ -43,18 +26,14 @@ Utiliser une cellule protégée de 500 mAh ou plus. Ne pas laisser le chargeur i
 
 <!-- videos:alimentation:fin -->
 
-Si le 3,3 V passe sous 3,0 V ou si la charge ne s'arrête pas sur chargeur, revoir U3 ou le chemin d'alimentation avant toute autre fabrication.
-
 ## Réveil Thread : 1, 2 ou 3 s
 
-**Le réglage de référence est 1 s.** Cet essai facultatif dit si 2 s, ou 3 s, économise vraiment la batterie sans faire refuser d'ordres ([pourquoi ce risque](H-lipo-ou-aaa.md#réveil-thread--1-2-ou-3-s)).
+**Le réglage par défaut est « Immédiate »** : la carte écoute en permanence. Cet essai facultatif ne sert que si l'on veut espacer les écoutes pour soulager le réseau : il dit si des ordres sont alors refusés.
 
-- **Les 60 ordres** : seulement sur le montage DevKit, **FS1000A débranché**.
-- **Le courant** : seulement sur la carte rev B.1, au repos, sans envoyer d'ordre.
+**Seulement sur le kit ESP32-C6, FS1000A débranché.**
 
 1. Faire tout l'essai à 1 s, puis à 2 s, avec le réglage « Réactivité ». Pour 3 s, ajouter en local `"Essai (3 s)"` à la fin des options de `reactivite.yaml`. Garder la limite de 5 s.
-2. Courant : batterie seule, USB débranché, 10 min.
-3. Ordres : ajouter ce script à Home Assistant, puis le lancer. Il envoie un ordre toutes les 10 à 13 s, au hasard pour tomber à tous les moments du cycle. Un refus est noté et l'essai continue, **sans renvoyer l'ordre**. Fermer le journal sans fil de la carte : ses messages changent les réveils. Script essayé sur PC seulement, avec le vrai Home Assistant et une carte simulée.
+2. Ajouter ce script à Home Assistant, puis le lancer. Il envoie un ordre toutes les 10 à 13 s, au hasard pour tomber à tous les moments du cycle. Un refus est noté et l'essai continue, **sans renvoyer l'ordre**. Fermer le journal sans fil de la carte : ses messages changent les réveils. Script essayé sur PC seulement, avec le vrai Home Assistant et une carte simulée.
 
 ```yaml
 script:
@@ -81,7 +60,7 @@ script:
                 message: "Essai {{ repeat.index }} : ticket {{ 'reçu' if reponse.ticket > 0 else 'absent' }} en {{ attente }} ms, fin à {{ ((now().timestamp() - debut) * 1000) | int }} ms"
 ```
 
-4. Lire le journal de Home Assistant. Chaque essai y a sa ligne, précédée d'une erreur s'il a échoué :
+3. Lire le journal de Home Assistant. Chaque essai y a sa ligne, précédée d'une erreur s'il a échoué :
 
 | Erreur juste avant la ligne | Résultat à noter |
 |---|---|
@@ -92,13 +71,13 @@ script:
 
 La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'attente du premier réveil. La durée totale comprend environ 1 s d'émission.
 
-| Réveil | Courant moyen | Durée totale, médiane et maximum | Refus, ticket reçu en moins de 1 s | Refus, 1 à 2 s | Refus, plus de 2 s | Refus / 60 | Échecs radio ou réseau |
-|---|---|---|---|---|---|---|---|
-| 1 s | | | | | | | |
-| 2 s | | | | | | | |
-| 3 s | | | | | | | |
+| Réveil | Durée totale, médiane et maximum | Refus, ticket reçu en moins de 1 s | Refus, 1 à 2 s | Refus, plus de 2 s | Refus / 60 | Échecs radio ou réseau |
+|---|---|---|---|---|---|---|
+| 1 s | | | | | | |
+| 2 s | | | | | | |
+| 3 s | | | | | | |
 
-**Au moindre refus à 2 s ou 3 s, revenir à 1 s.** Aucun refus sur 60 laisse encore possible un taux d'environ 5 %.
+**Au moindre refus à 2 s ou 3 s, revenir à « Immédiate ».** Aucun refus sur 60 laisse encore possible un taux d'environ 5 %.
 
 ## Radio 433,92 MHz
 
@@ -106,9 +85,9 @@ La durée jusqu'au ticket donne le moment de l'appui : c'est à peu près l'atte
 |---|---|---|
 | Début et fin d'émission, à l'oscilloscope | VDD_RF (côté C9) et RF_ASK | 5 ms entre l'alimentation et la trame ; RF_ASK à 0 avant et après |
 | Trame émise, lue au Flipper Zero | Protocole, longueur, code | CAME, 24 bits, le code affiché par `portes.py --afficher` |
-| S11 côté antenne de R17, carte dans son boîtier, batterie en place | S11 à 433,92 MHz, fréquence du minimum, valeurs de C15, L3 et C16 | < −10 dB après [réglage](C-routage-rf-antenne.md#réglage) |
+| S11 côté antenne de R17, carte dans son boîtier | S11 à 433,92 MHz, fréquence du minimum, valeurs de C15, L3 et C16 | < −10 dB après [réglage](../archive-batterie/docs/C-routage-rf-antenne.md#réglage) |
 | Même essai avec le fil de 17,3 cm (R18, sans R17) | S11, portée | Comparaison avec l'antenne imprimée |
-| Puissance et harmoniques à 868 MHz et 1,30 GHz | Niveau, pour chaque antenne | Conforme au cadre de la doc C ; demande un analyseur de spectre |
+| Puissance et harmoniques à 868 MHz et 1,30 GHz | Niveau, pour chaque antenne | Conforme au [cadre radio](../archive-batterie/docs/C-routage-rf-antenne.md) ; demande un analyseur de spectre |
 | Chaque porte, zone de mouvement libre et surveillée | Distance, réussites sur 20 essais, anciennes télécommandes | 20/20 depuis l'emplacement prévu |
 
 ## Essai de bout en bout avec le SLZB-MR4U et la bladeRF x40

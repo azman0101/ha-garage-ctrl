@@ -1,6 +1,6 @@
-# Carte USB : cahier des charges et schéma
+# Carte Rev D : cahier des charges et schéma
 
-Nouvelle carte de référence, **sans batterie**. Elle remplace la [B.1](../README.md), en pause.
+**La carte suivie** : alimentée par USB, sans batterie. Elle remplace la B.1, [archivée](../archive-batterie/README.md). La révision C, à quatre couches, a été [rejetée](https://github.com/azman0101/ha-garage-ctrl/pull/26).
 
 **État : schéma seulement.** Pas de carte routée, rien à commander, rien de mesuré. Les chiffres viennent des fiches techniques et de calculs.
 
@@ -25,7 +25,7 @@ USB-C ─ F1 fusible ─ D3 surtension ─ U3 régulateur 3,3 V ─ U1 ESP32-C6 
 | E4 | Branchement à chaud sans dépasser 18 V à l'entrée du régulateur | `sim/alimentation.py` | **7,1 V** |
 | E5 | 10 µF au plus sur l'entrée USB | Schéma | **5,7 µF** |
 | E6 | Une porte ne bouge jamais seule, même à la mise sous tension | Schéma : R14 coupe l'émetteur, R15 garde l'ordre à 0 | À mesurer |
-| E7 | BOOT utilisable sans réseau ; réglages gardés après une coupure | Firmware | PR suivante |
+| E7 | BOOT utilisable sans réseau ; réglages gardés après une coupure | [Firmware](../../firmware/gateway/README.md) | Essayé sur PC |
 | E8 | Firmware récupérable même si l'USB ne répond plus | BOOT et RESET, puis J4 | Schéma fait |
 | E9 | Toutes les pièces posées en usine | Stock JLCPCB | **39 pièces, 28 références** |
 | E10 | Partie radio 433 MHz identique à la B.1 | Comparaison des deux listes, et `sim/check_sims.py` | 21 pièces identiques |

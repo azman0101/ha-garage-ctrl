@@ -44,7 +44,7 @@ def main():
         for c in chercher(a.chercher, a.n):
             print(f"C{c['lcsc']:<9} {c['mfr']:<26} {c['package']:<12} {categorie(c):<9} stock {c['stock']:<9} {c['price']} USD  {c['description'][:90]}")
         return 0
-    sys.path.insert(0, str(Path(a.depot)/'hardware'/('usb/scripts' if a.carte == 'usb' else 'scripts'))); sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(a.depot)/'hardware'/('usb/scripts' if a.carte == 'usb' else 'archive-batterie/scripts'))); sys.dont_write_bytecode = True
     import circuit
     groupes = {}
     for c in circuit.MONTEES: groupes.setdefault((c['lcsc'], c['mpn']), []).append(c['ref'])

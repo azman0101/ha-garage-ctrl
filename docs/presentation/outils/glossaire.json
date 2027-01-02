@@ -1,24 +1,10 @@
 {
 "PCB":["la carte verte qui porte et relie les pièces","Carte de circuit imprimé : une plaque isolante couverte de pistes de cuivre qui relient les pièces."],
-"Thread":["un réseau sans fil économe pour la maison connectée","Réseau sans fil à {{2,4 GHz|con|C#isolation-24-ghz--433-mhz}} pour objets connectés. Il consomme peu, ce qui convient à une carte sur batterie."],
+"Thread":["un réseau sans fil économe pour la maison connectée","Réseau sans fil pour objets connectés. Chaque appareil reste joignable depuis la maison, sans passer par le Wi-Fi."],
 "firmware":["le programme enregistré dans la carte","Programme enregistré dans la puce. Il démarre tout seul dès que la carte est alimentée."],
 "trame":["un message radio complet","Suite d'impulsions qui forme un message complet. Ici : un silence, un départ, puis le code de la porte."],
-"tension":["la « pression » de l'électricité, en volts","La « pression » qui pousse l'électricité, en volts (V). Image : la hauteur d'un château d'eau."],
-"courant":["le « débit » de l'électricité, en ampères","La quantité d'électricité qui passe, en ampères (A) ou milliampères (mA). Image : le débit dans un tuyau."],
-"masse":["le point « zéro volt », commun à toute la carte","La référence à 0 V, notée GND. Tous les courants y reviennent. Sur la carte, c'est la grande surface de cuivre."],
-"antenne accordée":["une antenne réglée pour une fréquence précise","Antenne dont la taille est réglée pour une fréquence, comme une corde de guitare pour une note. Mal accordée, elle rayonne moins bien."],
 "pastille":["une petite surface de cuivre où l'on soude","Petite surface de cuivre nue où l'on soude la patte d'une pièce."],
-"via":["un trou métallisé qui relie les deux faces","Petit trou métallisé qui relie le cuivre du dessus à celui du dessous."],
 "routeur de bordure":["l'appareil qui relie Thread au réseau de la maison","Appareil qui fait le pont entre le réseau Thread et le réseau de la maison. Ici, par exemple, un SLZB-MR4U."],
-"Gerber":["le fichier de dessin de la carte, une couche par fichier","Format de dessin envoyé au fabricant. Il y a un fichier par couche : cuivre, vernis, textes, perçages."],
-"BOM":["la liste des pièces à poser","« Bill of materials » : la liste des pièces, avec leur référence et leur quantité."],
-"CPL":["la position et l'angle de chaque pièce","« Component placement list » : pour chaque pièce, sa position et son angle. Le robot de pose s'en sert."],
-"brasure":["le métal qui fond et relie la patte au cuivre","L'alliage à base d'étain qui fond et relie la patte au cuivre. On dit souvent « soudure ». Il doit mouiller les deux surfaces."],
-"flux":["un produit qui nettoie le métal et aide l'étain à couler","Produit qui retire l'oxyde pendant la chauffe. L'étain s'étale alors au lieu de former des boules."],
-"demi-trou":["un contact en demi-cercle sur le bord du module","Trou métallisé coupé en deux au bord d'un module. On y dépose l'étain au fer. En anglais : « castellated hole »."],
 "court-circuit":["un contact involontaire qui laisse passer trop de courant","Contact involontaire entre deux points de tensions différentes. Le courant n'est plus limité : ça chauffe, ça casse."],
-"polarité":["le sens de branchement, + et –","Le sens de branchement, + et –. Inversée, elle peut détruire la carte ou la batterie."],
-"multimètre":["l'appareil qui mesure volts, ampères et contacts","Appareil qui mesure tension, courant et résistance. En mode « continuité », il bipe quand deux points se touchent."],
-"LiPo":["une batterie légère au lithium, à traiter avec soin","Batterie lithium-polymère. Légère et puissante, mais dangereuse si elle est percée, inversée ou en court-circuit."],
-"S11":["la part du signal que l'antenne renvoie","Mesure, en décibels, du signal renvoyé par l'antenne au lieu d'être rayonné. Plus le nombre est bas, mieux c'est. Se mesure avec un NanoVNA."]
+"multimètre":["l'appareil qui mesure volts, ampères et contacts","Appareil qui mesure tension, courant et résistance. En mode « continuité », il bipe quand deux points se touchent."]
 }
