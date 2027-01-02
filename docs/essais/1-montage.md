@@ -4,7 +4,7 @@
 
 ## Matériel
 
-- ESP32-C6-DevKitC-1-**N8**
+- Kit **ESP32-C6-DevKitC-1-N8** ([liste d'achats](../achats/README.md#panier-1--maintenant))
 - Émetteur FS1000A marqué 433,92 MHz, antenne soudée : fil droit de 17,3 cm
 - 3 fils femelle-femelle, câble USB-C **avec données**, multimètre
 - Ordinateur avec ESPHome, et le code du réseau Thread de Home Assistant
@@ -17,10 +17,10 @@
 |---|---|---|
 | VCC | J1, broche 14 (5V) | |
 | GND | J1, broche 15 (G) | |
-| DATA | J1, broche 10 (GPIO10) | |
+| DATA | J1, broche 10 (marquée 10) | |
 
 2. Suivre [« Installer »](../../firmware/gateway/README.md#installer). Câble sur la prise marquée « USB », pas « UART ».
-3. Au multimètre, mesurer la tension entre J1-14 et J1-15, avec le câble utilisé ensuite.
+3. Au multimètre, mesurer la tension entre J1-14 et J1-15, avec le câble utilisé ensuite ([guide](../../outils/mesures/README.md#1--5-v-du-kit)).
 4. Ouvrir le journal : `esphome logs garage-gateway.yaml`.
 
 ## Résultat attendu

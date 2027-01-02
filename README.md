@@ -10,17 +10,13 @@ Au quotidien : [utiliser la passerelle](docs/utilisation/README.md) et son [aide
 
 Pour débuter : [présentation du projet en sept niveaux](docs/presentation/README.md), avec film, quiz et images d'assemblage.
 
-**Carte sur batterie B.1 en pause : ne commander ni cette carte, ni le kit ESP32-H2.** La carte USB, avec un ESP32-C6, est en préparation : sa commande attend que le [kit ESP32-C6](docs/achats/README.md) ait réussi Thread et l'ouverture des deux portes.
+## Étapes
 
-## Anciennes étapes de la B.1 (suspendues)
-
-1. [ ] [Montage d'essai ESP32-H2](docs/essais/README.md) : cinq essais, jusqu'à ce que les deux portes répondent ([essais et mesures](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))
-2. [ ] Même montage vu par Home Assistant depuis l'emplacement prévu ([Thread avec le SLZB-MR4U](hardware/docs/F-mesures-prototype.md#1-valider-thread-sans-émetteur))
-3. [ ] Module ESP32-H2 [trouvé et acheté](hardware/docs/A-architecture-bom.md#approvisionnement)
-4. [ ] Cartes [commandées](hardware/docs/D-simulation-verification-fabrication.md#commande)
-5. [ ] Firmware validé sur la carte : consommation, batterie, USB
-6. [ ] Boîtier [dessiné](hardware/docs/G-boitier.md) et imprimé
-7. [ ] Antenne [accordée](hardware/docs/C-routage-rf-antenne.md) dans son boîtier, et portée mesurée
+1. [ ] [Cinq essais sur un kit ESP32-C6](docs/essais/README.md), jusqu'à ce que les deux portes répondent ([achats](docs/achats/README.md), [mesures détaillées](hardware/docs/F-mesures-prototype.md#essai-de-bout-en-bout-avec-le-slzb-mr4u-et-la-bladerf-x40))
+2. [ ] [Carte USB](hardware/usb/README.md) routée, puis commandée : **seulement après ces essais**
+3. [ ] Première carte contrôlée au [multimètre](outils/mesures/README.md), puis firmware validé
+4. [ ] Boîtier dessiné pour la carte USB, et imprimé
+5. [ ] Antenne accordée dans son boîtier, et portée mesurée
 
 ## Vidéos à regarder avant de souder
 

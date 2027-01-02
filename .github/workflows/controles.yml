@@ -49,7 +49,7 @@ jobs:
           cat "$RUNNER_TEMP/f"
           # Ces contrôles lisent des textes .md.
           dossier() { if grep -qE "^(\.github/workflows/|$2)" "$RUNNER_TEMP/f"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"; }
-          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/archive-batterie/README\.md$|docs/essais/5-portes\.md$|README\.md$)'      # SRC de construire_page.py
+          dossier presentation '(docs/presentation/|hardware/(docs/|README\.md$|garage-gateway\.kicad_pcb$)|firmware/(archive-batterie|gateway)/README\.md$|docs/essais/5-portes\.md$|README\.md$)'      # SRC de construire_page.py
           dossier essais 'docs/essais/'
           dossier simulations 'hardware/(sim/|scripts/circuit\.py$|docs/[AH]-)'      # autonomie.py lit ces deux docs
           dossier utilisation '(docs/utilisation/|firmware/gateway/led\.h)'
@@ -169,15 +169,11 @@ jobs:
         working-directory: firmware/gateway
 
   archive:
-    name: Archive batterie ${{ matrix.config }}
+    name: Archive batterie, carte B.1
     needs: changements
     if: needs.changements.outputs.archive == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        config: [devkit-h2, garage-gateway]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: {persist-credentials: false}
@@ -191,7 +187,7 @@ jobs:
             echo "api_key: \"$(openssl rand -base64 32)\""
             echo "ota_password: \"$(openssl rand -hex 16)\""
           } > secrets.yaml
-      - run: esphome compile ${{ matrix.config }}.yaml
+      - run: esphome compile garage-gateway.yaml
         working-directory: firmware/archive-batterie
 
   simulations:

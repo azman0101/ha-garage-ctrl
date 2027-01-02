@@ -30,6 +30,8 @@ ESP32-C6-DevKitC-1-N8 et module FS1000A **433,92 MHz** :
 
 Broches lues dans le [guide d'Espressif](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html), version 1.2 du kit. **Le kit n'a pas de LED de statut** : le firmware utilise GPIO18, et la LED du kit est sur GPIO8.
 
+**Ne rien relier à GPIO12 et GPIO13** : c'est le port USB.
+
 <!-- videos:montage:debut (généré, modifier docs/training/videos.yaml) -->
 
 **Vidéos**

@@ -4,7 +4,7 @@
 
 ## Matériel
 
-- Carte de l'essai 1, alimentée à son emplacement prévu
+- Kit de l'essai 1, alimenté en USB à son emplacement prévu
 - Home Assistant et un routeur de bordure Thread, par exemple le SLZB-MR4U
 - Chronomètre
 

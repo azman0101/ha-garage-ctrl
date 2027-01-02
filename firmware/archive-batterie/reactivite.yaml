@@ -1,6 +1,9 @@
 # Reglage « Reactivite » de Home Assistant : rythme des reveils Thread. Commun a la carte, au montage d'essai et au test sur PC.
 # Le script thread_poll (common.yaml, test/host.yaml) applique la periode.
 # Pas de 3 s : le ticket et l'ordre attendent chacun un reveil, un ordre sur trois depasserait les 5 s d'orders.yaml.
+# A donner dans chaque configuration, sans valeur commune ici (ESPHome additionnerait les deux listes) :
+#   reactivites : les choix, une seconde de plus par rang ; le premier est le defaut
+#   premiere : periode du premier, en secondes. 0 = ecoute continue
 select:
   - platform: template
     id: reactivite
@@ -9,7 +12,7 @@ select:
     entity_category: config
     optimistic: true
     restore_value: true
-    options: ["Normale (1 s)", "Économe (2 s)"]  # periode = rang + 1 s, voir poll_chosen
+    options: ${reactivites}
     on_value:
       - if:
           condition:
@@ -22,4 +25,4 @@ select:
 script:
   - id: poll_chosen
     then:
-      - script.execute: {id: thread_poll, ms: !lambda "return 1000 * (id(reactivite).active_index().value_or(0) + 1);"}
+      - script.execute: {id: thread_poll, ms: !lambda "return 1000 * (id(reactivite).active_index().value_or(0) + ${premiere});"}

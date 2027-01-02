@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 ICI=os.path.dirname(os.path.abspath(__file__)); P=os.path.dirname(ICI); R=os.path.abspath(P+'/../..')
 GH='https://github.com/azman0101/ha-garage-ctrl/'
 SRC=dict(A='hardware/docs/A-architecture-bom.md',B='hardware/docs/B-schema.md',C='hardware/docs/C-routage-rf-antenne.md',D='hardware/docs/D-simulation-verification-fabrication.md',E='hardware/docs/E-firmware-home-assistant.md',F='hardware/docs/F-mesures-prototype.md',G='hardware/docs/G-boitier.md',
- FG='firmware/archive-batterie/README.md',E5='docs/essais/5-portes.md',R='README.md',HW='hardware/README.md',B2='hardware/docs/B2-table-connexions.md',PCB='hardware/garage-gateway.kicad_pcb')
+ FG='firmware/archive-batterie/README.md',FU='firmware/gateway/README.md',E5='docs/essais/5-portes.md',R='README.md',HW='hardware/README.md',B2='hardware/docs/B2-table-connexions.md',PCB='hardware/garage-gateway.kicad_pcb')
 STAT=dict(con=('choix ou consigne',''),cal=('calculé','calculé'),est=('estimé','estimé'),sim=('simulé','simulé'),com=('compilé','compilé'),pc=('vérifié sur ordinateur','vérifié sur PC'),att=('à mesurer','à mesurer'))
 GLOSSAIRE=json.load(open(ICI+'/glossaire.json')); PHOTOS=json.load(open(ICI+'/photos.json'))
 E=[]; TXT={k:open(f'{R}/{v}').read() for k,v in SRC.items()}
