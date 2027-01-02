@@ -65,7 +65,7 @@ Le **HOTO SNAPBLOQ I-A06** convient. Aucun fer, aucune panne ni aucun support à
 
 ## Panier 2 : à la commande des cartes
 
-**Ne rien commander ici pour l'instant.** Le [schéma de la Rev D](../../hardware/usb/README.md) existe, mais pas encore la carte ni son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
+**Ne rien commander ici pour l'instant.** La [Rev D](../../hardware/usb/README.md) est dessinée, mais pas son boîtier : cette liste peut changer. Attendre aussi la réussite des essais 1 à 5.
 
 | Article retenu | Pourquoi | Autre choix | Sert à | Qté | Prix | Total |
 |---|---|---|---|---|---|---|

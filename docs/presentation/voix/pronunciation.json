@@ -1,5 +1,6 @@
 [
- {"word": "0,40", "say": "zéro virgule quarante"},
- {"word": "0,45", "say": "zéro virgule quarante-cinq"},
- {"word": "0,50", "say": "zéro virgule cinquante"}
+ {"word": "3,24", "say": "trois virgule vingt-quatre"},
+ {"word": "3,3", "say": "trois virgule trois"},
+ {"word": "3,0", "say": "trois"},
+ {"word": "7,1", "say": "sept virgule un"}
 ]

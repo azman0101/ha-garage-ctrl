@@ -30,7 +30,7 @@ La construction échoue si un chiffre cité ne figure plus dans sa source, si un
 export GEMINI_API_KEY=…                          # clé AI Studio, jamais dans le dépôt
 outils/voix.py --essai /tmp/essai.wav            # phrase d'essai, à écouter d'abord
 T=<dossier de travail> outils/construire.sh film # voix, film et page
-outils/voix.py historique --no-cache             # refait une seule scène
+outils/voix.py bascule --no-cache                # refait une seule scène
 python3 outils/test_voix.py                      # tests, sans réseau
 ```
 
@@ -38,7 +38,7 @@ Le film s'adapte à la durée de chaque scène. La page ajoute alors les sous-ti
 
 `voix.py` cale chaque phrase sur les vraies pauses de la prise et ramène toutes les prises au même niveau (`NIVEAU`).
 
-**Scène historique** : une vue par phrase, dans `ETATS` de `outils/timelapse.py`. Les révisions A à C y sont de vrais rendus KiCad ; la Rev D est son vrai schéma, tant que la carte n'est pas tracée. Une nouvelle révision s'ajoute là et dans le texte de la scène, pas dans un chapitre à part.
+**Le récit** : une vue par phrase, dans `RECIT` de `outils/timelapse.py`. Une étiquette dit toujours ce qu'on regarde : reconstitution, vrai état du projet, calcul, simulation ou essai sur ordinateur. Les courbes sont recalculées par `outils/courbes.py` à partir des simulations de la carte. Une nouvelle révision s'ajoute à sa date dans l'histoire, pas dans un chapitre à part. Pour voir une image par phrase sans monter le film : `PLANCHE=<dossier> outils/timelapse.py <dossier de travail> /dev/null`.
 
 Un mot mal prononcé se corrige dans `voix/pronunciation.json`, après écoute seulement.
 

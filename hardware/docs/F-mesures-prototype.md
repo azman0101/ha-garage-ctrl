@@ -4,7 +4,7 @@
 
 ## Première carte Rev D
 
-La carte n'est pas encore tracée. Le jour venu, une seule est contrôlée d'abord : [courts-circuits](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-rev-d-à-froid), puis [3,3 V](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d). Les autres attendent ces résultats :
+La carte est dessinée, jamais fabriquée. Le jour venu, une seule est contrôlée d'abord : [courts-circuits](../../outils/mesures/README.md#3--courts-circuits-de-la-carte-rev-d-à-froid), puis [3,3 V](../../outils/mesures/README.md#4--33-v-de-la-carte-rev-d). Les autres attendent ces résultats :
 
 | Mesure | Attendu | Sinon |
 |---|---|---|

@@ -37,7 +37,7 @@
 - Ne pas mélanger les CPL : celui de JLCPCB a des rotations corrigées pour sa bibliothèque, celui de Seeed garde celles de KiCad.
 - Seeed : référence fabricant (MPN) dans la BOM. JLCPCB : référence LCSC.
 - Le fabricant pose tout : rien à souder à la main.
-- La Rev D n'est pas tracée : aucun fichier à envoyer. Ceux de `archive-batterie/` ne sont pas à commander.
+- La Rev D est tracée : ses fichiers sont dans `hardware/usb/fab/`. Ne pas les envoyer avant la réussite des cinq essais. Ceux de `archive-batterie/` ne sont pas à commander.
 
 ## Modifier la carte
 
@@ -55,7 +55,7 @@
 
 - **Toute évolution du site impose une revue du film** dans la même PR : scénario, transcription, narration et séquences vidéo concernées.
 - Le film reste sélectif : une nouveauté du site n'y entre pas forcément. Mais **tout sujet déjà abordé dans le film doit rester à jour**. Une note à côté du lecteur ne remplace pas la correction.
-- Une révision de la carte s'ajoute dans la scène historique, à sa date, avec les vrais états git et leurs rendus KiCad. Pas de chapitre à part.
+- Une révision de la carte s'ajoute dans le récit, à sa date, avec les vrais états git et leurs rendus KiCad. Pas de chapitre à part.
 - Toute séquence ajoutée ou modifiée est narrée, avec la voix, le modèle et le style de `outils/voix.py`. Pas de carton muet ni de seconde voix. Sans accès à la génération, signaler le blocage et ne pas livrer le film.
 - Chaque rendu montre la carte dans l'état réel de l'étape : une pièce pas encore soudée n'y figure pas.
 - Si le film n'a pas besoin de changer, dire dans la PR ce qui a été vérifié.
